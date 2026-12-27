@@ -1,0 +1,51 @@
+\renewcommand{\thechapter}{Q3}\renewcommand{\TagNumber}{Q3}
+\chapter{未取升元纤维的母对象}\label{TQ3-9d26b5f1fe66}
+
+\section{几何图}\label{TQ3-d750ebd2b89b}
+
+本章使用 (Q2.3) 的母名。令 \(P\subset L\) 为相应标准抛物，\(P_H=P\cap H\)，记 \[
+            E=\mathfrak l^{t=Q},\qquad
+       E_M=E\cap\mathfrak m,\qquad E_P=E\cap\mathfrak p .
+\] \(H_M\) 为 \(P_H\) 的 Levi。\(Z_L\) 记全体含 \(t\) 的旗上的向量丛之并，纤维为 \(E\cap\mathfrak n_B\)，\(Z_M\) 同理。这里 \(Z_L\) 只在带旗式中表示该空间，中央化群带括号书写。令 \(\mathcal L\) 表导出环叠。用几何卷第十九章的记号， \[
+  \mathcal P_L=(\mathcal L p_L)_*
+                         \mathcal O_{\mathcal L[Z_L/H]},\qquad
+                p_L:[Z_L/H]\longrightarrow [E/H]
+\] 及相应的 \(\mathcal P_M\)，均只在幺幂纤维的饱和邻域或相应的中心完成使用。\(V_L\) 是其在 \((1,e)\) 的纤维的线性对偶。
+
+几何卷命题 19.3 用 \(T_{w_0}\) 的一次内共轭识别完整有序 Cartan 字。以下在大群和母上分别用该次内共轭后的代数作用，使正 Bernstein 字在 \(\mathcal P_L,\mathcal P_M\) 上都给带旗源中 \(tu_B\) 的函数乘法。作为抽象 Hecke 模，这只是各自用固定的可逆元作同构，与球投影和保钉搬运同时相容。两次内共轭在母嵌入上的比较在下节证明。
+
+令 \(p\) 为联合页 \(t_B\in W_M t\) 的幂等元。则 \[
+               p Z_L=H\times^{P_H}(E_P\times_{E_M} Z_M).
+                                                                  \tag{Q3.1}
+\] 确 \(t\) 固定的旗按 \(W_H\backslash W_L\) 分支，\(W_H=W_t\) 由 Q1.2。指定的页恰给 \(W_H W_M\) 的位置，部分旗在 \(H/P_H\) 上。固定基准部分旗时，母上的细化给 \(Z_M\) 的旗，母外的幺根坐标任取在 \(E\) 中的值，证得向量丛的描述。
+
+考虑 \[
+             [E_M/H_M]\xleftarrow{q}[E_P/P_H]
+                                \xrightarrow{r}[E/H].
+\] 左箭头由母投影给出，右箭头忘掉部分旗。(Q3.1) 表明 \([pZ_L/H]\) 是 \([Z_M/H_M]\) 沿 \(q\) 的拉回，也是导出拉回。确在群商的光滑图册上用 \(E_P\to E_M\) 的向量空间满射即见。取导出环叠保持拉回。于是 \[
+      p\mathcal P_L\simeq
+                 (\mathcal L r)_*(\mathcal L q)^*\mathcal P_M.     \tag{Q3.2}
+\] 这里先在商栈上以环路标号切出相应的普通中心分支，再按两边共同中心完成。母环路的半单部分为单位的分支对应于指定的 \(W_M t\) 页，因为底上实际环面值是 \(tu_B\)。
+
+为说明换底，\(p_M\) 及 \(r\) 是可表的射影态射，在环路上是带标号不动的相应导出方程，截断仍真。仿射图册上用有限个仿射开覆盖这些相对射影空间，交仍仿射。在所得导出闭子空间上，有限 Čech 复形计算推前，导出张量与有限总化交换，给所需的导出换底。该论证与群作用的下降相容。特别 (Q3.2) 是带所有母自同态的同构，尚无任何开轨纤维的限制。
+
+\section{母嵌入的校正}\label{TQ3-bfb7a9630950}
+
+由几何卷 (16.1) 在中心完成上取零次自同态，有 \[
+  \widehat{\mathcal H}_{M,[t]_M}
+       \simeq\operatorname{End}(\mathcal P_M)^{\rm op},
+   \qquad
+  \widehat{\mathcal H}_{L,[t]_L}
+       \simeq\operatorname{End}(\mathcal P_L)^{\rm op}.
+                                                                  \tag{Q3.3}
+\] 这里在 (16.1) 的 \(C'\) 处取对应于 \(u=1\) 的完成。它与原 Bernstein 中心完成相同，因为两边在环面对数坐标中都由 \(W_t\) 取不变量，母同理。(Q3.2) 给从左边母代数到 \(p\widehat{\mathcal H}_L p\) 的代数同态 \(\jmath\)。母旗上的有序值正是大旗的有序值，故 \(\jmath\) 逐字保持环面函数。另有普通 Bernstein 母嵌入 \(\alpha\)，按 \(p\) 取角，亦逐字保持环面。
+
+\textbf{引理 Q3.1。} \(\jmath\) 与 \(\alpha\) 相差一个完成 Cartan 单位的共轭。这个单位只确定到乘一份母中心单位。
+
+\textbf{证明。} 对母的一个简单反射 \(s=s_\gamma\)，在全 Cartan 分式交叉积中，其扭 Cartan 交换子空间在每个左页秩一。确不同 Weyl 搬运在一般点对环面函数的作用不同。因 \(s\) 在大群中也是简单的，记 \(b_\gamma=(Q-1)/(1-\theta_{-\gamma})\)， 可写 \[
+             \jmath(T_s)=c_s T_s+b_\gamma(1-c_s).
+\] 在大群 Bernstein 自由基中比较 \(T_s\) 的系数，知 \(c_s\) 处处正则。再用 \((T_s-b_\gamma)^2=j_\gamma\) 得 \(c_s\,s(c_s)=1\)，故 \(c_s\) 为单位。常数项正则又给 \[
+                            c_s=1\quad\text{在 }\theta_\gamma=1 .
+\] 简单元的辫关系或 \(\tau_s=T_s-b_\gamma\) 的分式搬运给出 \(W_M\) 中值在 Cartan 单位群的余圈 \(c_w\)。每页的稳定子由在该页取一的根的反射生成，见 Q1.2。对一条非简单根反射作共轭，余圈式的两端在固定页的常数项相抵，故其值仍为一。
+
+于是该余圈在各页常数项上为余边界。可固定一页，在同轨各页按任一搬运元的常数项指定所需单位的常数，前述稳定子条件给出无歧义性。约去这些常数后，在各页的极大理想中取对数，以有限群平均解加性余圈，再取指数。得同时共轭全部生成元的 Cartan 单位。任意两个解之比在 Cartan 上 \(W_M\) 不变，故属母中心。证毕。

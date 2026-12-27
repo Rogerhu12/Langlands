@@ -1,0 +1,92 @@
+# O · Outer forms / 外型
+
+[Arthur volumes](../) · [All series](../notes/) · 83 numbered research notes
+
+## O001 – O050
+
+- [O001](O001-full-triality.md) · 六次试旋的带号平面与两份 $A_2$ 旋转
+- [O002](O002-marked-outer-classes.md) · 任意特征的有限惯性标记同时恢复外图共轭
+- [O003](O003-triality-axis-separation.md) · 六次试旋的带条件分离
+- [O004](O004-two-planes-cubic-trace.md) · 两平面表严格唯一及三次迹的整性约束
+- [O005](O005-signed-unitary-detector.md) · 带号酉群辅助槽、严格标号与精确权
+- [O006](O006-actual-cubic-action.md) · 三次自扭在实际泛空间上的迹
+- [O007](O007-triality-multiplier-rigidity.md) · 全试旋树的有限出射、分支同调和严格唯一性
+- [O008](O008-local-multipliers.md) · 不靠全分解群的带号局部严格乘子比较
+- [O009](O009-triality-generic-congruence.md) · 全试旋泛总数的三次同余和若干等号情形
+- [O010](O010-finite-kernel-triality.md) · 拆域限制中央化群有限时的两重约束
+- [O011](O011-triality-opposite-orientations.md) · 两种取向和 $PGL_3$ 内的三次迹检验
+- [O012](O012-quadratic-elliptic-triality.md) · 二次域限制椭圆已足够
+- [O013](O013-regular-triality.md) · 一处大素数阶正则惯性使试旋弱表只有一个伴随类
+- [O014](O014-marked-residual-rigidity.md) · 固定球剩余系统保留满标记，且不容许横向形变
+- [O015](O015-cusp-diamond-freeness.md) · 准分裂高群的尖格自由性与三次自扭的传回
+- [O016](O016-full-triality-generic-count.md) · 全 $S_3$ 试旋正规补全的逐处泛总数等式
+- [O017](O017-two-place-wd.md) · 任意完整椭圆 WD 参数的双处复制与整投影判据
+- [O018](O018-outer-e6-elliptic-packets.md) · 准分裂外 $E_6$ 正规补全的全部椭圆地方件数
+- [O019](O019-full-triality-local-existence.md) · 全试旋椭圆地方头的正稳定行与外 $E_6$ 的全部有序分支
+- [O020](O020-full-triality-stable-line.md) · 全试旋的椭圆稳定线及带三次自扭高群的普通件数
+- [O021](O021-full-triality-stable-norms.md) · 全试旋椭圆稳定行的泛归一范数
+- [O022](O022-triality-mother-count.md) · 全试旋非椭圆完整头所给的高群母表至多三件
+- [O023](O023-triality-nonelliptic-page-sum.md) · 全试旋非椭圆头的逐件有理页和消失
+- [O024](O024-general-tempered-stable-lines.md) · 一般外图的局部温稳定行、非离散支撑和范数
+- [O025](O025-marked-finite-sections.md) · 含任意外图的标记出射与真后继
+- [O026](O026-triality-true-descendants.md) · 全试旋真后继的严格支撑与一般中心的下降
+- [O027](O027-marked-geometric-spectral-weights.md) · 任意外图标记边的精细升数、标架和两个分母
+- [O028](O028-general-tempered-ordinary-weak-sum.md) · 任意外图的算术椭圆稳定主项与全丛普通弱和
+- [O029](O029-twisted-branch-rigidity.md) · 任意外分支上的逐元共轭与低中心的一次类
+- [O030](O030-one-twist-torus.md) · 非交换图中单个自扭的精确环面实现
+- [O031](O031-general-centre-descent.md) · 从单字环面补全降回任意中心
+- [O032](O032-maximal-affine-torus-graphs.md) · 环面椭圆资料的最大仿射图与逐循环核
+- [O033](O033-elliptic-torus-transfer.md) · 任意外图的椭圆环面边严格 Bernstein 相容
+- [O034](O034-positive-Jacquet-trace.md) · 正收缩区的归一轨积分和 Jacquet 迹测试
+- [O035](O035-local-marker-transfer.md) · 任意外图的辅助局部测试，沿多个椭圆环面同时读严格标号
+- [O036](O036-quasisplit-ordered-Bernstein.md) · 一般外图的准裂有序椭圆边与严格中心乘子
+- [O037](O037-inner-elliptic-Bernstein.md) · 相干内型的有序椭圆边与地方严格支撑
+- [O038](O038-nonelliptic-strict-support.md) · 非椭圆地方资料与有界有序列的严格支撑
+- [O039](O039-outer-components-rigid-charges.md) · 任意外图的精细分量、中心字与实际旗
+- [O040](O040-inner-unit-column.md) · 用 Steinberg 伪系数校准实际内型的幺列
+- [O041](O041-outer-ordered-Euler.md) · 外型内型上的有序椭圆 Gram 与 Euler 配对
+- [O042](O042-elliptic-count-integral-products.md) · 复制任意多个椭圆头后的地方件数和非负整数乘法
+- [O043](O043-relative-mother-independence.md) · 不借完整 Jacquet 公式的有序列线性无关性
+- [O044](O044-unitary-elliptic-signs.md) · 用一个二值地方列固定外 $A$ 的每个符号
+- [O045](O045-stable-cuspidal-separation.md) · 准裂低群的稳定尖测试由完整离散头分离
+- [O046](O046-general-tempered-column-basis.md) · 任意外图、任意内型、全部有界头的地方列基
+- [O047](O047-positive-unit-and-abelian-count.md) · 幺列的整数性和在相同分量母上的下降
+- [O048](O048-all-bounded-unitary.md) · 外 $A$ 正规补全的一切有界行是真角色
+- [O049](O049-relative-rigid-characters.md) · 保留高端刚性带时的角色性、共同不动母和平方和判据
+- [O050](O050-central-product-with-GL.md) · 一般中心下与分裂 $GL$ 因子同时出现的局部约化
+
+## O051 – O083
+
+- [O051](O051-unitary-frequency-characters.md) · 外 $A$ 频率、全部一次字及单项判据
+- [O052](O052-type-A1-all-centres.md) · 任意中心的 $A_1$ 地方相位
+- [O053](O053-two-sign-detectors.md) · 二次频率与两个正交因子的检测
+- [O054](O054-cyclic-standard-blocks.md) · 保留整份循环频率、符号核与重复块的酉型全域化
+- [O055](O055-reflection-detection.md) · 两类纯反射同时实现逐轨常值的一次字
+- [O056](O056-unitary-four-cycle.md) · 四维酉型的四阶旋转
+- [O057](O057-unitary-all-central-bounded.md) · 带二阶旋转的交替符号及外 $A$ 一般中心的全部有界行
+- [O058](O058-linked-unitary-slots.md) · 多酉槽中心联立的精确约化及剩余二次符号
+- [O059](O059-triality-component-groups.md) · 真试旋的局部分量群分类
+- [O060](O060-triality-cyclic-tests.md) · 真试旋每个循环方向的实际角色性
+- [O061](O061-triality-all-bounded.md) · ${}^3D_4,{}^6D_4$ 任意有界头的真实地方行
+- [O062](O062-inversion-and-conjugation.md) · 有序地方读数的取逆与复共轭
+- [O063](O063-outer-complete-approximation.md) · 任意固定图的完整有界头同时逼近及有限分量检测
+- [O064](O064-outer-E6-folded-vertices.md) · 二次外 $E_6$ 的真升与四个折叠顶点
+- [O065](O065-outer-E6-three-Sylow.md) · 外 $E_6$ 真升的所有三 Sylow 限制
+- [O066](O066-E6-toral-two-groups.md) · 外 $E_6$ 的环面二挠子群和允许的全图
+- [O067](O067-E6-toral-sign-detection.md) · 以一维交换化检测外 $E_6$ 的每份环面二挠频率
+- [O068](O068-E6-toral-necessity.md) · 外 $E_6$ 的椭圆头没有非环面初等二群
+- [O069](O069-full-local-graph-rigidity.md) · 辅助处取全分解图可去掉 O063 的逐循环核假设
+- [O070](O070-E6-toral-four-groups.md) · 外 $E_6$ 的环面四阶子群
+- [O071](O071-E6-four-character-tests.md) · 外 $E_6$ 环面四阶子群上的真角色
+- [O072](O072-E6-four-last-signs.md) · 一维不动环面补足外 $E_6$ 的第二、四号群
+- [O073](O073-E6-abelian-centralizers.md) · 外 $E_6$ 真升的椭圆头中，交换二群都可放入环面
+- [O074](O074-four-element-Weil-packets.md) · 纯 Weil 头的准裂幺荷表，阶至多四
+- [O075](O075-E6-D5-sign-group.md) · 外 $E_6$ 的 $D_5$ 中央化群与正交块符号
+- [O076](O076-orthogonal-block-rigidity.md) · 正交分块低群的一处严格标记
+- [O077](O077-E6-all-even-signs.md) · 以每个正交块的二次字监测全部正中心字
+- [O078](O078-E6-Sylow-reduction.md) · 中心对合与复制处的附加野惯性
+- [O079](O079-E6-opposite-shapes.md) · 外 $E_6$ 反固定分支的两个向量形状
+- [O080](O080-E6-index-two-cases.md) · 两个交换差的分类，及除两项外的外分支
+- [O081](O081-E6-paired-three-detector.md) · 两份三维正交块检测 (80.7)
+- [O082](O082-E6-dihedral-graph-detector.md) · 外 $E_6$ 第 II 型的二面体图与最后一个乘积
+- [O083](O083-E6-elliptic-normal.md) · 外 $E_6$ 正规补全的全部椭圆头

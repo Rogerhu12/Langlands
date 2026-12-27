@@ -1,0 +1,43 @@
+\renewcommand{\thechapter}{F8}\renewcommand{\TagNumber}{F8}
+\chapter{任意分裂中心和全部实际超尖支撑}\label{TF8-3faefe929e82}
+
+设 \(G/k\) 为任意分裂连通约化群，可有不连通中心。设 \(p>5,\ p\nmid |W_G|\)。对下文用到的具有同样绝对根系的连通中心、单连导群模板及其 Levi 取 F7 的假设。记 \(\operatorname{Irr}_\phi G(k)\) 为半单标记 \(\phi\) 的实际不可约同构类集合。
+
+\textbf{定理 F。} 给定有界半单标记 \(\phi\)，记 \[
+     C=C_{\widehat G}(\phi),\qquad
+     U\subset C^\circ\text{ 极大环面},\qquad
+                       \widehat N=C_{\widehat G}(U).
+\] 将 \(\widehat N\) 置于标准位置，记精确的母标记为 \(\phi_N\)。则 \(\phi_N\) 模母中心椭圆，且 \[
+  \boxed{\quad
+      \operatorname{Irr}_\phi G(k)=
+          \bigcup_{\sigma\in\operatorname{Irr}_{\phi_N}N(k)}
+                             \operatorname{JH}(i_N^G\sigma).
+           \quad}                                               \tag{F8.1}
+\] 这里是同构类集合的并，未计重数。所有母成员均为幺正超尖，右边的组成都是温的。特别，有界非椭圆标记下无超尖。若标记在一次循环扩张上且为域作用所保持，则 F6.2 的第一个条件对每个不动成员成立。
+
+\section{先设中心连通}\label{TF8-11d5447a9055}
+
+取分裂 \(z\) 扩张 \[
+                1\longrightarrow A\longrightarrow G'
+                      \longrightarrow G\longrightarrow1
+\] 使 \(G'_{\rm der}\) 单连。例如将 \(G_{\rm der,sc}\times Z(G)\to G\) 的有限中央核嵌到分裂环面 \(A\)，再作推出。中心 \(Z(G')\) 是 \(Z(G)\) 的全逆像。确逆像中每一点与源群元素的交换差落在 \(A\cap G'_{\rm der}\) 的有限群中，因源群连通而为一。故 \(Z(G')\) 连通。
+
+\(A\) 分裂，故 \(G'(k)\to G(k)\) 满。实际超尖表示拉回仍不可约超尖，因为相应的幺根群同构。由 \href{https://arxiv.org/pdf/2102.13459}{Fargues--Scholze，定理 I.9.6(v)} 及 \href{https://math.mit.edu/~sdlh/papers/gl_fs.pdf}{Li--Huerta，定理 C}，半单标记沿对偶嵌入 \(\widehat G\to\widehat{G'}\) 推高。该嵌入的余商为环面，且导群相同，因此有界性与模中心椭圆性不变。F7 遂给出此时有界超尖标记必椭圆。
+
+\section{去掉中心条件}\label{TF8-2f152d29da06}
+
+用 B8.1 的同导补全，写 \(G\subset B\)，\(A=Z(B)\) 连通，\(B/G=P\) 为分裂环面。有限核 \(C_0\) 的阶素于 \(p\)，因其素因子在 Weyl 阶内。\(A\to P\) 在 B8.1 的因子 \(A_0\) 上为次数素于 \(p\) 的等源。由主单位提升、有界剩余单位商及赋值格知 \[
+                   H=G(k)A(k)
+\] 在 \(B(k)\) 中开正规且有限指数。
+
+若 \(\pi\in\operatorname{Irr}_\phi G(k)\) 超尖，则其中心字幺正。延拓至 \(A(k)\) 上幺正光滑字，再将 \(\pi\) 扩张至 \(H\)。这里可先取 \(A(k)\) 中一个紧开群，与 \(Z(G)(k)\) 的交在中心字的核内，再到离散商上用圆群的可除性。取有限指数诱导的一个不可约组成 \(\widetilde\pi\)。限制到 \(H\) 是原表示的若干共轭的直和，且包括原表示。确诱导的限制本来就是有限直和，任何非零子商上的出现集合必在 \(B(k)\) 下稳定。所有对应幺根群相同，故 \(\widetilde\pi\) 超尖。
+
+由同一相容性，\(\widetilde\pi\) 的半单标记 \(\widetilde\phi\) 经 \(\widehat B\to\widehat G\) 降下为 \(\phi\)。它投至对偶交换商也有界，因为 \(\widetilde\pi\) 在 \(A(k)\) 上的中心字幺正。两个投射合起来核有限，故 \(\widetilde\phi\) 有界。
+
+两侧的椭圆性等价。确 \(C^\circ\) 在 \(\widehat B\) 中的全逆像连通，因为核 \(\widehat P\) 连通。它与 \(\widetilde\phi\) 的每个取值的交换差均连续落在 \(\widehat P\cap\widehat B_{\rm der}\) 的有限群里，故为一，因而该逆像就是 \(C_{\widehat B}(\widetilde\phi)^\circ\)。中心单位分量同理。由 F8.1，\(\widetilde\phi\) 椭圆，故 \(\phi\) 椭圆。此处无须提升一个预先不知是否有成员的标记。
+
+\section{穷尽}\label{TF8-a6a25a18a67f}
+
+若 \(\phi\) 椭圆，任何实际成员都必超尖，否则归一诱导相容将给出包含标记的真 Levi。一般情形，按 F6.2，\(\phi_N\) 在母内椭圆。对任一实际成员取超尖支撑，其母标记有界。F8.1--2 给母内椭圆，故可按 F6.2 由 \(C^\circ\) 搬至 \(N\) 及精确的 \(\phi_N\)。反向包含由归一诱导相容。幺正超尖的归一诱导温且完全可约，证毕。
+
+两边是否非空可另用主稿 R207、R212 的椭圆存在性及本处下端提升来判定。纤维有限由 \href{https://arxiv.org/pdf/2609.16387v2\#page=48}{CF II，定理 10.2.1} 及 Li--Huerta 定理 C 给出。这些断言均不用于 (F8.1) 的集合等式。本篇并未把母表大小等同于上端包的大小。

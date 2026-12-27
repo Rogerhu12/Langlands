@@ -1,0 +1,96 @@
+\renewcommand{\thechapter}{B9}\renewcommand{\TagNumber}{B9}
+\chapter{普通树的有向参数计数}\label{TB9-05480783c2ec}
+
+本篇把 B6--8 的系数连起来。只要每个节点的实际尖点迹按所给严格参数有一种已知的标量读数，就可用同一个恒等式扣除所有真低项。后面会在全泛读数上应用，也会在有一个自由地方测试的情形应用。这里不以迹的值定义任何一个预期重数。
+
+\section{严格表与共同筛选}\label{TB9-9f9155314776}
+
+采用 B7 的 \(G=J^+\)、\(b\)、\(\chi\) 和 \(E/F\)。只看 B6 普通树，第一中心 \(D\) 仍然带回，暂不增加第二中心。以 \(H\) 表示树中一个带中心的物理群，根端为 \(H=G\)。置 \[
+ \begin{gathered}K_H=\widehat H_{\rm der},\qquad Z_H=Z(K_H),\\
+ \mathscr E_H=\left\{\begin{array}{l}
+   \gamma:\Gamma_F\to\widehat H\text{ 连续半单，有限系数域，投影为 }\chi,\\
+   \text{经 }\widehat H\hookrightarrow\widehat G\text{ 后在 }\Gamma_E
+       \text{ 与 }b\text{ 逐元素半单共轭}
+ \end{array}\right\}/K_H .\end{gathered}
+\] 每条直接边都取 B3 的满秩包含。同一群沿不同树路出现时，连同到顶层的包含一起保留。共轭始终在\textbf{当前节点}取。这里不对分歧处额外加局部增强或标号条件。
+
+这些表有限。以下给出证明，以便区分严格有限与固定层有限。
+
+取 \(\widehat G\) 的忠实代数表示到 \(\operatorname{GL}(V)\)。因 \(\Gamma_E\) 有限指标，限制后各像闭包的单位分量仍约化，线性表示仍半单。逐元素半单类相同给出线性表示同构。故各 \(\gamma|_{\Gamma_E}\) 等于 \(b|_{\Gamma_E}\) 经某线性共轭后所得在 \(\widehat H\) 内的同态。
+
+设 \(C\) 为 \(b(\Gamma_E)\) 的 Zariski 闭包。所有 \(a\) 使 \(aCa^{-1}\subset\widehat H\) 的条件在 \(\operatorname{GL}(V)\) 中闭，故定义一份有限型簇。在 \(a\) 处作无穷小变化，对每个 \(x\in C\) 将共轭像的导数右平移至幺，给取值 \(\operatorname{Lie}\widehat H\) 的代数一余圈。因 \(C\) 线性约化，所有这类余圈是余边。确把余圈看成平凡一维模被该表示扩张的上三角矩阵，用不变补即可。减去左 \(\widehat H\) 的无穷小作用后，剩余方向与 \(aCa^{-1}\) 交换。故 \(\widehat H\times C_{\operatorname{GL}(V)}(C)\) 的轨切空间已经占满该簇切空间。特征零轨光滑且局部闭，维数比较给出每轨在该簇内开。拟紧性给轨数有限。这里右因子作用取右乘逆。
+
+对 \(\widehat G\) 在 \(K_G\) 的伴随表示同样用线性半单同构。由 (B7.1)，不变向量为零，故 \[
+                 |C_{K_H}(\gamma(\Gamma_E))|<\infty .
+\] 固定限制后，各 \(\Gamma_F/\Gamma_E\) 代表的像只有有限种可能，因为两份像之差在该中央化群内，中央投影已固定。这证明有限性，也证明每一 \(\gamma\) 及其 B8 提升均椭圆。有限分歧由同构的忠实线性表示给出。好处的伴随纯零若已在高端给定，则在限制到 \(\Gamma_E\) 后仍成立，低群导伴随为直和项，回到下域只需取正幂绝对值。
+
+取 \(S\) 包含这些有限表全部分歧处，含 \(E/F\)、\(\chi\) 的分歧处和所有例外测试处，包括预留的 \(w\)。在每个 \(H\) 上按 B8 作 \(B_H,R_H\)，根端若中心连通可取 \(B_G=G,\ |R_G|=1\)。同时取满足 B3、B8 的 \(U\)。这些选择在层、球乘子及最终平移幂之前作。
+
+\section{实际有限秩读数}\label{TB9-c2ce3ecd693b}
+
+给每条边选满足 B6 传递的测试，先固定全部双不变层，后作 B7 的共同有限球筛。对 \(H\) 的伴随平均需在固定层中计入有限个共轭代表，亦须在 B7 的尖点分离中加入 \(B_H\) 的全部相应层。后者只需分离尖点部分，按 B8.2 球值沿 \(\widehat B_H\to\widehat H\) 拉回。\(U\) 外的筛选位置不参与伴随平均。
+
+假定严格分解具有以下已知性质。固定中心格和开紧层的尖点空间按连续半单算术参数的广义特征分解为有限直和各项，测试作用保持各项。未歧球值由归一 Satake 给出，且参数在超特殊层外的好处未歧。这是此步的谱侧输入。若按不可约普通表示的等型分解计算，只需在各等型的有限普通重数空间作同一广义分解。
+
+在 \(B_H\) 上通过球筛的项必投影到 \(\mathscr E_H\)。由稠密点列和忠实表示的同构，这一弱条件对整个 \(\Gamma_E\) 成立。参数的完整中心字由好处的中央余权、稠密性及类域论给出。故 B8.2 的 \(\Xi_0\) 条件和 \(s_V\) 平均使其恰在 B8 的 \(\mathscr L_H(\gamma)\) 中取值。反向，符合这些条件的严格块若未在所取层出现，实际读数记零。
+
+对每一 \(\beta\in\mathscr L_H(\gamma)\)，令 \(a_H(\beta)\) 为已给的实际局部测试在该广义块上的迹，由不可约表示上的迹乘实际重数后相加。若另取大平移极限，约定固定以上所有层和筛选，先对有限表的各个实际读数取同一列极限，假定这些极限存在。按 (B8.2)、(B8.3) 有 \[
+ \begin{split}
+    T_H(\bar f_H)&=\frac1{|R_H|}
+             \sum_{\gamma\in\mathscr E_H}
+             \sum_{\beta\in\mathscr L_H(\gamma)}a_H(\beta)\\
+       &=\sum_{\gamma\in\mathscr E_H}
+           \frac{|L_\gamma|}{|\mathcal S_\gamma|}+E_H,\\
+    E_H&=\frac1{|R_H|}
+             \sum_{\gamma\in\mathscr E_H}
+             \sum_{\beta\in\mathscr L_H(\gamma)}(a_H(\beta)-1).
+ \end{split}                                                     \tag{B9.1}
+\] 若已取极限，左边含极限，\(ST\) 的相同极限则按 (B6.3) 从低到高自动存在。只有实际读数已证至少为一时才断言 \(E_H\ge0\)。下文先不使用该符号性质。
+
+\section{每一个有向分量}\label{TB9-5b74bfc290d3}
+
+记 \([s]\subset K_H\) 为 (B6.1) 的一个半单共轭类， \(K'=C_{K_H}(s)^\circ\) 为半单，\(Z'=Z(K')\)， \(c_s=|\pi_0 C_{K_H}(s)|\)，低群记 \(H_s\)。 取 \(\gamma\in\mathscr E_H\) 及 \(S_\gamma=C_{K_H}(\gamma)\)。 其在 \(H_s\) 的前像按搬运者 \[
+       k\in K_H,\qquad
+       k\gamma(\Gamma_F)k^{-1}\subset K'Z(\widehat H)^\circ
+\] 左除 \(K'\)、右除 \(S_\gamma\) 计数。这是前像的充要条件，因为在各节点检验的是推向同一顶端的共同弱条件，未附加其它限制。
+
+令 \(x=k^{-1}sk\)。条件等价于 \(x\in S_\gamma\) 且 \(xZ_H\in L_\gamma\)，这是 (B8.4)。反向，任取这样的 \(x\)，\(C_{K_H}(x)^\circ\) 的中心必包含于 \(S_\gamma\)，因为其中心与 \(\gamma(\Gamma_F)\) 交换。故该连通中央化群半单，确为树中的一条边。
+
+固定 \(x\) 的一个 \(S_\gamma\) 共轭轨。使 \(k^{-1}sk=x\) 后，全部搬运者为左 \(C_{K_H}(s)\) 挠子，右侧尚可作用 \(C_{S_\gamma}(x)\)。其在左分量群中的核为 \[
+                      S'=S_\gamma\cap C_{K_H}(x)^\circ .
+\] 故余下搬运数为 \(c_s/|C_{S_\gamma}(x)/S'|\)。低群参数的实际导中央化群就是 \(S'\) 的搬运。在 (B6.1) 每个低项若仅保留基准 \(\sum_{\gamma'\in\mathscr E_{H_s}}|\mathcal S_{\gamma'}|^{-1}\)， 该轨的贡献正是 \[
+ \frac{c_s}{|C_{S_\gamma}(x)/S'|}\,
+    \frac1{c_s|Z'|}\,\frac{|Z'|}{|S'|}
+       =\frac1{|C_{S_\gamma}(x)|}.                            \tag{B9.2}
+\] 若一开始就合并中心或同一根数据的几份不同包含，等式中的第一因子须重新计算。这里全程用指明的包含和半单共轭类，没有合并。
+
+对 \(x\notin Z_H\) 的各轨求和，即将符合条件的元素个数除以 \(|S_\gamma|\)，得 \[
+          \frac{|L_\gamma|-1}{|\mathcal S_\gamma|}.
+\] 中心上的各个轨合计则给 \(1/|\mathcal S_\gamma|\)。定义 \[
+       \Delta_H=ST_H(f_H)-\sum_{\gamma\in\mathscr E_H}
+                                      |\mathcal S_\gamma|^{-1}.
+\] 把上式与 (B9.1) 代入 (B6.3)，有 \[
+ \boxed{\displaystyle
+        \Delta_H=E_H-\sum_{[s]\ \text{非中心}}
+                        \frac{\Delta_{H_s}}{c_s|Z'|}.}           \tag{B9.3}
+\]
+
+\section{两种可直接使用的结论}\label{TB9-657698ed9d17}
+
+第一，若真低节点的所有提升都已知 \(a_{H_s}(\beta)=1\)，则由树高归纳所有真低的 \(\Delta_{H_s}=0\)，根端 \[
+          ST_G(f)=\sum_{\gamma\in\mathscr E_G}
+                      |\mathcal S_\gamma|^{-1}+E_G .
+\] 若另知根端 \(a_G(\gamma)\ge1\)，则 \(E_G\) 为非负超额。在根端中心连通时，若证明 \(E_G=0\)，就逐个得到所保留的每一严格根端参数读数一。只有另证测试足以读出全部实际全泛组成，才能把这条结论称为全泛重数一。
+
+第二，允许保留地方自由测试。对各 \(\gamma\) 给 \[
+  d_\gamma:L_\gamma\longrightarrow\mathbb C
+\] 关于 \(\mathcal S_\gamma\) 共轭不变，取值可以是当前自由测试的线性泛函。假定每一条边按搬运得到的 \(\gamma'\in\mathscr E_{H_s}\) 满足 \[
+          d_{\gamma'}(1;g_s)=d_\gamma(x Z_H; f_H).            \tag{B9.4}
+\] 在中心连通补全上若已给出读数 \[
+           \frac1{|L_\gamma|}\sum_{u\in L_\gamma}d_\gamma(u;f_H)
+\] 且与选择的提升无关，则按 (B8.3) 乘上全部提升的归一数，得到 \[
+            \frac1{|\mathcal S_\gamma|}
+                 \sum_{u\in L_\gamma}d_\gamma(u;f_H).
+\] 即使只知对所有提升求和后的这个等式也够。令 \(E_H(d)\) 为实际迹与该预期式在 \(\gamma\) 上总和之差，令 \(\Delta_H(d)\) 为 \(ST_H\) 与 \(\sum_\gamma d_\gamma(1)/|\mathcal S_\gamma|\) 之差。由 (B9.2) 逐个 \(x\) 乘 \(d_\gamma(xZ_H)\)，仍得 (B9.3)。中心连通根端 \(K_G\) 单连，每个半单中央化群连通，由 (B8.4) 得 \(L_\gamma=\mathcal S_\gamma\)。故自由测试读数的预期式成为对全部中央化元的平均。此项运算不以 \(d_\gamma\) 已是普通特征标为假设。
+
+(B9.4) 是明确的局部转移兼容要求。其是否成立，必须由各地方实际的有序行另证。只知每个 \(\beta\) 上有一组不相容的线性组合，不足以推出该式。最后，中心连通根端虽有 \(L_\gamma=\mathcal S_\gamma\)，表中仍可能有多份不同的 \(\gamma\)。几何递归给这些严格来源的和。逐个恢复它们需另有游程作用或能分离它们的独立论证。

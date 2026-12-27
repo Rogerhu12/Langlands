@@ -1,0 +1,87 @@
+\setcounter{chapter}{57}
+\chapter{偶维旋群的严格幂与循环参照}\label{L58-34a6ac05e5c8}
+
+设 \(K=\operatorname{Spin}_{2n}(\mathbf C)\)，\(n\ge4\)。向量表示核的非幺元记作 \(\epsilon\)。用紧环面 \[
+      T_c=\mathbf R^n/Q_D,\qquad
+           Q_D=\{a\in\mathbf Z^n:\ \textstyle\sum a_j\in2\mathbf Z\},
+                 \qquad \epsilon=[e_1] .
+\] 以 \(u_j=\exp(2\pi i x_j)\) 记向量坐标，即在第 \(j\) 双曲平面有 \(u_j,u_j^{-1}\)。另两个非幺中心元投为全负。\(n\) 奇时二者互逆、平方为 \(\epsilon\)，\(n\) 偶时二者均二阶。以下称后者为两个半旋位移。
+
+\section{严格幂}\label{L58-6182fb20bd65}
+
+孤立元的向量坐标均为 \(\pm1\)。确除正负一外的互逆特征值给线性因子，其中心有正维。若负坐标有 \(k\) 个，则平方为 \(\epsilon^k\)。\(n\) 奇时中心阶四，(21.2) 已给 \(F^0=\mathrm{id}\)。\(n=4\) 时非中心孤立点只能 \(k=2\)，故也成立。
+
+取 \(E_7\) 中的 \(234567\) 母，其导群为 \(D_6^{\rm sc}\)，连通中心 \(V\) 由余标 \((2,2,3,4,3,2,1)\) 生成，与母导群相交的非幺元由此余标的一半给出。两叉端为 \(2,3\)，向量核 \(\epsilon\) 是 \((\alpha_2^\vee+\alpha_3^\vee)/2\) 的类。\(E_7\) 中心由 \((\alpha_2^\vee+\alpha_5^\vee+\alpha_7^\vee)/2\) 给出，故 \[
+                   Z(E_7)\subset D_6^{\rm sc},\qquad
+                                    \epsilon\notin V .             \tag{58.1}
+\]
+
+在母内取 \(k=3\) 的 \(x\)，有 \(x^2=\epsilon\)。用 \(C_{D_6^{\rm sc}}(x)\) 的 Coxeter 元作正则驯探针位置，沿 \(V\) 移到高群孤立升。如 (56.2) 及第五十六章的 \(E_7\) 比较， \(F^0_{D_6}(x)x^{-1}\in V\)。这个比是 \(\epsilon\) 的幂，故为幺。由共同幂，\(D_6\) 得证。
+
+偶 \(n>6\) 用 \(D_6+A_1^{(n-6)/2}\) 母。其连通中心在外面各对上的余标方向为 \(e_i+e_j\)，不含 \(\epsilon\)。仍取 \(D_6\) 中的 \(x\)，其它槽取幺。此点在母及高端都孤立。对母中央化群取 Coxeter 元，包括各外槽的反射，高群的连通不动环面恰为上述中心。再次用 (56.2)，得 \(F^0_{D_n}(x)=x\)，从而 (36.6) 对全部 \(D_n\) 成立。
+
+\section{共同的母}\label{L58-7487841d18e3}
+
+对于 \(2\le r\le n\)，\(n=r+2l\)，取原 \(r\) 个坐标构成 \(D_r\)，余下 \(l\) 个坐标对取差根。所得母的导群及连通中心为 \[
+     K_L=\operatorname{Spin}_{2r}\times {\rm SL}_2^l,\qquad
+               V=\prod_{\{i,j\}}(e_i+e_j)(\mathbf G_m).
+\] 每对的中心为 \([(e_i-e_j)/2]\)，与 \([(e_i+e_j)/2]\in V\) 相差 \(\epsilon\)。全负中心元在各 \({\rm SL}_2\) 均投为 \(-1\)，在 \(D_r\) 给两枚全负中心元之一，\(\epsilon\) 则在前槽不变、在其它槽为幺。 若 \(V\) 中元素向量像为幺，坐标对系数均为整数，遂已在 \(Q_D\) 中。所以 (55.1) 成立，且 \(Z\to Z(\operatorname{Spin}_{2r})\) 是同构。
+
+为取所有自扭的共同参照，偶 \(n\) 取 \(r=2\)，奇 \(n\) 取 \(r=3\)。用 \(\operatorname{Spin}_{4}={\rm SL}_2^2,\ \operatorname{Spin}_6={\rm SL}_4\)，第五十五章适用。固定其 \[
+                           \lambda^G_{k,\omega}=L_\omega .         \tag{58.2}
+\]
+
+\section{循环位移的单轨表}\label{L58-4555ae092243}
+
+令 \(H=\langle z\rangle\) 是非平凡循环位移像，\(e=|H|\)。按 (53.11)，椭圆探针中 \(t\) 的正单形坐标是一个 \(H\) 轨。表中 \(k\) 为负一坐标数，\(a\) 为正负一各自相同的个数，\(b=n-2a\) 为 \(\pm i\) 坐标总数。令 \(B\) 如 (53.2)。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3077}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+位移
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+向量坐标
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+正单形坐标
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\([B:Z]\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\epsilon\) & \(1\le k\le n-1\)，其余正一 & \(01\)、\(n-1,n\) 或单个内部点 & 1 \\
+四阶，\(n\) 奇 & \(1\le a\le(n-1)/2\) & 四个端点或 \(a,n-a\) & 1 \\
+半旋 & \(a=0\) & 两个端点 & 1 \\
+半旋 & \(a=n/2\) & 中点 & 1 \\
+半旋 & \(2\le a<n/2\) & \(a,n-a\) & 2 \\
+\end{longtable}
+}
+
+用仿射根 \(1-x_1-x_2,\ x_i-x_{i+1},\ x_{n-1}+x_n\)，四个端点标一，其余标二。 \(\epsilon\) 在左右两端分别交换，内部不动。四阶生成元在四端点循环，内部倒序。半旋位移把内部倒序，左右两端对应交换。在轨长 \(d\)、共同标号 \(m\) 的一轨上赋 \(1/(dm)\)，其余赋零，解这些线性方程再用 (53.11) 即得表。含正负一时，可在这样一个坐标上反号以调 Weyl 符号，两个 Spin 升相差 \(\epsilon\)，相同形状的代表可以统一。全 \(i\) 型的两个取向由 \(t^2\) 区分。在 \(n\) 偶时，\(-1\in W\) 使 \(t\) 乘 \(t^2\)。保持此向量点的 Weyl 元还保持其 Spin 升，因全取 \(i\) 时只有置换，另一取向可用单个坐标反号共轭。故全 \(i\) 型的位移必为 \(t^2\)，在给定的 \(z\) 下也只有一种取向。
+
+\section{循环像上的参照与比例}\label{L58-6c200acee367}
+
+给任意一组地方，所有位移像都为同一 \(H\)。在各处取第 2 节的 \(r_*\)，使 \(s_{y_i}^{-1}\) 的形状统一如下。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(z=\epsilon\) 且 \(n\) 偶，\(D_2\) 槽由两个二次钟矩阵给出，向量模为自然模张积，故 \(k=1\)。\(n\) 奇时在 \(D_3\) 槽给实施取特征值 \(1,1,-1,-1\) 的升，向量模为二次外幂，故 \(k=2\)。其余槽均取单位。
+\item
+  \(e=4\) 时 \(D_3\) 槽取四阶钟矩阵，行列式一。其二次外幂的特征值为 \(1,-1,i,i,-i,-i\)。每个 \({\rm SL}_2\) 槽另给互反的 \(i,-i\) 两个坐标。于是 \(a=1\)。
+\item
+  半旋位移时 \(D_2\) 槽一个钟矩阵、一个单位，其余槽全用钟矩阵，得到给定位移下的全 \(i\) 型。
+\end{enumerate}
+
+这些分支 \(B_*=Z\)。在各处按第五十五章第 1 节取扭点单项式标架，以 Weyl 共轭和 (55.5) 的 \(ZV\) 调整使实施为同一个 \(t_*\)。四阶时反向的生成元同样适用。故按 (53.2)、(53.5) 和 (55.5) 得 (48.6)。此处只为全部局部位移均满到 \(H\) 的试验给这一结论，恰是循环像时第四十七章所需的范围。非循环像另见第六十章。
+
+再在表中与上述某一参照同形状的正则驯椭圆探针处，按 (54.1) 得 (53.4)。第二处取同一 \(t_*\) 的矩阵头、相反权。因 \(B=Z\)，(53.6) 给 (48.5)。以下若两份探针有同一 \(t\)，一份为已校准的正则驯椭圆探针，另一份按 (53.10) 反演即可。一份给定的足大域椭圆探针上，可以沿 \(T^w\) 先改变 \(t\) 而不改 (53.1) 的值，因 (54.1) 和严格比较均已证。
+
+本章对应 L423--424。

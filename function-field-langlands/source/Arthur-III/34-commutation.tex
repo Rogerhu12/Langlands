@@ -1,0 +1,95 @@
+\setcounter{chapter}{33}
+\chapter{完整附近循环与紧推前的交换}\label{S34-c8e621714036}
+
+\section{命题和使用范围}\label{S34-b9169ae43a06}
+
+保留第三十三章的闭路径，取 \(v\) 为某个分裂 Iwahori 或超特殊层处的几何分支。退化前允许异处固定修改，要求对所有其余活动球标签满足 33.5 的光滑性。新退化的 \(v\) 处原来只有指定层，未另作修改。在这些条件下，对一条带标签 \(X\) 的活动腿，原始正向箭头 \[
+           c_X:h_!L\mathcal F(X)\longrightarrow R h_!\mathcal F(X)
+                                                                    \tag{34.1}
+\] 在有理 \(\operatorname{Ind} D^b_c\) 中为同构，保留其余活动位置、惯性和自然变换。下文称之为命题 34.1。证明采用 \href{https://arxiv.org/pdf/2409.16474\#page=21}{Eteve--Xue，第 4 节} 的对偶折返方法。所需交换图已在第三十三章针对这里的有理系数及固定核证明。
+
+首先说明判别方法。由 33.5，(34.1) 的两端可同时将其余位置限制到任一几何闭元组。几何闭点检验在本题所用的有界振幅内保守。确若某个 ind-可构造层在某一几何点的茎有非零向量，取一个有限级代表，在该点闭包中选一段该级光滑的非空开，再选其中一闭点。由光滑性可从闭点把该向量提升并特化到原点，因此闭点的极限茎也非零。
+
+再设所有几何茎均为零。对任一固定源级取有限个源级光滑的分层。源级到后级在茎上为零的集合，在各层上可构造且对泛化稳定，后者由源级光滑即知，所以是开集。随目标级增大，这些开集递增并覆盖每层，因为源茎有限维。由拟紧性和有限分层，存在统一后级使该源级的转移为零。故整个 ind-层为零。由 20.6 的统一振幅以及路径端的局部模型、位置端的 33.5，取锥后逐普通上同调使用此判别即可。
+
+\section{闭元组上的三个函子}\label{S34-81103cbed4ca}
+
+固定闭旁观元组，以下在同一普通上同调次数计算。略去上同调符号及旁观者。对表示 \(X,Y,Z'\) 依次用 \(1,2,3\) 标记活动腿，置 \[
+ \begin{split}
+   A(X)&=h_!L\mathcal F(X),\qquad B(X)=R h_!\mathcal F(X),\\
+   D(X,Y)&=R_1 h_!L_2\mathcal F(X,Y).
+ \end{split}
+\] \(D\) 只在本章指这个双函子。平凡腿给 \(D(X,\mathbf1)=B(X)\)、\(D(\mathbf1,Y)=A(Y)\)。 分别有自然箭头 \[
+\begin{aligned}
+ a_{X,Y}:\ &A(X\otimes Y)\simeq h_!L_1L_2\mathcal F
+                              \xrightarrow{c_1} D(X,Y),\\
+ b_{X,Y}:\ &D(X,Y)\xrightarrow{R_1c_2} R_1R_2 h_!\mathcal F
+                              \simeq B(X\otimes Y),\\
+ u_{X,Y,Z'}:\ & D(X,Y\otimes Z')\simeq R_1 h_!L_2L_3\mathcal F
+       \xrightarrow{R_1c_2} R_1R_2 h_!L_3\mathcal F
+                              \simeq D(X\otimes Y,Z').
+\end{aligned}
+\] 左侧出现的同构来自 33.3，右侧的来自 (32.3)。特别地，\(u\) 的末次同构对已在 \(v\) 插入 \(L_3\) 的固定核使用第三十二章。此处并未假定 \(h_!L_3\mathcal F\) 有 33.5 的光滑性。所有 \(c_i\) 只当作给定箭头。
+
+有两条关键等式 \[
+ \begin{split}
+        u_{X,Y,Z'} a_{X,Y\otimes Z'} &=a_{X\otimes Y,Z'},\\
+        b_{X\otimes Y,Z'}u_{X,Y,Z'} &=b_{X,Y\otimes Z'}.
+ \end{split}                                                       \tag{34.2}
+\] 对第一条，把 \(L_3\) 保持为固定核，对 \(1,2\) 应用 (33.1)，再用路径端三标签的结合性。对第二条，先由 33.6 最后一段，把 \(u\) 后面 \(b_{X\otimes Y,Z'}\) 的交换箭头搬到 \(1,2\) 融合以前，得到 \(R_1R_2 c_3\)。此时对 \(2,3\) 使用 33.6 中保留位置 \(1\) 而后逐第一位置取值的 (33.1)，即得第二式。这里正是用原紧推前光滑性的地方。
+
+\section{对偶折返}\label{S34-f678f049e718}
+
+平凡标签给 \[
+      a_{X,\mathbf1}=b_{\mathbf1,X}=c_X,\qquad
+      a_{\mathbf1,X}=1,\qquad b_{X,\mathbf1}=1.
+\] 确平凡修改只是重复同一个顶点，位置方向的运算在这一因子为恒等。令 \[
+ \gamma_X:B(X)\xrightarrow{D(1,\operatorname{coev})}
+ D(X,X^\vee\otimes X)
+ \xrightarrow{u_{X,X^\vee,X}} D(X\otimes X^\vee,X)
+ \xrightarrow{D(\operatorname{ev},1)} A(X).
+\] 取 \(\operatorname{coev}:\mathbf1\to X^\vee\otimes X\) 和 \(\operatorname{ev}:X\otimes X^\vee\to\mathbf1\)。由自然性和 (34.2)， \[
+\begin{aligned}
+ \gamma_X c_X
+   &=D(\operatorname{ev},1)\,
+           u_{X,X^\vee,X} a_{X,X^\vee\otimes X} A(1\otimes\operatorname{coev})\\
+   &=a_{\mathbf1,X}
+             A\big((\operatorname{ev}\otimes1)(1\otimes\operatorname{coev})\big)=1,\\
+ c_X\gamma_X
+   &=B(\operatorname{ev}\otimes1)\,
+          b_{X\otimes X^\vee,X} u_{X,X^\vee,X}D(1,\operatorname{coev})\\
+   &=B\big((\operatorname{ev}\otimes1)(1\otimes\operatorname{coev})\big)
+                                                   b_{X,\mathbf1}=1 .
+\end{aligned}
+\] 这给所有闭点上的全部普通上同调同构，因而由 34.1 的判别，原正向箭头即为同构。它本来就是增强的自然变换，故无须把各闭点所选的折返粘起来，亦无须让这些选择在惯性下固定。命题 34.1 得证。\(\square\)
+
+\section{任意有限批互异地点}\label{S34-5519559c21b6}
+
+取互异闭点 \(v_1,\ldots,v_r\)，每处选一几何分支及局部特化路径。层在这些点为分裂 Iwahori 或超特殊，其余点容许任意全等层及其有理紧开直和项。各 \(v_i\) 的标签 \(V_i\) 由一条好腿退化，得到 \(Z_i(V_i)\)，超特殊点即 \(S_i(V_i)\)。用 \(W\) 同时记其余全部活动球腿。对 \(T\subset\{1,\ldots,r\}\)，记 \(\mathcal K_T(W)\) 为在 \(i\in T\) 处已插入 \(Z_i(V_i)\) 的闭路径紧推前。
+
+\textbf{定理 34.2。} 逐次原始交换箭头给出同构 \[
+ \mathcal K_T(W)\ \xrightarrow{\ \sim\ }\
+             \Big(\prod_{i\in T} R_i\Big)
+                  \mathcal K_\varnothing(W\boxtimes V_T).         \tag{34.3}
+\] 右端按所选次序迭代，\(V_T\) 是各 \(V_i\) 的外积。对各普通上同调，结果就是保留 \(W\) 后在退化的各腿取独立几何泛点。此比较对各处几何惯性、部分 Frobenius、异处 Hecke 与变层，以及其余活动标记的融合和部分 Frobenius 自然。特别地，在上述普通上同调的比较中改变互异点的次序仍给相同的识别。
+
+先证同构。空 \(T\) 时，33.5 的光滑性已由 Xue 的结果给出。假设对 \(T\) 及任意余腿成立。右端对余腿仍有 33.5 的性质，故 \(\mathcal K_T\) 也有。在新点 \(v_j\) 处作退化，\(T\) 中各核均作固定异处核。命题 34.1 给出 \[
+                 \mathcal K_{T\cup\{j\}}(W)
+                       \simeq R_j\mathcal K_T(W\boxtimes V_j).
+\] 再将 \(R_j\) 施于归纳同构，即得下一步。所有计算用完整附近循环。Iwahori 点每个中央核的几何惯性本身幺幂，见 5.6。
+
+不同点间的次序交换可逐相邻置换验证。对两点 \(v_i,v_j\) 取 33.2 中分别经过 \((\bar\eta_i,v_j)\)、\((v_i,\bar\eta_j)\) 的两条链，保持所选各坐标路径。路径端用分离支撑下的扭外积，位置端用 33.5，保留其余标记时按 33.6，在各普通上同调上同映到独立几何泛点。故所得比较一致。
+
+\section{保留的作用}\label{S34-405c5cfba438}
+
+(34.3) 的各步都用严格局部化的几何纤维、伴随和换底给出，因而可对各核的有限图同时使用。几何惯性用相应几何泛点的自同构。旁观腿的旋转、异处的层改变通过 21.1 和 21.7 的同一格链与标架图计算。先保留全部修改，分离支撑处的操作分别进行，再遗忘辅助格链，真推前与上述比较相容。以有理平均投影降回旧层时仍保持相容性。
+
+对于退化的那条腿本身，在好位置先把末段跨切口，必要时与异处步骤按分离交换。路径读回覆盖这条曲线的一次 Frobenius，故取附近循环时移动到相应的几何分支，并施该步的 Weil 运输。保留全部分支重复 \(\deg v_i\) 次，就得到 21.1 的整圈旋转，系数为 \(Z_i(V_i)\) 的 Weil 箭头。右端通过 \href{https://arxiv.org/pdf/2012.12833\#page=33}{Xue，命题 5.0.4} 读所选的局部 \(F_{v_i}\) 提升。这里两端的局部几何泛点及提升取同一个，改提升时一起乘上相应的惯性。这个说明对保留次序的有序路径成立。对通常 Satake 交换约束下的表示矩阵，还需核对初末排列的符号，将在第三十五章计算。定理 34.2 得证。\(\square\)
+
+\section{有限生成和总 Frobenius}\label{S34-95323a46f14b}
+
+在任一避开所有固定支撑和旧层的好点 \(y_0\)，\href{https://arxiv.org/pdf/1811.09513\#page=3}{Xue，定理 2} 给出右边在全部活动位置的独立几何泛点的各上同调在 \(\mathcal H_{K_{y_0}}\) 上有限生成。所取的独立几何泛点满足该定理的 2.1.15 条件。这里先在全等层使用，取不动紧开的有限群平均后仍是有限生成直和项。故左端各普通上同调在余腿的泛点也有限生成。有限批异处算子可先将好开集缩至全部避开，泛点比较不变。
+
+若所有定点标签都中性，取同时固定各几何分支的正整数幂 \(D\)，在没有剩余标记时，全路径的总 Frobenius 的 \(D\) 次幂由各坐标上 \(F_{v_i}^{D/\deg v_i}\) 的积给出。确对活动腿分别过切口所得的积就是整条路径的 Frobenius，标签中性时没有分量奇偶符号。此处 \(D\) 是次数的公倍数，无须相应素数避开 \(\ell\)。
+
+本章使用的外部光滑性和有限生成定理均在分裂情形的特征零有理系数上使用，本章不加 \(p\) 的下界。

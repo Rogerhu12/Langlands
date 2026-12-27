@@ -1,0 +1,60 @@
+\setcounter{chapter}{1}
+\chapter{普通仿射 Hecke 等价和生成核}\label{S02-fb3a5580957c}
+
+\section{调用的原定理}\label{S02-ff0bc06e9ac0}
+
+使用 \href{https://arxiv.org/pdf/1209.0403\#page=5}{Bezrukavnikov, \emph{On two geometric realizations of an affine Hecke algebra}, 定理 1 的 (2)--(4)}。其 §1.1--1.2 取分裂约化群和几何代数闭域，\(\ell\) 可逆。对本文的群允许非单连通导群和正维中心。本章不调用其关于整个增强或全部单值对象与 Frobenius 相容的结论。
+
+用 \(I^0\) 表 \(I\) 的幺根。上述定理给普通三角幺半等价 \[
+          \Phi:\operatorname{Ho}\mathscr H
+                  \xrightarrow{\ \sim\ }\operatorname{Ho}\mathscr C
+\] 及单侧 \(I^0\) 等变的几何仿射旗范畴到 \(D^b\operatorname{Coh}(\mathrm{St}_{10}/L)\) 的等价 \(\Phi'\)，与左右卷积模结构相容。记 \(j:\mathrm{St}_{00}\to\mathrm{St}_{10}\) 为左 Cartan 取零。忘掉左侧环面等变性对应于 \(j_*\)。该忘却图亦见 \href{https://arxiv.org/pdf/2010.02321\#page=22}{Ben-Zvi--Chen--Helm--Nadler 定理 2.17 和注记 2.18}。具体可用左侧自由单值单位的右约化与核卷积，下节说明。这里只在同伦范畴使用该图。
+
+本章要证明的普通对象公式为 \[
+ \begin{aligned}
+ \Phi Z(V)&\simeq D(V),\\
+ \Phi J_\lambda&\simeq\Delta_*\mathcal L(\lambda),\\
+ \Phi\nabla_s&\simeq\mathcal O_{Z_s^0}
+                   \qquad(s\text{ 为有限简单反射}).
+ \end{aligned}                                                     \tag{2.1}
+\] 这里 \(J_\lambda\) 是 Wakimoto 核，反优势时为 \(\Delta_{t_\lambda}\)，优势时为 \(\nabla_{t_\lambda}\)，一般按两同室平移的商取。线 \(\mathcal L(\lambda)\) 是由该定理的 Borel 约定得到的旗线丛。在使用实际 Bernstein 算子前还将由中心和主升元校准其纤维字。\(Z_s\) 是 \(\mathrm{St}_{11}\) 中正则半单开集上相对位置 \(s\) 的图的闭包，\(Z_s^0\) 是其右 Cartan 取零的闭纤维。因图上两 Cartan 相差 \(s\)，其闭纤维同样落在左 Cartan 零处。右边均为普通相干层，作为导出栈上的零次对象读取。
+
+公式 (2.1) 的前两项不含任何张量、半交换或 Weil 的附加相容。第三项是 \href{https://arxiv.org/pdf/2005.10030\#page=25}{Bezrukavnikov--\allowbreak Losev 命题 5.8} 中的有限生成元公式。为核清有限域系数的适用性，下文只从 Bezrukavnikov 的几何 \(\ell\)-进三角定理及其自由单值计算推出这三项。
+
+\section{自由单值约化}\label{S02-bf424523cf1e}
+
+在双侧自由单值范畴使用 \href{https://arxiv.org/pdf/1209.0403\#page=15}{Bezrukavnikov §3.3、命题 13、§4.1.1--4.1.5} 和\href{https://arxiv.org/pdf/1209.0403\#page=43}{引理 43}。记相应的完成等价为 \(\widehat\Psi\)。目标为沿幂零纤维完备的 \(\mathrm{St}_{11}/L\) 上的有界凝聚范畴。其与 \(\Phi'\) 的交换图中，几何侧右单值约化对应相干侧从该完成到 \(\mathrm{St}_{10}\) 的导出拉回。自由对角函子在相干侧为对角推前。
+
+于是单侧自由单位取右约化，得到的核为 \(j_*\Delta_*\mathcal O_X\)，因为沿右 Cartan 拉回对角只使 \(\widetilde Y\) 上自由 Cartan 坐标取零。与这份几何单位右卷积就是忘左环面等变性，故在相干侧给 \(j_*\)。同一计算对自由对角表示核及自由对角线丛核给出 \[
+             j_*\Phi Z(V)=j_*D(V),\qquad
+             j_*\Phi J_\lambda=j_*\Delta_*\mathcal L(\lambda) .
+\] 确命题 13(d) 识别自由中央层的右约化，第 3.3 节和第 4.1.1 节给 Wakimoto 核的同一识别。这里 \(j_*\) 对普通相干心正合且保守，又在心上全忠实，因为经典截断上只是闭嵌入。故源对象都在心中，且已得到 (2.1) 的前两项。
+
+\section{有限反射的余标准}\label{S02-ad5048daaeb2}
+
+记 \(A=\widehat{\mathcal O}_{\mathfrak t,0}\)，把右单值坐标与 \(A\) 的参数辨认。先在双侧自由单值范畴进行。对支撑在有限旗簇上的自由余标准 \(\widehat\nabla_w\)、有限个此类对象的逐次扩张，及大倾斜对象 \(\widehat\Xi\)，其 \(\widehat\Psi\) 像是普通凝聚层，且在右 Cartan 参数上平坦。
+
+为证此断言，先在右单值取零。所得几何对象在有限旗簇上 perverse，故由 \href{https://arxiv.org/pdf/1209.0403\#page=42}{Bezrukavnikov 推论 42(a)} 其像为普通层。按引理 43(a) 这是原像对右 Cartan 参数作导出零纤维。参数在完成环上正则，因为 \(\mathrm{St}_{11}\) 是完全交，\(\mathrm{St}_{10}\) 的余维是 \(\dim\mathfrak t\)。在闭纤维上方的仿射局部环逐个倒推。若 \(x\) 为下一个参数，乘 \(x\) 的锥只有零次上同调，则原复形在其它各次的上同调均被 \(x\) 满乘，由有限性和 Nakayama 消失，且 \(x\) 在零次上单射。重复得到普通层及其参数正则性，再用局部平坦判别。因完成所沿的闭集就是右 Cartan 零纤维的底集，只在这些局部环检查已足够。
+
+现有相干层满射 \[
+         \mathcal O_{\widehat{\mathrm{St}}_{11}}
+               \longrightarrow \widehat\Psi(\widehat\nabla_s) .    \tag{2.2}
+\]
+
+说明 (2.2) 的来源。大倾斜对象的像为结构层，见 \href{https://arxiv.org/pdf/1209.0403\#page=43}{Bezrukavnikov §6 及引理 43(a) 证明中的单位计算}。它是有限旗上的自由单值投射包，见 \href{https://arxiv.org/pdf/1101.1253\#page=32}{Bezrukavnikov--Yun 引理 4.4.11(1)--(3)} 取全体有限单根，以及 \href{https://arxiv.org/pdf/1209.0403\#page=30}{Bezrukavnikov 命题 23(d) 的证明}。特别其右约化 \(\Xi\) 在普通幺根等变有限旗上是单位简单对象的投射包。确取普通 perverse 对象，在右环面挠子上光滑拉回并作相对维数平移后是右单值为零的 perverse 对象。来自自由投射包的映射经右单值商唯一因子化，故其约化仍投射，简单顶仍为单位。
+
+在单根 \(\mathbf P^1\) 上 \(\nabla_s\) 是 \(\mathbf1\) 为商、\(\mathrm{IC}_s\) 为子对象的非分裂扩张，略去 Tate 线。由开闭三角和 \(\operatorname{Hom}(\mathbf1,\nabla_s)=0\) 即知。因此 \(\Xi\) 到单位的满射提升至 \(\nabla_s\) 后仍满。此箭头可提升为 \(\widehat\Xi\to\widehat\nabla_s\)。确自由标准到自由余标准的 Hom 只在同标号的零次出现，为 \(A\)，这是开闭伴随及同一胞腔上自由单值单位的计算。沿 \(\widehat\Xi\) 的有限自由标准过滤逐层得到 Hom 对右约化满射。由推论 42(a) 的正合性，提升箭头在相干侧的闭纤维仍为满射，Nakayama 给 (2.2)。
+
+在仿射完成环中逆去右 Cartan 判别式 \(D\)。此时 \(\mathrm{St}_{11}\) 是正则半单区上的各 Weyl 图的不交并。图的标号由左右 Cartan 的关系判定。由 \href{https://arxiv.org/pdf/1209.0403\#page=21}{Bezrukavnikov 引理 16(a) 及 §4.1.5}，自由余标准上的两侧环面单值相差相应 Weyl 元，单值坐标在相干侧给两份 Cartan 函数。故每份 \(\widehat\Psi(\widehat\nabla_w)\) 仅在相应图上有支撑。这里左右方向互换至多把 \(w\) 换成 \(w^{-1}\)，不影响 \(s\)。
+
+\(\widehat\Xi\) 的余标准过滤经 \(\widehat\Psi\) 仍为普通层过滤。在 \(s\) 图上只剩标号 \(s\) 的项。每个泛点比较秩，结构层秩一，故这个项存在且重数和秩都是一。逆去判别式后的完成环约化，因为有限型域代数是优秀环，完成映射正规，原正则半单开集光滑。因此 (2.2) 在此图上是同构。其核必为 \(s\) 图闭包的理想。确两商均无 \(D\) 挠，一个由前述平坦性，另一个由闭包定义和普通完成的平坦性，故两个理想均为逆去 \(D\) 后理想的原像。
+
+最后取右 Cartan 的零纤维，由平坦性和引理 43(a) 得 \(j_*\Phi\nabla_s=\mathcal O_{Z_s^0}\)。 再次使用 \(j_*\) 在心上的全忠实性，完成 (2.1)。
+
+\section{单值对数的非消失}\label{S02-7872f496a7fb}
+
+记录一个只在普通三角范畴用到的推论。设 \(V\) 是某个简单因子的伴随表示，则 \(Z(V)\) 的附近单值对数非零。
+
+确 \href{https://arxiv.org/pdf/1209.0403\#page=20}{Bezrukavnikov §3.5.3、命题 14} 取自由中央层的附近单值对数。\href{https://arxiv.org/pdf/1209.0403\#page=23}{§4.1.4 及 §4.2.2 的构造} 把对角表示丛上由 \(A\in\widetilde Y\) 给出的 \(d\rho_V(A)\) 送到这个单值对数。引理 43(b) 的对角比较对态射自然。再取右约化，所得相干层上的箭头就是 \(d\rho_V(N)\)，在该简单因子内取 \(N\) 为任一非零根向量即非零。几何侧右约化确给普通 \(Z(V)\) 的附近单值对数，因为命题 13(a)(b)(d) 的比较由附近循环的光滑换底和卷积比较得到，这些映射均保惯性。也可由命题 14(a) 的旋转单值描述看出相同的相容性。故忘左等变后此箭头已非零，原箭头更非零。
+
+这个结论不预先固定后续增强等价中所用的 Tate 向量，也不假定后续等价在全部非纯对象的态射上等于 \(\Phi\)。只用非零性。

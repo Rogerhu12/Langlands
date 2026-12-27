@@ -1,0 +1,665 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,titlesec}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182E49}
+\definecolor{sea}{HTML}{006559}
+\definecolor{grey}{HTML}{465F71}
+\definecolor{pale}{HTML}{EAF4F3}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Which powers admit CM lifts over a fixed local field?}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.7pt}
+\renewcommand{\headrulewidth}{0.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grey}ARITHMETIC GEOMETRY \quad / \quad CM LIFTING}
+\fancyhead[R]{\small\sffamily\color{grey}27 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Research draft \enspace\textperiodcentered\enspace Independent verification pending}
+\fancyfoot[R]{\sffamily\color{sea}\thepage}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=1.75em}
+\newtheoremstyle{main}{6pt}{5pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{exm}[thm]{Example}
+\newcommand{\Z}{\mathbf Z}\newcommand{\Q}{\mathbf Q}\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}\newcommand{\F}{\mathbf F}\newcommand{\G}{\mathcal G}
+\newcommand{\ob}{\overline}\newcommand{\cO}{\mathcal O}
+\newcommand{\N}{\mathbf Z_{\ge 0}}
+\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Lie}{\operatorname{Lie}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\CM}{\mathcal C_K}
+\newcommand{\fracfield}{\operatorname{Frac}}
+\newcommand{\mil}{https://www.jmilne.org/math/CourseNotes/CM.pdf}
+\newcommand{\wm}{https://www.jmilne.org/math/articles/1971a.pdf}
+\newcommand{\oo}{https://webspace.science.uu.nl/~oort0109/Aug2015CMlift.pdf}
+\newcommand{\boxtext}[1]{\par\smallskip\noindent{\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}}\par\smallskip}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\begin{document}
+
+
+\noindent{\sffamily\small\bfseries\color{sea}RESEARCH NOTE \quad / \quad ABELIAN VARIETIES OVER FINITE FIELDS}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink} Which powers admit CM lifts\\[4pt] over a fixed local field?\par}
+\medskip
+\noindent{\color{grey}Finite orbit criteria, exact lifting exponents and a supersingular surface}\par
+\bigskip
+\noindent Let $K/\Q_p$ be a finite extension with residue field $k=\F_q$. Fix a simple
+abelian variety $A/k$. We ask for which integers $a>0$ the $k$-isogeny class
+of $A^a$ contains the reduction of an abelian variety with full complex
+multiplication defined over $K$. Both $K$ and $k$ stay fixed in this question.
+
+\boxtext{\textbf{An example.} There is a supersingular abelian surface over
+$\F_8$ and a degree-$12$ Galois extension of $\Q_2$ with residue field $\F_8$
+for which the answer is
+\[
+         3,\ 4,\ 6,\ 7,\ 8,\ 9,\ 10,\ \ldots .
+\]
+In particular the fifth power fails to lift up to isogeny, although the third
+and fourth powers lift. The Galois group of the local field is $A_4$.}
+
+\noindent More generally let $A_*/\F_2$ have Frobenius polynomial $(X^2-2)^2$.
+Honda--Tate theory gives this simple isogeny class.
+Our family uses only base changes of $A_*$.
+
+\begin{thm}\label{th:example}
+For every prime $r\ge 2$, put $t=2^r$ and $f=t-1$. There exists a Galois
+extension $K_r/\Q_2$ of ramification index $t$ and residue degree $f$
+with Galois group $\F_t\rtimes\F_t^\times$. For $A=A_*\otimes\F_{2^f}$
+the positive lifting exponents over $K_r$ are exactly
+\[
+            \{\,i(t-1)+jt : i,j\in\N,\quad i+j>0\,\}.
+\]
+In particular the least such exponent is unbounded in this family.
+\end{thm}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & Residue degree & Ramification index & First exponent & Last gap\\
+\midrule
+2 & 3 & 4 & 3 & 5\\
+3 & 7 & 8 & 7 & 41\\
+5 & 31 & 32 & 31 & 929\\
+7 & 127 & 128 & 127 & 16001\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The first step is a fixed-field form of the CM-type criterion.
+We then vary the CM field and eliminate it from the test by using finite sets
+of embeddings. A twisted action on subsets records complex conjugation.
+For the surface the action reduces to the affine group acting on unordered
+bipartitions into equal halves. The arguments use classical CM and
+finite-field theory. No conjecture about $L$-functions is used.
+\clearpage
+
+\section{The question and the existence criterion}\label{sec:question}
+Write $q=p^n$, $e=e(K/\Q_p)$, $N=[K:\Q_p]=en$, and normalize valuations
+by $v_p(p)=1$. Let $\beta$ be the Weil $q$-number of $A$, put $F=\Q(\beta)$
+and write
+\[
+      P_A(X)=\operatorname{Irr}_{\Q}(\beta,X)^d,\qquad
+      d=\frac{2\dim A}{[F:\Q]} .
+\]
+Here Frobenius is the $q$-power endomorphism. We use its action on the
+covariant Tate module. The field $F$ is CM or totally real. In the latter
+case $\beta=\pm\sqrt q$ and $d=2$ by Honda--Tate theory
+\cite[Part I, Theorems 6--9]{WM}.
+
+\begin{defn}\label{def:fixed-lift}
+Let $\CM(A)$ consist of $0$ and the positive integers $a$ for which there
+exists $B/K$ with good reduction and an embedding of a CM field
+$J\hookrightarrow\End^0_K(B)$ of degree $2\dim B$ such that
+the reduction of $B$ is $k$-isogenous to $A^a$. All algebra embeddings
+are unital. An action defined only over $\overline K$ would give a different
+question.
+\end{defn}
+
+\begin{thm}\label{th:exist}
+There is a positive exponent in $\CM(A)$ if and only if
+\begin{equation}\label{eq:int}
+       e\, v_p(\iota\beta)\in\Z
+          \qquad \text{for every }\ \iota:F\hookrightarrow\ob\Q_p .
+\end{equation}
+Let $b$ denote the degree over $\Q_p$ of the normal closure of $K$.
+When \eqref{eq:int} holds, an exponent at most $2b/d$ suffices.
+Every exponent can be tested by the finite orbit rule of
+Theorem~\ref{th:orbit}. One can obtain all the lifts there from number
+fields with a specified completion isomorphic to $K$.
+\end{thm}
+
+Thus after a totally ramified extension one can always lift some power
+up to isogeny, with the given residue field. Indeed take the relative
+ramification index to clear the denominators in \eqref{eq:int}.
+Equivalently this is the least possible index among totally ramified
+extensions if the power is allowed to vary.
+
+\subsection{Relation to the lifting problem}
+Chai, Conrad and Oort \cite[Chapter 2]{CCO} develop the residual reflex
+condition for lifting up to isogeny over normal local domains. See also
+Oort's description and example \cite[\S6]{Oort}. Here the absolute Galois
+group of the \emph{specified} local field must stabilize the type, which
+constrains ramification as well as the residue field. We use their setting
+as motivation and give the descent argument in full. The finite orbit
+rule will allow the coefficient field to vary subject to its degree.
+We make no claim of priority for related formulations.
+
+Fix an algebraic closure $\ob\Q_p$ containing $K$ and embeddings identifying
+the algebraic numbers in it with $\ob\Q\subset\C$. For a finite extension
+$L\subset\ob\Q_p$ of $\Q_p$ write $G_L=\Gal(\ob\Q_p/L)$ and put
+$G=G_{\Q_p}$. The group $G$ acts on embeddings by postcomposition.
+
+
+\section{A fixed coefficient field}\label{sec:lift}
+For a CM field $J$ with complex conjugation $c$, write
+$\Sigma_J=\Hom_{\Q}(J,\ob\Q_p)$ and
+$\Sigma_{J,u}=\Hom_{\Q_p}(J_u,\ob\Q_p)$ for $u\mid p$, viewed as a
+subset of $\Sigma_J$. A CM type $\Phi$ chooses one element of every
+pair $\{\iota,\iota c\}$. Our convention uses $\Lie B$.
+
+\begin{prop}\label{prop:fixed}
+Let $F\subset J$ and $[J:F]=ad$. The exponent $a$ is realized with
+$J$ acting and $\beta$ inducing the specified Frobenius if and only if there
+is a $G_K$-invariant CM type $\Phi$ on $J$ such that
+\begin{equation}\label{eq:ratio}
+       \frac{|\Phi\cap\Sigma_{J,u}|}{[J_u:\Q_p]}
+       =\frac{v_p(\iota\beta)}{n}
+       \qquad (u\mid p,\ \iota\in\Sigma_{J,u}).
+\end{equation}
+Conversely, for every lift in Definition~\ref{def:fixed-lift} the CM field
+contains a copy of $F$ identifying $\beta$ with Frobenius.
+\end{prop}
+
+\subsection{Frobenius and the necessary count}
+Let $B/K$ have the stated CM action and good reduction $B_0/k$.
+For $\ell\ne p$ the Tate module $V_\ell(B_0)$ is free of rank one
+over $J\otimes\Q_\ell$. Indeed this holds in characteristic zero by
+comparison with singular homology, and good reduction identifies the
+modules. The centralizer of $J$ in $\End^0_{\ob k}(B_0)$ therefore
+equals $J$. It contains $J$ and, after extension to $\Q_\ell$, it
+injects into the endomorphisms of a free rank-one module over
+$J\otimes\Q_\ell$. The injection follows from the faithfulness of
+the Tate realization on rational homomorphisms after scalar extension.
+The same proof works for $B$ itself. Thus Frobenius belongs to $J$,
+since the specialized action is defined over $k$. For a lift of
+$A^a$ its minimal polynomial identifies the subfield it generates
+with $F$ and the dimensions give $[J:F]=ad$.
+
+We recall the degree proof of the Shimura--Taniyama formula
+\cite[\S8, in particular Theorem 8.12]{Milne}. We may make $\cO_J$
+act integrally by a $K$-isogeny. Enlarge each Tate lattice of $B$,
+including at $p$, to its $\cO_J$-span. The finite changes give
+Galois-stable torsion subgroups, hence a quotient realizing the new
+lattices. Preservation of all lattices implies integrality by clearing
+denominators and testing the corresponding torsion. Good reduction and
+the rational CM type persist.
+
+The $p$-divisible group over $\cO_K$ splits into its factors at $u\mid p$.
+The $u$-factor has height $[J_u:\Q_p]$ and dimension
+$|\Phi\cap\Sigma_{J,u}|$, where $\Phi$ is the type on the tangent space.
+The latter is $G_K$-stable since the action is defined over $K$.
+Multiplication by $\beta$ on this factor has degree
+$p^{[J_u:\Q_p]v_p(\iota\beta)}$ by the Tate lattice on the generic
+fibre. On the special fibre it is the $q$-power Frobenius of degree
+$q^{|\Phi\cap\Sigma_{J,u}|}$. The degree is constant, which gives
+\eqref{eq:ratio}. This computation also applies after any finite
+extension of the local field, with its own Frobenius and residue degree.
+
+\subsection{Constructing the descent maps}
+Assume now that $\Phi$ satisfies the two conditions of the proposition.
+Choose a CM abelian variety $C/\ob\Q$ of type $(J,\Phi)$ with its
+$\cO_J$-action. We use the usual complex torus construction and algebraicity
+of CM points \cite[Example 3.4, \S3 and Corollary 7.10]{Milne}.
+Two varieties of the same type with their specified $J$-actions are
+$J$-linearly isogenous over $\ob\Q$. On rational homology this follows
+by identifying each rank-one $J$-space with $J$, and the resulting
+Hodge isomorphism is a quasi-isogeny. No primitivity of the type is
+required.
+
+Choose a finite Galois number field $L/\Q$ with a place $w$ over $p$
+such that $L_w$ contains $K$, all the data are defined over $L$, and
+$C$ has good reduction at $w$. To include $K$, approximate a defining
+polynomial and use Krasner's lemma, then take a normal closure.
+Potential good reduction follows from the commutative Tate action
+\cite[Corollary 6.13]{Milne}. We also include a $J$-linear quasi-isogeny
+to each conjugate of the same type. There are only finitely many models
+with action in this list, since the initial equations and the action
+have a common finite field of definition.
+
+Write $b_0=[\kappa(w):k]$, and let $\pi$ be Frobenius of the reduction
+$C_0/\kappa(w)$. As above, $\pi\in J$. By \eqref{eq:ratio} and its
+degree proof for $C$, the ratio $\pi/\beta^{b_0}$ is a unit at every
+place above $p$. At all other finite places both numbers are units.
+At all complex embeddings they have the same absolute value.
+Consequently the ratio is a root of unity. Increase $L$ so that
+the relative residue degree of this last change is divisible by its
+order. This can be done by including an unramified local extension
+via polynomial approximation and then taking a normal closure.
+Writing $b_0$ for the new degree, we have
+\begin{equation}\label{eq:pi}
+                         \pi=\beta^{b_0}.
+\end{equation}
+
+Let $H=\Gal(L_w/K)$ inside the decomposition group of $w$ in
+$\Gal(L/\Q)$, and put $D=L^H$, $v=w|_D$. Then $D_v=K$ and
+$\Gal(L/D)=H$. For $\sigma\in H$ choose $0\le j_\sigma<b_0$ such that
+$\sigma$ acts on $\kappa(w)$ by $x\mapsto x^{q^{j_\sigma}}$.
+Every $ {}^\sigma C$ with its transported action has the same type as $C$
+by $G_K$-invariance.
+
+The following specialization is an isomorphism of one-dimensional
+$J$-spaces
+\begin{equation}\label{eq:hom}
+   \Hom^0_{L,J}(C,{}^\sigma C)
+       \ \longrightarrow\
+   \Hom^0_{\ob k,J}(C_0,{}^\sigma C_0).
+\end{equation}
+Indeed specialization is injective by the good Tate module, the source
+contains the chosen quasi-isogeny, and the target has dimension at most
+one by composition with its inverse and the centralizer argument.
+This rational argument suffices even at ramified primes.
+Compare \cite[Proposition 7.42 and Corollary 8.7]{Milne}.
+
+Write $F_j:C_0\to C_0^{(q^j)}$ for relative Frobenius, including
+$F_0=1$. Define $a_\sigma:C\to{}^\sigma C$ in the isogeny category
+by requiring its reduction to equal
+\begin{equation}\label{eq:descent}
+                        F_{j_\sigma}\,\beta^{-j_\sigma}.
+\end{equation}
+Relative Frobenius transports the $J$-action, so \eqref{eq:hom} applies.
+When two such maps are composed, the indices add.
+Crossing $b_0$ contributes $F_{b_0}\beta^{-b_0}=1$ by \eqref{eq:pi}.
+Injectivity of specialization now gives the cocycle identity
+\[
+                  a_{\sigma\tau}={}^\sigma a_\tau\,a_\sigma .
+\]
+The factor $\beta^{-j_\sigma}$ fixes the desired Frobenius itself,
+including its root of unity.
+
+\subsection{Effectivity and the local action}
+Over $L$ the restriction of scalars $\Res_{L/D}C$ is
+$\prod_{\sigma\in H}{}^\sigma C$. The maps
+\[
+     j(x)=(a_\sigma x)_\sigma,\qquad
+     s((x_\sigma)_\sigma)=|H|^{-1}\sum_{\sigma\in H} a_\sigma^{-1}x_\sigma
+\]
+satisfy $sj=1$. The cocycle makes the rational idempotent $js$
+invariant under $H$. Take the image of a nonzero integral multiple of
+this idempotent over $D$, obtaining an abelian variety $B/D$ with
+the $J$-action. The first coordinate identifies $B_L$ with $C$ up to
+isogeny. A polarization for which Rosati induces $c$ on $J$ can be
+chosen over $D$. Take a CM polarization over a finite extension, add
+its conjugates and clear denominators. Each conjugate has the same
+adjoint relation on the given abstract $J$.
+
+On $V_\ell(C)$ for $\ell\ne p$, an element $g\in G_K$ restricting to
+$\sigma\in H$ acts after descent by $a_\sigma^{-1}g$. On the special
+fibre, inertia gives the identity and a lift of arithmetic Frobenius
+gives $\beta$. Indeed the latter acts by relative $q$-Frobenius
+before the correction in \eqref{eq:descent}. When $b_0=1$ use
+\eqref{eq:pi} directly. The good reduction criterion gives good
+reduction over $K$. The characteristic polynomial there is
+\[
+      \prod_{\iota:J\hookrightarrow\C}(X-\iota\beta)
+          = \operatorname{Irr}_{\Q}(\beta,X)^{[J:F]}=P_A(X)^a .
+\]
+Tate's theorem over $k$ gives the required isogeny. This proves
+Proposition~\ref{prop:fixed}, including the number field realization.
+\hfill$\square$
+
+
+\section{Eliminating the CM field}\label{sec:orbit}
+Put $\Omega=G/G_K=\Hom_{\Q_p}(K,\ob\Q_p)$, so $|\Omega|=N$. For
+a finite continuous $H$-set $X$ let
+\[
+ \mathcal M_H(X)=
+   \left\{\sum_{O\in H\backslash X} n_O |O| : n_O\in\N\right\}.
+\]
+It contains $0$ even if $X$ is empty. Its elements are precisely the
+sizes of finite $H$-sets admitting an equivariant map to $X$. Indeed
+each transitive source maps onto an orbit with equal fibre sizes,
+and disjoint copies of the orbits realize every displayed sum.
+
+\begin{lem}\label{lem:transform}
+For a CM field $J$ containing $F$, the types of
+Proposition~\ref{prop:fixed} correspond to assignments
+$\iota\mapsto S_\iota\subset\Omega$ for $\iota\in\Sigma_J$ satisfying
+\begin{equation}\label{eq:assignment}
+ \begin{split}
+    S_{g\iota}&=gS_\iota\quad (g\in G),\qquad
+    S_{\iota c}=\Omega\setminus S_\iota ,\\
+    |S_\iota|&=e\,v_p(\iota\beta).
+ \end{split}
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $S_\iota=\{gG_K:g^{-1}\iota\in\Phi\}$. This is well defined by
+$G_K$-invariance. Equivariance and the complement rule follow at once.
+If $\iota$ lies above $u$, Haar averaging on $G$ yields
+\[
+ \frac{|S_\iota|}{N}=
+   \int_G {\bf1}_\Phi(g^{-1}\iota)\,dg
+      =\frac{|\Phi\cap\Sigma_{J,u}|}{[J_u:\Q_p]}.
+\]
+This is the cardinality rule by \eqref{eq:ratio}. Conversely, use
+$\Phi=\{\iota:1G_K\in S_\iota\}$. Equivariance recovers the entire
+assignment and the same calculation gives the required slopes.
+\end{proof}
+
+\subsection{The local sets}
+Suppose first that $F$ is CM and write $F_0=F^+$. For each $v\mid p$
+of $F_0$, fix an embedding $\iota_v:F\to\ob\Q_p$ over $v$. Let $H_v$
+be the stabilizer of its restriction to $F_0$ in $G$. There is a sign
+$\epsilon_v:H_v\to\{\pm1\}$, the action on the two extensions to $F$.
+It is trivial at split $v$. Put
+\begin{equation}\label{eq:twisted}
+ \begin{split}
+   m_v&=e\,v_p(\iota_v\beta),\qquad
+   X_v=\{S\subset\Omega:|S|=m_v\},\\
+   g*S&=
+    \begin{cases}
+        gS &\epsilon_v(g)=1,\\
+        \Omega\setminus gS &\epsilon_v(g)=-1 .
+    \end{cases}
+ \end{split}
+\end{equation}
+If the sign is nontrivial then $m_v=N/2$, since both conjugates
+have the same valuation and their product is $q$. Thus the action
+preserves $X_v$. Replacing $\iota_v$ by its conjugate just interchanges
+complementary sets. A nonintegral $m_v$ makes $X_v$ empty.
+
+If $F$ is real, put $F_0=F$ and $H_v$ equal to the stabilizer of a chosen
+embedding over $v$ as before. Now use the ordinary permutation action on
+\begin{equation}\label{eq:unordered}
+      X_v=\{\{S,\Omega\setminus S\}: S\subset\Omega,\ |S|=N/2\}.
+\end{equation}
+This is empty for odd $N$. In both cases the action is finite and can be
+computed in a Galois extension splitting $K$ and all the local fields
+$F_u$ at $p$.
+
+\begin{thm}[Exact exponent criterion]\label{th:orbit}
+Let $a>0$, and put
+\[
+             h=\begin{cases}
+                   ad & F\text{ CM},\\
+                   ad/2=a & F\text{ real}.
+                 \end{cases}
+\]
+Then
+\begin{equation}\label{eq:orbit}
+          a\in\CM(A)\quad\Longleftrightarrow\quad
+          h\in\bigcap_{v\mid p\text{ in } F_0}\mathcal M_{H_v}(X_v).
+\end{equation}
+The same set of exponents is obtained if one allows a product of CM
+fields of total degree $2\dim B$ as the CM algebra.
+\end{thm}
+
+\begin{proof}
+First suppose the lift has a CM field $J$. Let $T=J^+$, so
+$[T:F_0]=h$. Over the fixed embedding of $F_0$ the embeddings of $T$
+form an $H_v$-set of size $h$.
+
+When $F$ is CM, $J=TF$ and $T\otimes_{F_0}F=J$. Each such embedding
+$\lambda$ of $T$ gives a unique one of $J$ extending $\iota_v$.
+Assign to $\lambda$ its subset from Lemma~\ref{lem:transform}.
+If an element of $H_v$ exchanges the two embeddings of $F$, we must
+compose with $c$ to return to the chosen one. This is exactly the
+complement in \eqref{eq:twisted}. Thus the assignment is equivariant
+for the indicated action. When $F$ is real, take the two extensions
+of $\lambda$ to $J$. They give one unordered complementary pair in
+\eqref{eq:unordered}. These maps prove necessity.
+
+For sufficiency choose, for each $v$, an $H_v$-set $Y_v$ of size $h$
+with an equivariant map $Y_v\to X_v$. By finite Galois theory it is
+the embedding set of a degree-$h$ finite étale algebra over $F_{0,v}$.
+There is a totally real field $T/F_0$ of degree $h$ realizing all these
+algebras. Indeed use monic separable polynomials with these local
+algebras, choosing distinct generators for repeated isomorphic factors.
+Prescribe $h$ distinct real roots at every archimedean place and
+irreducibility at an additional finite place. Weak approximation of
+the coefficients and Krasner's lemma give a single polynomial with
+all the required properties.
+
+For $F$ CM put $J=TF$. Over each chosen embedding of $F_0$ use the
+given subsets for the extensions of $\iota_v$ and their complements
+for the other extensions. The sign rule ensures $H_v$-equivariance.
+Transport by $G$ therefore makes this a well-defined assignment at
+all the embeddings of $J$ above $v$. This gives \eqref{eq:assignment}.
+
+For $F$ real, pull back over $Y_v$ the two-element cover of $X_v$
+that chooses one member of each pair. It corresponds to a quadratic
+étale algebra at each prime of $T$ above $v$. They may be split.
+Choose $b'\in T^\times$ with these local square classes at the primes
+over $p$ and negative at every real embedding. This is possible even
+at $2$ by openness of square classes and weak approximation.
+Then $J=T(\sqrt{b'})$ is CM, and its two extensions of each embedding
+realize exactly the specified cover. The involution exchanges the
+members, as required. Again use transport by $G$ to obtain
+\eqref{eq:assignment}. In either case $[J:F]=ad$, so
+Proposition~\ref{prop:fixed} applies.
+
+Finally, for a product of fields split $B$ in the isogeny category by
+their idempotents. Each factor has full CM since its rational homology
+has dimension at least the degree of the acting field and equality
+holds on summing. Every reduced factor is $k$-isogenous to a power of
+the same simple $A$. The right side of \eqref{eq:orbit} is closed under
+addition. Thus a single field of the total degree already suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:exist}]
+Necessity follows from Lemma~\ref{lem:transform}. Conversely if
+\eqref{eq:int} holds, every $X_v$ is nonempty. For $F$ CM the action
+on $X_v$ factors through a subgroup of the permutation group of
+$\Omega$ induced by $G$, times a group of order $2$. Each orbit
+length divides $2b$. Hence one may take $h=2b$. In this case $d$ divides $n$ by Honda--Tate.
+Indeed the local invariants are
+$[F_u:\Q_p]v_p(\iota\beta)/n$ modulo $\Z$ at $u\mid p$ and zero elsewhere,
+and $[F_u:\Q_p]v_p(\iota\beta)$ is an integer. Thus $d\mid n\mid b$.
+For $F$ real all orbit lengths divide $b$, so take $h=b$ and recall
+$d=2$. Both choices give $a=2b/d$. The construction in
+Proposition~\ref{prop:fixed} supplies the asserted global models.
+\end{proof}
+
+\section{An affine group and its equal bipartitions}\label{sec:group}
+We construct the fields in Theorem~\ref{th:example} and compute
+the orbit monoid. The construction of the field works for every
+$r\ge 2$. Primality of $r$ will only be used to simplify the list of
+stabilizers.
+
+\begin{lem}\label{lem:field}
+Set $t=2^r$ and $f=t-1$. There is a Galois extension $K_r/\Q_2$
+with inertia the translations of $\F_t$, and with a lift of Frobenius
+acting on the translations by a generator of $\F_t^\times$.
+\end{lem}
+\begin{proof}
+Let $L/\Q_2$ be unramified of degree $f$, with Frobenius $\sigma$.
+The group of principal units $U_1=1+2\cO_L$ maps to
+$L^\times/L^{\times2}$. Its image maps surjectively onto the additive
+group of $\kappa(L)=\F_{2^f}$ by
+\[
+                        1+2x\longmapsto x\bmod 2 .
+\]
+Indeed a square lying in $U_1$ is the square of a principal unit,
+as the residue multiplicative group has odd order, and hence belongs
+to $1+4\cO_L$. This quotient map is Frobenius-equivariant.
+The normal basis theorem identifies its target with the regular
+$\F_2[\langle\sigma\rangle]$-module. Since $f$ is odd the module
+category is semisimple. The regular module contains the simple
+$r$-dimensional module on which $\sigma$ acts by a primitive element
+of $\F_t^\times$, as this element has degree $r$ over $\F_2$.
+Lift this module to a subspace $W$ of the square classes by an
+equivariant splitting.
+
+Adjoin the square roots of representatives of $W$ to $L$.
+Kummer theory gives a Galois extension over $L$ with group
+$V=W^\vee$, of order $t$. It is Galois over $\Q_2$ since $W$ is
+stable. A lift $s$ of $\sigma$ acts on $V$ by the contragredient of
+the chosen operator, which is also multiplication by a primitive
+element after identifying $V$ with $\F_t$. The power $s^f\in V$
+is fixed by $s$, so equals $1$. This proves the claimed semidirect
+product. Its commutator subgroup is $V$, because $s-1$ acts
+invertibly on $V$. The inertia lies in $V$ since $L$ is unramified,
+and contains $V$ since the residue quotient is abelian.
+\end{proof}
+
+\begin{lem}\label{lem:monoid}
+Suppose $r\ge 2$ is prime, $t=2^r$, $f=t-1$, and
+$\Gamma=\F_t\rtimes\F_t^\times$ acts regularly on a set $\Omega$.
+Let $X$ be the set of unordered equal bipartitions of $\Omega$.
+Then $\mathcal M_\Gamma(X)= f\N+t\N$.
+\end{lem}
+\begin{proof}
+Write $V$ for the translations and $C$ for the multipliers.
+The group $\Gamma$ has no quotient of order $2$, since its
+abelianization has odd order $f$. It cannot fix an unordered
+bipartition. Such a partition would give a quotient of order two,
+or each half would be invariant, contradicting transitivity.
+
+Let $H$ be a stabilizer of an unordered partition. Write $B$ for
+its image in $C$ and $W=H\cap V$. If $B=1$, the index
+$[\Gamma:H]$ is a multiple of $f$. If $B\ne1$, a nonidentity
+element of $B$ generates the field $\F_t$ over $\F_2$, since $r$
+is prime. Invariance of $W$ under that element gives $W=0$ or $V$.
+For $W=0$ the index is a multiple of $t$.
+
+The remaining case $W=V$, $B\ne1$ is impossible. The index
+$f/|B|$ is odd. By regularity each $H$-orbit on $\Omega$ has size
+$|H|$, so $H$ cannot preserve the halves separately. But the
+commutator subgroup of $H$ contains $V$, and $H/V$ has odd order.
+Thus $H$ cannot interchange the halves either.
+
+It remains to attain both indices. Identify $\Omega$ with $\Gamma$.
+Choose a nonzero functional $\lambda:V\to\F_2$.
+On each free left $V$-orbit choose an origin, then place the points
+in two classes according to the value of $\lambda$ on their
+translation coordinate. This gives an unordered equal bipartition
+fixed by $V$. Its stabilizer is precisely $V$ by the exclusion just
+proved, so its orbit has size $f$. For the other index take a union
+of $t/2$ of the $t$ left $C$-orbits and its complement. Its stabilizer
+contains $C$, hence equals $C$ by the same subgroup analysis.
+Its orbit has size $t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:example}]
+Honda--Tate gives a simple surface over $\F_2$ for $\sqrt 2$.
+Since $f$ is odd, the Frobenius of its base change is represented by
+$\beta=2^{(f-1)/2}\sqrt2$ and the polynomial is $(X^2-2^f)^2$.
+The field $F=\Q(\sqrt2)$ is real and the index is still $d=2$,
+so this base change is simple. There is one prime $v$ of $F$
+over $2$. The corresponding quadratic local extension is disjoint
+from $K_r$, because $\Gamma$ has no index-two subgroup.
+Consequently $H_v$ induces on $\Omega$ the whole regular action
+of $\Gamma$. Theorem~\ref{th:orbit} uses the unordered pairs
+\eqref{eq:unordered}, with $h=a$. Lemma~\ref{lem:monoid} proves the claim.
+
+For completeness the least nonnegative element of $f\N+t\N$
+in the class $j\bmod f$, $0\le j<f$, is $jt$, since $t\equiv 1\bmod f$.
+The largest missing integer is therefore $(f-1)t-f=t^2-3t+1$.
+For $r=2$ the group is the faithful affine group on four points,
+isomorphic to $A_4$, and the last gap is $5$.
+\end{proof}
+
+
+\section{Two consequences}\label{sec:examples}
+\subsection{A cyclotomic surface over a square field}
+Let $p\equiv 2,3\bmod 5$, $q=p^2$ and $\beta=p\zeta_5$. Let $A/k$
+be the associated simple surface. This is the residual reflex example
+of \cite[\S6.2]{Oort}. The orbit criterion gives a uniform answer for
+all powers and all ramification indices.
+
+\begin{cor}\label{cor:five}
+For every finite extension $K/\Q_p$ of residue degree $2$,
+$\CM(A)=2\N$.
+\end{cor}
+\begin{proof}
+Here $F=\Q(\zeta_5)$, $F_0=\Q(\sqrt5)$, and $d=1$. Indeed $p$ is
+inert of degree four in $F$ and its Honda--Tate invariant is
+$4\cdot 1/2=0\bmod\Z$. There is one $v\mid p$ in $F_0$.
+Write $L_2$ for the unramified quadratic extension of $\Q_p$.
+Then $H_v=G_{L_2}$ and $\epsilon_v$ is its unramified quadratic
+character. The set $\Omega$ splits into two halves by restriction to
+$L_2\subset K$. Either half as an element of \eqref{eq:twisted} has
+orbit length two.
+
+A lift $g\in G_K$ of the $p^2$-power Frobenius lies in $H_v$,
+fixes the identity point of $\Omega$ and has $\epsilon_v(g)=-1$.
+Every odd power of $g$ interchanges membership and nonmembership
+of that point under the twisted action. Therefore $g$ has only
+even cycles on $X_v$, so every orbit has even size. Now apply
+Theorem~\ref{th:orbit}.
+\end{proof}
+
+\subsection{Keeping the original residue field}
+For a Weil $q$-number $\beta$ let
+\[
+          \Delta=\operatorname{lcm}_{\iota:F\to\ob\Q_p}
+                     \operatorname{den}\big(v_p(\iota\beta)\big),
+\]
+where $\operatorname{den}$ is the positive denominator in lowest terms.
+The least possible absolute ramification index for \emph{some} power
+to lift with residue field $\F_q$ is exactly $\Delta$.
+Indeed Theorem~\ref{th:exist} requires $\Delta\mid e$. For existence
+take $K=L_n(p^{1/\Delta})$ with $L_n/\Q_p$ unramified of degree $n$.
+Its normal closure lies in $L_n(\mu_\Delta,p^{1/\Delta})$, so one may
+take an exponent $a\le 2n\Delta\varphi(\Delta)/d$,
+where $\varphi$ denotes Euler's totient function.
+
+In particular, if a finite list of Weil $q$-numbers has been specified,
+one may work over a single $K$ with residue field $\F_q$ by taking
+a common multiple of their denominators. For each number the
+lift has a number field of definition $D$ with a place $v$ giving
+$D_v=K$, and a CM field $J$ of coefficients. On each real coefficient
+component indexed by $\tau:J^+\hookrightarrow\R$, the two Frobenius
+roots are precisely the two images of $\beta$ under the two extensions
+of $\tau$ to $J$. The statement includes coincident roots. This follows
+from rank one over $J$ and the identity of Frobenius in
+\eqref{eq:descent}. It imposes no condition on other primes of $D$.
+
+
+\begin{thebibliography}{CCO}
+\small
+\bibitem[CCO]{CCO}
+C.-L. Chai, B. Conrad and F. Oort,
+\emph{Complex Multiplication and Lifting Problems},
+Mathematical Surveys and Monographs 195, American Mathematical Society,
+2014. \href{https://doi.org/10.1090/surv/195}{Publisher's record}.
+\bibitem[M]{Milne}
+J. S. Milne,
+\href{\mil}{\emph{Complex Multiplication}},
+course notes. See \href{\mil\#page=55}{Corollary 7.10},
+\href{\mil\#page=65}{Proposition 7.42} and
+\href{\mil\#page=72}{the degree argument in \S8}.
+\bibitem[O]{Oort}
+F. Oort,
+\href{\oo\#page=5}{\emph{CM Liftings}},
+BIRS Workshop on Lifting Problems and Galois Theory, 2015,
+\S\S6 and 9.
+\bibitem[WM]{WM}
+W. C. Waterhouse and J. S. Milne,
+\href{\wm}{\emph{Abelian varieties over finite fields}},
+Proc. Sympos. Pure Math. 20 (1971), 53--64.
+\end{thebibliography}
+
+\smallskip\noindent{\footnotesize\color{grey}
+The companion script \texttt{check\_cm\_powers.py} checks the small orbit
+calculations and finite examples. It does not verify the CM descent,
+the comparison theorems or the general group-theoretic argument.}
+\end{document}

@@ -1,0 +1,2031 @@
+\documentclass[UTF8,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{mute}{HTML}{4A6272}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={高分歧扭曲下局部系数的稳定性及例外群的算术局部因子}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mute}局部表示论 \enspace / \enspace Langlands--Shahidi 局部系数}
+\fancyhead[R]{\small\color{mute}研究稿 \quad 2026.12.27}
+\fancyfoot[L]{\footnotesize\color{mute}独立研究稿 \quad 待同行复核}
+\fancyfoot[R]{\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.65em}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=3pt},subsection={format=\normalsize\bfseries\color{teal},beforeskip=7pt,afterskip=2pt}}
+\renewcommand\proofname{证明}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\End}{\operatorname{End}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\boxtext}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{#1}}}\par\smallskip}
+\linespread{1.13}\raggedbottom
+\newcommand{\HHs}{\operatorname{HS}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\hs}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pa}{\partial}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\Qtau}{\overline{\Q}}
+\newcommand{\kkII}{\mathbb F}
+\newcommand{\GI}{\mathrm{GL}}
+\newcommand{\SiI}{\mathrm{SL}}
+\newcommand{\GSI}{\mathrm{GSp}}
+\newcommand{\FI}{\operatorname{Frob}}
+\newcommand{\WI}{\operatorname{WD}}
+\newcommand{\InI}{\operatorname{Ind}}
+\newcommand{\adI}{\operatorname{Ad}}
+\newcommand{\bclink}{https://www.math.uchicago.edu/~fcale/papers/surfaces.pdf}
+\newcommand{\bcpage}[2]{\href{\bclink\#page=#1}{[BCGP] #2}}
+
+\newcommand{\symC}{\operatorname{Sym}}
+\newcommand{\stdC}{\operatorname{Std}}
+\newcommand{\AIc}{\operatorname{AI}}
+\newcommand{\wC}{\bigwedge\nolimits}
+\newcommand{\langC}{\operatorname{rec}}
+\newcommand{\LiC}{\mathcal L}
+\newcommand{\kshC}{\href{https://www.math.purdue.edu/~fshahidi/articles/Kim\%20\%26\%20Shahidi\%20\%5B2002\%2C\%2021pp\%5D---Cuspidality\%20of\%20symmetric\%20powers\%20with\%20applications.pdf\#page=18}{Kim--Shahidi，Duke Math.\ J.\ 112 (2002)，命题 4.7 的证明}}
+\newcommand{\shC}{\href{https://www.math.purdue.edu/~fshahidi/articles/Shahidi\%20\%5B1990\%2C\%2058pp\%5D---A\%20proof\%20of\%20Langlands\%27\%20conjecture\%20on\%20Plancherel\%20measures\%2C\%20complementary\%20sereis\%20of\%20p-adic\%20groups.pdf\#page=18}{Shahidi，Ann.\ of Math.\ 132 (1990)，定理 3.5}}
+
+\newcommand{\uAd}{\operatorname{Ad}}
+\newcommand{\uad}{\operatorname{ad}}
+\newcommand{\uLie}{\operatorname{Lie}}
+\newcommand{\uvol}{\operatorname{vol}}
+\newcommand{\uval}{\operatorname{val}}
+\newcommand{\upr}{\operatorname{pr}}
+\newcommand{\uGL}{\operatorname{GL}}
+\newcommand{\uGLs}{\widetilde M}
+\newcommand{\uWD}{\operatorname{WD}}
+\newcommand{\uUU}{\mathcal U}
+\newcommand{\uLs}{\mathrm{LS}}
+\newcommand{\uG}{\mathfrak g}
+\newcommand{\uM}{\mathfrak m}
+\newcommand{\uN}{\mathfrak n}
+\newcommand{\uB}{\mathfrak b}
+\newcommand{\uO}{\mathcal O}
+\newcommand{\uX}{X^-}
+\newcommand{\uY}{Y}
+\newcommand{\uZ}{\mathfrak z}
+\newcommand{\uP}{\mathfrak p}
+\newcommand{\uA}{\mathbb A}
+\newcommand{\uLC}{C_{\Psi}}
+\newcommand{\uLSlink}{https://www.math.purdue.edu/~fshahidi/articles/Shahidi\%20\%5B1990\%2C\%2058pp\%5D---A\%20proof\%20of\%20Langlands\%27\%20conjecture\%20on\%20Plancherel\%20measures\%2C\%20complementary\%20sereis\%20of\%20p-adic\%20groups.pdf}
+\newcommand{\uArthur}{https://www.claymath.org/library/cw/arthur/pdf/endoscopic-L.pdf}
+\newcommand{\uPT}{https://arxiv.org/pdf/1307.1640}
+\newcommand{\uBL}{https://arxiv.org/pdf/1010.2561}
+\newcommand{\uHL}{https://arxiv.org/pdf/1701.01516}
+\newcommand{\uAGI}{https://arxiv.org/pdf/2410.13504}
+\newcommand{\uGK}{https://arxiv.org/pdf/2610.31615}
+\newcommand{\uHR}{https://arxiv.org/pdf/0907.4506}
+
+{\color{teal}\bfseries 局部表示论\quad 独立研究稿}\par
+{\LARGE\bfseries\color{ink}高分歧扭曲下局部系数的稳定性\\[2pt]及例外群的算术局部因子\par}
+\medskip
+{\color{mute}2026 年 12 月 27 日 \qquad 候选证明 \quad 供独立复核}
+
+\section{主要结论和证明安排}
+
+设 $k$ 是特征零非阿基米德局部域。
+令 $G$ 为 $k$ 上拟分裂连通约化群，固定一份分裂数据及相应通有特征 $\Psi$。
+取极大标准 $k$-抛物子群 $P=MN$，相反子群为 $\bar P=M\bar N$。
+称 $M$ 的一个 $k$-有理代数特征 $\xi$ 有效，
+如果对删去的单根轨道中某个绝对单根 $\alpha$，
+$\langle\xi,\alpha^\vee\rangle\ne0$。
+这个整数在所删轨道上恒定。
+例如可取 $\det(\uAd|_{\uN})$。
+
+\begin{thm}[局部系数稳定性]\label{thm:u-local}
+令 $\sigma_1,\sigma_2$ 为 $M(k)$ 的不可约光滑表示，
+均对 $\Psi|_{U_M}$ 通有且在 $Z_M(k)$ 上有相同中心特征，
+其中 $U_M$ 为 $M$ 的正极大幺幂群。
+固定有效 $\xi$。
+若 $M_r$ 是下节所定义的第 $r$ 层主同余子群，
+设 $r\ge1$ 使 $\sigma_1^{M_r},\sigma_2^{M_r}$ 同时非零。
+存在只依赖域、群、特征 $\Psi,\xi$ 和整格选择的常数 $C$，
+使对 $k^\times$ 的一切导子指数 $f>2r+C$ 的特征 $\eta$，
+Shahidi 局部系数满足
+\[
+        \uLC(s,\sigma_1\otimes(\eta\circ\xi))
+                  = \uLC(s,\sigma_2\otimes(\eta\circ\xi)).
+\]
+等式取相同的测度及兼容 Weyl 代表，作为复诱导参数的亚纯恒等式成立。
+不要求自相伴、超尖点性或大剩余特征。
+常数与两份表示和它们的中心特征无关。
+对于一般的群和表示，系数二不可再减小。
+将 $r$ 换为两份表示 Moy--Prasad 深度的最大值，
+适当增大固定常数 $C$ 后结论也成立（推论 \ref{cor:u-depth}）。
+\end{thm}
+
+记 $\widehat M$ 在对偶幺幂根基的 Lie 代数上的分次为 $r_1,\ldots,r_b$，
+按第 \ref{sec:u-transport} 节所列的规范，
+定理 \ref{thm:u-local} 给出各个
+$\gamma(s,\sigma,r_i,\psi)$ 的同样稳定性。
+证明用 Arthur 的根子系构造，并逐项保留 Weil 在新简单根线上的符号。
+定理 \ref{thm:u-del} 进一步给出其 Tate 因子公式。另一项应用涉及 Levi 导群为 A 型的情形。
+若 $M$ 通过一个在导群上同构的映射与一般线性群的限制标量直积相联系，
+便可将这些因子看成一般线性群表示的局部因子。
+本文最后给出其与算术因子的比较，特别包括
+\begin{itemize}
+ \item $\uGL_n$ 的外立方，$n=6,7,8$；
+ \item $\uGL_4\times\uGL_5$ 的标准表示乘外平方，
+ 以及从相同类型的 Levi 出现的其他混合因子；
+ \item 二次扩张的 $\uGL_3$ 的 Asai 表示乘 $\uGL_2$ 的标准表示。
+\end{itemize}
+局部稳定性证明和算术比较所需输入相互独立。
+前者使用深同余群上的 Whittaker 向量和相反抛物模型；
+后者还使用紧酉群全局化、相容系以及潜在自守。
+
+\paragraph{思路。}
+令 $m$ 约为扭曲导子指数的一半。
+取一个 $\uG$ 中的元素 $S=H+a\uX_G$，
+$H$ 来自扭曲的微分，$\uX_G$ 来自 Whittaker 特征。
+深层特征 $\theta_S$ 把交织像的支撑限制在
+$\bar P(k)K_{m-c}$，其中 $c$ 与 $m$ 无关。
+第一模型的向量则只需支撑在 $P(k)g_0 K_{m+c'}$，
+$g_0\in\bar N(k)$ 由 $S$ 确定。
+半径的固定损失由深层 Whittaker 向量在 $M_{m-c}$ 上的直接计算吸收。
+全程保留 $c,c'$，因而不需要假定根次数在剩余域中可逆。
+
+\section{整格与局部坐标}\label{sec:u-integral}
+
+设 $\varpi$ 为 $k$ 的一致化元，$\uO$ 为其整数环，
+$\psi_0$ 为导子 $\uO$ 的加性特征。
+选有限 Galois 分裂域 $E/k$，并在 $E$ 上取与分裂数据相容的 Chevalley 模型。
+所有绝对单根和相应根向量随 Galois 作用置换。
+正 Borel 群写为 $B=TU$，简单根坐标和记为 $\ell_U:U\to\mathbb G_a$。
+它定义于 $k$。取 $\Psi=\psi_0\circ\ell_U$，
+一般的通有数据可先相应缩放分裂数据。
+后面另用一个与它同轨道的特征。
+
+取 $\uG$ 上非退化 $G$-不变对称双线性型 $B_0$，定义于 $k$。
+在导代数上固定用 Killing 型，在中心上另取非退化型，两者正交。
+将绝对正单根向量记为 $e_\beta$，令
+\[
+      \uX_G=\sum_{\beta\in\Delta}e_{-\beta}' ,
+        \qquad B_0(e_{-\beta}',e_\beta)=1 ,
+\]
+其中 $e_{-\beta}'$ 在负根空间内。
+令 $\uX_M$ 为只保留 $M$ 内单根所得的和。
+二者在 $k$ 上有定义。
+若 $u\in U(k)$ 充分接近单位元，则
+$B_0(\uX_G,\log u)=\ell_U(u)$，
+因为单根坐标在幺幂群的交换化上为加法坐标。
+
+令 $K_j$ 是 $G(k)$ 与分裂整模型模 $\varpi^j\uO_E$ 的主同余核之交，
+其他子群 $J$ 写 $J_j=J(k)\cap K_j$，
+$J(\uO)$ 表示与分裂模型整点之交。
+ Lie 代数上的格也先在 $E$ 上取再与 $k$ 点相交。
+下列基本事实将反复使用。
+\begin{enumerate}
+\item 对充分大 $j$，$\log$ 与 $\exp$ 在 $K_j$ 及
+$\varpi^j\uG(\uO)$ 之间互逆，且与上述各子群相容。
+存在固定整数 $c_0$ 使得对 $x,y\in K_j$，
+\[
+      \log(xy)-\log x-\log y
+                   \in \varpi^{2j-c_0}\uG(\uO).
+\]
+这是恒等元附近解析坐标的二阶余项估计。
+可先在 $E$ 上的整光滑坐标中作 Taylor 展开；
+一次微分为恒等，二阶以上项在一个固定小球上的系数有统一的缩放界，
+再利用各映射的 Galois 等变性。
+\item 标准开胞腔在这些同余核上给出唯一分解，
+例如 $K_j=P_j\bar N_j=\bar P_j N_j$，以及
+$M_j=(U_M)_j(B^-_M)_j$，其中 $B^-_M$ 是相反 Borel。
+这些等式也可以由整模型上的开浸入及分解的唯一性得到。
+特别地
+\[
+                 N(k)\cap\bar P(k)K_j=N_j .
+\]
+\item 给定 $G(k)$ 的紧集，存在固定 $c$，
+使其中每个元素的共轭都把 $K_j$ 送入 $K_{j-c}$。
+这是 $\log$ 坐标中伴随矩阵的有界性。
+\end{enumerate}
+
+设 $\xi$ 如定理，令 $H_0\in\uM$ 满足
+$B_0(H_0,L)=\dd\xi(L)$ 对所有 $L\in\uM$ 成立。
+因为微分在导代数上为零，$H_0$ 在 $\uM$ 的中心。
+其诱导的每个 $N$ 根的特征值均非零。
+具体地，对删去的单根 $\alpha$，
+$B_0(H_0,\dd\alpha^\vee(1))$ 等于非零的
+$\langle\xi,\alpha^\vee\rangle$，
+由不变性它是 $\alpha(H_0)$ 的非零倍数。
+对删去的全部单根，这个比例常数相同，
+因为绝对 Killing 型由根系确定，而这些单根在同一图自同构轨道中。
+$M$ 的简单根则在 $H_0$ 上为零。
+故任一正根在 $N$ 中的特征值是同一非零数的正整数倍。
+特别地，$H_0$ 的群中心化子就是 $M$。
+例如可以在代数闭包中先取其单位连通分支，
+由根空间分解得到 $M$；
+其余分支会给出固定 $H_0$ 而不在 $W_M$ 中的 Weyl 元。
+但 $H_0$ 模中心是相应 Weyl 面内部方向的非零标量倍，
+其稳定子恰为 $W_M$。
+
+固定充分大的整数 $D$，使下文的 $H=\mu H_0$ 都在深格中，
+其中 $\mu$ 一直在紧集
+\[
+          \mathcal D=\{\mu\in k^\times:\uval(\mu)=D\ \text{或}\ D+1\}
+\]
+中变化。另取 $a=\varpi^{2A}$，$A$ 充分大且固定。
+选择 $D,A$ 使 $H,a\uX_G,a\uX_M$ 与 $\uG(\uO)$ 的配对
+都在 $\varpi^{c_0}\uO$。
+可以在下文的代数步骤后再增大 $A$。
+令
+\[
+ S=H+a\uX_G,\qquad Y=H+a\uX_M,\qquad
+ \Psi_m(u)=\psi_0(\varpi^{-2m}a\ell_U(u)).
+\]
+对 $Z=S,Y,a\uX_M$ 定义
+\[
+          \theta_Z(x)=\psi_0(\varpi^{-2m} B_0(Z,\log x)),
+                                    \quad x\in K_m .
+\]
+由第一条估计，这些都是群特征。
+$\theta_S|_{U_m}=\Psi_m|_{U_m}$。
+
+若 $\eta$ 的导子指数为 $f$，取 $m=\lceil(f+D)/2\rceil$。
+当 $f$ 充分大时，$m<f$，且存在 $\mu\in\mathcal D$ 使
+\[
+ \eta(t)=\psi_0\bigl(\varpi^{-2m}\mu\log t\bigr)
+                                \quad(t\in 1+\varpi^m\uO).
+\]
+事实上对数在该深层为加法同构，$\uval(\mu)=2m-f$。
+因此在 $M_m$ 上 $\eta\circ\xi=\theta_H$。
+这就将全部充分高导子特征化为以上紧集中的参数。
+
+
+\section{深同余群上的 Whittaker 向量}\label{sec:u-howe}
+
+令 $\sigma$ 为定理中的任一表示。
+取非零的 $\Psi|_{U_M}$-Whittaker 泛函 $\lambda$
+和任一非零 $w_0\in\sigma^{M_r}$。
+以下各下界都可以写成 $m\ge r+C'$，其中 $C'$ 不依赖于 $\sigma,r,w_0$。
+
+\begin{lem}\label{lem:u-start}
+可选 $t\in T(k)$ 及固定紧集中的 $k_0\in M(k)$，使
+$v$ 为 $\sigma(t k_0)w_0$ 的一个倍数，且 $\lambda(v)=1$。
+对任意这样的选择和任一 $M$ 的正绝对单根 $\beta$，均有
+\[
+                      \uval(\beta(t))\ge -r-C_0 ,
+\]
+其中赋值延至 $E$，仍令 $\uval(\varpi)=1$。
+\end{lem}
+
+\begin{proof}
+$\sigma$ 不可约，故某个平移的泛函值非零。
+由 Iwasawa 分解 $M(k)=U_M(k)T(k)\Omega_M$，
+其中 $\Omega_M$ 紧，可去掉左侧正幺幂分量。
+固定 $c$ 充分大，则 $(U_M)_{r+c}$ 固定 $\sigma(k_0)w_0$。
+于是 $\Psi$ 在 $t(U_M)_{r+c}t^{-1}$ 上平凡。
+设 $k_\beta$ 为 $\beta$ 的定义域。
+在单根轨道上，对 $x\in\uO_{k_\beta}$ 取 Lie 向量
+$\varpi^{r+c}\sum_{\gamma}\gamma(xe_\beta)$，
+求和遍历 $\Gal(E/k)/\Gal(E/k_\beta)$。
+其指数在 $(U_M)_{r+c}$ 中。
+由单根坐标可得
+\[
+ \psi_0\bigl(\varpi^{r+c}\operatorname{Tr}_{k_\beta/k}
+                             (x\beta(t))\bigr)=1
+                 \qquad(x\in\uO_{k_\beta}) .
+\]
+取迹配对的对偶格即得下界。
+这里即使轨道中两根之和还是根，也不影响单根坐标。
+\end{proof}
+令 $2\rho_M^\vee$ 为 $M$ 的正绝对余根之和，
+这是定义于 $k$ 的余特征。
+在每个正单根上的配对为二。置
+\[
+ d_m=(2\rho_M^\vee)(\varpi^{A-m}),\qquad
+ \lambda_m=\lambda\circ\sigma(d_m),\qquad
+ v_m=\int_{(U_M)_m}\Psi_m(u)^{-1}\sigma(u d_m^{-1})v\,\dd u ,
+\]
+其中积分取概率测度。
+$\lambda_m$ 是 $\Psi_m|_{U_M}$-Whittaker 泛函。
+
+\begin{lem}\label{lem:u-howe}
+对 $m\ge r+C'$ 有
+\[
+    \lambda_m(v_m)=1,\qquad
+    \sigma(x)v_m=\theta_{a\uX_M}(x)v_m\quad(x\in M_m).
+\]
+并且有下列两个估计。
+\begin{enumerate}
+\item 给定固定整数 $c\ge0$，
+当 $m$ 充分大时，对所有 $x\in M_{m-c}$，
+$\lambda_m(\sigma(x)v_m)$ 只取决于 $x,m$ 和共同的群及特征数据，
+与 $\sigma$ 无关。
+\item 若 $l\in U^-_M(\uO)$ 满足 $\uAd(l)\uX_M=\uX_M$，
+则 $\lambda_m(\sigma(l)v_m)=1$。
+所需的 $m$ 下界可对所有这样的 $l$ 同时选取。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+先对任一固定的 $c\ge0$ 验证以下一致不动性：
+\begin{equation}\label{eq:u-lower}
+       d_m(B^-_M)_{m-c}d_m^{-1},\qquad
+       d_m U_M^-(\uO)d_m^{-1}
+             \quad\text{都固定 }v
+                \quad (m\ge r+C'(c)).
+\end{equation}
+为此在 $E$ 上用有序负根坐标。
+对高度 $h$ 的正根 $\beta$，
+由引理 \ref{lem:u-start} 有 $\uval(\beta(t))\ge-h(r+C_0)$。
+共轭 $t^{-1}d_m$ 使相应负根坐标的赋值至少增加
+$h(2m-2A-r-C_0)$。
+当 $m\ge r+C'(c)$ 时，增量至少为 $r$ 加任意预先固定的常数。
+环面坐标不动，且已经在 $m-c$ 层。
+所以再用 $k_0^{-1}$ 共轭后落入 $M_r$。这证明了式 \eqref{eq:u-lower}。
+
+归一化及上幺幂同余群上的变换律由定义可见。
+对 $b\in(B^-_M)_m$，写
+$b u=u' b'$，$u'\in(U_M)_m$，$b'\in(B^-_M)_m$。
+映射 $u\mapsto u'$ 在每个更高的有限同余商上都是置换，
+逆映射由 $b^{-1}$ 给出，因而保测度。
+因 $\theta_{a\uX_M}$ 在下三角同余群上平凡，有 $\Psi_m(u')=\Psi_m(u)$。
+又由式 \eqref{eq:u-lower}，$d_m b'd_m^{-1}$ 固定 $v$。
+在积分中换元即证 $v_m$ 的同余群变换律。
+
+对第一项，将 $x u=u_x b_x$ 在 $M_{m-c}$ 中作同样分解。
+由式 \eqref{eq:u-lower}，$d_m b_xd_m^{-1}$ 固定 $v$，从而
+\begin{equation}\label{eq:u-independent}
+       \lambda_m(\sigma(x)v_m)
+          =\int_{(U_M)_m}\Psi_m(u_x)\Psi_m(u)^{-1}\,\dd u .
+\end{equation}
+这里没有用到 $x$ 处的任何表示论公式。
+
+对第二项，将 $l u l^{-1}=u' b'$ 在 $M_m$ 中分解。
+由 $l$ 的整性及中心化条件，
+$\theta_{a\uX_M}(l u l^{-1})=\theta_{a\uX_M}(u)$，
+故 $\Psi_m(u')=\Psi_m(u)$。
+由式 \eqref{eq:u-lower}，$d_m b'l d_m^{-1}$ 固定 $v$。
+代回积分得到所需等式。
+\end{proof}
+
+\begin{lem}[深层特征的幂零极限]\label{lem:u-cart}
+固定整数 $c$。设 $m\to\infty$，一列 $Z_m\in\uM(k)$ 收敛到 $Z$。
+允许光滑不可约表示 $\sigma=\sigma_m$ 逐项变化，
+只要求 $\sigma^{M_r}\ne0$，其中 $r=r_m\le m$。
+假设
+\[
+       x\longmapsto
+          \psi_0\bigl(\varpi^{-2m} B_0(Z_m,\log x)\bigr)
+                          \qquad (x\in M_{m+c})
+\]
+是群特征且在 $\sigma$ 中出现。
+则 $Z$ 属于 $\uLie U_M$ 的一个 $M(k)$-共轭。
+\end{lem}
+
+\begin{proof}
+对每个 $m$ 取相应 $M_r$ 的非零不动向量 $v$。
+由于 $\sigma(y)v$ 张成 $\sigma$，可取 $y_m\in M(k)$，
+使它在所给特征上的投影非零。
+因此该特征在 $M_{m+c}\cap y_m M_r y_m^{-1}$ 上平凡。
+
+用 Cartan 分解的紧集形式写 $y_m=k_m t_m k'_m$，
+$k_m,k'_m$ 留在固定紧集中，$t_m$ 在一个极大分裂环面的闭室内，
+选择方向使 $\uAd(t_m^{-1})$ 在 $\uLie B_M$ 上有界。
+这里 $B_M=B\cap M$。
+具体可用 \href{\uHR\#page=3}{Haines--Rostami 定理 1.0.3} 的特殊
+极大仿紧子群 Cartan 分解。
+拟分裂时极大分裂环面 $A_M$ 的中心化子是 $T$，
+而 $T(k)/A_M(k)$ 紧。
+确实由绝对特征的赋值映射，
+若 $E/k$ 的分歧指数为 $e$，
+$T(k)$ 的像在 $\frac1e X_*(T)^{\Gal(E/k)}$ 中，
+$A_M(k)$ 的像则包含 $X_*(T)^{\Gal(E/k)}$，
+后者由分裂余特征在 $\varpi$ 上取值得到。
+赋值映射的核为极大有界子群。
+故可将有界因子吸收到两端，再用有限多个 Weyl 代表选择所需的室。
+取子列设 $k_m\to k_\infty$。
+对所有 $L\in(\uLie B_M)(\uO)$，取统一的充分大常数 $c'$，则
+\[
+        k_m\exp(\varpi^{m+c'}L)k_m^{-1}
+                 \in M_{m+c}\cap y_m M_r y_m^{-1}.
+\]
+这是因为 $k_m,k'_m$ 的伴随矩阵及其逆有界，
+而 $\uAd(t_m^{-1})L$ 也一致有界，且 $r\le m$。
+对 $L$ 的任意 $\uO$ 倍数应用特征平凡性，得到
+\[
+             B_0(\uAd(k_m^{-1})Z_m,L)\in\varpi^{m-c'}\uO .
+\]
+取极限，$\uAd(k_\infty^{-1})Z$ 与 $\uLie B_M$ 正交。
+由于 $B_0$ 在 $\uM$ 上非退化，
+该正交补正是 $\uLie U_M$，证毕。
+\end{proof}
+
+\section{一个相反抛物的开胞腔计算}\label{sec:u-cell}
+
+令 $P'=M'N'$ 为与 $\bar P$ 共轭的标准抛物，
+取 Weyl 代表 $w$，使
+\[
+        wP'w^{-1}=\bar P,\qquad wM'w^{-1}=M,
+\]
+并将 $M'$ 的正单根及其指定根向量送到 $M$ 的正单根及指定根向量。
+具体令 $w_\to=w_Gw_M$，其中 $w_M,w_G$ 为相应最长元。
+以 $\dot v$ 表示按正分裂数据的 Tits 提升，
+取 $w=(\dot w_\to)^{-1}$，它代表 $w_Mw_G$。
+这里兼容性可直接在导群的单连通覆盖中检查：
+若 Weyl 元 $v$ 把单根 $\beta$ 送到正单根 $\beta'$，
+则长度可加性及辫关系给
+$\dot v\dot s_\beta=\dot s_{\beta'}\dot v$。
+若单根向量被乘以 $c$，秩一公式给出
+$\beta'^\vee(c)=1$，在单连通覆盖中便有 $c=1$。
+取 $v=w_\to$ 或 $v=w_\to^{-1}$，
+再在需要时取逆，下降到原群即得所述兼容性。
+代表是 $k$ 有理的，因 Tits 提升与分裂数据的 Galois 作用相容。
+
+\begin{lem}\label{lem:u-cell}
+固定上述 $D$。可选统一充分大的 $A$，使对每个 $\mu\in\mathcal D$，
+存在 $g_0\in\bar N(\uO)$ 和分解
+\begin{align}
+          &\uAd(g_0)S=Y,\qquad
+             g_0=m_0 n_1 w n_0 ,
+                   \quad m_0\in M(k),\ n_1\in N(k),\ n_0\in N'(k),
+                                                 \label{eq:u-cell}\\
+          &m_0^{-1}=u z l,\qquad
+             u\in U_M(k),\quad z\in Z_M(k),\quad
+             l\in U_M^-(\uO),\quad \uAd(l)\uX_M=\uX_M .
+                                                 \label{eq:u-centralizer}
+\end{align}
+固定 $A$ 后，所列各个群元素在 $\mu$ 变化时均留在紧集内。
+\end{lem}
+
+\begin{proof}
+暂取 $a=1$。
+按所删单根轨道的总次数过滤 $\bar N$。
+每一层上 $\uad(H+\uX_M)$ 为非零标量加幂零算子，
+因为 $\uX_M$ 在 $M$ 中是幂零的。
+在 $k$ 上逐层共轭即可把 $H+\uX_G$ 送到 $H+\uX_M$。
+确切地说，若尚差第 $j$ 层及更深各层的元素，
+用第 $j$ 层的指数共轭，
+在这一层上的增量正是该层的 Lie 向量与 $H+\uX_M$ 的括号。
+逐次取逆得到唯一 $g_0\in\bar N(k)$。
+这也证明解连续依赖 $\mu$。
+同样论证对 $H$ 加 $\uM$ 中任一幂零元素成立。
+
+在代数闭包上写 Bruhat 分解 $g_0=p w' b$，$p\in P,b\in B$。
+$\uAd(b)S$ 的所有负单根分量非零，且没有其他负根分量。
+因 $\uAd(g_0)S\in\uP$，
+$w'$ 将每个单根送到负根或 $M$ 的根。
+在 $W_M w'$ 中取最长代表，则它把所有单根送到负根，
+故该陪集正是最长元所在的陪集。
+这说明 $g_0\in P w N'$。
+开胞腔乘法同构给出式 \eqref{eq:u-cell}，
+且分解在 $k$ 上定义，分量对 $\mu$ 连续。
+
+比较
+\[
+       \uAd(w n_0)S=\uAd(n_1^{-1}m_0^{-1})Y
+\]
+两边在 $\uM$ 的分量。
+左边的负 $M$ 根分量恰为 $\uX_M$。
+这是因为正幺幂共轭只能给 $\uX_G$ 添加 Borel 项，
+而 $w$ 在 $M'$ 上保持分裂数据，并把 $M'$ 外的根送到 $M$ 外。
+右边的 $\uM$ 分量为 $H+\uAd(m_0^{-1})\uX_M$。
+遂有
+\[
+                \uAd(m_0^{-1})\uX_M\in\uX_M+\uLie B_M .
+\]
+在 $M$ 内再用一次上面的 Bruhat 论证。
+若 $b=m_0^{-1}$，则 $b B_M^- b^{-1}$ 的 Lie 代数
+含有每一负单根系数非零且没有其他负根分量的元素。
+这样的 Borel 必与 $B_M$ 相反：
+取把该元素送入 $\uLie B_M$ 的共轭元 $w_M b^{-1}$，
+先前的 Bruhat 论证表明它在 $B_M w_M B_M$ 内。
+于是 $b\in U_M B_M^-$。
+分解 $b=u b^-$ 后，
+$\uAd(b^-)\uX_M$ 一方面属于 $\uLie U_M^-$，
+另一方面属于 $\uX_M+\uLie B_M$，故恰为 $\uX_M$。
+看负单根系数可知 $b^-$ 的环面分量在 $Z_M(k)$ 中，
+于是有式 \eqref{eq:u-centralizer}，暂时未要求 $l$ 整。
+这些唯一分量同样连续依赖于 $\mu$。
+
+最后令 $d=(2\rho_G^\vee)(\varpi^{-A})$。
+它把每个负单根向量乘以 $a=\varpi^{2A}$。
+用 $d$ 同时共轭上述等式，
+由于 $d w d^{-1}w^{-1}\in Z_M(k)$，它只改变 $z$ 并共轭各个幺幂分量。
+此中心性来自 $w$ 把 $M'$ 的正单根送至 $M$ 的正单根，
+而 $d$ 在所有正单根上同值。
+初始 $g_0,l$ 在 $\mu$ 变化时留在紧集中，
+故可统一选取 $A$ 使二者经共轭后均为整点。
+这就证毕。
+\end{proof}
+
+
+\section{交织像的支撑}\label{sec:u-support}
+
+固定未分歧复参数 $\nu$，令
+\[
+      \tau=\sigma\otimes(\eta\circ\xi)\otimes\nu,\qquad
+      I_P=\InI_{P(k)}^{G(k)}\tau,\qquad
+      I_{\bar P}=\InI_{\bar P(k)}^{G(k)}\tau ,
+\]
+采用归一化诱导。
+在 $M_m$ 上，$\tau$ 的作用就是 $\theta_H$ 乘 $\sigma$ 的作用。
+特别地，由引理 \ref{lem:u-howe}，
+$v_m$ 在 $M_m$ 上按 $\theta_Y$ 变换。
+固定一个整数 $c_1\ge0$，记 $s_m=m+c_1$。
+为不与复变量混淆，以下写 $j=s_m$。
+
+\begin{lem}\label{lem:u-support}
+有固定整数 $c_2$，使对充分大的 $m$，
+$I_{\bar P}$ 中任一在右侧按 $\theta_S|_{K_j}$ 变换的向量
+都支撑在
+\[
+                             \bar P(k) K_{m-c_2}
+\]
+内。$c_2$ 及 $m$ 的下界可对 $\mu\in\mathcal D$、$\nu$
+和所有满足 $\sigma^{M_r}\ne0,\,r\le m$ 的 $\sigma$ 统一选取。
+\end{lem}
+
+\begin{proof}
+$\bar P(k)\backslash G(k)$ 紧，故可取固定紧集 $\Omega$ 使
+$G(k)=\bar P(k)\Omega$。
+若上述向量在 $g\in\Omega$ 处取非零值，
+记 $S_g=\uAd(g)S$。
+取固定 $c_3$，使 $g^{-1}K_{j+c_3}g\subset K_j$。
+在左侧用 $\bar N_{j+c_3}$ 不变性，
+在右侧用 $\theta_S$ 的变换律，
+由 $\log$ 的共轭相容性得到
+\[
+   B_0(S_g,L)\in\varpi^{2m-j-c_3}\uO
+                      \qquad (L\in\bar{\uN}(\uO)).
+\]
+因 $B_0$ 在两相反根基之间非退化，
+存在固定 $c_4$ 使
+\begin{equation}\label{eq:u-small}
+           \upr_{\uN}S_g\in\varpi^{m-c_4}\uN(\uO).
+\end{equation}
+再在左侧用 $M_{j+c_3}$ 的变换律，
+得到 $\sigma$ 含有引理 \ref{lem:u-cart} 的特征，
+其中 $Z_m=\upr_{\uM} S_g-H$，$c=c_1+c_3$。
+
+先证明这些 $g$ 一致趋近于 $\bar P(k)$。
+沿任一收敛子列取 $g\to g_*$，$\mu\to\mu_*$，并用星号记相应极限。
+式 \eqref{eq:u-small} 给出 $S_{g_*}\in\bar{\uP}$，
+而引理 \ref{lem:u-cart} 说明其 $\uM$ 分量为
+$H_*+Z_*$，其中 $Z_*$ 为幂零元。
+由引理 \ref{lem:u-cell} 中的逐层共轭计算，
+有 $\bar n\in\bar N(k)$ 使
+\[
+        \uAd(\bar n g_* g_{0,*}^{-1})(H_*+a\uX_M)=H_*+Z_* .
+\]
+比较可交换的半单及幂零部分，
+可知 $\bar n g_* g_{0,*}^{-1}$ 中心化 $H_*$，
+故属于 $M(k)$。因 $g_{0,*}\in\bar N(k)$，遂有 $g_*\in\bar P(k)$。
+这对任意收敛子列成立。
+
+因此当 $m$ 充分大时，
+可在开胞腔中唯一写 $g=\bar p y$，
+其中 $\bar p\in\bar P(k)$ 留在固定紧集，$y\in N(k)$ 一致趋于一。
+共轭 $\bar p$ 在 $\uG/\bar{\uP}$ 上的作用及其逆都有界，
+所以式 \eqref{eq:u-small} 对 $y$ 成立，至多增加一个固定损失。
+映射
+\[
+             L\longmapsto F_\mu(L)
+                =\upr_{\uN}\uAd(\exp L)S,\qquad L\in\uN(k),
+\]
+在零处取零值，一次微分为
+$L\mapsto\upr_{\uN}[L,S]$，且在 $k$ 上可逆。
+事实上按总根次数排列是块三角矩阵；
+对角块来自 $H+a\uX_M$，为非零标量加幂零算子，
+其余负单根的括号只降低次数。
+其逆一致有界，因为 $\mu$ 在紧集中变化。
+二阶余项一致为 $O(\|L\|^2)$，
+故对充分小 $L$ 一致有 $\|L\|\ll\|F_\mu(L)\|$。
+取 $L=\log y$ 得 $y\in N_{m-c_2}$，增加固定的 $c_2$ 即可。
+\end{proof}
+
+\section{两个 Whittaker 泛函与局部系数}\label{sec:u-final}
+
+\begin{proof}[定理 \ref{thm:u-local} 的证明]
+用引理 \ref{lem:u-cell} 的 $g_0,m_0,n_1,n_0,u,z,l$。
+选固定且充分大的 $c_1$，其具体要求见下文，令 $j=m+c_1$。
+取 $f\in I_P$ 支撑在 $P(k)g_0 K_j$，
+令 $f(g_0)=v_m$，并规定右侧按 $\theta_S$ 变换。
+这是相容的，因为 $g_0$ 规范化 $K_j$，
+$\uAd(g_0)S=Y$，
+而 $v_m$ 在 $P_m$ 上按 $\theta_Y$ 变换。
+还可用稍大的同余群得到
+\begin{equation}\label{eq:u-flex}
+ f(g_0 h)=\theta_S(h)v_m
+       \qquad(h\in K_m,\ g_0 h\in P(k)g_0 K_j).
+\end{equation}
+确实，写 $g_0 h=p g_0 t$，其中 $t\in K_j$，
+则 $p\in P_m$，所以两侧的变换律可同时在第 $m$ 层计算。
+
+\paragraph{第一积分非零。}
+写 $\delta_P$ 为模特征。
+第一模型的 Whittaker 泛函为
+\[
+          \mathcal W_P(f)=
+                \int_{N'(k)}\lambda_m(f(w n))\Psi_m(n)^{-1}\,\dd n .
+\]
+在所选向量上它是通常的紧支撑积分。
+确实，$g_0$ 在 $\mu$ 变化时位于开集 $P(k)w N'(k)$ 中的一个固定紧集，
+故对一切充分大的 $j$，都有 $P(k)g_0K_j\subset P(k)w N'(k)$。
+事实上 $w n\in P(k)g_0 K_j$ 等价于
+$n n_0^{-1}\in\bar P'(k)n_0 K_j n_0^{-1}$。
+因 $n_0$ 留在紧集内，
+可固定 $c_5$ 使 $n_0 K_j n_0^{-1}\subset K_{j-c_5}$
+及其逆向共轭有同样界。
+故有贡献时
+$n n_0^{-1}\in N'_{j-c_5}$，再共轭得
+$n_0^{-1}n\in N'_{j-2c_5}$。
+取 $c_1\ge 2c_5$，则 $h=n_0^{-1}n\in K_m$。
+贡献集合 $\mathcal V=\{n:w n\in P(k)g_0K_j\}$ 为紧开集，
+且有正测度，因为包含 $n_0 N'_j$。
+由 $w n=(m_0 n_1)^{-1}g_0 h$ 和式 \eqref{eq:u-flex}，
+$\theta_S(h)=\Psi_m(h)$ 恰好抵消积分中的变动特征。
+因此
+\begin{align}
+ \mathcal W_P(f)
+     ={}&\uvol(\mathcal V)\Psi_m(n_0)^{-1}
+       \delta_P(m_0^{-1})^{1/2}\nu(m_0^{-1})
+       \eta(\xi(m_0^{-1})) \notag\\
+       &\hspace{8mm}\cdot\Psi_m(u)\,\omega_\sigma(z).
+                                                    \label{eq:u-first}
+\end{align}
+这里 $\omega_\sigma$ 为中心特征。
+最后两个因子来自式 \eqref{eq:u-centralizer} 和
+引理 \ref{lem:u-howe} 的第二项。
+特别地，式 \eqref{eq:u-first} 非零，且对 $\sigma_1,\sigma_2$ 相同。
+
+\paragraph{第二积分与表示无关。}
+取相反抛物模型间的标准交织
+\[
+                 (A f)(x)=\int_{\bar N(k)}f(\bar n x)\,\dd\bar n .
+\]
+先在绝对收敛的半平面工作。
+因 $A f$ 在右侧仍按 $\theta_S|_{K_j}$ 变换，
+引理 \ref{lem:u-support} 给出 $\supp Af\subset
+\bar P(k)K_{m-c_2}\subset\bar P(k)N(k)$，于是
+\[
+  \mathcal W_{\bar P}(A f)
+      =\int_{N_{m-c_2}}\int_{\bar N(k)}
+         \lambda_m(f(\bar n n))\Psi_m(n)^{-1}\,\dd\bar n\,\dd n .
+\]
+若 $\bar n n\in P(k)g_0 K_j$，则对这里的 $n$，
+$\bar n g_0^{-1}\in \bar N(k)\cap P(k)K_{m-c_2}=\bar N_{m-c_2}$。
+所以内积分也限制在紧集上。
+写 $\bar n n=p g_0 t$，其中 $p\in P(k)$，$t\in K_j$。
+由 $g_0$ 的整性，
+$p\in P_{m-c_2}$，其 Levi 分量 $x$ 属于 $M_{m-c_2}$。
+于是
+\[
+             \lambda_m(f(\bar n n))
+                     =\theta_S(t)\,\eta(\xi(x))\,
+                                  \lambda_m(\sigma(x)v_m).
+\]
+最后一项由式 \eqref{eq:u-independent} 给出，
+因此两份表示的整个积分逐点相同。
+这里对固定的 $c_2$ 使用引理 \ref{lem:u-howe}；
+无需将 $c_2$ 取为零，也不必确定该积分的显式数值。
+
+\paragraph{识别规范化。}
+为核对逆元和中心因子，按
+\href{\uAGI\#page=24}{Atobe 等第 1.7--1.8 节} 及
+\href{\uAGI\#page=36}{第 2.1 节} 的局部系数定义，
+从标准模型到另一标准模型的交织为
+\[
+      (J f)(x)=\int_{N'(k)} f(w n' x)\,\dd n'=(A f)(w x).
+\]
+这里取 $\bar N$ 的测度为 $\uAd(w)$ 对 $N'$ 所用测度的推前。
+在目标开胞腔积分中，所用的代表是
+$w'=(\dot{(w_\to^{-1})})^{-1}$。
+二者都保持所需的 Levi 分裂数据，
+故 $t_*=w w'\in T(k)$ 在 $M$ 的各单根上为一，即 $t_*\in Z_M(k)$。
+目标 Levi 的 Whittaker 泛函仍为搬运的 $\lambda_m$，
+于是两个标准 Whittaker 积分是
+\[
+    \Omega(f)=\mathcal W_P(f),\qquad
+    \Omega'(Jf)=\delta_{\bar P}(t_*)^{1/2}\omega_\tau(t_*)
+                             \mathcal W_{\bar P}(Af).
+\]
+这两处均可用开胞腔积分本身，因为所用截面在该开胞腔内模抛物紧支撑；
+见 \href{\uGK\#page=13}{Girsch--Kurinczuk 第 4.1 节式 (4.1)、
+引理 4.2--4.4 及推论 4.5} 所列的 Whittaker 遗传性论证。
+局部系数满足 $C_{\Psi_m}\Omega'(Jf)=\Omega(f)$。
+不论固定何种相同的 Haar 测度，所有测度的改变也都给两份表示相同的因子。
+两个积分随复诱导参数亚纯延拓。
+因式 \eqref{eq:u-first} 非零，局部系数恒等式也表明
+第二积分不恒为零，故所作比较给出局部系数相等。
+
+最后将 $\Psi_m$ 换回 $\Psi$。
+令 $d=(2\rho_G^\vee)(\varpi^{A-m})$，
+则 $\Psi_m=\Psi\circ\uAd(d)$。
+在定义两份泛函时可用 $\lambda\circ\sigma(d)$ 同时替换 $\lambda_m$，
+因为 $d d_m^{-1}\in Z_M(k)$，同一常数在比值中消去。
+具体地，令 $R$ 表示右平移，$\zeta=d w d^{-1}w^{-1}\in Z_M(k)$，
+$b_P=\delta_P^{1/2}\nu(\eta\circ\xi)$，并对 $\bar P$ 类似定义。
+在 $\Psi_m$ 的两个泛函中分别用 $R(d^{-1})f_1$ 和
+$R(d^{-1})A f_1$，这里先对开胞腔上的截面作换元，
+再用 Whittaker 遗传性的唯一延拓把两条换元等式分别延拓到整个诱导。
+在 $N',N$ 的积分内按 $x=d^{-1}y d$ 换元后，
+得到的分别是原 $\Psi$ 的两个泛函在 $f_1,A f_1$ 的值，乘以
+\[
+       \delta_{P'}(d)^{-1} b_P(d^{-1}\zeta)\omega_\sigma(\zeta),
+        \qquad
+       \delta_P(d)^{-1} b_{\bar P}(d^{-1}).
+\]
+这是因为 $w d^{-1}=d^{-1}\zeta w$。
+所以两份表示的局部系数对原来的 $\Psi$ 仍相同。
+所用常数的次序为先定 $D,A$，再定 $c_5,c_1$，
+随后由支撑引理定 $c_2$，最后令 $m\ge r+C'(c_2)$ 并满足其余固定下界。
+因 $m=\lceil(f+D)/2\rceil$，可取统一的 $f>2r+C$。
+这就证明了稳定性。
+\end{proof}
+
+\section{分次间的比较与 Weil 作用}\label{sec:u-transport}
+
+为从局部系数提取各分次，先给一个比较原则。
+我们会用到普通的根数据，也会用到额外的限制标量环面，
+后者的作用是保留 Galois 对根线的作用。
+
+\subsection{规范与局部准备}
+本文采用 \href{\uAGI\#page=49}{Atobe 等第 2.6 节式 (S1)}
+的 Satake、加性特征与 Weyl 代表约定。
+具体地，令 $\rho_P$ 为 $N$ 的全部正绝对根之半和，
+$\widetilde\alpha=\rho_P/\langle\rho_P,\alpha^\vee\rangle$，
+$\alpha$ 为任一删去的绝对单根。
+记 $\widehat{\uN}$ 为对偶幺幂根基的 Lie 代数，
+$r_i$ 为其对偶根在所删单根轨道上总次数为 $i$ 的分次。
+用 $w_\to$ 表示将 $M$ 送至 $M'$ 的 Weyl 元。则
+\begin{equation}\label{eq:u-product}
+ C_{\Psi}(s\widetilde\alpha,\sigma)
+     =\lambda(w_\to,\psi)^{-1}
+          \prod_{i=1}^b\gamma_{\uLs}(is,\sigma,r_i,\psi).
+\end{equation}
+这里 $is$ 指正整数 $i$ 乘以 $s$，
+$\lambda$ 是与表示无关的 Langlands 常数。
+选择自然 Satake 同构，约定 $\uGL_1$ 给 Tate 因子。
+下文还用 \href{\uLSlink\#page=18}{Shahidi 定理 3.5}
+的无穷处比较、归纳乘法性和部分函数方程，
+按上述规范理解，特别是把旧文中含对偶、$\bar\psi$ 的记号统一到式
+\eqref{eq:u-product}。
+
+需要如下三个具体事实。
+\begin{enumerate}
+\item 若输入的超尖点支撑在极大环面上，
+由乘法性及环面的局部对应得到算术因子。
+此处也可用 \href{\uHL\#page=3}{Henniart--Lomelí 定理 1.1} 的
+$\uGL_1$ 型特例：将该环面闭嵌入限制标量的分裂环面，
+延拓其特征，用环面对应的函子性。
+在非阿基米德情形，特征可先在足够深的开子群上取平凡，
+再在离散商上用 $\C^\times$ 的可除性作延拓。
+\item 缩小 Levi 或把分解群换成子群时，
+相对 Weyl 元可按经过相邻抛物的最短列分解。
+在每一步，现有 Levi 由此前的 Weyl 元搬运成一个标准 Levi，
+再向它加一个相对单根。
+各步的逆序根集合搬回后不交，且穷尽所需的正根集合。
+原来的次数函数在每步的 Levi 根上为零，
+因为此前的 Weyl 元把这些根从起始 Levi 的根搬来。
+故在这一步的第 $h$ 个分次上，原次数恒为 $h$ 乘以该步新加单根的原次数。
+所以原来每个 $r_i$ 分解成\emph{完整}的小分次的直和。
+Weyl 搬运可用固定于当地 Galois 群的 Tits 代表，
+故在这里保留的是含 Weil 作用的表示。
+这些正是 \href{\uLSlink\#page=17}{Shahidi 第 3 节，式 (3.13)--(3.14)
+及其前面的分解} 所用的各块。
+\item 固定表示，若加性特征换成它关于足够接近一的单位的缩放，
+则局部系数与各 $\gamma$ 因子都不变。
+对系数可用前一节的换元：写单位为 $a^2$，$a$ 足够接近一，
+取 $d=(2\rho_G^\vee)(a)$。
+测度不变，出现的中心元任意接近一。
+对 $\gamma$ 因子可以直接沿
+\href{\uLSlink\#page=32}{Shahidi 第 6 节开头的原始递归定义}
+作归纳。每个固定输入只涉及有限多个较短分次列的固定表示和特征扭曲，
+对足够小的单位变动，Whittaker 特征仍由相应环面元共轭；
+表示的同构类及这些扭曲无变动。
+局部系数、Langlands 常数及已定义的因子局部不变，
+用乘积公式取出的最后一项也不变。
+这里不用下文要证明的新分次比较。
+\end{enumerate}
+
+\subsection{比较原则}
+固定一个拟分裂群 $M$ 及其分裂数据。
+考虑有限多套以下形式的数据：
+在一个拟分裂群的极大标准抛物中，
+Levi 以保持分裂数据的同构写成 $M\times S$，
+其中 $S$ 是若干限制标量的乘法群的直积。
+取一个分次 $r$，在 $S(k)$ 上固定一个有限阶特征 $\vartheta$。
+设 $E/k$ 为共同的有限 Galois 扩张，
+分裂所有群并使所有这些环面参数的余循环都经 $\Gamma=\Gal(E/k)$ 给出。
+在 $\widehat S$ 坐标代入这个余循环，
+就从 $r$ 得到 $\widehat M\rtimes\Gamma$ 的表示，记作 $r[\vartheta]$。
+允许 $S=1$。
+
+\begin{lem}\label{lem:u-transport}
+若两列上述数据满足
+\[
+             \bigoplus_j r_j[\vartheta_j]
+                   \simeq\bigoplus_l r'_l[\vartheta'_l]
+          \qquad\text{作为 }\widehat M\rtimes\Gamma\text{ 的表示},
+\]
+则对任意与所选特征相符的不可约通有 $\sigma$，有
+\[
+   \prod_j\gamma_{\uLs}(s,\sigma\boxtimes\vartheta_j,r_j,\psi)
+      =\prod_l\gamma_{\uLs}(s,\sigma\boxtimes\vartheta'_l,r'_l,\psi).
+\]
+\end{lem}
+
+\begin{proof}
+按 $M$ 的半单秩作归纳。环面情形如上。
+若 $\sigma$ 非超尖点，取其到由真 Levi $M_1$ 的超尖点表示
+$\sigma_1$ 诱导的表示中的嵌入。
+Whittaker 遗传性及扭 Jacquet 商的正合性表明 $\sigma_1$ 仍通有。
+用前述分解，每个小分次的 Levi 可以由所用的 Weyl 元
+认作原来的 $M_1\times S$。
+原来的两列同构限制到 $\widehat M_1\rtimes\Gamma$ 后仍同构，
+故乘法性和归纳假设给出结论。
+
+设 $\sigma$ 超尖点。我们按
+\href{\uLSlink\#page=29}{Shahidi 命题 5.1}
+的全局化方法作比较。
+为保证所有分裂资料及固定扭曲同时匹配，列出所需细节。
+取数域的 Galois 扩张 $L/F$ 和 $F$ 的一个有限位 $u$ 使得
+\[
+    F_u=k,\qquad L\otimes_F k=E,\qquad
+    \Gal(L/F)=\Gamma .
+\]
+可取 $F,L$ 都是 CM 域，具体构造见第 \ref{sec:u-allgl} 节，
+只用弱逼近和取分解群的不动域。
+用相同的 $\Gamma$ 作用对每套分裂根数据下降。
+相同的 $M$ 和各个 $S$ 因而同时整体化，
+在 $u$ 处恢复全部指定资料。
+$S$ 的每个因子对应一个 $L/F$ 的中间域。
+由 Shapiro 引理，$S$ 上的有限余循环等价于各个相应子群的有限阶特征。
+用全局类域论，这些给出 $S$ 的自守特征，
+在 $u$ 处正是指定的 $\vartheta$。
+以后继续沿用原来的符号。
+
+我们要一份整体通有尖点数据，
+在 $u$ 处等于 $\sigma$，在其余有限位有环面超尖点支撑。
+以下给出这一用法的具体构造。
+可先设 $\sigma$ 幺正；一般超尖点可乘未分歧实特征而幺正化，
+并在整体尖点表示上撤去该扭曲。
+这是因为所有 $k$-有理特征在这里都整体化为 $F$-有理特征，
+所用实幂与乘积公式相容。
+
+写 $Z=Z_M$。选中心特征 $\omega$，使 $\omega_u=\omega_\sigma$，
+在其余有限位 $v$ 的 $C_v=Z(F_v)\cap T(F_v)^0$ 上平凡，
+$T(F_v)^0$ 为极大有界子群。
+为验证存在性，注意 $Z(F)$ 在
+\[
+    Z(F_\infty)\times
+                \bigoplus_{v\ne u,\ v\nmid\infty}Z(F_v)/C_v
+\]
+中的对角像离散且闭，并且投影到无穷分量就已单射。
+事实上，在 $L$ 上取 $T$ 的坐标。
+若上式第二个分量固定，则每个坐标在 $u$ 的上方以外的有限赋值固定。
+若无穷分量及其逆有界，则乘积公式也控制最后的有限赋值，
+因为 $u$ 在 $L$ 中仅有一个上方。
+分母与无穷绝对值均有界的代数数在固定数域中只有有限个。
+故可由局部紧阿贝尔群的特征延拓，
+把 $z\mapsto\omega_\sigma(z_u)^{-1}$ 从上述对角像延拓，
+再与 $\omega_\sigma$ 合并得到 $\omega$。
+
+
+在每个 $v\ne u$ 的有限位取适配极大分裂环面的特殊极大紧子群 $Q_v$，
+在几乎所有位取标准超特殊群。
+取整体加性特征，要求在 $u$ 处充分接近给定的 $\psi$，
+在其余有限位由它定义的幺幂特征
+$\Psi_v$ 都在 $U_M(F_v)\cap Z(F_v)Q_v$ 上平凡。
+这一交集紧，因为 $U_M$ 闭嵌入伴随群；
+几乎所有位本来就满足所需条件。
+先固定有限多个其余地方的整除要求，
+再用分式理想上的中国剩余定理取整体迹特征的标量，
+就能在 $u$ 处逼近到任意精度。
+由上述局部不变性，可用这个加性特征证明等式。
+
+构造模中心紧支撑、中心按 $\omega$ 变换的函数 $f=\otimes f_v$。
+在 $u$ 处取矩阵系数
+$f_u(x)=\langle\sigma(x)v_0,v_0\rangle$，内积对第一变量线性，
+取 $v_0$ 使 Whittaker 泛函在其上非零。
+则
+\[
+          \int_{U_M(k)} f_u(n)\Psi_u(n)^{-1}\,\dd n>0 .
+\]
+确实，其支撑在 $U_M(k)$ 内紧，可包含于某个紧开子群中。
+除以该群体积后，积分等于 $v_0$ 在相应特征上的正交投影的范数平方，
+而该投影不改变上述泛函值。
+在其余有限位，取 $f_v$ 支撑于 $Z(F_v)Q_v$，在 $Q_v$ 上等于一。
+若 $n=zq\in U_M(F_v)$，$q\in Q_v$，则 $q=z^{-1}n$ 属于 Borel，
+环面投影 $z^{-1}$ 在紧群的像内，故 $z\in C_v$。
+因此所需局部积分也是正数。
+各无穷位取模中心充分靠近单位元的光滑函数，
+使相应局部积分非零，且其支撑可继续缩小。
+
+对 $Z(F)\backslash M(F)$ 求 Poincaré 和。
+超尖点处的矩阵系数使每个真抛物常数项为零。
+在单位元取整体 Whittaker 系数。
+因 $U_M(F)\backslash U_M(\mathbb A_F)$ 紧，
+在一份紧的代表集上，可能贡献的有理点模中心只有有限个。
+这可投到伴随群中，由有理点的离散性看出。
+若其中一个点不属于 $Z(F)U_M(F)$，
+则其在任一无穷处投到伴随群后都不属于 $U_M$ 的像。
+所以可在一个无穷处缩小上述支撑，
+同时排除所有这些点而仍保留非零局部积分。
+剩余的 $U_M(F)$ 项展开后恰是上述局部积分的乘积，非零。
+故尖点谱中有一个通有组成。
+此处可在固定有限水平上作正交分解，
+其部分和对原光滑尖点函数及每个无穷处右微分都在 $L^2$ 中收敛，
+因为不变子空间投影与右平移交换。
+故由局部 Sobolev 估计在所用紧集上一致收敛，
+从而至少一个组成有非零整体 Whittaker 系数。
+它在 $u$ 处是指定表示，因矩阵系数的右平移给出 $\sigma$；
+其余有限位有特殊极大紧不变向量，
+因而具有所需的环面支撑，参见
+\href{\uLSlink\#page=16}{Shahidi 命题 3.4 后的注 2}。
+
+将这份尖点数据分别与各 $\vartheta$ 作外张量积。
+由所设的 $\widehat M\rtimes\Gamma$ 同构，
+两列部分函数方程的未分歧项及其对偶项相同。
+其余有限位的比较由环面情形给出，包含 $\vartheta$ 本身分歧的位；
+这些地方即使抛物不再极大也可用前述根块分解。
+无穷位使用现成的局部比较。
+两列方程相乘再相除，便在 $u$ 处得到所需恒等式。
+\end{proof}
+
+\subsection{重新取分次时的根线符号}
+以下构造与
+\href{\uArthur\#page=10}{Arthur，\emph{Endoscopic $L$-Functions
+and a Combinatorial Identity}，命题 1 证明，第 10--11 页}
+中保留次数倍数的连通中心化子构造相同。
+另加一个环面是为了明确书写新的标准 Weil 截面。
+例如在 $\!{}^2A_2$ 中，图自同构交换两条简单根，
+从而在它们的括号根线上作用为负号。
+只保留二次根后得到一个固定的新简单根，
+而按新分裂数据，固定简单根的向量应当按正号变换。
+这就是必须跟踪的差异。亦可对照
+\href{\uLSlink\#page=26}{Shahidi 第 4 节末对 $\!{}^2A_{2k}$ 的二次特征处理}。
+
+\begin{lem}\label{lem:u-newroot}
+对任一有非零分次的 $i>1$，存在另一拟分裂群及其极大标准抛物，
+其 Levi 为 $M\times S_i$，其中 $S_i$ 为限制标量的乘法群，
+且有一个固定有限阶特征 $\vartheta_i$，使
+\[
+        r_i\simeq r^{(i)}_1[\vartheta_i]
+                \quad\text{作为 }\widehat M\rtimes\Gamma\text{ 的表示}.
+\]
+新分次列的长度至多为 $\lfloor b/i\rfloor$，
+原特征 $\xi$ 经 $M\times S_i\to M$ 拉回后仍有效。
+\end{lem}
+
+\begin{proof}
+在对偶根系上，以 $\deg$ 表示删去的简单根轨道上的系数和。
+保留所有次数属于 $i\Z$ 的根，组成闭根子系 $R^{(i)}$，
+采用原来的正方向。原 Levi 的简单根仍是该子系的简单根。
+其余新简单根构成非空集 $J$，且 $\Gamma$ 传递地作用于 $J$。
+确实，该子系的根张成空间的 $\Gamma$-不动维数至多为
+原根张成空间的不动维数，
+而后者比 Levi 根张成空间的不动维数只多一。
+在各个根系的简单根基上，不动维数就是轨道数。
+因存在次数 $i$ 的根，$J$ 只有一个轨道，且其共同次数只能是 $i$。
+
+记对偶环面原特征格为 $X$。
+把新群的对偶根数据置于 $X\oplus\Z^J$ 及其对偶中。
+对旧 Levi 的简单根附加零坐标，对 $\beta\in J$
+附加第 $\beta$ 个单位向量 $e_\beta$，对所有余根附加零。
+具体地，令 $p:\Z R^{(i)}\to\Z^J$ 为按上述规则定义的线性映射，
+取全部根 $(\alpha,p(\alpha))$ 及余根 $(\alpha^\vee,0)$。
+根与余根的配对不变，
+反射由 $s_\alpha\beta=\beta-\langle\beta,\alpha^\vee\rangle\alpha$
+可直接验证，故确为根数据。
+用 $\Gamma$ 在 $J$ 上的置换给出其作用，即有相应拟分裂群。
+新 Levi 是 $M\times S_i$，其中
+$S_i=\Res_{k_\beta/k}\mathbb G_m$，$k_\beta$ 为一个 $\beta\in J$ 的定义域。
+新次数等于旧次数除以 $i$。
+拉回的 $\xi$ 在新删去的简单余根上配对为
+$i\langle\xi,\alpha_0^\vee\rangle$，$\alpha_0$ 为原删去的任一个单根。
+
+这两个根子系的导 Lie 代数按所标记的简单根向量同构。
+在原群中，相关的根空间的和连同环面构成约化 Lie 子代数，
+即在环面中取按次数作用为某个本原 $i$ 次单位根的元素的中心化子；
+这个元素本身不必为 $\Gamma$ 所固定。
+固定旧 Levi 的简单根向量，
+并为每个 $\beta\in J$ 选择原群中的本原 Chevalley 根向量 $X_\beta$，
+以此识别新简单根向量。
+则 $\widehat M$ 的作用相同，因为旧环面上的全部权不变。
+对 $\gamma\in\Gamma$，写
+\[
+           \gamma X_\beta=c_{\gamma,\beta}X_{\gamma\beta}.
+\]
+作用保持 Chevalley 整格，故 $c_{\gamma,\beta}\in\{1,-1\}$。
+令 $a(\gamma)_{\gamma\beta}=c_{\gamma,\beta}$。
+这是置换环面 $\widehat S_i$ 上的 $1$-余循环，
+给出有限阶特征 $\vartheta_i$。
+把新群中的 $\gamma$ 换成 $(a(\gamma),\gamma)$ 后，
+在所有简单根向量上的作用都已与原作用一致，
+故在导 Lie 代数上也一致。
+比较新一次分次即得结论。
+\end{proof}
+
+\begin{cor}\label{cor:u-stability}
+在定理 \ref{thm:u-local} 的条件下，
+对每个 $i$ 及一切导子 $f>2r+C$ 的 $\eta$，有
+\[
+      \gamma_{\uLs}(s,\sigma_1\otimes(\eta\circ\xi),r_i,\psi)
+       =\gamma_{\uLs}(s,\sigma_2\otimes(\eta\circ\xi),r_i,\psi).
+\]
+\end{cor}
+\begin{proof}
+按分次列的长度归纳。只有一项时用
+式 \eqref{eq:u-product} 及定理 \ref{thm:u-local}。
+对 $i>1$，引理 \ref{lem:u-newroot} 及 \ref{lem:u-transport}
+把所需因子换成新群的第一次因子；
+输入是 $\sigma_j\boxtimes\vartheta_i$，两份中心特征仍相同。
+新群的扭曲特征有效，故可用较短分次列的归纳结论。
+从式 \eqref{eq:u-product} 消去这些因子即得第一项。
+固定群之间的格比较至多损失常数层，
+且新增环面特征固定，所以仍可取统一界 $2r+C$。
+\end{proof}
+
+\subsection{系数二的必要性}
+取 $k=\Q_p,\ p\ge5$，$G=\uGL_3$，$M=\uGL_2\times\uGL_1$，
+$\xi$ 为第一个因子的行列式。
+固定导子 $\Z_p$ 的 $\psi_0$。
+对 $r\ge2$，令 $f=2r-1$，
+记 $\chi,\eta$ 分别为导子指数 $r,f$ 的特征，
+在 $p$ 及所有 Teichmüller 单位上平凡，
+在主单位上分别由
+$\psi_0(p^{-r}\log x)$、$\psi_0(p^{-f}\log x)$ 给出。
+比较两份通有不可约主系列
+\[
+       (\chi\times\chi^{-1})\boxtimes1,\qquad
+                     (1\times 1)\boxtimes1 ,
+\]
+其中 $\times$ 为归一化抛物诱导。
+二者中心特征相同，且均有 $M_r$ 不动向量，
+在诱导模型中取支撑在 $B_M(k)M_r$ 的截面即可。
+
+此时只有一个分次。
+按式 \eqref{eq:u-product} 的取向，相应 $\gamma$ 因子的比值为
+\[
+             \frac{\gamma(s,\eta\chi,\psi_0)
+                      \gamma(s,\eta\chi^{-1},\psi_0)}
+                  {\gamma(s,\eta,\psi_0)^2} .
+\]
+
+Tate 公式使上式成为 $G(1+b)G(1-b)/G(1)^2$，
+其中 $b=p^{r-1}$，且
+\[
+        G(a)=\sum_{x\in(\Z/p^f)^\times}
+             \psi_0\bigl(p^{-f}(x-a\log\langle x\rangle)\bigr),
+\]
+$\langle x\rangle$ 为主单位部分。
+先在 $x(1+p^r y)$ 上求和，
+正交性只留下 $x\equiv a\bmod p^{r-1}$。
+写 $x=a(1+b j)$，展开至二次项，得
+\[
+      x-a\log\langle x\rangle
+          \equiv a(1-\log a)+b^2 j^2/2\pmod {p^{2r-1}} .
+\]
+确实三次及以上的各项均被 $p^{2r-1}$ 整除，
+且 $a\equiv1\bmod p$。
+因此三个和中的同一非零二次 Gauss 和及其重复次数抵消。
+又
+\[
+       (1+b)\log(1+b)+(1-b)\log(1-b)
+                        \equiv b^2\pmod {p^{2r-1}},
+\]
+所以比值为 $\psi_0(-1/p)\ne1$。
+这是任意大 $r$ 处的失败例。
+因只有一个分次，局部系数本身也不相同，
+故两处定量界中的系数二均不能一般地换成较小的常数。
+
+\paragraph{关于非分裂群的范围。}
+上面的局部系数论证在 $k$ 上进行。
+引理 \ref{lem:u-cell} 中的 Bruhat 计算可先在代数闭包上作，
+再由唯一性回到 $k$。
+积分群、Cartan 分解和指数坐标始终取 $k$ 点。
+算术比较先处理分裂群，再给出一般限制标量情形。
+
+\section{稳定值的显式公式}\label{sec:u-del}
+对一般拟分裂群，稳定值也可以写成单个 Tate 因子的幂。
+固定导子为 $\uO$ 的加性特征 $\psi_0$。
+在 $r_i$ 中记全部绝对环面权的集合为 $\mathcal R_i$，
+将权看成 $T$ 的余特征；它们是对偶幺幂根基中的正根。
+令
+\[
+  n_i=|\mathcal R_i|,\quad
+  z_i=\sum_{\beta\in\mathcal R_i}\beta,\qquad
+  d_i=\langle\xi,\beta\rangle\quad(\beta\in\mathcal R_i).
+\]
+最后的非零整数与 $\beta$ 无关。
+集合 $\mathcal R_i$ 在 $W_M$ 和 Galois 作用下稳定，
+故 $z_i:\mathbb G_m\to Z_M$ 在 $k$ 上定义。
+记 $B_i$ 为 $r_i$ 在 $L$ 群标准截面 $W_k\to{}^LM$ 上的限制。
+这是有限像表示，可能含根线上的符号，令 $\delta_i=\det B_i$，
+由局部类域论视为 $k^\times$ 的特征。
+
+\begin{thm}\label{thm:u-del}
+设 $\sigma$ 对选定数据通有且 $\sigma^{M_r}\ne0$。
+存在仅依赖固定资料的 $C$，使当 $f(\eta)>2r+C$ 时，
+若 $\theta=\eta^{d_i}$，令 $c\in k^\times$ 使
+\[
+       \theta(1+x)=\psi_0(c^{-1}\log(1+x))
+                     \qquad(x\in\varpi^b\uO)
+\]
+成立，$b$ 为足以使对数为同构的固定整数。则
+\begin{equation}\label{eq:u-del}
+   \gamma_{\uLs}(s,\sigma\otimes(\eta\circ\xi),r_i,\psi_0)
+       = \omega_\sigma(z_i(c))\,\delta_i(c)\,
+                              \gamma(s,\theta,\psi_0)^{n_i}.
+\end{equation}
+\end{thm}
+\begin{proof}
+先把 $\omega_\sigma$ 延拓至 $T(k)$ 上的光滑特征 $\lambda$，
+要求它在 $T_r$ 平凡。这是可行的，因为
+$\omega_\sigma$ 在 $Z_M(k)\cap T_r$ 平凡，
+而离散阿贝尔群的复乘法特征从任一子群都可延拓。
+在不改变中心特征的条件下，另乘一个一般位置的未分歧特征，
+使由 $\lambda$ 归一化诱导的主系列 $\sigma^0$ 不可约。
+这里用主系列一般位置不可约性：
+避开各个相对根给出的秩一例外集及非平凡 Weyl 稳定集即可，
+而模中心的所有未分歧方向都可自由选择。
+$\sigma^0$ 对所选特征通有，
+且在 $B_M(k) M_r$ 上的标准截面给出非零 $M_r$ 不动向量。
+由推论 \ref{cor:u-stability}，只需证明 $\sigma^0$ 的公式。
+
+在主系列上，乘法性给出的各个环面因子就是其算术因子。
+亦可直接用 \href{\uHL\#page=3}{Henniart--Lomelí 定理 1.1}
+的秩一数据情形：
+把 $T$ 闭嵌入某个 $\Res_{E/k}(\mathbb G_m^h)$，
+其 $k$ 点上的特征都可延拓，
+再用环面局部对应的函子性。
+这里的嵌入可以把 $T$ 在 $E$ 上的所有基坐标合在一起，
+对延拓则先取足够深的开子群再用离散商。
+因此 $r_i$ 给出的算术表示可按 $\mathcal R_i$ 的 Galois 轨道分解。
+一个轨道取代表 $\beta$，令 $L$ 为其定义域，
+$\zeta_\beta$ 为 $W_L$ 在该根线上的有限阶特征，
+则相应的表示是
+\[
+         \InI_{W_L}^{W_k}
+           \left(\theta_L\,\zeta_\beta\,\lambda_\beta\right),
+ \quad \theta_L=\theta\circ N_{L/k},\qquad
+       \lambda_\beta(x)=\lambda\bigl(N_{L/k}\beta(x)\bigr).
+\]
+第一个范数是域范数，第二个为环面范数。
+这就是按每个权的一维空间及其稳定子写出的诱导。
+在相同扩张上比较带 $\lambda_\beta$ 与不带 $\lambda_\beta$ 的因子时，
+局部诱导常数完全消去。
+
+为追踪统一阈值，令 $e$ 为 $L/k$ 的分歧指数，
+$\mathfrak p_L^d$ 为其不同理想，$\psi_L=\psi_0\circ\operatorname{Tr}_{L/k}$。
+记 $F=f(\theta)=f(\eta)-\uval(d_i)$。
+这是深单位上的对数公式，且 $\uval(c)=F$。
+有 $f(\lambda_\beta)\le er$，因为
+$N_{L/k}\beta(1+\mathfrak p_L^{er})\subset T_r$。
+从 $\log N=\operatorname{Tr}\log$ 及二次余项估计得到
+\[
+   \theta_L(1+y)=\psi_L(y/c)
+        \qquad\bigl(v_L(y)\ge eF/2+C_L\bigr),
+\]
+其中 $v_L$ 按 $L$ 归一，$C_L$ 为固定常数。
+由于 $\psi_L$ 的导子为 $\mathfrak p_L^{-d}$，
+$\theta_L$ 的导子指数为 $A=eF-d$。
+
+取 $h\ge1$ 为 $er$ 与 $f(\zeta_\beta)$、一的最大值。
+在 $f(\eta)>2r+C$ 且 $C$ 足够大时，
+$A-h\ge eF/2+C_L$，并可令 $A-h\ge h$。
+对任一导子指数至多为 $h$ 的特征 $\tau$，有
+\[
+   \frac{\gamma(s,\theta_L\tau,\psi_L)}
+        {\gamma(s,\theta_L,\psi_L)}=\tau(c).
+\]
+确实，在 Tate 的分歧 Gauss 和中用参数 $c$，即对单位类 $x$
+求和 $(\theta_L\tau)(x)^{-1}\psi_L(x/c)$，外面另有
+$(\theta_L\tau)(c)$ 和共同的体积、绝对值因子。
+先在 $x(1+\mathfrak p_L^{A-h})$ 上求和，
+由上面的线性公式只留下 $x\equiv1\bmod\mathfrak p_L^h$，
+内和中的 $\tau$ 因而消失。
+
+分别取 $\tau=\zeta_\beta\lambda_\beta,\zeta_\beta$，
+遂知该轨道的比值恰为 $\lambda_\beta(c)$。
+相乘即为 $\lambda(z_i(c))=\omega_\sigma(z_i(c))$。
+还余下 $\gamma(s,B_i\otimes\theta,\psi_0)$。
+对虚表示 $W=B_i-\delta_i-(n_i-1)\cdot 1$ 使用
+\href{https://publications.ias.edu/sites/default/files/Number43.pdf\#page=22}
+{Deligne--Henniart，定理 4.6，式 (4.6.1)}。
+它的维数为零，行列式平凡，最大上编号分歧跳跃有固定上界。
+故增加一个固定常数后，此上界小于 $\theta$ 的跳跃 $(F-1)$ 的一半。
+高分歧后已无惯性不动向量，从而
+\[
+  \gamma(s,B_i\otimes\theta,\psi_0)
+        =\gamma(s,\delta_i\theta,\psi_0)\gamma(s,\theta,\psi_0)^{n_i-1}
+        =\delta_i(c)\gamma(s,\theta,\psi_0)^{n_i}.
+\]
+第一式中可将 $s$ 计入 $\theta$ 的未分歧扭曲。
+第二式只用上面在 $L=k$ 的 Tate 和计算，因而明确了 $c$ 的取向。
+这就证明了式 \eqref{eq:u-del}。若换 $c$，
+两种选择之比落在 $1+\varpi^{F-b}\uO$，
+故也不改变右端。
+\end{proof}
+
+\subsection{按深度的一致阈值}
+
+\begin{cor}\label{cor:u-depth}
+定理 \ref{thm:u-local}、推论 \ref{cor:u-stability} 和定理 \ref{thm:u-del}
+中的 $r$ 均可换成相关表示的 Moy--Prasad 深度的最大值，
+只需增大与表示无关的常数 $C$。在此形式中系数二仍是最优的。
+\end{cor}
+
+\begin{proof}
+按 \href{https://arxiv.org/pdf/1504.01353\#page=13}
+{Bezrukavnikov--Kazhdan--Varshavsky 第 3.3、3.5 节和引理 3.10}
+使用基域赋值归一化的滤过 $M(k)_{x,s}$。
+只需证明对任一建筑中的点 $x$ 和实数 $s\ge0$，
+存在 $g\in M(k)$ 使
+\[
+                M_{\lceil s\rceil+C_1}
+                          \subset g M(k)_{x,s+} g^{-1}
+\]
+且 $C_1$ 与 $x,s$ 无关。
+事实上，对每份表示可选不超过其深度加一的 $s$，
+使某个 $M(k)_{x,s+}$ 有不动向量，再对所得向量作 $g$ 的平移即可。
+
+将 $x$ 搬到给定极大分裂环面 $A_M$ 的公寓，
+再用 $A_M(k)$ 的平移，可设 $x$ 属于一个固定紧集。
+这里用约化建筑，平移向量包含一个满格。
+分解 $\uM$ 为 $\uLie T$ 与全体相对根空间 $\uM_b$ 的直和，
+包括可除相对根的根空间。
+由单位元处的解析逆映射定理，存在固定 $c$，
+每个充分大的 $j$ 处 $M_j$ 中的元素均可写成环面分量与各个
+$\exp(Y_b)$ 的积，
+环面分量在 $T_{j-c}$ 内，$Y_b$ 属于 $\varpi^{j-c}$ 乘 $\uM_b$ 的固定整格。
+这是因为各个指数的乘法映射在原点的微分是上述直和同构。
+由环面滤过的赋值定义，充分深的 $T_{j-c}$ 属于深度 $j-c$ 的环面滤过。
+
+对每个 $b$，固定一个梯度为 $b$ 的仿射根 $\phi_b$ 和对应仿射根群
+$U_{\phi_b}$，它包含相对根群 $U_b(k)$ 的一个单位邻域。
+选 $t_b\in A_M(k)$，使 $d_b=\uval(b(t_b))>0$。
+按仿射根群的平移律有
+\[
+      t_b^n U_{\phi_b} t_b^{-n}=U_{\phi_b+n d_b}.
+\]
+有关仿射根群的约定，见所引文第 2.3 节和附录 A.6--A.8；
+若 $b,2b$ 都是根，此处两者分别用自己的仿射根，
+$\exp(\uM_b)\subset U_b(k)$ 由特征零的幺幂指数给出。
+取 $n\ge0$ 使 $j-c-n d_b$ 介于某个充分大的固定整数和该数加 $d_b$ 之间。
+则 $\exp(b(t_b)^{-n}Y_b)$ 在 $U_{\phi_b}$ 中，
+故 $\exp(Y_b)\in U_{\phi_b+n d_b}$。
+因为 $\phi_b(x)$ 一致有下界，
+$\phi_b(x)+n d_b\ge j-C_2$，$C_2$ 为固定常数。
+令 $j=\lceil s\rceil+C_1$ 并取 $C_1$ 充分大，所有分量的深度都大于 $s$。
+这就给出所需包含。
+最后，前面 $\uGL_3$ 的例子中两个表示的深度均至多为 $r$，
+因为分裂群标准超特殊点上的第 $r$ 层群正是 $M_r$。
+所以系数二的下界也适用于深度形式。
+\end{proof}
+
+\section{分裂群中一般线性群参数的算术比较}\label{sec:u-compare}
+
+现在取分裂 $G$，记 $\uGLs=\prod_{a=1}^t\uGL_{n_a}$。
+设给定分裂群同态
+\[
+          \iota:M\longrightarrow\uGLs
+\]
+具有有限核并在导群上给出保持分裂数据的同构。
+这里的有限核条件只用来保证对偶环面映射满，
+在下面所有例子中都满足。
+复合对偶同态后仍将分次记为 $r_i$，
+视为 $\widehat{\uGLs}$ 的代数表示。
+若 $\Pi=\boxtimes_a\pi_a$ 是 $\uGLs(k)$ 的不可约通有表示，
+则 $\gamma_{\uLs}(s,\Pi,r_i,\psi)$ 指通过 $\iota$
+限制后取与给定 Whittaker 特征相符的通有成分所定义的因子。
+这些记号采用 \href{\uHL\#page=5}{Henniart--Lomelí 第 2 节}
+的限制形式，下面只用一般 Langlands--Shahidi 性质，
+不把该文针对 $\uGL_2$ 类群的对应定理用于高秩。
+
+\begin{thm}\label{thm:u-compare}
+在上述条件下，对任意特征零局部域 $k$，
+\begin{equation}\label{eq:u-match}
+       \gamma_{\uLs}(s,\Pi,r_i,\psi)
+         =\gamma\bigl(s,r_i\circ\langC(\Pi),\psi\bigr).
+\end{equation}
+其中 $\langC(\Pi)$ 由各个一般线性群的局部 Langlands 参数给出。
+若 $\Pi$ 缓增，则相应的 $L$ 和 $\epsilon$ 因子也逐一相符。
+用 Langlands 分类从缓增情形作标准延拓时，
+三种因子的比较都适用于任意不可约 $\Pi$，包括非通有情形。
+\end{thm}
+
+\subsection{所用的局部和整体性质}
+
+我们使用 \shC{} 的无穷处及未分歧比较、乘法性、部分函数方程，
+以及定义局部系数的乘积公式。
+具体而言，$M$ 与 $\uGLs$ 的正极大幺幂群相同，
+故限制后仍只有一维 Whittaker 泛函空间。
+$\iota(M(k))$ 与 $\uGLs(k)$ 的中心共同生成一个有限指数子群，
+因为它含全部特殊线性群因子且 $k^\times/(k^\times)^{n_a}$ 有限。
+因此在限制中可以取唯一通有部分。
+具体地，限制到这个有限指数正规子群时，原表示是有限生成模，
+取不可约商并用 Frobenius 互反性，
+可将原表示嵌入由这个商诱导回来的表示。
+诱导后再限制是有限个不可约共轭表示的直和，
+故所考虑的限制半单且有限长。中心作标量，
+去掉该中心不改变不可约子模的分解。
+
+下面的整体应用中底域为 CM 域，复位限制保持不可约，
+因为像与中心已生成全部复点。
+在各有限位取上述唯一通有子模。
+几乎处处，原球向量已在该子模中。为此，注意原来未分歧通有表示
+是未分歧主系列，限制到 $M$ 正是相应的主系列。
+后一句可由诱导模型中的函数限制看出：
+$\uGLs(k)=B_{\uGLs}(k)\iota(M(k))$，而两群的正根群相同。
+因此 $M(\uO)$ 不动向量空间一维，正由原球向量张成。
+此向量的标准球 Whittaker 泛函非零，
+故在限制的直接和分解中只属于通有子模。
+同时未分歧处的参数由对偶同态给出。
+
+于是这些子模的限制张量积是原数据限制中的一个不可约子表示。
+选择原尖点空间中的纯张量，使整体 Whittaker 系数在单位元非零。
+只需在有限多个地方投向通有子模，这不改变该系数，
+因为固定其余分量后，系数给出局部 Whittaker 泛函。
+故沿 $\iota$ 限制自守形式在该子表示上非零。
+它保持尖点性，因为所有真抛物常数项在相同的幺幂群上积分。
+这就给出 $M$ 上所需的整体通有尖点表示，
+从而可对 $\uGLs$ 上的尖点数据用同样的部分函数方程。
+
+两个技术点在下文会用到。
+\begin{enumerate}
+\item 每个 $r_i$ 的所有环面权均互异，且每个权空间为一维。
+事实上原来是互异的对偶根空间，
+$\iota$ 有限核使这些权在 $\widehat{\uGLs}$ 上仍然互异。
+在每个 $\uGL_{n_a}$ 因子上记 $r_i$ 的标量次数为 $d_{ia}$，
+即 $zI_{n_a}$ 作用为 $z^{d_{ia}}$。
+每个次数可为负。
+至少存在一个 $a_0$ 使对所有 $i$ 都有 $d_{ia_0}\ne0$。
+因为某个 $\xi=\det_{a_0}\circ\iota$ 在所删简单余根上非零，
+对次数 $i$ 的根则有
+\[
+                  d_{ia_0}=i\langle\xi,\alpha^\vee\rangle .
+\]
+
+\item 对任一局部通有 $\Pi$，令
+$\Pi(\eta)=\Pi\otimes(\eta\circ\det_{a_0})$。
+对一切充分高分歧 $\eta$，式 \eqref{eq:u-match}
+对 $\Pi(\eta)$ 成立。
+为证此点，每个 $\pi_a$ 另取一个有相同中心特征的通有主系列，
+合成 $\Pi^0$。
+在主系列情形，乘法性和一维 Tate 公式已给出精确等式，
+任意特征扭曲同样成立。
+推论 \ref{cor:u-stability} 给出 $\Pi(\eta)$ 与 $\Pi^0(\eta)$
+的解析因子相等。
+两份原参数在代入 $r_i$ 后行列式相同，
+因为 $r_i$ 的行列式是各个行列式的固定整数幂的积。
+扭曲在 $r_i$ 上成为 $\eta^{d_{ia_0}}$，
+其导子随 $\eta$ 的导子趋于无穷，
+因为在足够深的主单位上对数把幂变为乘非零整数。
+由 Deligne 的高分歧扭曲公式，两份算术因子也相等。
+这里的算术稳定性可参见
+\href{https://publications.ias.edu/sites/default/files/Number43.pdf\#page=22}
+{Deligne--Henniart 定理 4.6}，取 $W$ 为两份原参数之差，
+其维数为零、行列式平凡，取一维 $V$ 为高分歧扭曲。
+即使有单值算子，这一步仍然成立，
+因充分高分歧后没有惯性不动向量。
+\end{enumerate}
+
+
+\subsection{具有独立无穷权的全局化}
+
+\begin{lem}\label{lem:u-global}
+给定有限多份 $\uGL_{n_a}(k)$ 的幺正超尖点表示 $\pi_a$，
+允许 $n_a=1$。
+存在 CM 域 $F$ 和在 $F/F^+$ 中分裂的一个地方上方 $u$，
+使 $F_u\simeq k$，以及 $F$ 上幺正、正则代数、
+共轭自对偶的尖点表示 $\Sigma_a$，
+在 $u$ 处等于各 $\pi_a$ 的未分歧扭曲。
+并可使对于每个 $i$、每个无穷位，
+$r_i$ 代入这些复无穷参数后的所有第一个坐标指数两两不同。
+\end{lem}
+
+\begin{proof}
+由弱逼近选偶次全实数域 $F^+$ 并在目标素点有完成 $k$。
+具体地，在该有理素点取一个定义 $k$ 的可分多项式，
+必要时乘以额外互异一次因子补齐偶次数，
+再在实处保证所有根互异且实，
+另取一个素点保证多项式不可约。
+合成在目标地方分裂的全虚二次扩张得到 $F$。
+
+对每个 $n=n_a$，取 $F/F^+$ 上实位正定、
+有限位拟分裂的 $n$ 元 Hermite 型的酉群。
+奇维时正定标准型即可。
+偶维时，有限非分裂处将行列式类选为 $(-1)^{n/2}$，
+实处选正类。
+因为实位个数偶数，这些局部范数类满足乘积条件，
+由二次扩张的范数类正合列可选一个整体行列式。
+用末坐标为该行列式的对角型即可。
+
+在每个实位选紧酉群的不可约代数表示，
+使得复基变换后参数为
+$(z/\bar z)^{b_{a,h}}$，$1\le h\le n_a$，
+其中 $b_{a,h}\in(n_a-1)/2+\Z$ 在每个因子内严格递减。
+这正是最高权加半根和的参数。
+可使 $r_i$ 的不同权在 $b=(b_{a,h})$ 上取不同值：
+只需避开有限多个真超平面，
+而严格递减的这些格点在实仿射空间中 Zariski 稠密。
+在共轭复嵌入取相反指数，仍满足同样条件。
+
+在指定分裂处把酉群识别为 $\uGL_n(k)$。
+取所指定超尖点表示的一个矩阵系数，单位元取值非零，
+乘以 $\uval(\det)=0$ 的示性函数。
+所得函数紧支撑，其右平移只可在相应的未分歧扭曲族中有非零谱投影。
+为看清这一点，先比较中心特征在 $\uO^\times$ 上的限制，
+若不同则积分为零。
+否则先作未分歧幺正扭曲使两中心特征相同；
+再对保持该中心特征的 $n$ 个未分歧扭曲平均，
+在模中心的矩阵系数正交关系中选出行列式赋值模 $n$ 为零的类。
+在这一类内，模中心等价于在行列式赋值为零的部分模中心单位。
+故与非同族表示配对为零。
+这里模中心的积分因超尖点系数模中心紧支撑而收敛，
+其正交性也可由对秩一算子作群平均得到。
+在一维情形这就是整单位群上的特征正交。
+
+实位取所选紧群表示的矩阵系数，其余有限位取紧开子群示性函数。
+各系数的取向均按右平移给所需的表示来取。
+乘积对有理点作 Poincaré 求和。
+由于支撑紧，可在另一个有限位缩小紧开群，
+使在单位元处只有恒等有理点给出贡献。
+酉群在所有实位紧，故整体商紧。
+取非零不可约投影即得所要求的酉群自守表示。
+
+按
+\href{https://www.math.toronto.edu/~herzig/supersingular.pdf\#page=45}
+{Herzig--Koziol--Vignéras 命题 6.5.1 及 Shin 所作附录 A}
+作基变换。
+其在每个分裂有限位正是所给成分，
+在无穷位由该命题引用的 Labesse 对应给出上面的指数。
+指定的超尖点处迫使转移只有一个等压组成，
+且不能为非尖点的离散谱，因为后者的局部超尖点支撑有多个块。
+得到幺正、正则代数、共轭自对偶尖点表示 $\Sigma_a$。
+\end{proof}
+
+\subsection{权、纯性、极化和算术函数方程}
+
+\begin{lem}\label{lem:u-arith}
+在引理 \ref{lem:u-global} 的选择下，
+对 $\Sigma=\boxtimes_a\Sigma_a$ 和任意有限阶 Hecke 特征组
+$\chi=(\chi_a)$，
+参数族 $r_i\circ\langC(\Sigma\otimes\chi)$
+的算术局部因子满足完整函数方程。
+\end{lem}
+
+\begin{proof}
+记 $R_a$ 为 $\Sigma_a$ 的算术相容系，$c$ 为 CM 复共轭。
+按 \href{\uBL\#page=33}{[BLGGT] 定理 2.1.1}，
+$R_a$ 纯、全奇且可极化。
+数域系数和弱相容性亦见
+\href{\uPT\#page=10}{Patrikis--Taylor 第 10 页 $R_\pi$ 的说明}。
+这里极化的自守特征在 $n_a$ 为偶数时取一，
+在 $n_a$ 为奇数时取 $\delta_{F/F^+}$，
+使其在实位 $-1$ 的值为 $(-1)^{n_a}$；
+二者沿 $F/F^+$ 的范数拉回均平凡。
+其 Galois 乘子为
+$\nu_a=\epsilon_\ell^{\,1-n_a}\delta_{F/F^+}^{n_a}$，
+$\epsilon_\ell$ 为 $\ell$ 进分圆特征。
+相容系在异于系数素数的所有有限位满足
+\[
+       \uWD(R_a)^{\mathrm{F\text{-}ss}}
+           \simeq \langC(\Sigma_{a,v})|\cdot|^{-(n_a-1)/2} .
+\]
+式中包含单值算子。
+令 $R=r_i((R_a)_a)$。
+这是一个纯的弱相容系，权为
+$w_i=\sum_a d_{ia}(n_a-1)$。
+确实，约化代数单值群的代数表示在特征零半单；
+联合群也是约化的，因为它在各个因子上的自然表示为半单，
+而这些表示的直和是忠实的。
+有限位特征多项式的相容性、de Rham 性及良好处晶性
+在张量、对偶、直和及其直和项下保持。
+代数表示可用这些运算构造，
+各个标量次数说明所有权重相同。
+Weil--Deligne 比较与这些运算相容，
+故 $R$ 的有限位参数就是所需的参数乘 $|\cdot|^{-w_i/2}$。
+具体说，按 \href{\uBL\#page=32}{[BLGGT] 第 2.1 节} 中
+用最高权表示的对偶定义自守权的规范，若无穷参数为
+$(z/\bar z)^{b_{a,h}}$，则 $R_a$ 的 Hodge--Tate 数组成集合
+$\{(n_a-1)/2-b_{a,h}\}_h$。
+所以 $R$ 在所选嵌入处的数为
+$\{w_i/2-\langle\lambda,b\rangle\}_{\lambda}$，
+其中 $\lambda$ 遍历 $r_i$ 的环面权；在共轭嵌入处取相反指数。
+这既给出正则性，也把复位的局部参数识别为原参数乘
+$|\cdot|_{\C}^{-w_i/2}$。
+
+为明确极化符号，固定 $G_{F^+}$ 的一个复共轭。
+原来的全奇极化给出各个 $R_a$ 与其共轭之间的对称配对，
+乘子写为 $\nu_a$。
+代数表示 $r_i$ 容许一个非退化对称双线性型，
+使转置对应于伴随。
+例如在有理数上由标准表示和对偶的张量构造，
+限制标准正定对称型到所选的不可约有理子模。
+此型仍非退化，而转置伴随关系由环境张量空间继承。
+在各个原始对称配对的正交基下应用此构造，
+得到 $R$ 与其共轭之间同样的对称配对，
+其在 $G_F$ 上的乘子为 $\prod_a\nu_a^{d_{ia}}$。
+扩张到 $G_{F^+}$ 时取
+\[
+          \nu=\delta_{F/F^+}^{\,1-\sum_a d_{ia}}
+                          \prod_a\nu_a^{d_{ia}},
+\]
+亦即 $\nu=\epsilon_\ell^{-w_i}\delta_{F/F^+}^{1+w_i}$。
+则所有复共轭的乘子为 $-1$，正是全奇条件。
+这也与 \href{\uBL\#page=12}{[BLGGT] 第 1.1 节}
+中的张量乘子修正相同。
+
+有限阶扭曲在 $R$ 上只增加
+$\chi_*=\prod_a\chi_a^{d_{ia}}$。
+$\chi_*\chi_*^c$ 来自 $\chi_*$ 在 $F^+$ 的 idèle 类群上的限制沿范数的拉回，
+且这一限制在所有实位平凡。
+故修正后的极化仍全奇，纯性和正则性也不变。
+由 \href{\uPT\#page=12}{Patrikis--Taylor 定理 2.1 及推论 2.2}，
+这个系有含全部局部因子的标准函数方程；
+这里不需要 $R$ 不可约。
+撤去 $w_i/2$ 的共同平移后，
+无穷处由复参数直接识别，
+有限位由上面的比较并对每个地方避开相应系数素数识别。
+这就得到所需算术函数方程。
+\end{proof}
+
+
+\subsection{隔离目标地方}
+
+\begin{proof}[定理 \ref{thm:u-compare} 的证明]
+无穷处是已有的局部比较，以下设 $k$ 非阿基米德。
+先在各个因子均为幺正超尖点时，取引理 \ref{lem:u-global} 的 $\Sigma$。
+令 $S$ 包含所有无穷位、$u$ 和 $\Sigma$ 的全部有限分歧位。
+在 $S$ 中 $u$ 以外的每个有限位，
+选第 $a_0$ 个因子的一个充分高分歧有限阶特征，
+使本节开头的第二项适用。
+在 $u$ 处先对每个因子任取一个有限阶未分歧特征，
+其他因子在所指定的辅助位取平凡特征。
+由 Grunwald--Wang 定理，允许增加整体特征的阶，
+可用整体有限阶 Hecke 特征组 $\chi$ 同时实现这些局部要求。
+
+比较 $\Sigma\otimes\chi$ 的 Langlands--Shahidi 部分函数方程与
+引理 \ref{lem:u-arith} 的算术函数方程。
+未分歧因子及其对偶相同。
+$S$ 中 $u$ 以外的地方已经具有精确的局部比较。
+若 $\chi$ 在 $S$ 外引入新的分歧，
+原局部成分有一维超尖点支撑，扭曲后仍然如此，
+故两边的 $\gamma$ 因子由 Tate 公式一致。
+消去这些地方，得到 $u$ 处的精确等式。
+
+$u$ 处各个未分歧扭曲可独立遍历所有有限阶特征。
+两种 $\gamma$ 因子均为未分歧扭曲变量的有理函数，
+解析侧这是交织算子及局部系数的有理性和分次归纳，
+算术侧则直接由参数给出。
+单位根的直积在相应复环面中 Zariski 稠密，
+故可撤去全局化留下的各个未分歧扭曲，也可任意加入未分歧扭曲。
+这同时处理了非幺正超尖点表示。
+在所选整体加性特征上可再乘以任意 $F^\times$ 中的元素。
+$F^\times$ 在 $F_u^\times$ 中稠密，
+而两种局部因子对这一缩放变量局部常值，
+所以任意非平凡加性特征都得到所需比较。
+
+最后处理一般通有表示。
+按超尖点支撑的乘法性，将 $r_i$ 限制到块对角的对偶 Levi。
+对每个组成，所对应的较小群仍为分裂群，
+其 Levi 的导群按相同的块分解为特殊线性群的直积。
+原来的 $\iota$ 限制到相应 Levi 后仍有有限核，
+且在导群上是同构。
+因而可逐项作上面的超尖点证明。
+这里也可以理解成对每个根块应用其自身的部分函数方程；
+所用输入是 \href{\uLSlink\#page=18}{Shahidi 定理 3.5}
+中对抛物诱导的分解性质和对各个分量的归纳构造。
+在算术侧，$\gamma$ 因子只依赖底层半单 Weil 表示，
+因为单值算子在 $\epsilon$ 因子中的修正与 $L$ 因子之比中的相应修正抵消。
+所以两侧乘法性的乘积相同，式 \eqref{eq:u-match} 成立。
+
+若 $\Pi$ 缓增，算术参数归一化有界，
+$\gamma$ 因子的分子可恢复归一化的 $L(s)^{-1}$。
+解析侧用缓增情形的同一分子规则，
+因而 $L$ 因子以及再由定义得到的 $\epsilon$ 因子均相符。
+此处分子规则适用于非阿基米德位，阿基米德位三类因子都有标准参数公式。
+
+最后，任意不可约 $\Pi$ 是唯一标准模的 Langlands 商。
+对标准模的缓增块数据，用相应的缓增因子并按每个根块的中心次数
+作未分歧参数平移，再对各根块取积，
+便是由 Langlands 分类延拓三种因子的约定，
+参见 \href{\uHL\#page=15}{Henniart--Lomelí 推论 4.1 及其前面的讨论}。
+一般线性群的局部对应与这项分类相容，算术因子按同样的直和与平移计算，
+故延拓后仍逐项相同。
+这里对 $L,\epsilon$ 只用标准模分解，
+没有断言它们在任意超尖点支撑分解下可乘。
+\end{proof}
+
+\section{外立方及混合因子的特例}
+
+\begin{cor}\label{cor:u-exceptional}
+任一特征零局部域 $k$ 上，下列 Langlands--Shahidi 表示对所有不可约通有数据
+均满足式 \eqref{eq:u-match}：
+\begin{enumerate}
+\item $\uGL_n$ 的 $\wC^3$，$n=6,7,8$；
+\item $\uGL_b\times\uGL_d$ 的 $\operatorname{Std}_b\otimes\wC^2\operatorname{Std}_d$，
+其中 $(b,d)=(2,5),(2,6),(2,7),(3,5),(4,5)$；
+\item $\uGL_2\times\uGL_3\times\uGL_d$ 的三标准张量积，
+其中 $d=3,4,5$。
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+取分裂单连通 $E_6,E_7,E_8$。
+删去一个节点 $\alpha$ 后，若各个剩余链对应的秩为 $n_a-1$，
+且所删节点与第 $a$ 链的第 $h_a$ 个单根相邻，
+可按下列方式定义 $\iota$。
+链中各简单余根送到相应矩阵因子的连续标准余根，
+而 $\alpha^\vee$ 在第 $a$ 因子中送到
+$e_{h_a+1}+\cdots+e_{n_a}$。
+与各剩余单根的配对正合 Cartan 矩阵，
+这就给出保持分裂数据的根数据映射。
+其在余特征格上单射，因为 $\alpha^\vee$ 的像在各因子都有非零总和，
+其在导群上则为同构。
+对偶表示第一次分量的最低权由 $\alpha^\vee$ 给出，
+即每因子标准权中最后 $n_a-h_a$ 个之和。
+这给出表示 $\bigotimes_a\wC^{n_a-h_a}\operatorname{Std}_{n_a}$。
+下面对每条链从使 $n_a-h_a$ 等于所列次数的那端开始编号。
+
+按 Bourbaki 编号，删去第二节点时剩一条链，$n_1-h_1=3$；
+删去第三节点时剩一条单点及另一条链，
+给出 $(2,5),(2,6),(2,7)$，外幂次数分别为一和二。
+删去第五节点时取 $E_7,E_8$，
+两条链给出 $(3,5),(4,5)$。
+删去第四节点时三条链均由端点相接，给出第三类。
+以上逐项应用定理 \ref{thm:u-compare}。
+\end{proof}
+
+\section{限制标量的一般线性群}\label{sec:u-allgl}
+
+分裂比较还能推到非分裂情形。
+这里须特别处理两个问题。
+第一，不同共轭块的 Hodge 权也必须分开。
+第二，若只作共轭自对偶的全局化，
+目标地方的共轭处也会出现同样的未知因子。
+后者要求两类不同的有限阶扭曲。
+
+\begin{thm}\label{thm:u-allgl}
+令 $k$ 是任意特征零局部域，$G$ 为拟分裂连通约化群，
+$M$ 为极大标准抛物的 Levi，令
+\[
+      \uGLs=\prod_{a=1}^t\Res_{k_a/k}\uGL_{n_a} ,
+\]
+其中 $k_a/k$ 是任意有限扩张。
+设 $\iota:M\to\uGLs$ 在导群上给出保持分裂数据的同构。
+取相应的标准对偶映射 $\!{}^L\uGLs\to{}^LM$，将任一分次 $r_i$
+拉回后仍记 $r_i$。
+则定理 \ref{thm:u-compare} 的所有结论成立。
+\end{thm}
+
+\paragraph{范围。}
+这里指由代数群映射 $\iota$ 得到的 $L$-映射，
+即在选定的分裂数据下，Weil 截面映到 Weil 截面。
+允许 $\iota$ 有核。
+实际只需一般线性群的局部对应，
+不要求 $M$ 上已有完整的局部对应或全局 Galois 参数化。
+
+\subsection{设置与局部步骤}
+阿基米德情形由局部理论直接给出。以下 $k$ 非阿基米德。
+记 $E/k$ 为分裂全部资料的有限 Galois 扩张，
+$\Gamma=\Gal(E/k)$，$k_a=E^{\Gamma_a}$。
+必要时把 $M$ 的环面商 $M/M^{\rm der}$ 嵌入
+$\Res_{E/k}\mathbb G_m^h$，将这个映射并入 $\iota$。
+此时 $\iota$ 有平凡核，因为它在导群上单射。
+在所加的因子上最后取平凡特征，原来的比较便从新比较推出。
+因而下文总可假设对偶极大环面的映射为满射。
+
+记 $I_a=\Gamma/\Gamma_a$，令
+\[
+    \mathcal M^0=\prod_{a=1}^t\prod_{j\in I_a}\uGL_{n_a},\qquad
+    \mathcal M=\mathcal M^0\rtimes\Gamma .
+\]
+作用是指标的置换。$r_i$ 通过 $\mathcal M$ 给出，
+在其极大环面上的权仍互异且每个重数为一。
+对每个 $a$，所有 $j\in I_a$ 的共同标量 $xI_{n_a}$
+在 $r_i$ 上作用为 $x^{d_{ia}}$，因为
+\[
+       \xi_a=(N_{k_a/k}\det)\circ\iota,\qquad
+       d_{ia}=i\langle\xi_a,\alpha^\vee\rangle .
+\]
+这里 $\alpha$ 属于删去的单根轨道。
+总有一个 $a_0$ 使这些整数对所有 $i$ 非零。
+事实上，各因子的行列式拉回在有理数上张成 $M$ 的绝对特征空间，
+因为 $\iota$ 有限核且诱导导群同构。
+取 $\Gamma$-不变量后，各范数行列式张成有理特征空间，
+而该空间含有效特征。
+
+局部限制的有限长、唯一通有分量及整体尖点限制的论证
+与第 \ref{sec:u-compare} 节相同，
+因为每个 $\uGL_{n_a}(k_a)$ 的导群仍完整地来自 $M(k)$。
+在整体的几乎所有地点，原限制是从未分歧环面特征诱导的，
+同样有唯一球向量。
+这里的主系列精确比较可以如定理 \ref{thm:u-del} 的证明，
+用乘法性和环面参数比较；
+有限扩张的诱导常数已经计入算术因子。
+
+现在讨论任一局部通有数据 $\Pi$。
+扭第 $a_0$ 因子以 $\eta\circ N_{k_{a_0}/k}\det$，
+$\eta$ 为 $k^\times$ 的充分高分歧特征。
+这在 $r_i$ 上成为标量扭曲 $\eta^{d_{ia_0}}$。
+取各因子中心特征相同的通有主系列组成 $\Pi^0$，
+两者在 $r_i$ 中的算术参数行列式相同。
+确实 $\det r_i$ 在连通部分上是各个矩阵行列式的幂的乘积，
+指数在每个 $I_a$ 上恒定。
+在 $W_k$ 上评价时，各个指标的行列式相乘给出局部类域论的转移，
+即对应中心特征在 $k^\times$ 上的限制。
+有限群截面上的行列式只依赖群数据。
+故可如分裂情形由推论 \ref{cor:u-stability} 和 Deligne 扭曲公式
+得到这类高分歧扭曲的精确算术比较。
+
+还要在分解群变小的地方使用这一步。
+此时原极大抛物在局部可能不再极大，
+原 $r_i$ 按本地根块分解。
+按 \href{\uLSlink\#page=18}{Shahidi 定理 3.5 的第 3、4 项}
+所用的归纳分解，局部因子是各个根块因子的积。
+具体地，把对应 Weyl 元按相邻抛物分解，
+每步的 Levi 同构于原局部 Levi，极大抛物的各个分次
+给出相应的一组根空间。在原次数 $i$ 中，
+$\xi_{a_0}$ 在每一根上的次数仍为 $d_{ia_0}\ne0$。
+所以每步所搬运的扭曲特征都是有效的。
+有限多个局部系数的稳定性及主系列比较对这些块同时适用。
+在算术侧也可以直接比较原 $r_i$ 的行列式，
+因为中心特征按分裂后的各因子分别相同。
+
+\subsection{同时全局化群、扩张和无穷权}
+以下先设 $\Pi$ 是幺正超尖点数据。
+存在 CM 域 $F$ 和一个 CM Galois 扩张 $L/F$，使
+$\Gal(L/F)=\Gamma$，又有在 $F/F^+$ 中分裂的地方的一个上方 $u$，
+满足
+\[
+           F_u=k,\qquad L\otimes_F F_u=E .
+\]
+可使 $[F^+:\Q]$ 偶，且 $L=F L^+$、$\Gal(L^+/F^+)=\Gamma$。
+为见此点，先取全实域 $K$ 有一处完成为 $k$。
+在该处取 $E/k$ 的本原元多项式，
+在所有实处迫使同次数多项式有互异实根。
+用弱逼近和 Krasner 引理取 $K$ 上的多项式，
+其分裂域 $L_0/K$ 全实且在所取地方的完成为 $E$。
+分解群正是 $\Gamma$。
+取该分解群的不动域 $F_0$，则 $F_0$ 的相应完成是 $k$，
+而 $L_0/F_0$ 在该处只有一个上方。
+若必要，在 $F_0$ 与 $L_0$ 同时合成一个
+与 $L_0$ 线性无关、在目标地方分裂的全实二次扩张，
+得到 $F^+$ 和 $L^+$。
+再在 $F^+$ 上取一个在同一处局部分裂的全虚二次扩张 $F$ 即可。
+
+由相同的 $\Gamma$ 作用对分裂根数据下降，
+得到 $F$ 上的拟分裂群、抛物、Levi 及映射 $\iota$，
+在 $u$ 处恢复全部原数据。
+记 $F_a=L^{\Gamma_a}$，它是 CM 域且
+$[F_a^+:\Q]$ 为偶数。$F_a$ 在 $u$ 处有唯一上方 $u_a$，
+并有 $(F_a)_{u_a}=k_a$。
+逐一应用引理 \ref{lem:u-global} 的紧酉群构造，
+在 $F_a$ 上得到 $\Sigma_a$，使
+$\Sigma_{a,u_a}$ 是原 $\pi_a$ 的未分歧扭曲。
+
+对于固定的实嵌入 $F^+\hookrightarrow\R$，
+其延拓至 $F_a^+$ 的实嵌入恰由 $I_a$ 标记。
+可以在每个这样的嵌入分别选择无穷权
+$b_{a,j,h}$，$1\le h\le n_a$。
+在指定的 $F$ 复嵌入上方，各个指数彼此独立，
+因为其共轭嵌入均在另一个 $F$ 复嵌入上方。
+于是可用互异权的同一个超平面回避论证，
+使所有 $r_i$ 在每个复嵌入上都有互异的第一指数。
+
+
+\subsection{有置换作用的相容系}
+取一组有限阶 Hecke 特征 $\kappa_a$，要求
+$\kappa_a^c=\kappa_a^{-1}$，$c$ 为 CM 复共轭。
+这保证 $\Sigma_a'=\Sigma_a\otimes\kappa_a$ 仍正则代数、幺正、共轭自对偶，
+与 $\Sigma_a$ 有相同无穷型。
+记其 Galois 系为 $R_a$，以下省略系数素点。
+
+对每个 $a$，在 $G_F/G_{F_a}=I_a$ 选代表 $s_{a,j}$。
+对 $g\in G_F$，由 $\bar g\in\Gamma$ 给出指标的置换，
+从第 $(a,j)$ 个坐标到第 $(a,\bar g j)$ 个坐标的矩阵规定为
+\begin{equation}\label{eq:u-wreath}
+       H_{a,j}(g)=R_a(s_{a,\bar g j}^{-1}g s_{a,j}).
+\end{equation}
+这些矩阵及 $\bar g$ 给出同态 $\mathcal H:G_F\to\mathcal M$。
+不同代表产生共轭同态。
+令
+\[
+               R=r_i\circ\mathcal H,\qquad
+               w_i=\sum_a d_{ia}(n_a-1).
+\]
+以下逐项核对潜在自守所需条件和分歧地方的参数。
+
+\paragraph{相容与纯性。}
+每个 $a$ 上直和的矩阵就是通常的诱导表示
+$\InI_{G_{F_a}}^{G_F}R_a$。
+它们与 $\Gamma$ 的有限正则表示合起来忠实地表示 $\mathcal M$。
+诱导保持半单性：先限制至公共有限指数正规子群，
+由有限个共轭之和可见半单，随后对商群平均分裂。
+因此这些表示的联合代数单值群约化。
+所有代数表示都可在上述忠实表示的张量、对偶、直和中取直和项得到，
+可由坐标环的矩阵系数及完全可约性看出。
+$R$ 因而半单，处处 de Rham，且在通常的有限排除集外晶性成立。
+这里诱导的 de Rham 性可以下降于分裂指标的有限扩张；
+晶性只在未分歧扩张时作此下降。
+
+对未分歧好地方的 Frobenius，在固定其置换后，
+每个循环的矩阵乘积在共轭下就是相应上方素点的 $R_a$ 的 Frobenius。
+这完全确定在 $\mathcal M^0$ 共轭下的半单类。
+确实，可用各坐标的独立基变换把每个循环除一个矩阵以外化为恒等。
+从而 $R$ 的特征多项式是各个循环乘积的特征值的对称 Laurent 多项式，
+系数由定义在有理数上的根空间表示给出。
+取所有原系数域的合成即得相容性。
+取使置换消失的幂后，每个 $a$ 的各个指标有相同纯权 $n_a-1$，
+故由共同标量次数知 $R$ 纯权为 $w_i$。
+各嵌入处的 Hodge--Tate 数由 $(n_a-1)/2-b_{a,j,h}$
+代入 $r_i$ 的权得到，平移的总量 $w_i/2$ 由 $d_{ia}$ 决定。
+故 $R$ 正则且这些数与系数素点无关。
+
+\paragraph{局部参数。}
+在 $v\nmid\ell$，将式 \eqref{eq:u-wreath} 的同态限制至 $G_{F_v}$。
+其 Weil--Deligne 参数仍可取值于 $\mathcal M$：
+在惯性的一个开子群上，单值对数是 $\uLie\mathcal M^0$ 中的元素，
+去掉这一指数部分仍有 $\mathcal M$ 值。
+Frobenius 半单化也可以在这个代数群中进行，
+因为 Jordan 分解在代数群同态下自然。
+所以取此参数再作 $r_i$ 与先作 $r_i$ 再取参数给出同一结果。
+
+具体地，分解群在 $I_a$ 的轨道由 $v$ 在 $F_a$ 的上方标记。
+固定每个轨道的一个指标，限制到该指标的局部稳定群并在该坐标上取值，
+正是上方地方的 $R_a$ 的 Weil--Deligne 参数。
+这是局部参数与限制及共轭的相容性，
+其中单值算子也取在该坐标上。
+反过来，连同给定的置换，这些稳定群参数决定完整参数至
+$\mathcal M^0$-共轭。
+可在 $W_{F_v}\times\SiI_2(\C)$ 的表述下，
+沿轨道代表元把固定指标的基搬到每个指标，
+再用式 \eqref{eq:u-wreath} 恢复全部矩阵。
+因此由 [BLGGT] 定理 2.1.1，
+\[
+       \uWD(R|_{G_{F_v}})^{\mathrm{F\text{-}ss}}
+              =\bigl(r_i\circ\langC(\boxtimes_a\Sigma'_{a,v})\bigr)
+                       |\cdot|^{-w_i/2}
+\]
+成立，这里 $\Sigma'_{a,v}$ 表示 $v$ 的各个上方的数据。
+各个上方的平移均为 $|\cdot|^{-(n_a-1)/2}$ 的限制，
+故合成为式中共同的平移。
+无穷处所有扩张都已分裂，直接由各指数得同一结论。
+
+\paragraph{全奇极化。}
+固定一个实际的复共轭 $c\in G_{F^+}$。
+它固定所有全实数，故在每个 $I_a$ 上的作用平凡；
+且 $s_{a,j}^{-1}c s_{a,j}$ 仍在 $G_{F_a^+}$ 内。
+为简记，先固定 $a$，省略下标 $a$。
+设 $\mu=\epsilon_\ell^{1-n_a}$，这是定义在 $G_F$ 上的特征。
+由原始的全奇极化，选择正交基后
+\[
+       R_a(c h c)=\mu(h) R_a(h)^{-t}\qquad(h\in G_{F_a}).
+\]
+令 $c_j=s_j^{-1}c s_j$、$t_j=c_jc\in G_{F_a}$，
+$A_j=\mu(s_j)^{-1}R_a(t_j)$。
+因 $\mu(t_j)=1$、$ct_jc=t_j^{-1}$，$A_j$ 为非退化对称矩阵。
+直接计算得
+\[
+       H_j(cgc)=\mu(g) A_{\bar g j}H_j(g)^{-t}A_j^{-1}.
+\]
+事实上 $s_{\bar g j}^{-1}cgc s_j
+  =t_{\bar g j}c(s_{\bar g j}^{-1}g s_j)c t_j^{-1}$。
+在各个指标上分别作基变换 $A_j=B_jB_j^t$，
+把 $H_j(g)$ 换为 $B_{\bar g j}^{-1}H_j(g)B_j$，
+就可同时消去上式的 $A$ 矩阵。
+
+现在在 $r_i$ 上取使各个矩阵的转置给出伴随的有理正定对称型，
+先如引理 \ref{lem:u-arith} 用张量空间构造，
+再对有限群 $\Gamma$ 平均。
+置换与转置交换，故作用于 $\mathcal M^0$ 的伴随性质得到保持，
+而 $\Gamma$ 的作用正交。
+于是 $R$ 与其共轭之间得到对称配对，
+在 $G_F$ 上的乘子为 $\epsilon_\ell^{-w_i}$。
+延伸至 $G_{F^+}$ 时取
+$\epsilon_\ell^{-w_i}\delta_{F/F^+}^{1+w_i}$，便在全部实位全奇。
+
+\subsection{两类扭曲与最后的比较}
+还可在第 $a_0$ 个因子上任加
+$\eta\circ N_{F_{a_0}/F}\det$，其中 $\eta$ 是 $F$ 上的有限阶 Hecke 特征。
+这把上面的 $R$ 扭以 $\eta^{d_{ia_0}}$，
+仍为全奇、可极化、正则、纯的弱相容系，
+乘子的修正与引理 \ref{lem:u-arith} 相同。
+由 Patrikis--Taylor 推论 2.2 得所需算术函数方程。
+
+给定 $u_a$ 处任意一组有限阶未分歧特征，先选 $\kappa_a$ 实现它们。
+具体地，用 Grunwald--Wang 选有限阶 $\kappa'_a$，
+在 $u_a$ 等于指定特征，在其共轭处平凡，
+然后取 $\kappa_a=\kappa'_a/(\kappa'_a)^c$。
+这一步为取一般位置的局部扭曲留下了独立的参数。
+再令 $S$ 包含无穷位、$u$、全部群及 $\Sigma'_a$ 的分歧处，
+还有整体加性特征的分歧处。
+另选有限阶 $\eta$，在 $u$ 平凡，在 $S$ 中其余有限位全都充分高分歧。
+特别是允许在 $\bar u$ 取高分歧，因而那里不再有未知因子。
+$\eta$ 新增的分歧处属于主系列比较的范围。
+
+至此比较两个整体方程，只剩 $u$ 处的一个因子。
+改变各个 $u_a$ 处的有限阶未分歧特征后，
+如定理 \ref{thm:u-compare} 用有理性、稠密性消去全部未分歧扭曲。
+任意加性特征也如前处理。一般通有数据用乘法性，
+因为在各个 $k_a$ 上取块对角 Levi 后仍是同类群。
+缓增和 Langlands 商情形的处理同前。
+这就证明了定理 \ref{thm:u-allgl}。
+
+\begin{cor}[一个非分裂例外群的例子]
+设 $k'/k$ 为二次扩张。
+对 $\uGL_2(k)$ 和 $\uGL_3(k')$ 的任意不可约数据，
+Langlands--Shahidi 的 $\stdC_2\otimes\operatorname{Asai}^\pm_3$ 因子
+等于相应十八维参数的算术因子。
+\end{cor}
+\begin{proof}
+在单连通 $\!{}^2E_6$ 中删去 Bourbaki 第四节点。
+余下的一条单点链固定，两条二节点链交换，
+把两链均从远离删去节点的一端编号，使 $h_a=2$。
+推论 \ref{cor:u-exceptional} 中的余特征格构造是 Galois 等变的，
+给出到 $\uGL_2\times\Res_{k'/k}\uGL_3$ 的映射。
+一次分次在分裂域上是三个标准表示的张量积。
+非平凡的 Galois 元交换两个三维因子，
+并固定对应删去节点的根向量，故在这条极端权线上符号为正。
+因此得到正 Asai 约定。再将二维因子扭以扩张的二次特征即得另一约定。
+\end{proof}
+
+\section{与已有结果的比较}
+
+以下列出与本文最接近的几种结论，分别说明底域、范围和使用的输入。
+这里只作数学内容的比较，无意断言优先权。
+
+\paragraph{高分歧稳定性。}
+\href{https://people.math.osu.edu/cogdell.1/cpss-jimj-www.pdf\#page=33}
+{Cogdell--Piatetski-Shapiro--Shahidi 定理 6.1 和推论 6.2}
+在特定 Bruhat 胞腔及商维数为二等条件下，
+用部分 Bessel 积分给出局部系数的稳定性，
+覆盖若干经典群第一节点的自相伴极大抛物。
+\href{https://bimsa.net/doc/publication/1530.pdf\#page=2}
+{Deng--She 的辛群论文，定理 1.1} 处理
+$\uGL_r\times\operatorname{Sp}_{2m}$ 的 Rankin--Selberg 因子。
+\href{https://arxiv.org/pdf/2606.28091\#page=2}
+{Deng--She 的外立方预印本，定理 1.1}
+陈述了 $\uGL_6$ 上任意不可约通有表示的外立方稳定性。
+另在正特征，\href{https://arxiv.org/pdf/1510.00131\#page=22}
+{Gan--Lomelí 定理 5.1} 讨论一般分次的稳定性，
+并在\href{https://arxiv.org/pdf/1510.00131\#page=25}
+{推论 5.6} 用 V.~Lafforgue 的整体参数作局部比较。
+
+本稿限定在特征零。定理 \ref{thm:u-local} 在一般拟分裂群上
+直接以深同余特征计算两个 Whittaker 积分。
+从局部系数到单个分次，所用的额外工具是
+引理 \ref{lem:u-transport} 的整体比较和
+引理 \ref{lem:u-newroot} 中带有根线符号的分次变换。
+上述特殊稳定性定理均不作为输入。
+本稿还给出对同余层数或深度的一致阈值，证明线性主项的系数不能降低，
+并在式 \eqref{eq:u-del} 保留全部有限 Weil 行列式。
+其中系数二与
+\href{https://publications.ias.edu/sites/default/files/Number43.pdf\#page=22}
+{Deligne--Henniart 定理 4.6} 在算术端的半跳跃条件相呼应。
+算术公式应用于固定有限像的余项，不参与本稿的支撑估计。
+
+\paragraph{一般线性群上的局部对应。}
+\href{https://arxiv.org/pdf/1412.1448\#page=11}
+{Cogdell--Shahidi--Tsai 命题 3.4}
+证明超尖点外平方的解析稳定性，
+并由\href{https://arxiv.org/pdf/1412.1448\#page=3}
+{定理 1.1} 给出外平方及对称平方的精确算术比较。
+\href{https://www.numdam.org/item/10.5802/afst.1748.pdf\#page=7}
+{Henniart 定理 2.1} 给出这两个表示再乘一维特征时的比较。
+\href{\uHL\#page=3}{Henniart--Lomelí 定理 1.1} 和
+\href{\uHL\#page=15}{推论 4.1} 处理一般线性群因子维数至多为二时的
+Langlands--Shahidi 表示，包括 Asai 三次张量诱导。
+本文沿用其限制到 Levi 的表述，并使用其环面特例。
+
+\href{https://arxiv.org/pdf/1710.04285\#page=20}
+{Shahidi 第 7 节，式 (7.1) 及其前后讨论}
+对于 $n=6,7,8$ 的外立方，在剩余特征 $p\nmid n$ 的情形讨论
+$L$ 因子的相符，并指出 $\epsilon$ 和根数问题所需的额外稳定性。
+本稿定理 \ref{thm:u-allgl} 对上述代数映射所产生的全部分次
+统一处理 $\gamma$、$L$ 及 $\epsilon$，不限制各个矩阵因子的维数及剩余特征。
+这里的外立方应用仍限于实际出现在这一方法中的三个维数。
+从高分歧比较到任意局部比较，证明使用独立无穷权使根空间表示正则，
+进而使用纯相容系的潜在自守得到完整的算术函数方程。
+没有假设相应高维函子转移的自守性。
+
+\end{document}

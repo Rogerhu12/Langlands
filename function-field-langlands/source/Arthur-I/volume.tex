@@ -1,0 +1,134 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=-4,openany,oneside,fontset=none,scheme=plain]{ctexbook}
+\usepackage[a4paper,left=23.5mm,right=23.5mm,top=25mm,bottom=24mm,headheight=23pt,headsep=7.2mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,bm}
+\usepackage{newtxmath}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=0.90]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\IfFileExists{../Sans600.ttf}{%
+ \setCJKmainfont{Serif400.ttf}[Path=../,BoldFont=Serif700.ttf,ItalicFont=Serif400.ttf,BoldItalicFont=Serif700.ttf]
+ \setCJKsansfont{Sans600.ttf}[Path=../,BoldFont=Sans600.ttf,ItalicFont=Sans600.ttf]
+ \setCJKmonofont{Serif400.ttf}[Path=../,BoldFont=Serif700.ttf]
+}{%
+ \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+ \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+ \setCJKmonofont{FandolFang-Regular.otf}
+}
+\usepackage{xcolor,graphicx,adjustbox,booktabs,longtable,array,calc,etoolbox}
+\usepackage{enumitem,needspace,pdfpages}
+\usepackage[normalem]{ulem}
+\usepackage{fancyhdr,xurl,hyperref,bookmark}
+\definecolor{ink}{HTML}{152C3F}
+\definecolor{link}{HTML}{126668}
+\definecolor{soft}{HTML}{5A7283}
+\definecolor{line}{HTML}{B4C8C8}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=ink,urlcolor=link,citecolor=link,pdfstartview=FitH,pdfdisplaydoctitle=true,pdftitle={函数域上的 Arthur 重数公式 · 主卷},pdfsubject={离散重数与严格参数}}
+\urlstyle{same}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.15em plus .03em minus .03em}
+\setlength{\emergencystretch}{3em}
+\usepackage[titles]{tocloft}
+\setlength{\cftchapnumwidth}{4.8em}
+\setlength{\cftsecnumwidth}{3.6em}
+\setlength{\cftsecindent}{4.8em}
+\setlength{\cftbeforechapskip}{.7em}
+\renewcommand{\cftchapfont}{\sffamily\bfseries\color{ink}}
+\renewcommand{\cftchappagefont}{\sffamily\color{ink}}
+\renewcommand{\cftsecpagefont}{\sffamily\color{soft}}
+\renewcommand{\cftsecleader}{\hfill}
+\renewcommand{\cftchapleader}{\hfill}
+\linespread{1.12}\selectfont
+\newcommand{\tightlist}{\setlength{\itemsep}{0.1em}\setlength{\parskip}{.08em}}
+\setlist{topsep=.4\baselineskip,itemsep=.18\baselineskip,parsep=.12\baselineskip,leftmargin=2em}
+\newcommand{\TagNumber}{\arabic{chapter}}
+\newcommand{\volname}{主卷}
+\newcommand{\voltitle}{离散重数与严格参数}
+\newcommand{\booktitle}{函数域上的 Arthur 重数公式}
+\renewcommand{\contentsname}{目录}
+\ctexset{chapter={name={第,章},number=\arabic{chapter},format=\raggedright\sffamily\bfseries\fontsize{19.5pt}{25pt}\selectfont\color{ink},nameformat=\sffamily\bfseries\large\color{link},aftername=\par\nobreak\vskip.6em,beforeskip=4pt,afterskip=18pt,pagestyle=plain},section={format=\raggedright\sffamily\bfseries\large\color{ink},beforeskip=1em,afterskip=.5em},subsection={format=\raggedright\sffamily\bfseries\normalsize\color{link},beforeskip=.9em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\enspace #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\fancyhead[L]{\footnotesize\color{soft}\sffamily\booktitle}
+\fancyhead[R]{\footnotesize\color{soft}\sffamily\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{soft}\volname\hspace{.75em}\textcolor{line}{/}\hspace{.75em}\voltitle}
+\fancyfoot[R]{\normalsize\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrule}{}\fancyfoot[L]{\footnotesize\sffamily\color{soft}\volname\qquad\voltitle}\fancyfoot[R]{\sffamily\color{ink}\thepage}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\bigboxtimes}{\mathop{\vcenter{\hbox{\scalebox{1.45}{$\boxtimes$}}}}\displaylimits}
+\newfontfamily\cyrillicfont{LibertinusSerif-Regular.otf}
+\providecommand{\Sha}{\mathord{\text{\cyrillicfont Ш}}}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathbbm}{\mathbb}
+\providecommand{\coloneqq}{\mathrel{\mathop:}=}
+\newcommand{\proofskip}{\vskip.25em}
+\renewcommand{\arraystretch}{1.16}
+\AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{4pt}}
+\setlength{\jot}{4pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\allowdisplaybreaks[1]
+\widowpenalty=5500 \clubpenalty=5500
+\raggedbottom
+\begin{document}
+\hypersetup{pageanchor=false}
+\IfFileExists{cover.pdf}{\includepdf[pages={1},pagecommand={\thispagestyle{empty}}]{cover.pdf}}{}
+\frontmatter
+\hypersetup{pageanchor=true}
+\IfFileExists{foreword.tex}{\input{foreword}}{}
+\phantomsection\pdfbookmark[0]{目录}{contents}
+\tableofcontents
+\mainmatter
+\input{01-statement}
+\input{02-parameters}
+\input{03-discrete-support}
+\input{04-local-rows}
+\input{05-temperedness}
+\input{06-Whittaker}
+\input{07-stable-rows}
+\input{08-tempered-count}
+\input{09-euler-and-ordinary}
+\input{10-spectral-probes}
+\input{11-pure-Weil}
+\input{12-Euler-comparison}
+\input{13-tempered-labels}
+\input{14-central-extensions}
+\input{15-Jacquet-Fourier}
+\input{16-discrete-returns}
+\input{17-auxiliary-flags}
+\input{18-continuous-words}
+\input{19-geometric-deformations}
+\input{20-old-level-tests}
+\input{21-integral-derived-intersection}
+\input{22-characteristic-zero-slice}
+\input{23-unipotent-return}
+\input{24-logarithmic-index}
+\input{25-weight-and-cones}
+\input{26-fourier-and-degrees}
+\input{27-hyperbolic-localization}
+\input{28-weyl-and-basis}
+\input{29-elliptic-tests}
+\input{30-hyperbolic-flags}
+\input{31-orders}
+\input{32-coefficient}
+\input{33-integral-jacquet}
+\input{34-half-fan}
+\input{35-integral-finiteness}
+\input{36-integral-excursions}
+\input{37-real-growth}
+\input{38-growth-marks}
+\input{39-horizontal-arrows}
+\input{40-return-trace}
+\input{41-common-grading}
+\input{42-euler-extrapolation}
+\input{43-strict-comparison}
+\input{44-central-descent}
+\input{45-diamond-line}
+\input{46-regular-vanishing}
+\input{47-ordinary-fibre}
+\input{48-geometric-reciprocity}
+\end{document}

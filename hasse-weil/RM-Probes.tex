@@ -1,0 +1,623 @@
+\documentclass[UTF8,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{mute}{HTML}{4A6272}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={保留实乘和剩余域的 Frobenius 逆像构造}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace 有限域阿贝尔簇}
+\fancyhead[R]{\small\color{mute}研究稿 \quad 2026.12.27}
+\fancyfoot[L]{\footnotesize\color{mute}独立研究稿 \quad 使用经典定理，构造与证明待同行复核}
+\fancyfoot[R]{\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.65em}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=3pt},subsection={format=\normalsize\bfseries\color{teal},beforeskip=7pt,afterskip=2pt}}
+\renewcommand\proofname{证明}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\End}{\operatorname{End}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\boxtext}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{#1}}}\par\smallskip}
+\newcommand{\base}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/}
+\newcommand{\saci}{\base Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex}
+\newcommand{\saciv}{\base Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex}
+\newcommand{\bsd}{\base The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex}
+\newcommand{\eqbsd}{\base Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex}
+\newcommand{\V}{\base The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex}
+\linespread{1.13}\raggedbottom
+\newcommand{\ChenE}{https://hexagonmath.org/pdf/2612.09168v1}
+\newcommand{\ChenT}{https://hexagonmath.org/pdf/2612.09165v1}
+\newcommand{\ChenJ}{https://hexagonmath.org/pdf/2612.09214v1}
+\newcommand{\oldrh}{\base The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex}
+\newcommand{\oldrk}{\base On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex}
+\newcommand{\HHs}{\operatorname{HS}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\hs}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pa}{\partial}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\begin{document}
+
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cD}{\mathfrak D}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\WM}{https://www.jmilne.org/math/articles/1971a.pdf}
+\newcommand{\CO}{https://www.claymath.org/wp-content/uploads/2022/03/cmip08c.pdf}
+\newcommand{\mbref}{https://www.numdam.org/article/ASENS_1989_4_22_2_181_0.pdf}
+{\color{teal}\bfseries 算术几何\quad 独立研究稿}\par
+{\LARGE\bfseries\color{ink} 保留实乘和剩余域的 Frobenius 逆像构造\par}
+{\large 由一对 Weil 数构造在指定素数好约化的有理阿贝尔簇}\par
+\medskip
+{\color{mute}2026 年 12 月 27 日 \qquad 证明候选 \quad 未经独立同行评审}
+
+令 $p$ 为素数，$q=p^n$，$\beta$ 为任意 Weil $q$ 数，即每个复嵌入下
+绝对值均为 $\sqrt q$ 的代数整数。记
+\[
+ a=\beta+q/\beta,\qquad E=\Q(a),\quad e=[E:\Q],\quad
+ P_a(T)=T^{2n}-aT^n+p^n .
+\]
+$E$ 全实，$a\in\cO_E$。所问的是能否让 $\beta$ 成为一个
+\emph{有理}阿贝尔簇在 $p$ 的第 $n$ 次 Frobenius 的特征值，
+并能用全实系数投影把它和 $\bar\beta$ 从其余共轭中单独取出。
+允许重复，但不允许把 $n$ 换成任意大的倍数。
+
+\begin{thm}\label{t:rm}
+若 $n\ge2$，或 $n=1$ 且 $\beta$ 非实，则有以下构造。
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item 在 $\F_p$ 上有维数恰为 $ne$ 的阿贝尔簇 $B_0$，
+带 $\cO_E$ 作用及使此作用自伴的素于 $p$ 的极化。
+在其上，$a$ 作用为 $\pi^n+(p/\pi)^n$，$\pi$ 是 $p$ 次 Frobenius。
+$B_0$ 连同作用和极化可提升到 $\Z_p$。
+\item 存在数域 $D$，$p$ 在其中完全分裂，及 $B/D$，
+使其在每个 $v\mid p$ 都有好约化，带作用和极化的约化同构于 $B_0$。
+可以取 $D/\Q$ 为全实 Galois 扩张。
+\item 特别地，存在 $C/\Q$ 在 $p$ 处好约化，带全实自伴作用
+$\cO_E\hookrightarrow\End_\Q(C)$，使得对每个 $\sigma:E\hookrightarrow\R$，
+在相应系数分量上有
+\begin{equation}\label{e:rm-global}
+  \det(T-\pi_C\mid H^1_\sigma)=(T^{2n}-\sigma(a)T^n+p^n)^h,\qquad h=[D:\Q].
+\end{equation}
+所以 $\pi_C^n$ 在该分量的谱由 $X^2-\sigma(a)X+q$ 的两根各取 $nh$ 次组成，
+按重数计。此处 $\pi_C$ 采用算术 Frobenius 作用在协变 Tate 模上的约定，
+等价地用几何 Frobenius 作用在一次上同调上。
+\end{enumerate}
+\end{thm}
+
+\boxtext{论证只用 Honda--Tate 分类、有限域上的同态定理、变形理论、
+极化阿贝尔簇的模空间和 Moret--Bailly 逼近。它独立于有关解析延拓的各篇研究稿。
+不主张任意指定的特殊纤维本身都可作同样的提升。允许选择同源类中的格是关键。}
+
+\textbf{为什么要排除一次实根？}
+由推论 \ref{c:rm-no}，这时即使增加任意重数，(c) 也不成立。
+第 5 节给出 $p=2$ 的三步例子。
+在需要比较所有 Weil 元的迹时，连续的高次幂足以恢复一次项。
+因此这个例外恰好说明为什么要保留对 $n$ 的选择。
+
+\clearpage
+\section{在素域上确定同源类}
+记 $P(T)=\prod_{\sigma:E\hookrightarrow\R} P_{\sigma(a)}(T)\in\Z[T]$。
+每个根 $\alpha$ 都满足 $|\alpha|=\sqrt p$，所有代数共轭也是如此。
+当 $a^2\ne4p^n$ 时，各个因子无重根，且不同嵌入给出的因子无公共根。
+当 $a^2=4p^n$ 时，每个因子是 $(T^n-\sigma(a)/2)^2$。
+
+\begin{lem}\label{l:rm-iso}
+$P$ 是某个 $\F_p$ 上阿贝尔簇的 Frobenius 特征多项式。其有理自同态代数
+的中心含有按 $a\mapsto \pi^n+(p/\pi)^n$ 指定的 $E$。
+任何在 $\F_p$ 上定义的极化对该作用都自伴。
+\end{lem}
+\begin{proof}
+对 $P$ 的每个不可约因子，取一根 $\alpha$。按
+\href{\WM\#page=6}{Waterhouse--Milne，第 I 部定理 8、9}，
+相应的简单同源类中，除代数在 $v\mid p$ 处的不变量为
+\[
+     \frac{v(\alpha)}{v(p)}[\Q(\alpha)_v:\Q_p]
+               =v(\alpha) f_v\in\Z
+\]
+模 $\Z$，这里将赋值规范成取遍 $\Z$，$f_v$ 是剩余次数。
+其他有限处不变量也为零。于是无实嵌入时对应的不可约多项式只需一次。
+有实嵌入时 $\alpha=\pm\sqrt p$，实处要求偶重。
+这时 $a^2=4p^n$，所需重数已经是二。取这些简单簇的适当乘积即得。
+$\pi$ 半单，$\pi^n+(p/\pi)^n$ 的特征值恰为所有 $\sigma(a)$，
+其最小多项式就是 $a$ 的最小多项式。
+Rosati 对合将 $\pi$ 送到 $p/\pi$，故固定该子域。
+\end{proof}
+
+以下直接在此同源类中选择一个整格。
+因为底域是 $\F_p$，Witt 环为 $\Z_p$，Dieudonné 算子 $F$ 已经是线性的。
+统一用反变 Dieudonné 模，$V=pF^{-1}$。若换成对偶约定，只会交换 $F,V$，
+它们在每个实乘分量上的特征多项式相同。
+
+\section{一个带极化的循环 Dieudonné 格}\label{s:rm-lattice}
+写 $R=\cO_E\otimes\Z_p$。取逆不同理想 $\cD^{-1}_{E/\Q}\otimes\Z_p$
+的一个 $R$ 生成元 $b$。
+在 $M=\bigoplus_{i\in\Z/n\Z}R^2$ 上置
+\[
+ \psi(x,y)=\Tr_{E_p/\Q_p}\left(b\sum_i\det(x_i,y_i)\right),
+              \qquad E_p=E\otimes\Q_p.
+\]
+这是完美交替配对。令 $F$ 将第 $i$ 块用矩阵 $A_i$ 送到下一块。
+以下构造的每个 $A_i$ 都有行列式 $p$，在 $R$ 的每个局部因子上
+初等因子为 $1,p$。因此
+\[
+  \psi(Fx,Fy)=p\psi(x,y),\quad V=pF^{-1}\in\End_{\Z_p}(M),\qquad
+  M/FM\simeq M/VM\simeq(R/pR)^n .
+\]
+特别在 $E$ 于 $p$ 分歧时，最后一个式子仍是模 $p$ 整个非约化环上的自由性。
+
+\subsection{两根不同}
+设 $a^2\ne 4p^n$。置
+\[
+   C(x)=\begin{pmatrix}0&-p\\1&x\end{pmatrix},\qquad
+   A_0=C(x),\qquad A_1=\cdots=A_{n-1}=C(1).
+\]
+写 $P_0=C(1)^{n-1}$。乘积的迹为
+\[
+            \tr(P_0C(x))=(P_0)_{12}-p(P_0)_{21}+x(P_0)_{22}.
+\]
+当 $n=1$ 时 $P_0=1$。当 $n>1$ 时，
+$C(1)\bmod p$ 是幂等矩阵，右下角为一。
+可唯一取 $x\in R$ 令上式等于 $a$。
+任意循环乘积在 $E_p$ 上与该乘积共轭。
+因而 $F^n$ 在每一块的特征多项式为 $T^2-aT+p^n$，
+且半单。
+
+\subsection{两根重合}
+设 $\beta=a/2$，$\beta^2=p^n$。若 $n$ 为偶数，
+把 $n$ 步两两配对，每一步都取 $\pm C$，其中
+\[
+          C=C(0),\qquad C^2=-p\,1_2 .
+\]
+调节一次符号使整个乘积为 $\beta\,1_2$。
+若 $n=2k+3$，置 $r=\beta/p^{k+1}$，故 $r^2=p$，$r\in R$。
+先用三步
+\[
+ X=\begin{pmatrix}0&-p\\1&0\end{pmatrix},\quad
+ Y=\begin{pmatrix}0&-p\\1&r\end{pmatrix},\quad
+ Z=\begin{pmatrix}-r&0\\-1&-r\end{pmatrix}.
+\]
+此时
+\[
+             YX=\begin{pmatrix}-p&0\\ r&-p\end{pmatrix},
+             \qquad ZYX=pr\,1_2.
+\]
+其余 $2k$ 步按两步乘积 $p\,1_2$ 配对，故 $F^n=\beta\,1_M$。
+这些步骤同时适用于 $p=2$。
+
+\begin{lem}\label{l:rm-lat}
+上述 $M$ 的有理化是引理 \ref{l:rm-iso} 的同源类所给的有理 Dieudonné 模，
+同构保持 $E$。$F$ 半单，且
+\[
+           \det_{E_p}(T-F)=P_a(T),\qquad a=F^n+V^n .
+\]
+\end{lem}
+\begin{proof}
+在 $E_p$ 上，各 $A_i$ 可逆。逐次改变基，除最后一步外可将所有矩阵化为恒等，
+最后一步是 $A_{n-1}\cdots A_0$。故行列式为
+$\det(T^n 1_2-A_{n-1}\cdots A_0)$，即所求式。
+因 $F$ 可逆且 $F^n$ 半单，$F$ 也半单。
+对 $F^n$ 用 Cayley--Hamilton 得到 $a$ 的公式。
+取范数后与引理 \ref{l:rm-iso} 的有理特征多项式一致。
+在 $\F_p$ 上，半单有理 Dieudonné 模的同构由这个多项式决定，
+因为 $F$ 线性且 $V=pF^{-1}$，见
+\href{\WM\#page=8}{Waterhouse--Milne，第 II 部定理 1 的证明}。
+由 $a$ 的公式，同构自动保持指定的 $E$ 作用。
+\end{proof}
+
+\subsection{把格及其配对放到同一个阿贝尔簇上}
+先取引理 \ref{l:rm-iso} 的一个代表。用引理 \ref{l:rm-lat} 选格，
+将有理识别乘以适当的 $p$ 幂后，$M$ 可看成原反变模的有限指数子格。
+商是有限长 Dieudonné 模，由
+\href{\WM\#page=4}{Waterhouse--Milne，第 I 部定理 4}，
+给出定义在 $\F_p$ 上的有限平坦子群。除去这个子群就得到指定格。
+在 $\ell\ne p$ 处，把原 Tate 格扩大为 $\cO_E$ 所生的格。
+它稳定于 Frobenius，只有有限多个地方需改动。
+模去相应的有限平展子群即可实现这些格，不改变 $p$ 进格。
+由整同态定理，$\cO_E$ 在所得 $B_0$ 上整作用。
+也可对有理同态逐个检查，其在各处保持格意味着清分母后消去相应扭子群。
+
+还须使 $B_0$ 上的极化度素于 $p$。取一个原极化 $\lambda_0$，
+考察其 Rosati 对合的不动有理向量空间。
+极化在协变模上给出直接配对，在反变模上可等价地用逆配对。
+给定的 $\psi$ 或相应对偶配对是完美的，且满足 Frobenius 相似条件。
+由 \href{\WM\#page=8}{Waterhouse--Milne，第 II 部定理 1} 及对偶性，
+这给出一个 $p$ 进对称准同态 $\lambda_p:B_0\to B_0^\vee$，
+它在 $p$ 进整模上是同构。具体地，
+先用 $\lambda_0$ 识别两个有理模，两个配对之比与 $F$ 对易，
+由同态定理来自有理自同态代数的 $p$ 进化，交替性给出自伴性。
+完美性及整同态定理同时用于该映射及其逆，即得整同构。
+$E$ 位于中心，故上述所有自伴元均与它对易。
+
+在对称准同态空间的无穷处取 $\lambda_0$ 附近的正锥开集，
+在 $p$ 处取 $\lambda_p$ 附近保持整同构的开集。
+有理弱逼近给出同时落入两处的有理点。清除素于 $p$ 的分母，
+便得素于 $p$ 的极化 $\lambda$，仍使 $\cO_E$ 自伴。
+此处只要求局部完美性，未假定任意同源类中存在主极化。
+
+\section{保留全实作用的提升}\label{s:rm-lift}
+\begin{lem}\label{l:rm-lift}
+设 $B_0/\F_p$ 有自伴 $\cO_E$ 作用和素于 $p$ 的极化，
+且一次 de Rham 模和 Hodge 滤过的两个分次分别为 $R/pR$ 上
+秩 $2n$ 和 $n,n$ 的自由模。则这些数据可同时提升到 $\Z_p$。
+\end{lem}
+\begin{proof}
+逐次由 $R_j^0=\Z/p^j$ 提升到 $R_{j+1}^0=\Z/p^{j+1}$。
+给平方零核赋予所有高次项为零的幂零分次幂结构。
+即使 $p=2$，这也符合
+\href{\CO\#page=461}{Chai--Oort，第 2 节定理 2.4 和推论 2.5} 的条件。
+在 $\Z/4\to\Z/2$ 上它不同于 $2$ 的典范分次幂。
+这里用 Grothendieck--Messing 定理及同文定理 2.7 的 Serre--Tate 等价。
+晶体对偶与 Hodge 滤过的相容性用同文定理 2.11 及其所引
+Berthelot--Breen--Messing，第 V 章第 1 节的一般底形式。
+文末附一份只在剩余域上使用这个对偶表述的检验。
+使用协变晶体，模 $p$ 的作用和自由性由反变模取对偶也可读出，
+因为 $R$ 的 $\Z_p$ 对偶是一个秩一自由 $R$ 模。
+记此厚化上的晶体求值为 $D$。它在 $R_{j+1}^0$ 上自由，
+在 $R/p^{j+1}R$ 上由模 $p$ 的 $2n$ 个基向量的提升生成，
+比较两边的 $R_{j+1}^0$ 秩知后者也是基。
+极化给出完美配对 $s$，有 $s(cx,y)=s(x,cy)$。
+
+这里补充在 $p=2$ 也适用的交替性细节。对任一全正
+$c\in\cO_E$，若 $c$ 在所有 $p$ 进位为单位，则 $\lambda c$
+在旧层上是素于 $p$ 的极化。单独忘掉其他作用，
+该极化阿贝尔簇在有限未分歧底变换后可一直提升到无挠的 Witt 环。
+事实上，素于 $p$ 的极化核在有限剩余扩张后有极大各向同性子群，
+商同源记为 $f$，则 $\lambda c$ 是所得主极化的拉回。
+主极化情形用 \href{\CO\#page=464}{同文推论 2.12} 的形式光滑性。
+若 $m$ 素于 $p$ 且消去 $\ker f$，取 $g$ 使 $gf=[m]$、$fg=[m]$。
+在主极化提升上唯一提升 $m$ 扭中的有限平展子群 $\ker g$，取商得到 $g'$，
+由 $[m]$ 的分解得到 $f'$，拉回主极化即可。
+按晶体对偶性，在本次厚化上 $s(cx,y)$ 可从这一单独提升的
+de Rham 配对计算，故为交替配对，经忠实平坦下降后也如此。
+各 $v\mid p$ 的直和项互相正交。对一个固定 $v$，上述 $c$ 在该项上
+可以取模 $p^{j+1}$ 的任意单位值，在其他项上取一，最后加一个很大的
+$p^{j+1}$ 的正整数倍保证全正。
+局部环中每个非单位都是两个单位之差。因此逐项有
+\[
+                 s(cx,x)=0\qquad(c\in R/p^{j+1}R).
+\]
+这一步避免了由反对称性除以二。对 $\lambda c$ 只用了单独的提升，
+没有预先要求这些提升在同一个对象上实现原来的作用。
+
+由 $b$ 给出的完美迹对偶，唯一地写
+$s(x,y)=\Tr_{E_p/\Q_p}(b\,s_R(x,y))\pmod {p^{j+1}}$，
+这里用全部 $s(cx,y)$ 同时确定 $s_R$。
+自伴性给出 $R/p^{j+1}R$ 双线性，上段等式给出交替性，完美性也被保留。
+旧的 Hodge 子模是自由的 Lagrange 直和项。
+在每个局部因子上取一组适应该项的辛基，提升这组基并逐对作辛正交化，
+即可得到一个提升的自由 Lagrange 直和项。
+在正交化中仅按单位归一化，每一对向量张成的双曲平面可直接分出，
+不需要 $R/pR$ 为域。
+
+这个直和项在 $R$ 下稳定。按变形定理，作用和极化一同提升，
+环关系及自伴关系由同态提升的唯一性保持。
+再由极化的形式代数化得到 $\Z_p$ 上的阿贝尔概形。
+具体可在各层将 Poincaré 线丛沿极化的图拉回，
+得到代表两倍极化的相容充足线丛，故无须选择相容的极化除子。
+\end{proof}
+
+对第 \ref{s:rm-lattice} 节的 $B_0$，
+$FM/pM$ 与 $VM/pM$ 都是秩 $n$ 的自由直和项，
+商亦如此，这是各块初等因子 $1,p$ 的直接结论。
+由 Dieudonné 模的 Hodge 滤过公式，引理适用，证明了定理 \ref{t:rm}(a)。
+
+\section{使所有 \texorpdfstring{$p$}{p} 进位的带作用约化相同}\label{s:rm-glob}
+下面给出整体化所需的模空间细节。直接在有充分级结构的模空间上要求
+$\Q_p$ 点会加上一个不必要的扭点条件。改用线丛的截面基消去自同构。
+
+\begin{lem}\label{l:rm-space}
+固定特征零、维数 $ne$、带自伴 $\cO_E$ 作用及极化的阿贝尔簇的
+一个整辛格类型。相应的带截面基模问题由 $\Q$ 上的光滑几何不可约
+拟射影簇表示，且有实点。这里的格类型指作为 $\cO_E$ 格连同
+$\Z$ 值交替配对的同构类，未指定额外的级结构。
+\end{lem}
+\begin{proof}
+先说明如何界定格类型。复点的格 $\Lambda$ 在 $\cO_E$ 上射影，
+由自伴性，极化形式是唯一的 $\cD^{-1}_{E/\Q}$ 值
+$\cO_E$ 双线性交替形式 $u$ 的迹。每个有限位的局部格由局部初等因子确定。
+在每个有限位按整除性将它们排成 $n$ 个理想，几乎处处为单位理想。
+把同一位置的因子合为全局理想 $\mathfrak a_j$ 后，得到有相同局部类型的格
+\[
+       \bigoplus_{j=1}^n
+         \big(\cO_E x_j\oplus \cD^{-1}_{E/\Q}\mathfrak a_j y_j\big),
+             \qquad u(x_i,y_j)=\delta_{ij},
+\]
+其余配对由交替性和两个各向同性直和项确定。
+反过来，两个处处局部同构的格全局同构。
+先在 $E$ 上把两有理辛空间等距识别，
+再用单连通分裂群 $\Sp_{2n}/E$ 在有限阿代尔上的强逼近，
+于所有局部等距集合的乘积中取一个有理等距。
+几乎处处所取集合即标准整子群，所以确为非空开集。
+也可用 $\Sp_{2n}$ 的初等辛矩阵生成和中国剩余定理得到此逼近。
+
+这些局部类型在特征零族中局部常值，在算术共轭下不变。
+事实上，各 $\ell$ 进 Tate 格的辛配对只因选择扭曲的基而差一个
+$\Z_\ell^\times$ 倍，这不改变初等因子。
+固定极化度后只有有限种可能。故所取类型是定义于 $\Q$ 的开闭条件。
+
+取带该整作用和极化的模叠。这里用通常的 C 型 PEL 模问题，
+几何描述参看 \href{https://www.jmilne.org/math/xnotes/svi.pdf\#page=88}{Milne，第 8 节}。
+也可由极化阿贝尔簇的细级模空间直接构造。
+先加一个与极化度互素的完整 $N$ 级标架，$N\ge3$，
+取所有配对值，成为拟射影细模空间。
+附加有限组整基自同态的图及环关系和自伴关系仍给出拟射影模空间。
+为说明这里的有限型，可用极化线丛及其拉回的乘积计算每个图的
+Hilbert 多项式，将自伴元 $c$ 代入，以 $1+c^2$ 的度计算体积，
+由 $E$ 的每一嵌入在同调上重数 $2n$ 可知这个多项式固定。
+图条件和同态条件分别由相对 Hilbert 概形的开条件及闭等式给出。
+
+沿极化的图拉回两轴均刚性化的 Poincaré 线丛，再取三次幂。
+这给出对保极化同构函子性的线丛。选取其全部截面的一个有序基。
+这是一个一般线性群挠子，线丛很充足，截面基消去所有保极化和作用的自同构。
+于是遗忘 $N$ 级等于取一个自由有限群的商，仍为拟射影概形，
+泛对象和作用均下降。特别地，任一域上的原对象都可在该域上加这样的基。
+
+最后用复解析描述。固定格后，正相容的复结构由
+$\prod_{\sigma:E\to\R}\mathfrak H_n$ 参数化，$\mathfrak H_n$ 为 Siegel 上半空间。
+每一实嵌入处都是通常的实辛空间，因而这个空间光滑连通。
+为排除非约化方向，在细级覆盖上，一阶极化形变由 Hodge 子空间到其对偶的
+对称映射参数化。保持实乘要求映射 $\cO_E$ 线性，且作用的提升唯一。
+所以切空间维数至多 $en(n+1)/2$。上面的 Siegel 域给出等维局部解析族，
+故各点光滑。截面基挠子相对光滑，遗忘级标架的自由有限商是平展覆盖。
+固定格、让复结构和截面基变化，所得连通空间满射到商的复点。
+这就给出光滑性和几何连通性，因而几何不可约。
+为给出实点，在上面的分解格上取每个实位的标准复结构
+$Jx_j=y_j,\ Jy_j=-x_j$，并取在两个直和项上分别为 $1,-1$ 的对合。
+这是保持格且与实乘对易的反辛反全纯对合，给出带极化的实下降。
+最后选一个实截面基。
+\end{proof}
+
+对引理 \ref{l:rm-lift} 的一般纤维取此模空间上的 $\Q_p$ 点。
+格类型可由各 Tate 格或经复嵌入定义。
+有一个非空 $p$ 进开邻域，其所有点均有相同的带作用和极化的约化。
+一种直接看法是把带极化、作用及基的模问题在 $\Z_p$ 上写出。
+用上面同样的线丛和截面基，取素于 $p$ 与极化度的辅助级后再作自由商。
+只需取原提升的图所决定的有限组 Hilbert 多项式。
+级标架的变换群为有限常数群，故即使其阶被 $p$ 整除，自由商仍给出平展下降。
+原提升的截面基可在 $\Z_p$ 上选取。
+在包含其特殊点的仿射开集中，有限个坐标整且模 $p$ 取指定值
+是一般纤维上 $\Q_p$ 点的开条件，且确保整点和指定的特殊化。
+不要求整模空间的其他点光滑。
+
+将光滑几何不可约的一般纤维摊开，移去含 $p$ 在内的有限多个素数，
+使所得模型不可约、有限型、分离并满射到相应的整数环谱。
+再留一个有限处不加局部条件，保证 Skolem 数据不完备。
+用 \href{\mbref\#page=3}{Moret--Bailly，定理 1.3}，
+在 $p$ 取上述开集，在无穷处取实点集，两处均取平凡的局部扩张。
+得到一个全实数域 $D$ 及其上一点，$p$ 完全分裂，
+且全部嵌入 $D\hookrightarrow\Q_p$ 的像都在上述开集内。
+换为正规闭包后这两种性质不变。取泛对象的纤维即得定理 \ref{t:rm}(b)。
+
+最后置 $C=\Res_{D/\Q}B$。在 $\Q_p$ 上它是 $h$ 个好约化簇的乘积，
+其带 $\cO_E$ 作用的约化是 $B_0^h$，且乘积极化下降。
+由 $a=\pi^n+(p/\pi)^n$，各投影在不同的 $\sigma(a)$ 上
+恰好取出 $P_{\sigma(a)}$ 的全部根，计入重数。
+这给出式 \eqref{e:rm-global}，从而证明定理 \ref{t:rm}。
+
+
+\section{一次实根的障碍和后续用法}
+\begin{cor}\label{c:rm-no}
+当 $n=1$ 且 $\beta=\pm\sqrt p$ 时，定理 \ref{t:rm}(c)
+即使允许任意正整数 $h$ 也不成立。
+\end{cor}
+\begin{proof}
+否则取 $E=\Q(\sqrt p)$ 及 $\cO_E$ 在好约化模型上的延拓。
+设 $r=\beta\in\cO_E$。在每个系数分量上，式 \eqref{e:rm-global} 的
+全部根等于 $\sigma(r)$。有限域 Frobenius 半单，
+所以 $\pi_C=r$ 在特殊纤维上为同一个自同态，
+这里用到 Tate 模的忠实性。故其反变模上 $F=r$，$V=p/F=r$。
+于是 Hodge 的 Lie 分次被 $r$ 消去。
+另一方面，$\Z_p$ 上好约化模型的 Lie 模在
+$\cO_E\otimes\Z_p$ 上有限无挠，因为这是分歧二次扩张的整数环，
+且任何非零元整除某个 $p$ 幂。故它是非零自由模，
+模 $p$ 后不被 $r$ 消去，矛盾。
+\end{proof}
+
+\begin{cor}[一次实根的准确重数上界]
+设 $Y/\mathbf Q$ 在 $p$ 好约化，带有理作用
+$E=\mathbf Q(\sqrt p)\hookrightarrow\operatorname{End}^0_\mathbf Q(Y)$。
+不要求特定极化。若各系数分量的一次上同调有维数 $d$，
+则在每一分量上 $\sqrt p,-\sqrt p$ 的重数分别不超过 $d/2$。
+二者可同时达到上界。
+\end{cor}
+\begin{proof}
+先同源替换使 $\mathcal O_E$ 整作用。
+具体将各 $\ell$ 进 Tate 格扩大为 $\mathcal O_E$ 所生的格，
+由 Galois 稳定性这来自有限个定义在 $\mathbf Q$ 上的扭子群的商。
+同源保持好约化及有理谱。写 $r=\sqrt p$，
+$R=\mathcal O_E\otimes\mathbf Z_p$ 为以 $r$ 为素元的离散赋值环。
+特殊纤维的反变 Dieudonn\'e 模 $M$ 是秩 $d$ 的自由 $R$ 模，
+因为无 $p$ 挠且 $r^2=p$。好约化模型的 Lie 模和相应对偶也都是自由 $R$ 模，
+秩均为 $d/2$。由 Hodge 滤过公式，
+$M/FM$ 是秩 $d/2$ 的自由 $R/pR$ 模。
+故 $F$ 在 $M/rM$ 上核维数正好为 $d/2$。
+
+令 $N_\pm=\ker(F\mp r\mid M)$。
+它们都是饱和的，故 $N_\pm/rN_\pm$ 各自嵌入上述核中。
+其维数是 $N_\pm$ 的 $R$ 秩，也就是相应的特征值重数。
+为核对此处的系数分量，可取特殊纤维有理自同态代数中
+$F\mp r$ 的零特征值谱投影，即用最小多项式中的零根作中国剩余投影。
+因 $F,r$ 半单且对易，该投影的像在各上同调中均为同一阿贝尔子簇的同源因子。
+其 $E$ 秩为有理维数的一半。更明确地，$E$ 在任一 $\ell$ 进实现上
+各嵌入重数相同，因为每个自同态的有理特征多项式与实现无关。
+这给出所断上界。
+
+取主定理中 $n=2,\ \beta=p$ 给出的 $C/\mathbf Q$。
+其 Frobenius 多项式是 $(T^2-p)^{2h}$。
+在 $C^2$ 上用 $\mathcal O_E$ 对自身的左乘给出整作用，
+可取迹型 $(x,y)\mapsto\operatorname{Tr}_{E/\mathbf Q}(xy)$
+所给出的正定矩阵与 $C$ 的极化构成自伴极化。
+每个分量均复制 $C$ 的一次上同调，两重数同时达到上界。
+\end{proof}
+
+\clearpage
+\subsection{给定 Newton 斜率时的加强}
+还能从格中读出比 $d/2$ 更细的上界。
+取任一号，记 $m=\rank_R N_\pm$、$h_0=d/2$。
+把 $F$ 在 $M\otimes_R\operatorname{Frac}(R)$ 上的特征值按重数列出，
+记其 $p$ 进赋值为 $s_1,\ldots,s_d$，约定 $v(p)=1$。
+\begin{cor}\label{c:rm-weight}
+在上一个推论的假设下，
+\[
+   m\ \le\ \sum_{i=1}^d \min(s_i,1-s_i)
+       \ =\ h_0-\sum_{i=1}^d |s_i-\tfrac12|.
+\]
+特别地，任一符号达到 $d/2$ 都迫使整个约化超奇异。
+\end{cor}
+\begin{proof}
+置 $N=N_\pm$、$P=M/N$。三个模上的 $F$ 都是单射，故有正合列
+\[
+  0\longrightarrow (R/r)^m
+   \longrightarrow (R/r^2)^{h_0}
+   \longrightarrow P/FP\longrightarrow0 .
+\]
+左边的像落在中间项被 $r$ 消去的子空间内，变基后为前 $m$ 项的
+$r$ 倍。故 $F$ 在 $P$ 上的初等因子的赋值依次是
+\[
+        0^{[h_0-m]},\qquad (1/2)^{[m]},\qquad 1^{[h_0-m]} .
+\]
+对任意 $k$，最小的 $k$ 个特征值赋值之和不小于最小的 $k$ 个初等因子
+赋值之和。事实上，$\bigwedge^k F$ 的矩阵各项是 $k$ 阶子式，
+除以初等因子前 $k$ 项的乘积后仍整，特征值也整。
+因此在 $P$ 上，$\sum_{s_i<1/2}(1/2-s_i)$ 至多 $(h_0-m)/2$。
+加回 $N$ 上的 $m$ 个 $1/2$ 不改变此式。又因 $\sum_i s_i=h_0$，
+正负偏差和相等，便得所求。
+\end{proof}
+
+取上界同时达到的例子，再与一个在 $p$ 普通好约化的有理椭圆曲线的
+偶数份乘积作直积，给新增部分相同的二次域正则作用。
+每份普通部分只加斜率 $0,1$，不增加右边，故仍可取等。
+这里可用 $n=1,a=1$ 时定理 \ref{t:rm}(a) 中的普通椭圆曲线，
+选其在 $\F_p$ 上的光滑 Weierstrass 方程，把系数提升为整数即可。
+这个构造对 $p=2$ 也成立。
+
+
+\subsection{最小的三步例子}
+取 $p=2$，$\beta=2\sqrt2$，$n=3$。此时 $E=\Q(\sqrt2)$，
+前述 $X,Y,Z$ 分别取 $p=2,r=\sqrt2$，
+乘积为 $2\sqrt2\,1_2$，在素域上得到维数 $6$ 的簇，
+其有理 Frobenius 多项式为
+\[
+         (T^3-2\sqrt2)^2(T^3+2\sqrt2)^2=(T^6-8)^2 .
+\]
+这个例子中 $p$ 既为偶数，又在实乘域中分歧。
+两个实投影分别选择正、负号。尽管一次时不存在同型提升，
+第三次幂依旧可以分辨实根的符号。
+
+\textbf{对局部迹的意义。}
+若两列数分别为 $u_j=\tr(MA^j)$、$v_j=\tr(NB^j)$，
+且 $A,B$ 都是大小不超过 $d$ 的可逆矩阵，
+则在 $2\le j\le 2d+1$ 上相等就足以推出所有 $j\in\Z$ 上相等。
+实际上，直和 $A\oplus B$ 的特征多项式给出阶数至多 $2d$、
+常数项非零的递推。若 $A,B$ 酉，还可直接用 Vandermonde 行列式。
+因此在需要比较这些局部迹的场合，可以完全跳过一次实根的特例。
+这里不能仅凭两两特征值的高次幂一致就任意选取其低次根。
+
+\clearpage
+\subsection*{小扩张上的替代检验}
+下面的证明仅在剩余域上的对偶数形变用晶体对偶。
+这一点也适用于从 $\mathbf Z/2$ 到 $\mathbf Z/4$ 的第一步。
+设 $S=\mathbf Z/p^{j+1}$，$S_0=\mathbf Z/p^j$，
+$I=\ker(S\to S_0)\cong k=\mathbf F_p$，赋予平凡分次幂。
+写 $R_1=\mathcal O_E\otimes k$。
+令 $A_0/S_0$ 为旧层对象，$A_k$ 为其特殊纤维，
+$W=\operatorname{Lie}(A_k^\vee)^\vee$。
+用 $\lambda$ 识别
+$\operatorname{Lie}(A_k)\simeq \operatorname{Lie}(A_k^\vee)=W^\vee$。
+
+先只提升 $\mathcal O_E$ 作用。由晶体求值和 Hodge 两个分次的自由性，
+提升适应旧滤过的 $R/p^jR$ 基即得一个稳定滤过。
+按 Grothendieck--Messing 与 Serre--Tate，得一个提升 $A/S$ 和全部作用。
+对任何 $\mu:A_0\to A_0^\vee$，把 $A$、$A^\vee$ 两个 Hodge 滤过
+分别记为 $L,L'$。映射
+\[
+ L\xrightarrow{D(\mu)}D(A_0^\vee)_S\twoheadrightarrow D(A_0^\vee)_S/L'
+\]
+模 $I$ 为零，故给出一个障碍
+$d_\mu:W\to W^\vee\otimes I$，其为零恰当 $\mu$ 能提升。
+由同态的函子性及 $c,c^\vee$ 已提升，
+\[
+                 d_{\lambda c}=d_\lambda c=c^\vee d_\lambda,\qquad c\in\mathcal O_E,
+\]
+右边的 $c^\vee$ 表示 $W$ 上作用的转置。
+故 $d_\lambda$ 是 $R_1$ 平衡的双线性型。
+
+改变 $A$ 的提升相当于以某个 $\delta:W\to W^\vee\otimes I$ 改变 $L$。
+在新提升下
+\[
+      d_{\lambda c}^{\,\rm new}
+        =d_{\lambda c}+c^\vee\delta-\delta^t c .
+\]
+事实上，映射到对偶阿贝尔簇的形变挠子映射线性部分由对偶数上的切映射给出。
+可在 $S\times_{S_0}S\simeq S\times_k(k\oplus I)$ 上同时看两个提升，
+前者到 $S_0$ 取平凡分次幂，限制至 $k\oplus I$ 就是两滤过之差。
+在该对偶数环上，对偶滤过是原滤过的零化子
+（Chai--Oort，定理 2.11）。在 $\lambda$ 的反对称识别下，
+该零化子变化正是 $\delta^t$。因此在源端和靶端分别变化给出上式。
+
+若 $c$ 全正且在 $p$ 上各处为单位，$\lambda c$ 是素于 $p$ 的极化。
+忘掉作用后，它至少在一次有限未分歧扩张后能单独提升。
+这是因为取极化核中的极大各向同性子群后可先提升主极化，
+再提升素于 $p$ 的同源并拉回。故上式的左边对适当的 $\delta$ 为零，
+于是 $d_{\lambda c}$ 必为交替型，包括 $p=2$ 时。交替性可由忠实平坦下降。
+由平衡性，不同局部因子正交。每一因子上可把上述 $c$ 模 $p$
+指定为任一单位，其他因子取一，并加一个大的 $p$ 的正整数倍使之全正。
+每个非单位都是两单位之差，所以
+\[
+                 d_\lambda(c x,x)=0\quad(c\in R_1,\ x\in W).
+\]
+
+用逆不同理想给出的完美迹对偶，
+$d_\lambda$ 来自 $W$ 上的 $R_1$ 双线性交替型。
+在自由基中取该型矩阵的严格上三角部分并取负，再按同一迹对偶还原，
+得到平衡型 $\delta$ 满足 $\delta-\delta^t=-d_\lambda$。
+以它改变滤过仍保持全部作用，因为 $\delta$ 是 $R_1$ 线性的。
+取 $c=1$ 即知新障碍为零，所以极化也能提升。
+此论证无需把第一步定义在 $\mathbf Z/4$ 上的平凡分次幂
+与 $2$ 上的典范分次幂混同，也无需在一般小扩张上除以二。
+
+\section*{复核说明}
+\small
+\begin{description}[leftmargin=6em,style=multiline,itemsep=5pt]
+\item[同源类] Waterhouse 与 Milne，
+\href{\WM}{Abelian varieties over finite fields}，
+第 I 部定理 4、6、8、9，第 II 部定理 1。须在素域上算局部不变量。
+\item[提升] Chai 与 Oort，
+\href{\CO\#page=456}{Moduli of abelian varieties and $p$-divisible groups}，
+第 2 节。特征二用逐次平方零厚化及单独极化的变形。
+\item[整体化] Milne，
+\href{https://www.jmilne.org/math/xnotes/svi.pdf\#page=88}{Introduction to Shimura varieties，第 8 节}，
+Moret--Bailly，
+\href{\mbref\#page=3}{Groupes de Picard et problèmes de Skolem II，定理 1.3}。
+\item[计算] 随附 \texttt{check\_rm.py} 对不同素数和步数做精确代数检查。
+它只检查矩阵恒等式与示例，不检验变形理论或模空间论证。
+\end{description}
+\end{document}

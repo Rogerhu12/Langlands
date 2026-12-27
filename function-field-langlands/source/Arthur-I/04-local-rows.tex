@@ -1,0 +1,110 @@
+\setcounter{chapter}{3}
+\chapter{地方普通表示的标号和双轴重数模}\label{M04-5bf60dc8a246}
+
+本章给出 (1.1) 右端的具体定义，并把``知道温有序恒等式''和``知道全域有符号平均''各自所需的局部陈述说清。完整的温标号在后文建立。第一遍只用温转移的复线性行。先给最终定义是为了使任一普通件的读法明确。
+
+\section{两个方向的约定}\label{M04-177e8d34633d}
+
+在 \(k=F_v\) 写 \(r(w)=|w|=q_v^{-\deg_v w}\)，即第一章 \(\nu\) 在该处限制的倒数。对局部参数 \((u,\iota_D,\iota_A)\) 取 \[
+   X=d\iota_D(e),\qquad Y=d\iota_A(f),\qquad
+   H=h_D+h_A,\quad t_A=\iota_A(-1),\quad \lambda=u\,r^{H/2}.       \tag{4.1}
+\] \(e,f\) 是标准升降元。两轴通过导群，唯一升到 \(K\) 且仍交换。把 \(\lambda\) 叫作半单参数。它与 \(b_\psi\) 局部化再半单化共轭。确实单值对数在几何 Frobenius 下的因子是 \(q_v^{-1}\)，故 Deligne 部分给 \(r^{h_D/2}\)。原全域式的 Arthur 部分给 \(r^{-h_A/2}\)，用 \textbf{Arthur 轴内部} 的 Weyl 代表 \(\left(\begin{smallmatrix}0&i\\i&0\end{smallmatrix}\right)\) 把它反向，并将升元送到降元。此元与 \(u,\iota_D\) 交换，也与每个双轴共同稳定元交换。因而同一全域升的地方迹不变。此交代同样适用于 (3.6) 中正权 \(q_v\) 的升元和当地负向的 \(Y\)。没有对原群作一次外自同构。
+
+作 \[
+ R_u=\kappa^{-1}Z_D(u),\qquad C=Z_{R_u}(H),\qquad V=(\mathfrak r_u)_2,\qquad
+       A_\psi^+=\pi_0\kappa^{-1}Z_D(\psi).
+\] 前两个群可以不连通。由不变迹型，\(V^\vee=(\mathfrak r_u)_{-2}\)，故 \(X\in V,\ Y\in V^\vee\) 且 \([X,Y]=0\)。写 \(l_Y(z)=B(z,Y)\)。\(t_A\) 在 \(A_\psi^+\) 中为中心对合或单位。给内型 \(J/k\) 固定相干的精细资料。\(h_J\) 表示内类给 \(Z(K)\) 的字，\(e(J)\) 表示转移符号。增强取左表示，有序行写 \({\rm tr}(s^{-1},\rho)\)，故实分布中的荷为 \(h_J^{-1}\)。\(e(J)\) 置于行外，且只乘一次。
+
+\section{从母群的温表得到普通件}\label{M04-81fa33c5cdce}
+
+先给出完整温表成立后的定义。\(C\) 在 \(V\) 上只有有限个轨道。对任一 \(z\in V\) 选相容三元组 \((z,h_z,f_z)\)，令 \(a_z=H-h_z\)。其与该三元组交换，给出 \[
+     \widehat M_z=Z_D(a_z),\quad K'_z=Z_K(a_z),\quad
+     K_z=(K'_z)_{\rm der},\quad U_z=Z(K'_z)^\circ .
+\] \textbf{引理 4.1。} 有实际的相应抛物型当且仅当 \(h_J|_{Z(K)\cap U_z}=1\)，且 \[
+ \pi_0 C_z=
+  \pi_0\left((\kappa|_{K_z})^{-1}
+                  Z_{\widehat M_z}(u,\iota_z)\right)/
+                           {\rm im}(K_z\cap U_z).                      \tag{4.2}
+\] \(\iota_z\) 表示选定三元组积分出的轴。
+
+\textbf{证明。} 在 \(R_u^\circ\) 的每个幂零轨道中，权二交集是余权作用与标量逆缩放的环面不动簇，光滑且切空间恰为 \([\mathfrak r_{u,0},z]\)。故每个 \(C^\circ\) 轨道开闭，得有限性。所有首元固定的三元组为幺根的主齐空间，环面在逐层向量群上的一次上同调消失，故有相容选择，歧义不改分量群。用 \(K'_z=K_z U_z\) 并除去连通环面得 (4.2)。实际旗等价于内类从伴随模板的该型 Levi 来。其对偶中心为 \(Z(K)U_z\)。由 \href{https://arxiv.org/pdf/2303.04120}{Borovoi--Kaletha，定理 5.5.1--2} 的自然性，该映射的像是从 \(Z(K)/(Z(K)\cap U_z)\) 拉回的那些字。母的中央字即沿 \(U_z\) 平凡延拓后限制于 \(Z(K_z)\)。见 L 卷第一章。证毕。
+
+若已经知道各个 \(M_z\) 的温表，以 \((u,\iota_z)\) 的温件 \(\tau\) 及其精细不可约表示 \(\rho_\tau\) 编号。选 \(a_z\) 为正的标准旗。把每个 \(\pi\) 的所有标准模系数记为 \[
+       L_{\pi,z}=\bigoplus_\tau
+          \rho_\tau^{\oplus[\,i_{P_z}^J(\tau\otimes r^{a_z/2}):\pi\,]},
+       \qquad
+       \mathcal B_\pi=\bigoplus_{\mathcal O}
+                     (j_{\mathcal O})_!\mathcal L_{\pi,\mathcal O}.         \tag{4.3}
+\] 这里 \(r^{a_z/2}\) 为相应实未歧字，方括号是普通组分重数，\(\mathcal L_{\pi,\mathcal O}\) 为由 \(L_{\pi,z}\) 得到的等变局部系统，延零不移位。旗不相关或没有温件时该项为零。实扭的归一诱导在 Grothendieck 群中的类与沿母的旗选择无关。
+
+每个半单参数为 \(\lambda\) 的普通不可约件 \(\pi\) 有唯一的 Langlands 商标签 \((Cy_\pi,\rho_\pi)\)。从 \(z,\rho_\tau\) 取上式标准模的唯一不可约商即得一向。反向从标准资料取 \(u',h',\xi\)，半单参数为 \(u' r^{h'/2+\xi}\)。取杀掉惯性共轭作用的 Frobenius 幂，正实部分的唯一性给共轭后 \(u'=u,\ h'+2\xi=H\)，\(\widehat M=Z_D(\xi)\)。令 \(y_\pi\) 为这一温轴的升元，用 (4.2) 取得所求标号。两向互逆。这里用到了母温标号的实际共轭相容。
+
+\section{正规切片及其符号}\label{M04-5bf40a9f43e0}
+
+置 \[
+ \begin{aligned}
+   \mathcal I_\pi&={\rm IC}(\overline{Cy_\pi},\rho_\pi),&
+   d_\pi&=\dim Cy_\pi,\quad d_X=\dim CX,\\
+   \mathscr S&=\ker({\rm ad}\,d\iota_D(f))\cap V,&
+   j_X(z)&=X+z .
+ \end{aligned}
+\] IC 取 perverse 归一。若 \(\pi\) 的半单参数不合，令 \(\mathcal M_{\psi,\pi}=0\)。否则定义 \[
+      \mathcal M_{\psi,\pi}
+       =H^0\!\left(
+          \big(R\Phi_{l_Y}[-1](j_X^*\mathcal I_\pi[-d_X])\big)_0
+                                                       \right).            \tag{4.4}
+\] 函数限制在切片，零函数按原茎读取。共同稳定群保切片和函数，作用通过 \(A_\psi^+\)。这是一个用局部温标号、普通 Langlands 商和复几何表示的定义。它不参照某个给定的全域副本。
+
+为比较转移的读法，记 \(N\) 为 \(T_X(CX)\) 除去 \(l_Y|_{CX}\) 在 \(X\) 的 Hessian 根基，\(r_N=\dim N,\ d=\det N\)。令 \(\sigma_{t_A}\) 把虚表示在 \(t_A=-1\) 上变号。作 \[
+ \begin{split}
+ I_{X,Y}(\mathcal F)&=[\mathcal F_X]-[(R\Psi_{l_Y}\mathcal F)_X],\\
+ M_{\psi,J}(\pi)&=d\otimes\sigma_{t_A} I_{X,Y}(\mathcal B_\pi).
+ \end{split}                                                              \tag{4.5}
+\] 取交错上同调类。右边也可以只给复化的 \(\rho_\tau\)，逐轨线性延拓。
+
+\textbf{引理 4.2。} 若有等变态的等式 \[
+                  [\mathcal B_\pi]=(-1)^{d_\pi}[\mathcal I_\pi]             \tag{4.6}
+\] 则 \[
+          M_{\psi,J}(\pi)=(-1)^{d_\pi-d_X}
+                              \sigma_{t_A}[\mathcal M_{\psi,\pi}].         \tag{4.7}
+\]
+
+\textbf{证明。} 给出 L 卷第二章的计算。写 \(\mathfrak r_u=\bigoplus {\rm Sym}^m\boxtimes{\rm Sym}^j\otimes E_{mj}\)。 在 \(X\) 上与 \(X\) 交换的余法向量只有双权 \((m,-m-2)\)，每个由双权 \((m,-m)\) 经 \(Y\) 产生。因此 \(C_X^\circ Y\) 在余法纤维内开，\((X,Y)\) 不属于其它轨道的余法闭包。对 \(a,b\in\mathfrak r_{u,0}\)，Hessian 为 \(B([a,X],[Y,b])\)，核对应于 \({\rm ad}(X){\rm ad}(Y)\) 的核，沿轨道正是 \(C_Y X\) 的切空间。按双权读取 \[
+       N\simeq\bigoplus_{m\equiv j\bmod2}
+                   E_{mj}^{\oplus\min(m,j)},\qquad
+       d(t_A)=(-1)^{r_N},\qquad
+       (-1)^{\dim N^s}=(-1)^{r_N}d(s).                                  \tag{4.8}
+\] 最后一式由正交空间中非 \(\pm1\) 的根成逆对。
+
+取每一分量的有限阶代表 \(s\)，\(p_s(z)\) 为茎的交错迹。闭 Milnor 纤维 \(F_{X,Y}\) 上有限循环群的轨道求和给 \[
+        {\rm tr}\big(s,I_{X,Y}(\mathcal F)\big)
+                 =p_s(X)-\int_{F_{X,Y}^s}p_s(z)\,d\chi_c.                \tag{4.9}
+\] 逐个固定簇重复余法计算。沿 \(C_Y^s X\) 的方向光滑，其余切方向为非退化二次型 \(N^s\)。分层 Morse 定理给切向符号 \((-1)^{\dim N^s}\)，法向则因横截移位再乘 \((-1)^{d_X}\)。没有其它余法闭包经过此点，故 (4.4) 的复形在原点附近点支撑且 perverse，只有零次。详见 \href{https://people.math.wisc.edu/~lmaxim/handbook.pdf}{Maxim--Schürmann 定理 3.12、命题 4.11、推论 4.14 及定理 4.22}。于是 \[
+       I_{X,Y}(\mathcal I_\pi)=(-1)^{r_N+d_X}d\otimes[\mathcal M_{\psi,\pi}].
+\] 代入 (4.5) 和 (4.6)，以 \(d^2=1,\ d(t_A)=(-1)^{r_N}\) 化简即得 (4.7)。证毕。
+
+\section{有序转移及球线}\label{M04-14492e7fb420}
+
+取 \(s\) 为双轴精细稳定群的半单元。在 \(D_s=Z_D(\kappa s)^\circ\) 上连同 Weil 陪集作用定义低群，必要时用带指定核字的中心扩张。低群可能有外作用。取匹配测试 \(f,f^s\)。对于 \(z\in V^s\)，用 \(\mathfrak r_u^s\) 中的相容三元组和共同实方向 \(a_z\)，从低端母的稳定温行实扭并作归一诱导得 \(P_s(z)\)。低端权二空间就是 \(V^s\)，因为低端 Weil 作用限制自原参数，中心方向只在权零出现。由母的有序温转移和归一常数项的匹配， \[
+            P_s(z)(f^s)
+            = e(J)\sum_{\pi}{\rm tr}(s^{-1},L_{\pi,z})\Theta_\pi(f).
+                                                                         \tag{4.10}
+\] 无实际旗时用不相关常数项稳定零。实际可取的旗上母符号等于 \(e(J)\)，由两个分裂秩差相等。若只知道复线性的温行，(4.10) 在该意义下仍成立。
+
+定义低群的双轴稳定行 \[
+    A_s(\psi)=(-1)^{\dim N^s}\!
+            \left(P_s(X)-\int_{F_{X,Y}^s} P_s(z)\,d\chi_c\right).
+\] 由 (4.8) 和 (4.9)， \[
+ A_s(\psi)(f^s)=e(J)\sum_\pi
+          {\rm tr}\big((st_A)^{-1}, M_{\psi,J}(\pi)\big)\Theta_\pi(f).
+                                                                         \tag{4.11}
+\] 检查符号时，(4.5) 中 \(\sigma_{t_A}\) 在 \(st_A\) 上把自变量移回 \(s\)，而 \(d(st_A)=(-1)^{\dim N^s}\)。由此精确恢复 (4.11)。推导只要求已匹配的测试上的等式。后文用普通特征标独立性确定全部行时，另须证明每个高测试有低伙伴。
+
+\textbf{球线。} 在分裂且未歧、Deligne 轴平凡的地方，\(X=0\)。在 (4.10) 用球单位。若 \(z\ne0\)，实际的温母有非零 Deligne 实指数，不可能含温球向量，归一诱导也没有球向量。若 \(z=0\)，温母是未歧有界头，每个 \(s\) 对应的低端资料同样未歧，按球规范的单位转移取一，实扭和归一诱导保留球维数。故 (4.9) 中仅原点的值为一，\(N=0\)，且 \(t_A\) 在原点的稳定群中连通于单位。由 (4.5) 球件的虚增强为平凡一维。此处采用 L126 的球计算，包括有非平凡分量的未歧方向。由 (4.7) 取 \(t_A\) 处的值，球件的真增强也只能是平凡一维。因而第一章的受限张量有确定意义。
+
+\section{如何使用这三条等式}\label{M04-e3f84e017dd2}
+
+先构造 (4.10) 的复化行，再用 (4.11) 计算全域有符号公式。待温增强逐件成为指定荷不可约表示，证明 (4.6)，才可代入 (4.7)。此时 (1.1) 立即从全域有符号公式和实际重数非负性推出。 确实，各地的 \(t_A\) 来自同一全域元。若右端为 \(a\)，用 (4.7) 的有符号平均就是 \[
+        \left(\prod_v(-1)^{d_{\pi_v}-d_{X_v}}\right)
+                           \epsilon_\psi(t_A)\,a .
+\] 如 \(a>0\)，这个总符号必为正。如 \(a=0\) 两侧皆零。此步不要求预先证明每个单独地方的符号为正。进一步证明局部有效性及所有非零成员可幺化，另用 L 卷第十五、十六章。以上每一步均区分精细有限群表示的真性、不可约性和所载普通件的幺性。

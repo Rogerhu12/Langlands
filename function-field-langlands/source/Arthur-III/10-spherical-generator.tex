@@ -1,0 +1,172 @@
+\setcounter{chapter}{9}
+\chapter{球范畴与旋转得到的二次生成元}\label{S10-7527e3775a63}
+
+本章和下一章分别解决球范畴的导出模型及一次穿过对角时的精确系数。我们需要的模型带有 Frobenius 和特定的次数二态射。仅给出一份抽象等价，不能确定后面的正负号或不同简单因子间的比例。
+
+\section{结论和常规输入}\label{S10-3d1bc8e0f08d}
+
+记 \(S_0=\operatorname{Sym}(\mathfrak l^\vee[-2])\)，微分为零，\(\mathfrak l^\vee\) 置于上同调次数二。在有理 \(L\) 表示的导出范畴内取 \(S_0\) 模，以 \(\operatorname{Perf}^L(S_0)\) 记其中的紧对象。这里 \(S_0\) 的次数是真的正上同调次数，不把它解释为连通导出仿射概形的坐标环。
+
+\textbf{定理 10.1。} 有增强幺半等价 \[
+            \mathscr H_{K,K}\simeq\operatorname{Perf}^L(S_0),
+               \qquad S(V)\longmapsto S_0\otimes V .             \tag{10.1}
+\] 在生成元上把 \(\mathfrak l^\vee\) 乘以 \(Q\)，沿此代数自同构伸标，对应于拉回 \(F\)。可以同时保留有限保钉自同构群的自然搬运。在下文约定的二次型下，式 (10.5) 的几何态射 \(m_V\) 对应于 \(d\rho_V(e)\)，其中 \(e\) 是 \(\mathfrak l\) 的通用坐标。
+
+普通 Satake 的张量、权函子、对称及函数比较取 \href{https://arxiv.org/pdf/1603.05593\#page=55}{Zhu，第五节}，尤其是\href{https://arxiv.org/pdf/1603.05593\#page=84}{引理 5.6.3}。使用 \href{https://arxiv.org/pdf/1602.00645\#page=7}{de Cataldo--Haines--Li，定理 2.2.1 及推论 2.2.3} 的球 IC 和卷积的偶性、纯 Tate 性及 Frobenius 半单性。下文相对 IC 的移位按第一章约定。
+
+具体说，\(S(V_\mu)\) 在开轨是 \(k[d_\mu](d_\mu/2)\)，\(d_\mu=\langle 2\rho_G,\mu\rangle\)。半 Tate 取第一章的正平方根，因而与 \href{https://arxiv.org/pdf/1603.05593\#page=82}{Zhu §5.6 所用的负平方根} 在奇维轨道上差一个符号。构造 (10.1) 时只在中性分量使用球函数，那里 \(d_\mu\) 为偶数，符号相同。非中性分量如何统一取函数归一在第十二章说明。
+
+\section{忘掉旋转}\label{S10-bc10f0ea10f5}
+
+在本章及下一章用 \(t\) 代替局部参数 \(\varpi\)，故 Grassmann 簇中的 \(t^\mu\) 写的是 \(\mu(\varpi)\) 的像。令几何坐标的旋转为 \(t\mapsto a t\)，对环路采用 \(g(t)\mapsto g(a^{-1}t)\)。暂以波浪号表示加上这份 \(\mathbf G_m\) 等变，即用 \(K\rtimes\mathbf G_m\) 代替 \(K\)。每个球 IC 都有由开轨常层及中间延拓给出的旋转等变结构，所有球 Satake 标签按表示直和取此结构。记 \(\hbar=c_1(\mathrm{std})\) 为 \(B\mathbf G_m\) 上标准一维表示的 Chern 类。省略 Tate 线时把它看成次数二，保 Weil 的写法为 \(\hbar\in H^2(B\mathbf G_m,k(1))\)。
+
+在仿射 Grassmann 簇的任一分量，同一分量中的所有球轨道维数同奇偶。这由 \(d_\mu\) 在余根格上为偶数得到。不同分量之间无态射。用有限个球轨道过滤支撑。每个轨道的稳定子连通，其约化商是 Levi，故其分类叠上同调只在偶次，理由同 9.2。由 10.1 所引的 IC 点茎偶性，再以 Verdier 对偶得余茎相应的奇偶性。在同一轨道上计算两份限制的 Hom，全部可能次数为偶。
+
+用 \(j_!j^*\) 的逐层三角和 \(\operatorname{Hom}(j_!j^*S(V),S(W'))=\operatorname{Hom}(j^*S(V),j^!S(W'))\) 归纳，于是 \[
+               \operatorname{Hom}^{2i+1}_K(S(V),S(W'))=0 .
+\] 以下 \(\operatorname{Hom}^i\) 表示映射复形的第 \(i\) 个上同调。由忘掉旋转的谱序列 \[
+ H^a(B\mathbf G_m,k)\otimes
+            \operatorname{Hom}^b_K(S(V),S(W'))
+   \ \Longrightarrow\
+            \widetilde{\operatorname{Hom}}^{a+b}(\widetilde S(V),\widetilde S(W'))
+\] 得每次都有短正合列 \[
+       0\to\widetilde{\operatorname{Hom}}^{j-2}
+         \xrightarrow{\hbar}\widetilde{\operatorname{Hom}}^{j}
+         \longrightarrow\operatorname{Hom}^{j}\to0.             \tag{10.2}
+\] 确旋转群连通，分类叠上的上同调层为常层，且两个方向都只有偶次，谱序列退化。每个固定总次数的过滤有限，乘 \(\hbar\) 在关联分次上单射且像为第一方向正次数的各项。由此得到正合性。所有陈述可先在固定有限型支撑及足深射流商上作，射流加深仅增加光滑连通幺群核。
+
+特别地，普通次数零态射都唯一提升，因标签为反常层且无负次 Hom。卷积也是反常层，所以普通 Satake 的张量约束、对称箭头及所有表示射均唯一提升到旋转等变的次数零箭头。此处没有声称旋转等变的各次态射均与对称自然相容。
+
+\section{齐次箭头的交换}\label{S10-37da46926d1d}
+
+先\textbf{不}加旋转。设 \(b:S(V)\to S(W')[j]\) 为齐次球态射，\(A\) 为另一表示。对称记为 \(\beta\)。有 \[
+                \beta_{W',A}(b*1_A)
+                        =(1_A*b)\beta_{V,A}.                     \tag{10.3}
+\] 事实上在第九章 9.1 的两点修改图中把两边层都取超特殊 \(K\)。把 \(b\) 放在固定位置，让 \(A\) 移动，则 (9.1) 对固定核的齐次态射自然。移动核是局部常族，合并前加标架得到外积，故在移动参数方向局部无环，合并真，仍局部无环。由特化到附近循环的自然同构，该交换等同于普通 Satake 的融合交换。若 \(b\ne0\)，按分量分开后 \(V,W'\) 的分量奇偶性相同，且 \(j\) 偶，故两端从几何交换改成 Satake 对称的奇偶修正相同。交换箭头取逆再移项即 (10.3)。
+
+也可以让 \(b\) 在 \(y\) 点移动，用坐标 \(t-y\) 在族上延拓它。等变检验可在两点图之和的足深射流标架群的每一层作；该群固定底参数，特化后多出的高阶射流核为幺群。若加上旋转，底参数随它移动，这一延拓不再给 (10.3) 的旋转等变版本。下一章正要计算两边的差。
+
+\section{环面不动点检测}\label{S10-ff30682c1817}
+
+记 \(T_G\subset K\) 为常值物理环面，\(R_T=H^\bullet(BT_G,k)\)。对任意两个标签，限制到 \(t^\nu\)（\(\nu\in\Lambda\)）的 \(T_G\) 等变点茎，能检测全部普通 \(K\) 等变齐次态射。
+
+\textbf{证明。} 先忘到 \(I\)，对等变 Hom 仍单射。用 \(K/I\) 的相对切丛顶 Chern 类乘后沿旗积分即得一个 \(|W|\) 倍的左逆，理由见引理 9.2。再忘到 \(T_G\) 为同构，因为 \(I/T_G\) 在有限阶模型是迭代仿射空间，含有这些标架的投影拉推复合为恒等。
+
+按 Iwahori 胞腔分层。每个胞腔仿射，稳定子的环面商为 \(T_G\)。球 IC 的茎和余茎在这些胞腔上仍有上节的奇偶性，从点余茎改成胞腔余限制只差偶移位。在单个胞腔上各等变上同调层是平凡局部系统，且相应限制复形分裂成同奇偶的移位常层之和，因其间连接箭头落在奇次等变 Hom。以 (10.2) 之前同样的逐层三角得到 \(T_G\) 等变 Hom 的过滤，分次是移位的自由 \(R_T\) 模，全部在偶次。因而 \(T_G\) 环面的 Hom 无 \(R_T\) 挠。
+
+在有限支撑上令 \(i\) 记全部 \(T_G\) 不动点的包含，\(j\) 记补集。把所有非零根字符在 \(R_T\) 中反演。每个 Iwahori 胞腔可用仿射根群的有序乘积作坐标，在 \(T_G\) 下各坐标有非零根权。删去胞腔原点，再按首个非零坐标分层。在每一层，相应根线丛有不消失的等变截面，故其 Chern 类为零。逐层应用开闭三角，补集上任意两份限制的 Hom 在局部化后为零。
+
+对 \(j_!j^*S(V)\to S(V)\to i_*i^*S(V)\) 以及第二变量的同一三角应用 Hom，凡含 \(j_!\) 的项局部化后均为零。对形如 \(\operatorname{Hom}(S(V),j_!j^*S(W'))\) 的项，也可先在补集上对其第二变量的恒等态射取上述消去式，再以 \(j_!\) 推回。由 \(i_*\) 全忠实，局部化后的 Hom 即由点茎检测。原 Hom 无挠，故局部化前也由点茎检测。\(\square\)
+
+\section{从两端 Chern 类作差}\label{S10-734df8810eff}
+
+取物理群的一份忠实表示，权按重数记为 \(\gamma\)，在物理环面李代数上定义 \[
+          q_0(x)=\sum_\gamma\gamma(x)^2,\qquad
+          B_0(x,y)=\tfrac12(q_0(x+y)-q_0(x)-q_0(y)).
+\] 按有理余权格取坐标，\(\gamma\) 张成其对偶，故 \(B_0\) 非退化。若有有限保钉图群，先把所选表示沿图群的轨道取直和，二次型于是图不变。旋转等变球单位上的次数四箭头 \[
+       z=c_1^2-2c_2\in H^4(BG,k(2))
+                \longrightarrow H^4(B(K\rtimes\mathbf G_m),k(2))
+\] 由上述表示及原点求值得到。在 \(BT_G\) 上它限制为 \(q_0\)。在一个球标签的两端，都能按相应的标架施加 \(z\)。若忘掉旋转，两次操作的差满足 \[
+                       1_V*z-z*1_V=0.                            \tag{10.4}
+\] 因为在每个 \(t^\nu\) 上两个端点的常环面同态相同，且 10.4 节证明了这些限制足以检测箭头。
+
+由 (10.2) 有唯一的 Weil 态射 \[
+ \widetilde m_V:\widetilde S(V)\to \widetilde S(V)[2](1),
+ \qquad \hbar\,\widetilde m_V
+        =1_{\widetilde S(V)}*z-z*1_{\widetilde S(V)} .             \tag{10.5}
+\] 记 \(m_V\) 为忘掉旋转后的像。这个构造对表示射自然。因为 \(\hbar\) 从同一旋转群拉回，它在路径中间的两份作用相同。把右侧按两次修改展开，中间标架的 \(z\) 抵消。乘 \(\hbar\) 单射遂给 \[
+             \widetilde m_{V\otimes W'}
+                 =\widetilde m_V*1_{W'}+1_V*\widetilde m_{W'} .
+\] 忘掉旋转后等式仍成立。
+
+在最高点 \(t^\mu\) 上，\(S(V_\mu)\) 是一条移位常线。两端的常环面与旋转联合作用在物理环面上的投影为 \((u,a)\mapsto u\) 和 \((u,a)\mapsto u\mu(a^{-1})\)。 确 \(u\) 与 \(t^\mu\) 交换，而几何旋转把 \(t^\mu\) 送到 \(\mu(a^{-1})t^\mu\)。令 \(\xi\) 记 \(BT_G\) 的通用次数二参数，在这条线上有 \[
+        \widetilde m_{V_\mu}|_{t^\mu}
+         =\frac{q_0(\xi-\hbar\mu)-q_0(\xi)}{\hbar}
+         =-2B_0(\xi,\mu)+\hbar q_0(\mu).                            \tag{10.6}
+\] 若采用相反的路径次序，不能仍把同一差商的符号直接代入下一章。
+
+\section{由表示重构分次代数}\label{S10-43b0f219869d}
+
+以下省略 Tate 线，另记 Frobenius 标量。令 \[
+      H=\bigoplus_{\mu\ {\rm dominant}}
+          \operatorname{Hom}^\bullet_K(\mathbf1,S(V_\mu))
+                    \otimes V_\mu^\vee .
+\] 这是有理 \(L\) 表示的分次直和。普通表示的半单性给 \(\operatorname{Hom}^\bullet_K(\mathbf1,S(A))=(H\otimes A)^L\)。 两条从单位出发的态射卷积给 \(H\) 上的乘法。更具体地，将值在 \(S(A),S(B')\) 的态射分别与 \(A^\vee,(B')^\vee\) 中的线性型配成元素，其积由卷积态射与两线性型的张量给出。对表示态射的自然性说明这与不可约分解无关。由 (10.3) 该乘法交换，次序间的复形符号因次数皆偶而为一。刚性于是给 \[
+       \operatorname{Hom}^\bullet_K(S(V),S(W'))
+                    =(H\otimes V^\vee\otimes W')^L .             \tag{10.7}
+\] 两条态射复合在右侧是把 \(H\) 中的成分相乘，再评价中间表示和其对偶。两条态射卷积则将矩阵作张量积。两句都由余评价把一条箭头写成从单位出发的箭头，再用 (10.3) 将被评价的两个标签移至相邻而得。
+
+由 (10.5) 得到 \(m_V\in(H^2\otimes\operatorname{End}V)^L\)，其中 \(H^2\) 表次数二的分次。它对表示射自然且满足张量 Leibniz 式。在平方零环 \(k\oplus H^2\) 上，\(1+m_V\) 给遗忘纤维函子的一阶张量自同构。故存在唯一 \[
+        e\in(H^2\otimes\mathfrak l)^L,\qquad m_V=d\rho_V(e).
+\]
+
+从而有分次 \(L\) 代数映射 \[
+                         \iota_0:S_0\longrightarrow H .             \tag{10.8}
+\] 此处纤维函子重构只用代数群的普通 Tannaka 对偶。也可取一份忠实表示，令 \(1+m_V\) 作用于其张量、对偶与直和。该作用保所有表示子空间和表示射，故保定义 \(L\) 的线性代数关系，取平方零部分即得 \(e\)。
+
+\textbf{单射性。} 若核 \(J\) 非零，令 \(D\subset\mathfrak l\) 为其约化零点。它是 \(L\) 稳定真闭集。因半单元稠密，\(D_0=D\cap\mathfrak t\) 是 \(\mathfrak t\) 的真闭集。任意 \(x\in D\) 的半单部属于其共轭轨道闭包，故可共轭到 \(D_0\)。记 \(r=\dim T\)，秩零时 (10.8) 显然单射，以下取 \(r>0\)。
+
+取线性独立的 \(r\) 个优势权 \(\lambda_i\)，令 \(A_i=V_{\lambda_i}\) 且 \(A=\bigotimes_i A_i\)。对 \(x\in\mathfrak l\)，令 \(M_i(x)\) 在 \(A\) 的第 \(i\) 位作用 \(d\rho_{A_i}(x)\)，其余位恒等。若 \(x\in D\)，这组交换矩阵的联合本征值落在有限并 \[
+        \bigcup_{\mu_i\ \mathrm{weight\ of}\ A_i}
+        \big\{(\mu_1(h),\ldots,\mu_r(h)):h\in D_0\big\} .
+\]
+
+各项的闭包维数都至多是 \(r-1\)，故有非零多项式 \(P\) 在此并上为零。将 \(M_i(x)\) 同时三角化得 \(P(M_i(x))^{\dim A}=0\)。由零点定理及多项式环 Noether 性，存在 \(d>0\) 使 \(P(M_i)^d\) 所有矩阵项均属于 \(J\)。这里即使 \(P\) 非齐次也可以先把分次环作为普通环计算。
+
+由 (10.7) 的复合及卷积规则，在多次球卷积的第 \(i\) 个位置施加 \(m_{A_i}\) 所得各算子满足同一关系。现在限制到 \(t^{\sum_i\lambda_i}\)。卷积源的维数为 \(\sum_i d_{\lambda_i}=d_{\sum_i\lambda_i}\)，正好是此轨道的维数，因为逐步选取格子的纤维为相应的 Schubert 簇。由 \(K\) 等变性，轨道上几何纤维等维，故只能是零维。若某个相对位置严格降低，则相应分层维数严格较小，其像不可能包含该轨。最高权 \(\sum_i\lambda_i\) 在 \(A\) 中重数一，故由真基变换，几何纤维约化后只有标准序列 \[
+                1,\ t^{\lambda_1},\
+                t^{\lambda_1+\lambda_2},\ldots,t^{\sum_i\lambda_i}
+\] 这一点。忘旋转后中间的环面参数相同，因而这些算子在该处的等变常线上由 (10.6) 分别为 \(-2B_0(\xi,\lambda_i)\)。它们在 \(R_T\) 中代数独立，矛盾。故 \(\iota_0\) 单射。
+
+\section{重数的计算}\label{S10-c374e528bb73}
+
+证明 (10.8) 满的任务可以逐个 \(L\) 等型逐次完成。取不可约 \(V\)。若 \(Z(L)\) 在 \(V\) 上作用非平凡，则 \(S(V)\) 与单位不同分量，故 \[
+       \operatorname{Hom}^\bullet_K(\mathbf1,S(V))=0
+                 =(S_0\otimes V)^L.
+\] 若 \(V\) 中性，记 \(i_0\) 为单位点，先忘等变，置 \[
+           C_V(t)=\sum_{j\ge 0}
+                \dim H^{2j}(i_0^! S(V))\, t^j .
+\] 余茎因反常性无负次。该分量移位均为偶数，几何 Verdier 对偶仍是同一移位正规化的 IC，故由纯 Tate 性，茎的 \(-2j\) 次有 Frobenius 标量 \(Q^{-j}\)，维数等于上式 \(t^j\) 的系数。若 \(f_V\) 是 \(S(V)\) 的迹函数，则 \[
+             f_V(1)=C_V(Q^{-1}),\qquad
+             \operatorname{Sat}(f_V)=\chi_V .
+\] 第二式依 10.1 的普通 Satake 约定，\(K\) 的 Haar 体积取一。以下 \(R_L\) 是 \(L\) 的根系，\(W(t)=\sum_{w\in W}t^{\ell(w)}\)，\(W_\mu(t)\) 是 \(\mu\) 的稳定子上相同的和，\(\operatorname{CT}\) 取权格零次系数。
+
+对球 Hecke 代数的每个 \(f\)，在 \(t=Q^{-1}\) 有 \[
+      f(1)=\frac{W(t)}{|W|}\operatorname{CT}
+        \left(\operatorname{Sat}(f)
+         \prod_{\alpha\in R_L}\frac{1-e^\alpha}{1-t e^\alpha}\right).
+                                                                    \tag{10.9}
+\] 只须对 \(1_{K\varpi^\mu K}\) 验证，其中 \(\mu\) 优势。由 \href{https://arxiv.org/pdf/math/0309168\#page=15}{Haines--Kottwitz--Prasad 定理 5.6.1 的 Macdonald 公式}，它的 Satake 像是 \[
+  \frac{Q^{\langle\rho_G,\mu\rangle}}{W_\mu(t)}
+       \sum_{w\in W} w\left(e^\mu
+            \prod_{\alpha>0}\frac{1-t e^{-\alpha}}{1-e^{-\alpha}}\right).
+\] 因 (10.9) 中的根乘积 \(W\) 不变，乘上后和中的每项贡献同一常数项 \[
+          \operatorname{CT}\left(
+             e^\mu\prod_{\alpha>0}\frac{1-e^\alpha}{1-t e^\alpha}
+                         \right)=\mathbf1_{\mu=0}.
+\] 确非零优势元加非负根锥中的元不能等于零，令其与自身在 \(W\) 不变正定内积下配对即可。于是 (10.9) 成立。这些展开在 \(|t|<1\) 内于紧单位环面上绝对收敛。对所有有限剩余域扩张取 \(f_V\) 的相应迹函数，得到在 \(t=Q^{-a}\) 对每个整数 \(a>0\) 均成立的式子，故也得 \(t=0\) 处的幂级数恒等式。
+
+\(H^\bullet(BG,k)\) 到 \(H^\bullet(BT_G,k)\) 的限制有 9.2 给出的左逆，故只有偶次。于是 \(G/B_G\to BB_G\to BG\) 的谱序列退化。中项的上同调即 \(H^\bullet(BT_G,k)\)，旗的胞腔级数为 \(W(t)\)，所以 \(H^\bullet(BG,k)\) 的 Hilbert 级数为 \((1-t)^{-r}/W(t)\)，\(t\) 计次数二。单位点余茎的 \(K\) 等变上同调谱序列也由偶性退化，故 \[
+\begin{split}
+ \sum_j\dim\operatorname{Hom}^{2j}_K(\mathbf1,S(V))t^j
+   &=\frac{C_V(t)}{(1-t)^r W(t)}\\
+   &=\frac1{|W|}\operatorname{CT}\!\left(
+        \chi_V
+          \frac{\prod_{\alpha\in R_L}(1-e^\alpha)}
+          {(1-t)^r\prod_{\alpha\in R_L}(1-t e^\alpha)}\right)\\
+   &=\sum_j\dim\left(V\otimes\operatorname{Sym}^j
+                             \mathfrak l^\vee\right)^L t^j .
+\end{split}
+\] 末行使用 Weyl 特征标的常数项公式，分母的倒数正是按对称次数排列的伴随对偶表示特征标。由 10.6 的单射性，(10.8) 因此在每个次数每个 \(L\) 等型上都是同构。
+
+\section{保留 Frobenius 及增强}\label{S10-48b5fc330524}
+
+标准移位和半 Tate 正规化下，次数零的所有表示张量图均与 Weil 认同相容。具体可从球卷积读出。卷积几何上是半单反常层，在某一不可约项的开轨点，取该项常线所在次数的茎。由 \href{https://arxiv.org/pdf/1602.00645\#page=8}{de Cataldo--Haines--Li，推论 2.2.3}，该次数只有相应的纯 Tate 标量，且无幺幂部分。该不可约项的重数空间与常线的张量是其中的 Weil 直和项，故重数空间为平凡 Weil 表示。此论证也适用于奇维轨道，卷积总移位与该轨道维数之差为偶数。
+
+(10.5) 是加 Tate 线后的 Weil 态射，故去掉 Tate 线时 \(F\) 在 \(m_V\) 的分次上为 \(Q\)。由 \(e\) 的唯一性和 (10.8) 的同构性，\(F\) 在 (10.7) 的次数 \(2j\) 上是 \(Q^j\)。沿 \(\mathfrak l^\vee\) 上乘 \(Q\) 的代数自同构伸标，在各自由模采用 \(a\otimes(b\otimes v)\mapsto aF(b)\otimes v\) 的识别后，得到完全相同的作用。
+
+现取所有 Satake 词，在另一侧对应到自由表示模的词。式 (10.7)、(10.8) 同时比较全部多元映射的分次、复合、卷积和单位。适用 4.5 的纯多元映射提升，得到两侧词的增强幺半比较，连同 \(F\) 的交织。若有图群，取 10.5 的图不变 \(q_0\)，\(m_V\) 按图群搬运到相应表示上的箭头，故 \(e\) 按对偶图元搬运。全部图元比较也属于同一纯多元图。
+
+最后取稳定幂等完备包络。左侧球 IC 生成，因为各球轨道稳定子连通，等变简单反常层恰为相应 IC，有限支撑上用反常截断即可。右侧 \(S_0\otimes V\) 紧生成，因为从它们取映射就是检测底层复形的各个 \(L\) 等型，系数特征零使这些函子正合并与直和交换。由 4.5 的延拓，得到定理 10.1。\(\square\)
+
+本章只用分裂情形、有理 \(\ell\) 进系数和 \(\ell\ne p\)。二次型及所有整权配对最后在特征零系数上计算，不要求 \(p\) 大于这些整数。

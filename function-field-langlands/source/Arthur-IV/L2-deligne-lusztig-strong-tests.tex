@@ -1,0 +1,51 @@
+\renewcommand{\thechapter}{L2}\renewcommand{\TagNumber}{L2}
+\chapter{用有限群特征标同时控制紧支轨积分与谱读数}\label{TL2-6d59eb6862e7}
+
+令 \(H/k\) 是分裂约化群，\(K=H(\mathcal O_k)\)，\(K^+=\ker(K\to H(\mathbf F_Q))\)。取极大未歧整环面 \(I\)，对应 Weyl 元 \(c\)。任意给定类型都存在这样的环面，由有限域 Lang 定理取环面，沿光滑极大环面簇提升即可。\(c\) 只取两种。
+
+\begin{itemize}
+\tightlist
+\item
+  \(c\) 为每个简单因子的 Coxeter 元之积，称为第一种。
+\item
+  \(c=1\)，称为第二种。
+\end{itemize}
+
+两者在环面群上相同。选 \(L1\) 的 \(\mathcal U\)，使其中各点的第一层约化模中心强正则。若还指定同一绝对极大环面上的高根数据，要求在高群中也有此性质。选 \(\mathcal B\) 包含全部对偶根，并包含使允许频率在每个伴随简单槽 Weyl 自由的条件。确非幺 Weyl 元在根格上非幺，取 \(w\chi-\chi\ne0\) 即可。可要求同一性质对任意预定的有限多个正次幂成立，并要求某个固定根表中所有根值两两不同。所有条件只增加有限张整数向量。
+
+\section{函数}\label{TL2-eb66bc6b92ad}
+
+设 \(F_0=\sum d_\theta\bar\theta\) 满足上述两种支撑条件。在 \(K\) 上取 \[
+        P(g)=\frac1{\operatorname{vol}(K)}
+                  \sum_\theta d_\theta\,
+             \overline{\operatorname{Tr}(\bar g,R_{I}^{H}(\theta))},
+                                                               \tag{L2.1}
+\] 其余地方为零。虚表示用通常 Deligne--Lusztig 符号。由 \href{https://publications.ias.edu/sites/default/files/Number27.pdf}{Deligne--Lusztig，定理 4.2}， 有限群特征标公式中 \(\theta\) 只在搬回 \(I\) 的半单部分上被求值。求和后若有贡献，半单部分必共轭到 \(\mathcal U\)，其中央化群是环面，幺幂部分只能平凡。于是在 \(y\in I(\mathcal O_k)\) 上有 \[
+            \operatorname{vol}(K)P(y)
+                 =\sum_{w\in W_H^c} F_0(w\bar y).
+                                                               \tag{L2.2}
+\] 式中 \(W_H^c\) 是 \(c\) 的 Weyl 中央化子，亦即有理 Weyl 群，后者的提升由 Lang 定理得出。支撑外两边同为零。
+
+每个命中此支撑的稳定类只有一个命中整群的有理类，且在该类内为一个 \(K\) 共轭轨。确固定一个 \(y\) 如上，整共轭映射横向微分 \(1-\operatorname{Ad}(\bar y)\) 在所有根方向上可逆。在 \(K^+\) 余类上作 Hensel 提升，凡约化与 \(\bar y\) 共轭者均 \(K\) 共轭至 \(I(\mathcal O_k)\)。同一稳定类在这里必先有相同半单约化不变量，因整 Chevalley 商和唯一闭轨，且约化已正则。约化后的有理共轭仍由 Lang 定理。提升到环面后，同一几何共轭只能差 \(W_H^c\)，因为 Weyl 作用在该点自由。有限域正规化元可沿光滑正规化群提升。于是 \[
+       \{g\in H(k): g^{-1}yg\in K\}=I(k)K.
+\] 取 \(I(\mathcal O_k)\) 体积一，判别式归一与否数值相同，参考有理轨以及稳定轨积分均等于 (L2.2) 的右端，其余有理轨积分为零。
+
+\section{第一种的谱支撑}\label{TL2-5c9dce0271f4}
+
+由 \href{https://publications.ias.edu/sites/default/files/Number27.pdf}{Deligne--Lusztig，§6 (6.8)、定理 8.3}，第一种的每项是带号的有限群不可约尖表示 \(\sigma_\theta\)。各 \(\theta\) 在一般位置且非奇异，因其几何频率避开对偶根墙并且 Weyl 自由。故 \(P\) 的任意左右搬运沿任一真抛物幺根的积分均为零。若支撑命中，取一命中点，积分化为在 \(K\) 与一个搬运后幺根之交上的平均。由 Iwasawa 分解该交约化满到有限真抛物幺根。故所述平均消失。
+
+若普通不可约 \(\pi\) 在 \(P\) 上有非零迹，\(\pi|_K\) 含一份 \(\sigma_\theta\)。以 \(\pi\) 的中央字把它延至 \(K Z(H)(k)\)，记延拓为 \(\tau\)。则 \[
+                   \pi=
+      \operatorname{c-Ind}_{K Z(H)(k)}^{H(k)}\tau .
+                                                               \tag{L2.3}
+\] 这里给出不假设中心连通的验证。按 Cartan 分解，对任一非中央优势余标 \(\lambda\)， \(K\cap\lambda(\varpi)K^+\lambda(\varpi)^{-1}\) 的约化包含由配对严格负的根群组成的真抛物幺根。因此该双陪集在右边不贡献 \(K^+\) 不变量。剩下的中央余标全在诱导子群中，故 \(K^+\) 不变量是一份 \(\sigma_\theta\)。任一非零子模平移至某函数在幺元非零，右 \(K^+\) 平均保此值，故含整份 \(\sigma_\theta\)，它生成右边。右边不可约，Frobenius 互反得 (L2.3)。
+
+假设 \(p>2\)。约化楼该超特殊点的全稳定子为 \(K Z(H)(k)\)，同样按 Cartan 分解，余标不移动该点恰在中心方向。(L2.3) 因而是正规零深度 Yu 数据，塔长零，无正深字。按 \href{https://arxiv.org/pdf/2609.16381v2\#page=36}{CF I，§7.1 及定义 7.2.12}，取此未歧环面及 \(\theta\) 的延拓，惯性读数就是 (L1.1) 中的 \(t\)，野惯性平凡。具体在超特殊点，所取有限对即 \((I,\theta)\)，中心延拓在整数环面上的字没有变化。所用环面无分歧，\(\chi\) 数据可取未歧，嵌入在惯性上不另加根字。范数约定是 (L1.2) 前的公式。\href{https://arxiv.org/pdf/2609.16387v2\#page=47}{CF II，定理 10.1.1 (1)} 的分歧次数 \(n=1\)，故实际 Fargues--Scholze 半单参数恰有此惯性。再由 \href{https://arxiv.org/pdf/2301.09711\#page=3}{Li-Huerta，定理 C} 得同一 GLa 惯性。正则 Weyl 自由使 Frobenius 正规化这一极大环面，作用只能为 \(c\)。若使用几何 Frobenius 则是其逆。这里只需这一方向，不据此断言所有相同惯性的表示都来自所选超特殊点。
+
+\section{第二种的谱支撑}\label{TL2-de771a9e5d9d}
+
+此时 \(R_I^H(\theta)\) 是有限 Borel 的归诱。故非零迹使 \(\pi\) 含 Iwahori 上从 \(\theta\) 充气的字，特别有 pro-\(p\) Iwahori \(I^+\) 不变量。
+
+说明不变量到极小 Jacquet 的映射单射。若一向量像为零，由幺根 \(U\) 的递增紧开覆盖，充分大的 \(n\) 时在 \(z^{-n}U(\mathcal O_k)z^n\) 上平均为零，其中 \(z\) 是严格收缩 \(U\) 的平移。故先以 \(z^n\) 作用，再作 \(I^+\) 平均亦为零。确后者的 Iwahori 分解可把正部放在左边，负部及整环面部本来固定平移后的向量。但 \(I^+ z^n I^+\) 的 Hecke 元可逆。按一条最短室廊及一个长度零元分解，长度可加的双陪集由逐根群坐标无重相乘。长度零代表正规化 \(I^+\)。每面反射代表 \(u\) 的二次关系在 \(I^+\) 体积一时为 \(T_u^2=Q T_{u^2}+C T_u\)，其中 \(C\) 属剩余环面群环。确经过该墙的秩一有限商，返回原室给 \(Q\) 份 \(u^2\)，其余各非零根参数按秩一 Bruhat 分解给环面元乘同一反射。这给出逆元，因为环面元过 \(T_u\) 时按反射交换，且 \(T_{u^2}\) 可逆。
+
+极小 Jacquet 上遂有带此整字的环面商，故 \(\pi\) 嵌入相应主系。由归一抛物相容与环面互反，其半单参数在惯性上的值就是所选 \(t\)。特别 (L1.7) 在实际表示上成立。此处不要求整个未歧主系不可约，也不需要主系内所有组成均有相同紧型。

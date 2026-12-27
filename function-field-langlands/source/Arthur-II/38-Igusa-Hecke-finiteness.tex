@@ -1,0 +1,145 @@
+\setcounter{chapter}{37}
+\chapter{带固定盘的 shtuka 上同调由一点球代数有限生成}\label{L38-ed1b2e116c7d}
+
+接下来的比较须在局部丛叠上的任意紧测试之间传递一个交错迹。所需有限性涉及全部 Newton 层。为此先证明带任意有限组固定 Igusa 资料的版本。论证只用一个好点处球对应在 Harder--Narasimhan 过滤上达到最大增量的部分。
+
+采用如下文献简称。
+
+\begin{itemize}
+\tightlist
+\item
+  VL 是 V. Lafforgue 的 \href{https://arxiv.org/pdf/1209.5352}{全域 shtuka 与游程算子}，使用有序修改及相对 Satake 归一。
+\item
+  HK 是 Hamacher--Kim 的 \href{https://arxiv.org/pdf/2208.01069}{Igusa varieties over global function fields}。
+\item
+  XC、XF、XS 分别是 Xue 的 \href{https://arxiv.org/pdf/1802.01362}{尖上同调}、\href{https://arxiv.org/pdf/1811.09513}{Hecke 有限生成}、\href{https://arxiv.org/pdf/2012.12833}{光滑性}。
+\item
+  HP 是 Li--Huerta 关于 \href{https://math.mit.edu/~sdlh/papers/hp.pdf}{局部与全域 shtuka 的比较}。本章在代数曲线上工作，解析比较放在后文。
+\end{itemize}
+
+\section{有界修改与固定盘}\label{L38-057a8193e6e1}
+
+取光滑射影几何连通曲线 \(X/\mathbf F_q\)，函数域 \(F\)。令 \(G\) 分裂连通约化，\(D=\widehat G,\ L=\overline{\mathbf Q}_\ell,\ \ell\ne p\)，固定 \(\sqrt q\)。给普通有限层 \(N\)，与之不交的一组闭点 \(Y\)，在每个 \(y\) 给一份局部 \(\sigma\)-共轭类 \(b_y\)，取 decent 代表及相应整格模型。留一非空开曲线 \(U\) 以放置有限集 \(I\) 的动腿。允许另有固定的普通腿，它们的坐标及 Frobenius 轨道同样避开 \(U,N,Y\)。动腿带 \(D^I\) 表 \(V\)，允许碰合。
+
+在每个 \(y\) 选一个几何嵌入，增加一个固定修改，界为所给整格的相对位置。沿其余 \(\deg y-1\) 个槽用整同构搬运，所选槽的 \(\deg y\) 次回返定义局部 shtuka。箭头取 \(E\dashrightarrow{}^\tau E\)，用 HK 的反向约定时把标准对象和所比较者一起倒换。对原 shtuka 作下列两步。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  在 \(y\) 的盘上要求所给底丛和全复合 Frobenius 属于指定整局部 shtuka 的中央叶，并添一份整同构框模 \(K_y\)。\(K_y\) 可取为 \(J_{b_y}(F_y)\) 中保整格群的任意小正规紧开。HK 命题 2.15 和引理 2.17 对任意底上的局部 shtuka 适用。故此步为取局部闭条件并添有限 étale 层，均在完美化后理解。
+\item
+  按中心满次数格 \(\Xi\) 取商。可在一处支撑，令次数映射在格上单射，像在分裂中心的次数格内有限指数。以各中间丛同时张同一个中心丛给出平移，若支撑在 \(Y\)，盘上的框也按该中心格一起移动。全链修改和所有局部条件保持。交换商次数上可取有限组代表。参见 HK §4.23 及下文第四十二章的格商。
+\end{enumerate}
+
+在各修改用相对 Satake 核。在 \(y\) 处相对位置由框给定，恒落在相应的开 Schubert 轨道，故这部分只是常数线的固定移位和 Tate 扭。可以先保留它们以便拉回 VL 的原核，最后再提出。将所得叠和系数记作 \[
+              p\colon\mathscr X\longrightarrow U_{\bar k}^I,
+                           \qquad\mathscr F,\qquad
+                           \bar k=\overline{\mathbf F}_q .
+\]
+
+以 \(E\) 记底丛。按 \(E\) 的伴随 HN 点有界取开截断。每个截断是有限型叠的完美化，因有界丛开片在次数商后有限型，修改有统一 Schubert 界，最后的 Frobenius 条件由丛叠对角给出，再用上述 HK 的局部结果。可在每个截断临时加足深普通级再作有限群不变。系数在这些片上为有界可构复形。全体紧支上同调层 \[
+         \mathscr H^a=\varinjlim_n R^a p_{\le n,!}\mathscr F
+\] 按开延零取余极限。因各片有限型，几何茎为相应纤维的紧支上同调余极限。
+
+固定 \(u\in|U|\)，除去所有腿碰到 \(u\) 的情形。在 \(u\) 盘上总 Frobenius 为整同构，任意深度的整 Tate 框构成有限 étale 塔，见 HK 命题 2.4。在满框上换有理 Tate 格，给出归一体积 \(\operatorname{vol}(G(\mathcal O_u))=1\) 的球 Hecke 代数 \(\mathcal H_u\) 的作用。VL §2、§4.4 的两脚有限 étale，也可直接看成在有限个换格中选一格。与 \(Y\) 资料的相容性来自换格在 \(u\) 以外给出的整同构。它将底丛和全复合一起搬运，所以各 \(K_y\) 模框也唯一搬运，加框图在两脚上分别笛卡儿。两次换格时系数识别只用盘外相同的有理同构，故卷积不依赖中间格的选取。
+
+\textbf{定理 38.1。} 对任一同时避开 \(u\) 的几何腿组 \(\bar x\)， \[
+                  \bigoplus_a\mathscr H^a_{\bar x}
+         \quad\text{为 }\mathcal H_u\text{ 的有限型分次模}.          \tag{38.1}
+\]
+
+此外，在 \((U-\{u\})_{\bar k}^I\) 上全体 \(\mathscr H^a\) 仅有限多个非零，每个均有有限呈示 \[
+           \mathcal H_u\otimes D_1\longrightarrow
+           \mathcal H_u\otimes D_0\longrightarrow
+           \mathscr H^a\longrightarrow0,\qquad
+                  D_0,D_1\text{ 可构造}.                           \tag{38.2}
+\] 固定盘资料空时这是通常的有限性结论。下文的证明对所有层相同。
+
+\section{斜率过滤和深间隙}\label{L38-19bf72c03af7}
+
+令 \(\lambda\) 为 \(E\) 的伴随 HN 点，取 \[
+          h(\lambda)=m\langle2\rho,\lambda\rangle
+\] 为非负整数。\(m\) 可统一选取，因为分母仅涉及各 Levi 的斜率格。记 \(\mathscr X_{\le n},\mathscr X_n,\mathscr X_\lambda\) 依次为 \(h\le n,\ h=n\) 及给定斜率。每个 \(n\) 以内斜率有限。由 XC 1.4.12--16，第一份开，第二份在其中闭。不同斜率若 \(h\) 相同则不能严格支配，故第三份在第二份中开闭。
+
+这里记录用典范约化的一个细节。按 \href{https://arxiv.org/pdf/1212.6814\#page=12}{Schieder 定理 2.3.3(a),(c)--(f)}，完整 HN 标签 \((P_0,\delta)\) 的典范约化叠到原层为有限普遍同胚，完美化后可按族取旗。给定伴随斜率和有限组交换商次数，只余有限个这样的标签。\(P_0\) 由 \(\lambda\) 的零根决定，固定完整标签在 \(\mathscr X_\lambda\) 中开闭。
+
+确若另一标签在其闭包中，则新丛有 \(P_0\) 约化次数 \(\delta+\theta\)，\(\theta\) 为非负协根和的像。由最大次数界及 \(\lambda\) 相同，\(\theta=0\)，因为一旦用到母外某简单协根，相应基本权就与它正配。这份约化的 Levi 丛亦半稳定，否则再取 Levi 的典范约化并上提，新增母内非零正协根和，违反最大次数界。故仍为同一个完整标签。这里未使用一般 HN 层闭包为若干层之并的断言。
+
+设 \(\alpha_i(\lambda)>0\)，\(P_i\supset P_0\) 为相应极大抛物。取第 \(i\) 个基本权的充分正整倍数 \(\chi_i\) 使其过伴随群整。用相应线性系的对偶表示取 Plücker 嵌入 \(G/P_i\hookrightarrow\mathbf P(V_i)\)。其最高线唯一，最高权 \(\chi_i\)。其它权皆从该权减去至少含一次 \(\alpha_i\) 的非负简单根和。可在负大胞腔上将截面除以最高坐标，按根坐标的单项式展开即见。无需 \(V_i\) 在正特征下不可约。
+
+最高线丛 \(L_i(E)\subset V_i(E)\) 的次数为 \(\langle\chi_i,\lambda\rangle\)。有与 \(\lambda\) 无关的常数 \(C\)，使 \[
+        \mu_{\max}\big(V_i(E)/L_i(E)\big)
+           \le \langle\chi_i,\lambda\rangle-\alpha_i(\lambda)+C .
+                                                                    \tag{38.3}
+\] 事实上取 \(P_0\) 的斜率过滤，逐个中心权块由半稳定 Levi 丛推出。用母中心扭使 Levi 丛次数落入有限表，故半稳定 Levi 丛属有限型，各固定表示的最大斜率有公共上界。扭回只平移相应的中心权斜率。再遍历有限个 \(P_0\) 和中心权即得 (38.3)。
+
+在 \(V_i\) 上，整条 shtuka 的复合修改乘一个次数有界的有效除子后为正则映射。两端斜率完全相同。于是当 \(\alpha_i(\lambda)\) 足够大时，由 (38.3) 此修改将源最高线送入靶最高线，从而在 \(u\) 的格上保持 \(P_i\) 旗。每个足深有限整 Tate 框内，相应的有限阶旗射流局部常数。确在各完整 HN 层的完美化上它按族定义，且逐几何点由 \(q^{\deg u}\) 次 Frobenius 固定，故落在 \((G/P_i)(\mathcal O_u/t^r)\) 的有限集。其逆极限给 \((G/P_i)(\mathcal O_u)\)。每个此类点可提升至 \(K=G(\mathcal O_u)\)，用剩余域上的分裂旗及光滑提升即可。
+
+\section{最大次数的换格}\label{L38-78cc24e3284a}
+
+取第 \(i\) 个基本余权在协根格中的正整倍数 \(\omega_i\)，令 \(d=\deg u\)，\(t\) 为素元，\(e_i=h(d\omega_i)\)。取球元 \(T_i\)，使从源到靶换格为 \(k t^{-\omega_i}K,\ k\in K\)。 每份换格的两端都满足 \[
+                              \lambda'\le\lambda+d\omega_i .        \tag{38.4}
+\] 这是 XF §2.1.14 的截断界。为固定方向，若 \(\alpha_j(\lambda')>0\)，把靶的第 \(j\) 个典范最高线在源中取饱和。源线次数至多 \(\langle\chi_j,\lambda\rangle\)，而格修改使次数至多增 \(d\langle\chi_j,\omega_i\rangle\)，即按 \(\omega_i\) 的最大权。故差 \(\lambda'-(\lambda+d\omega_i)\) 的第 \(j\) 个协根坐标非正。
+
+若正坐标的集合 \(J_0\) 非空，则其上 \(\alpha_j(\lambda')=0\)。Cartan 主子阵乘此正向量非正，因为其余坐标非正，非对角元非正，而 \(\lambda+d\omega_i\) 优势。与该主子阵逆矩阵各项非负矛盾。得 (38.4)。
+
+由此 \(T_i\) 最多把 \(h\) 增加 \(e_i\)。等号要求 \(\lambda'=\lambda+d\omega_i\)。现取第 2 节所说的 \(\alpha_i(\lambda)\) 足大。结论是最高次对应在源上为同构，在靶上为正度数有限 étale 覆盖。
+
+确若达到等号，则将靶的第 \(i\) 个最高线拉回源并取饱和，次数至少 \[
+    \langle\chi_i,\lambda+d\omega_i\rangle
+          -d\langle\chi_i,\omega_i\rangle=\langle\chi_i,\lambda\rangle.
+\] 由 (38.3)，它只能是源最高线，且各剩余槽中都取最大位移。在源将 \(P_i\) 旗调为标准，记最高向量为 \(v_i\)，于是 \[
+               t^{\omega_i} k^{-1}v_i\ \in\
+               t^{\langle\chi_i,\omega_i\rangle} V_i(\mathcal O_u).
+\] 其它权的 \(\omega_i\) 权严格较小，故 \(k^{-1}v_i\) 模 \(t\) 为最高向量的非零倍数。写 \(k^{-1}=l p\)，其中 \(l\in U^-_{P_i}(\mathcal O_u),\ p\in P_i(\mathcal O_u)\)。 于是 \((t^{\omega_i}l t^{-\omega_i})v_i\) 为最高坐标一的整向量。其投影在整旗簇内，因为旗簇闭，泛点在内。最高坐标非零的开胞腔正为 \(U^-_{P_i}\)，故 \(t^{\omega_i}l t^{-\omega_i}\) 整。
+
+又 \(t^{\omega_i}p t^{-\omega_i}\) 整，故 \(k t^{-\omega_i}K=t^{-\omega_i}K\)，格唯一。
+
+反过来在标准 \(P_i\) 框换格 \(t^{-\omega_i}\)，母丛改为沿母中心 \(\omega_i\) 张 \(\mathcal O(u)\)。母内所有根值不变，外间隙严格增加，把母的典范约化上提仍具有半稳定 Levi 和所需的严格优势。因此新斜率恰为 \(\lambda+d\omega_i\)。这是有理 Tate 格的换格，确实给一份 shtuka。
+
+从靶取标准 \(P_i\) 框反向看，所有源格恰为 \(p\,t^{\omega_i}K,\ p\in P_i(\mathcal O_u)\)。 确母中心负修改将斜率减去 \(d\omega_i\)，外间隙仍严格为正，故每份都有效。反向由源格到靶格的唯一性，导出的靶框和当前用的框只差 \(P_i(\mathcal O_u)\)，没有其余可能。两种描述在充分深的满级上仅用到旗的有限阶射流，故分别在源和靶的有限换格对应中为开闭部分。几何点上描述相同，完美化后即同一对应。度数依次为一和 \[
+           [P_i(\mathcal O_u):
+                 P_i(\mathcal O_u)\cap t^{\omega_i}Kt^{-\omega_i}] .
+\] 两脚的系数识别仍为盘外同构。故相应最高 Hecke 算子为一份正度数覆盖的迹，以拉回除度数即有右逆。特别 \[
+      H_c^a(\mathscr X_{\lambda,\bar x},\mathscr F)
+           \longrightarrow
+             H_c^a(\mathscr X_{\lambda+d\omega_i,\bar x},\mathscr F)
+                       \quad\text{满射}.                           \tag{38.5}
+\] 以上证明没有要求其余简单根间隙也大。
+
+\section{顶次作用及真实过滤}\label{L38-03cb23587163}
+
+任一有限换格对应 \(\mathscr X\xleftarrow{p_1}Z_1\xrightarrow{p_2}\mathscr X\) 满足 \(h(p_2)\le h(p_1)+e\) 时，令 \[
+           Z_{1,n}=p_1^{-1}\mathscr X_n
+                      \cap p_2^{-1}\mathscr X_{n+e}.
+\] 它在 \(p_1^{-1}\mathscr X_n\) 中闭，而在 \(p_2^{-1}\mathscr X_{n+e}\) 中开。故第一脚真，第二脚用开延零再取有限 étale 迹。这个箭头与从截断开片到最高层的限制相容，因为 \(p_1^{-1}\mathscr X_{\le n}\cap p_2^{-1}\mathscr X_{n+e}=Z_{1,n}\)。 两次换格达到上界之和恰等于各自取到上界，故由 \(!\) 基变换，顶次箭头的复合为卷积对应在总顶次上的限制。按总换格双陪集分组，中间格只给球卷积系数，其余系数识别相同。因此 \(T_i\) 的顶次箭头彼此交换。这个论证也处理浅层，不要求浅层的 \(Z_{1,n}\) 在两脚都开闭。
+
+先在几何点取值。置 \(A=L[x_i]\)，次数为 \(\deg x_i=e_i\)，\(x_i\) 以 \(T_i\) 的顶次箭头作用。由上段有分次 \(A\) 模 \[
+ \begin{split}
+ \mathscr E &=\bigoplus_{n,a} H_c^a(\mathscr X_{n,\bar x},\mathscr F),\\
+ \mathscr C &=\bigoplus_{n,a}
+          \operatorname{im}\left(
+        H_c^a(\mathscr X_{\le n,\bar x},\mathscr F)
+              \longrightarrow H_c^a(\mathscr X_{n,\bar x},\mathscr F)\right)
+                               \subset\mathscr E .
+ \end{split}
+\]
+
+若某根的间隙超过第 3 节阈值再加 \(d\alpha_i(\omega_i)\)，则本层由较低的 \(\lambda-d\omega_i\) 满射生成。即便未预知此斜率可实现，从靶反向换格也保证这一点。所以 \(\mathscr E\) 由所有根间隙均有界的有限组层生成。这些层总上同调有限。\(A\) Noether，故 \(\mathscr C\) 亦有限。
+
+在真实上同调按各 \(\mathscr X_{\le n}\) 的像过滤。相应分次为 \(\mathscr C\) 的商，因为有界开片上的类若限制到顶次为零，便由紧支上同调正合列来自前一开片。以后开片可能增加的关系只使相应分次再取商。于是分次有限生成，提升生成元并按 \(n\) 下降即得 (38.1)。若无根，只需第零层。
+
+\section{按族的有限呈示}\label{L38-6cf71b6fec52}
+
+为证明 (38.2)，先在有限系数扩张 \(E_\ell/\mathbf Q_\ell\) 上工作。可构层的 Abel 范畴记作 \(\mathcal D\)。各对象 Noether。确对一个递增子层列，先在各泛点稳定。除去此时的子对象，在一个固定稠密开上所得商光滑，故其中泛点为零的子层必为零。此后增长只可能在固定的低维闭集上，归纳即可。在 \({\rm Ind}(\mathcal D)\) 中，\(\mathcal D\) 的对象仍为 Noether，因其子对象是可构子对象的并。
+
+若 \(D_0\in\mathcal D\)，则在带有限生成交换代数 \(A\) 作用的 Ind 对象中，\(A\otimes D_0\) 是 Noether 对象。只需逐次添一个变量。对 \(E_\ell[t]\otimes D'\) 的子模，其中 \(D'\) 在原模范畴中 Noether，取次数不超过 \(n\) 部分向第 \(n\) 项 \(D'\) 的像。这些像随 \(n\) 递增，终将稳定。
+
+对一列递增的子模，在它们的并中取使上述像稳定的次数。列中某一项可在此前所有次数同时取到最终像，从而在其后次数也都取到最终像。对有限次数过滤用短正合列归纳，得这一项即为全列的并。
+
+现在把第 4 节的各项换成相对 \(R^a p_!\)。这些层上的箭头及其相容性由 \(!\) 基变换在几何点检验。(38.5) 使 \(\mathscr E\) 成为有限个 \(A\otimes D_0\) 的商，故 \(\mathscr C\) 和真实过滤的分次都 Noether。分次由前有限级生成。在真实过滤中直接取前有限级的整份可构层，用逐级满射及商层归纳即可提升，不必为层的商映射选截面。由此全体 \(\mathscr H^a\) 之和为有限个 \(A\otimes D_0\) 的商，故只有有限多个非零。扩大到球代数得到 (38.2) 的第二箭头。核仍 Noether，因球代数有限生成，可取有限个可构子对象作模生成，得第一箭头。换系数到 \(L\) 即证定理。
+
+这里用到了开截断的余极限而没有使用其上同调的转移映射为单射。定理 38.1 对相对基底的用途，是给所有球代数的余有限商同时求一个稠密乘积开集。下一章将证明这已经足够。
+
+本章重写 L395--397、L401。

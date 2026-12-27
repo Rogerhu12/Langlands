@@ -1,0 +1,50 @@
+\renewcommand{\thechapter}{F3}\renewcommand{\TagNumber}{F3}
+\chapter{野惯性中央化 Levi 与有界环面标记}\label{TF3-9da8d1077ba0}
+
+沿用 F1 的分裂模板和特征条件。本篇先不限制中心，记 \(\pi\) 为任一超尖，\(\phi=\lambda_\pi\)，\(P_k\subset I_k\subset W_k\) 为野惯性、惯性及 Weil 群。
+
+\section{野部中央化群的中心}\label{TF3-904f4de54ffa}
+
+设 \[
+    D_0=C_{\widehat G}(\phi(P_k)),\qquad
+           B_0=Z(D_0)^\circ/Z(\widehat G)^\circ .
+\] 则 \(D_0\) 为连通 Levi，且在 \(\phi\) 的共轭作用下 \[
+                            X_*(B_0)^{W_k}=0.                   \tag{F3.1}
+\] 第一条由 D2.2 对任意有限 \(p\) 群所作的格论证得到，那里不需假设 \(K=\widehat G_{\rm der}\) 单连。第二条需真正用到超尖性。
+
+如 E1.1，取正规、不可约、无冗余的 Yu 数据 \(\Psi\)，记 \(H=G^0\)，取 \([(T,\theta)]\in\mathcal T(\Psi)\)。将 \(\theta\) 在 \(T(k)\) 的最大有界子群上的限制延拓到 \(T(k)\) 得 \(\widetilde\theta\)。该延拓存在，因有界子群开、商为离散交换群，而 \(\mathbb C^\times\) 可除。令 \[
+                     \gamma={}^Lj_{T,G}\circ{}^L\widetilde\theta.
+\] 由 \href{https://arxiv.org/pdf/2609.16381v2\#page=37}{CF I，式 (7.2.7)} 和 \href{https://arxiv.org/pdf/2609.16387v2\#page=47}{CF II，定理 10.1.1(1)}，可选代表使 \(\gamma|_{I_k}=\phi|_{I_k}\)。由 \href{https://arxiv.org/pdf/2609.16381v2\#page=35}{CF I，引理 7.2.9(2)}，\(\gamma(P_k)\) 在对偶环面中，且 \(D_0\) 相对 \(\widehat T\) 的根正是 \(H\) 相对 \(T\) 的对偶根。CF II 在此的数值条件见 E3.4，未使用任何非奇异性。
+
+对 \(w\in W_k\)，\(\phi(w)^{-1}\gamma(w)\) 中央化全部野惯性像，因为两者都把同一个野元搬到同一个野元。故 \(\phi\) 和 \(\gamma\) 在 \(Z(D_0)\) 上的作用相同。后者来自 \(T\) 的对偶 Weil 作用。在有理格上， \[
+ X_*(Z(D_0)^\circ)_\mathbb Q
+       =\{\chi\in X^*(T)_\mathbb Q:
+                      \langle\chi,\alpha^\vee\rangle=0\
+                                     (\alpha\in\Phi(H,T))\}.
+\] 限制到 \(Z(H)^\circ\) 给同构，对 \(G\) 亦然。因此 \(X_*(B_0)_\mathbb Q\) 识别为 \(Z(H)/Z(G)\) 的有理字空间。该商各向异性为超尖 Yu 数据的条件，故 (F3.1) 成立。
+
+\section{取值在一环面内时}\label{TF3-e689b6dc9559}
+
+若 \(\phi(W_k)\subset\widehat T'\)，则 \(\widehat T'\subset D_0\)，故 \(\phi\) 在该 Levi 的中心上作用平凡。由 (F3.1) 必有 \(B_0=1\)。真 Levi 的中心维数严格增加，故 \(D_0=\widehat G\)。于是 \[
+                        \phi(P_k)\subset Z(\widehat G)^\circ .
+\] 最后的连通性来自中心分量群阶素于 \(p\)。
+
+因全像交换，按当地互反，\(1+\mathfrak p\subset k^\times\) 的像就是 \(\phi(P_k)\)。将该有限字在一致化元和剩余单位上规定为幺，得一份取值于 \(Z(\widehat G)^\circ\) 的有限字。它来自 \(G/G_{\rm der}\) 的普通字。扭去它，超尖性保持，若 \(\phi\) 有界则仍有界。如此得到的半单参数完全驯，惯性的阶 \(e\) 整除 \(q-1\)，因为交换性将驯关系化为 \(t^q=t\)。
+
+\section{扭椭圆消失}\label{TF3-0cfa4f102198}
+
+给任一分裂真 Levi \(M\) 及抛物 \(P=MN\)。在 \(l/k\) 循环扩张上给 \(M(l)\) 的一个不可约表示 \(\sigma\)，不动于生成元 \(\theta\)，假设 \[
+                         V=i_P^G\sigma
+\] 不可约。则 \(V\) 的域扭迹在模中心强正则扭椭圆开集上为零。
+
+确实施者可从 \(\sigma\) 的实施者诱起，相差标量不影响结论。若扭元在 \(P(l)\backslash G(l)\) 上有一个固定旗，则可扭共轭进 \(P(l)\)，写作 \(mn\theta\)。其有序积是 \(P(l)\) 中的正则半单元，投影到 \(M(l)\) 是 \(m\) 的有序积。前者在几何上与该投影共轭，因为抛物内的半单元总能在抛物内共轭进 Levi。因此在幺根每一层上，\(\operatorname{Ad}(m)\theta\) 迭代 \([l:k]\) 次均无不动方向。于是 \(1-\operatorname{Ad}(m)\theta\) 在每一层可逆。按根高次序逐次解方程可消去 \(n\)。此时扭中央化群含 \(M\) 的非中央分裂方向，与扭椭圆性矛盾。
+
+若无固定旗，紧全不连通的旗空间有有限开闭分割，使每块与其扭像不相交。上述性质在给定扭元的一个开邻域内成立。故对支撑在此邻域的任何测试，诱导紧模型在该开闭直和下的卷积扭算子无对角块，其迹为零。最后将任意紧支于此开集的测试作有限分割。
+
+\section{有界环面标记下无超尖}\label{TF3-0a59bcf1f77e}
+
+现在假设 \(G\) 正半单秩、中心连通、导群单连，满足 F2 输入。假定有超尖且其有界标记落在一环面内。按 F3.2 扭去野部，令 \(e\) 为余下的惯性阶。若 \(e=1\)，F1 已给矛盾。若 \(e>1\)，取 \[
+                    l=k(\varpi^{1/e}).
+\] 由 \(e\mid q-1\)，这是一份素于 \(p\) 次的全驯循环扩张。标记在 \(l\) 上未歧且有界。故按 F1，所有对应成员都等于整份不可约未歧幺主系。其环面诱导字未歧，故域作用下不动。按 F3.3，扭迹必在上述开集为零。与 F2 矛盾。
+
+这里循环扩张次数取决于标记和剩余域，可能含 Weyl 阶的素因子。不需对它施加任何额外的统一上界。

@@ -1,0 +1,111 @@
+\setcounter{chapter}{23}
+\chapter{从余切外幂到带标记的开轨}\label{M24-cb0a832fdb3d}
+
+第二十三章留下的丛 \(\mathcal L\) 一般不是商栈的余切丛。以下计算它的 Euler 数。母三元组的中央化群可以含有比母中心更大的环面，因而须在惯性栈上分开处理不同的固定分量。
+
+\section{相对指标公式}\label{M24-43d97c5bda78}
+
+先抽出一份特征零模型。令 \(M\) 是连通约化群，\(R=Z(M)^\circ\)，\(\varphi\) 是一个 \(SL_2\) 同态，对角为 \(h\)，降元为 \(f\)。令 \[
+ H=Z_M(h),\quad V=\mathfrak m(-2,h),\quad
+                   \mathcal O=Hf,\quad J=Z_M(\varphi).
+\] 在本章前四节 \(H,J,V\) 只用于这个模型。由串分解，\(f\) 的轨道微分满，故 \(\mathcal O\) 开。固定 \(h,f\) 即固定整个三元组，故 \(H_f=J\)。令 \(Z\) 光滑拟射影，有 \(A\times H\) 作用，\(A\) 约化，允许有限分量。给光滑等变映射 \(p:Z\to V\)，\(A\) 在 \(V\) 上平凡，且 \[
+       \mathcal X=[Z/(A\times H)]\text{ 为真光滑 DM 栈},\qquad
+             \mathcal L^\vee=T_{Z/V}/(\mathfrak a\oplus\mathfrak r).
+\] \(Z\) 上此商丛按作用下降。记 \(\Gamma_z\) 为点稳定群，若 \(p(z)\in\mathcal O,\ s\in\Gamma_z\)，用 \(H\) 把 \(p(z)\) 搬到 \(f\)，使 \(s\) 的第二投影成为 \(s_M\in J\)。下式与搬运选择无关 \[
+               d(z,s)=\det(1-{\rm Ad}(s_M)\mid\mathfrak j/\mathfrak r).
+\]
+
+\textbf{定理 24.1。} 对任一向量丛 \(\mathcal V\) 有 \[
+\begin{split}
+ \chi(\mathcal X,\lambda_{-1}\mathcal L\otimes\mathcal V)
+     =\int_{|\mathcal X_{\mathcal O}|}
+               \frac{1}{|\Gamma_z|}
+        \sum_{s\in\Gamma_z} d(z,s)\,{\rm tr}(s,\mathcal V_z)\,d\chi_c .
+                                                                  \end{split}\tag{24.1}
+\] 右边按粗空间的构造函数积分。多处积用行列式之积。若另有有限甲板群 \(D'\) 与这些作用交换且在 \(V\) 上平凡，可把 \(D'\) 并入 \(A\)，取与所要甲板型对偶的常向量丛，再用 (24.1)。这一步把作用在\textbf{空间}上的甲板投影也算进了公式。
+
+\section{线性自由除子}\label{M24-5a413b0fd8ac}
+
+先假定 \(J^\circ=R\)。这时 \(\dim H-\dim R=\dim V\)。令 \[
+          \Delta(v)=\det(\mathfrak h/\mathfrak r\to V,\
+                                             a\mapsto[a,v]).
+\] 取基只改一个非零常数。若 \(V=0\)，行列式取一。我们证明 \(\Delta\) 是 \(V-\mathcal O\) 的约化方程，对数切丛由所写的无穷小作用自由生成，且除子局部拟齐次。
+
+每个 \(v\in V\) 都幂零，取与 \(h\) 相容的三元组 \((e_v,h_v,v)\)，在零点取平凡三元组。按分次环面与外在缩放的联合作用，在固定降元的三元组幺根挠子上逐层取不动点，得这样的选择。设 \[
+              \lambda=h-h_v,\qquad U_v=V\cap\ker{\rm ad}(e_v).
+\] 则 \(V=[\mathfrak h,v]\oplus U_v\)。\(\lambda\) 固定 \(v\)，在 \(U_v\) 上有点权 \(-2-j,\ j\ge0\)。\(H\) 在 \(V\) 中仅有有限多轨。事实上，先固定 \(M\) 的一条幂零轨并对齐三元组，\(\lambda\) 在三元组中央化子中，置入其中一份极大环面后，\(h_v+\lambda\) 与 \(h\) 共轭只给有限多个 Weyl 位置。这个有限轨论证本身不需要 \(J^\circ=R\)。
+
+在余维一的轨道上，\(\mathfrak h/\mathfrak r\) 的稳定子是一维，由 \(\lambda\) 张成，因它在一维法空间上非平凡。对非零 \(u\in U_v\)，行列式的这一列在 \(v+tu\) 变成 \(t[\lambda,u]\)，模轨切空间一阶非零，故 \(\Delta\) 在此单零。有限轨保证每一除子分量的泛点都如此，故 \(\Delta\) 约化。各列向量场切于除子。用任一对数向量场代替一列，行列式在每份除子的光滑泛点消失，被 \(\Delta\) 整除。由 Cramer 法则所给列确为对数切丛的自由标架。沿轨取解析横截面 \(v+U_v\)，因 \(\Delta\) 是相对不变量，可把局部方程写为截面方程乘单位。在截面上 \(-\lambda\) 给所有变量正权，切向自由变量任取正权，得局部拟齐次性。
+
+令 \(\mathcal D\) 是 \(p^{-1}(\Delta=0)\) 的下降。因 \(p\) 光滑，有正合列 \[
+   0\to T_{Z/V}\to T_Z(-\log p^{-1}(\Delta=0))
+                 \to p^*T_V(-\log(\Delta=0))\to0 .
+\] 最后一项由刚才的无穷小作用平凡化，除去所有框方向后得到自然同构 \[
+                       \mathcal L=\Omega^1_{\mathcal X}(\log\mathcal D).
+                                                                  \tag{24.2}
+\] 在横截于框方向的局部切片上，到 \(v+U_v\) 的法投影仍为浸没，因为被除掉的向量只贡献轨切向。因此下降后的除子也局部拟齐次且自由。
+
+\section{惯性分量的维数}\label{M24-68ee794750bd}
+
+回到一般 \(J\)。取惯性栈的一份连通分量 \(\mathcal Y\)，在商表示下取有限阶代表 \(s=(s_A,s_H)\)。它是 \([Z^s/Z_{A\times H}(s)]\) 的一个分量，须除整个中央化子。\(Z^s\to V^s\) 光滑，因微分满射后取有限群不动正合。由切正合列 \[
+              {\rm rk}\,\mathcal L^s-\dim\mathcal Y
+                        =\dim H^s-\dim R-\dim V^s\ge0.            \tag{24.3}
+\] 在 \(M_s=Z_M(s_H)^\circ\) 上用 \(h\) 分级，上节的有限轨证明给 \((H^s)^\circ\) 在 \(V^s\) 的开轨，它的稳定子含 \(R\)，故有不等式。
+
+若等号成立，取固定分级的开轨元 \(v\) 和相容对角 \(h_v\)。此时 \(h-h_v\) 在 \(\mathfrak r\) 中，而 \(h,h_v\) 都在 \(\mathfrak m_{\rm der}\) 中，故 \(h=h_v\)。于是 \(v\in\mathcal O\)。又 \(Z(M_s)^\circ=R\)，固定三元组在 \(M_s\) 内模中心只有有限稳定子。反过来，原开轨与 \(V^s\) 的交中每个点的轨微分取不动仍满，故若交非空它恰为固定分级的开轨。一个等号分量必在稠密开部上遇到这个交，因光滑映射开。若 (24.3) 严格却也遇原开轨，则在此交上 \(\dim(\mathfrak j/\mathfrak r)^{s_M}\) 等于 (24.3) 右边，故 \(d(z,s)=0\)。
+
+在 \href{https://arxiv.org/pdf/1205.4742\#page=21}{Edidin 定理 5.1 与推论 5.3} 的惯性 Riemann--Roch 公式中，固定丛的因子为 \({\rm ch}(\lambda_{-1}\mathcal L^s)\)， 其最低余维至少为 \({\rm rk}\,\mathcal L^s\)。故严格不等的分量无贡献。等号时已用尽最高次数，Todd 类、另一向量丛的带权陈特征及移动丛之比只取常数项。移动丛之比是 \[
+    \frac{\det(1-s\mid\mathcal L^{\rm mov})}
+         {\det(1-s\mid(\Omega^1_{\mathcal X})^{\rm mov})}
+             =d(z,s).                                            \tag{24.4}
+\] 可以在稠密开部上验算，因为分量内本征重数局部常值。在那里有正合列 \[
+       0\to\mathfrak h_{p(z)}/\mathfrak r
+              \to\mathcal L^\vee_z\to T_{\mathcal X,z}\to0 .
+\] 第一项同构于 \(\mathfrak j/\mathfrak r\)，有不变非退化型，故取对偶不改行列式。若 Riemann--Roch 中采用逆元，把各个分量按 \(s\leftrightarrow s^{-1}\) 重标即可。在固定分量上，(24.2) 适用于 \(M_s\) 及相应框，因而 \(\mathcal L^s\) 是该分量的对数余切丛。尚须计算其对数切丛的最高陈类的栈次数。
+
+\section{栈次数与粗空间积分}\label{M24-03cd00f29de4}
+
+在 \(J^\circ=R\) 的情形或刚才的任一等号分量上，记开部为 \(\mathcal U\)，要证 \[
+ \int_{\mathcal X} c_{\rm top}(T_{\mathcal X}(-\log\mathcal D))
+                  =\int_{|\mathcal U|}\frac{1}{|\Gamma_z|}\,d\chi_c .
+                                                                  \tag{24.5}
+\] 允许对等号分量继续取固定子。若后取的元不在前一中央化群的单位分量中，它在前一连通约化群上仍给有限阶自同构，保 \(h\)、不变型并逐点固定 \(R\)。固定 Lie 代数仍约化，新的三元组对角在前一导代数中。故 (24.3) 和等号时的自由标架计算仍成立。离散的其余作用保留自然同构 (24.2)。
+
+按维数归纳。由 \href{https://idus.us.es/bitstreams/a05ddb35-3e6b-4d2d-bbc8-de845d3a0b99/download\#page=2}{Castro-Jiménez、Narváez-Macarro 与 Mond 的对数比较定理}，局部拟齐次自由除子的对数 de Rham 复形计算补集的上同调。在复解析 étale 商片上自然比较，再取有限稳定子不变量，得到 \[
+                  \chi(\mathcal X,\lambda_{-1}\mathcal L)
+                                    =\chi_c(|\mathcal U|).
+\] 这里用真性作相干比较，复代数簇的通常与紧支撑 Euler 数相同。另一方面，按上一节展开左侧。凡遇开部的惯性分量均取等号，因 \(J^\circ=R\)，且 (24.4) 为一。不遇开部的分量无贡献。低维等号分量用归纳假设。
+
+同维惯性分量到 \(\mathcal X\) 合起来是一份有限 étale 覆盖。在连通的 \(\mathcal X\) 上记其次数为 \(b_0\ge1\)。确实惯性投影有限无分歧，同维固定分量光滑且微分同构。其开部及对数切丛均为拉回，故这些项合为 \(b_0\) 倍的 (24.5) 左边。粗空间的 Euler 数逐点也可分到所有惯性分量上，因为 \[
+                \sum_{[s]\subset\Gamma_z}
+                        |Z_{\Gamma_z}(s)|^{-1}=1 .
+\] 同维分量的带权部分合为 \(b_0\) 倍的 (24.5) 右边，这可在每个残余 gerbe 上以 \(b_0\) 个点的有限群作用计算。扣去低维项后除以 \(b_0\) 就得到 (24.5)。零维时同一证明没有低维项。最后把 (24.5) 代入一般 \(J\) 的各等号分量，乘 (24.4) 与纤维迹，再逐点从共轭类改为全群平均，即得 (24.1)。
+
+\section{回到辅助点}\label{M24-5ebfa8538310}
+
+在 (23.5) 中令 \(A\) 为 \(\widetilde H'\)，\(M\) 为第十七章各个 \(B'_i\) 的乘积，\(H\) 即 \(H_M\)。实际中心指标不受这里使用的有限中央等源影响，所有稳定子仍取 (23.5) 所指的群。由 (17.2)，母内三元组中央化群的单位分量是 \(S_{0,i}\)，其 Lie 代数模 \(\mathfrak r_i\) 的外幂交错和就是 \(D_{R_i}\)。因此 (24.4) 是这份有限群虚表示的特征标。带甲板群时先按 (24.1) 取等型。
+
+搬运到一份固定标记 \(w_i^0\) 的框。以 \(P'_{H,i}\) 记在 \(H_i'\) 中的相应部分旗稳定子，\(B'_{H,i}\) 记母 Borel 所给的细化。令 \[
+\begin{split}
+ \widehat U_i=\{(v_i,kB'_{H,i}):\ &v_i\in U_i,\quad
+       {\rm Ad}(k^{-1})(N_i+v_i)\in V_{P_i}^{w_i^0}\},\\
+ \widehat W_i=\{(v_i,\mathcal F_i)\in\widehat U_i:\ &
+          {\rm pr}_{M_i}{\rm Ad}(k^{-1})(N_i+v_i)
+                                \in\mathcal O_{M_i}\}.
+\end{split}
+\] 每处取遍上述标记的不交并。第一空间是旗上一个向量丛沿正规片的逆像，由命题 20.2 中的横截性光滑。第二个开条件等价于 \(N_i+v_i\) 在整个 \(V_i'\) 的开轨，且部分旗相容。
+
+确实，沿定义抛物的余标 \(\lambda\in X_*(R_i)\) 收缩，对 \(x={\rm Ad}(k^{-1})(N_i+v_i)\) 取极限即得其母投影。若投影在母开轨，它在大空间也与参考降元共轭，故原点已在开轨。反向若 \(x\) 在开轨，写 \(x=p k_1 f_i\)，其中 \(p\) 在 \(\lambda\) 的非负抛物，\(k_1\) 在与三元组相容的紧实型中。可用复 Iwasawa 分解，内积取相容不变 Hermite 型。\(k_1 f_i\) 无负的 \(\lambda\) 权，且 \[
+             \sum_j j\|(k_1 f_i)_j\|^2
+                       =-c(h_i,\lambda)=0,\qquad c>0,
+\] 因为三元组的括号给第一式，\(\lambda\) 中央化该三元组给第二式。故只剩零权。极限仍在同一开轨，对轨微分取 \(\lambda\) 零权即得母内开轨。于是 \(\widehat W_i\) 到开轨正规片的投影是光滑的，纤维为相容的齐性部分旗及完整细化。其系数 \(\mathscr D_i\) 为母开轨上 \(D_{R_i}\) 的拉回。
+
+令 \[
+\begin{gathered}
+  \widehat X_0=Y_0\times\prod_i\widehat W_i,\qquad
+  f=g-\sum_i p_i:\widehat X_0\to E^\vee,\qquad \widehat X=f^{-1}(0),\\
+           \mathscr D=\mathscr D_{\rm old}\boxtimes
+                                  \bigboxtimes_i\mathscr D_i .    \end{gathered}\tag{24.6}
+\] 旧系数记号表示对各个旧点源逐个保留甲板作用，最后取相应重数及虚和。\(f\) 光滑，因任一 \(U_i\to E^\vee\) 满，且开轨及相容旗上的投影光滑。消去自由框，把 (24.1) 与 (23.7) 合并，所得是每份 \(b\) 的未正规化指标 \[
+        I_b=\chi_c\big([\widehat X^{\rm st}/C],\mathscr D\big).     \tag{24.7}
+\] 这里指在粗空间上取稳定子不变量以后的紧支撑 Euler 数。若忘去母标记并将系数推到无标记开轨，通常会得到第十七章的 \(E_R\)。此处尚不能这样做，因为稳定权要看每个完整旗的极限位置。特别还不能把细化旗代成一个 Weyl 群阶。下一章将直接用 (24.6) 的带标记模型。以上相对指标及其应用见 R51、R60、R61、R71 和 SG70。

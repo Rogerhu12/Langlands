@@ -1,0 +1,981 @@
+\documentclass[UTF8,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{mute}{HTML}{4A6272}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={分歧嵌入间的比较与潜在好约化}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace Hasse--Weil $L$ 函数}
+\fancyhead[R]{\small\color{mute}研究稿 \quad 2026.12.27}
+\fancyfoot[L]{\footnotesize\color{mute}条件性研究稿 \quad 引用的预印本与本稿论证均待独立审查}
+\fancyfoot[R]{\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.65em}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=3pt},subsection={format=\normalsize\bfseries\color{teal},beforeskip=7pt,afterskip=2pt}}
+\renewcommand\proofname{证明}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\End}{\operatorname{End}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\boxtext}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{#1}}}\par\smallskip}
+\newcommand{\base}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/}
+\newcommand{\saci}{\base Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex}
+\newcommand{\saciv}{\base Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex}
+\newcommand{\bsd}{\base The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex}
+\newcommand{\eqbsd}{\base Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex}
+\newcommand{\V}{\base The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex}
+\linespread{1.13}\raggedbottom
+\newcommand{\ChenE}{https://hexagonmath.org/pdf/2612.09168v1}
+\newcommand{\ChenT}{https://hexagonmath.org/pdf/2612.09165v1}
+\newcommand{\ChenJ}{https://hexagonmath.org/pdf/2612.09214v1}
+\newcommand{\oldrh}{\base The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex}
+\newcommand{\oldrk}{\base On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex}
+\newcommand{\HHs}{\operatorname{HS}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\hs}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pa}{\partial}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\begin{document}
+
+
+\newcommand{\Hi}{H^1}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\GalF}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Std}{\operatorname{Std}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\suppm}{\operatorname{supp}}
+\newcommand{\ChenM}{https://hexagonmath.org/pdf/2612.04936v1}
+\newcommand{\ChenS}{https://hexagonmath.org/pdf/2612.04779v1}
+{\color{teal}\bfseries 算术几何\quad 研究稿 XI}\par
+{\LARGE\bfseries\color{ink} 分歧嵌入间的比较与潜在好约化\par}
+{\large 从单个分支的交长度到真实的有限 Euler 因子}\par
+\medskip
+{\color{mute}2026 年 12 月 27 日 \qquad 条件性论证 \quad 待独立审查}
+
+给定阿贝尔簇 $A/F$。在 [V] 的显式公式中，删去的有限处最初只有测度给出的
+局部数据。要把真实的 Euler 因子补回去，必须核对这些数据。
+本文考察的地方允许很坏的惯性作用，只要求经过某一有限扩张后有好约化。
+这包括野分歧情形。
+
+\boxtext{\textbf{主张。}
+在第 \ref{s:pg-goal} 节列明的几何和解析输入下，
+每个使 $X=\Res_{F/\Q} A$ 潜在好约化的有理素数处，\emph{全部}正次幂迹都由真实局部表示给出。
+允许任意有限扭曲、相同地方上的张量以及有限诱导。
+作为推论，处处潜在好约化的阿贝尔簇的一阶 $L$ 函数，
+连同所有 Artin 扭曲，补回全部有限因子后仍能单值全纯越过 $\Re s=1/2$。}
+
+\textbf{方法。}
+选取一个有好约化的正规扩张，用“颜色”表示其嵌入。
+在分歧素数，颜色对应的一般纤维直和在约化后会发生重叠。
+先固定一个下端颜色与一个上端颜色，证明二者相交的局部系数为
+$(\log p)/e$，$e$ 是分歧指数。
+固定下端时恰有 $e$ 种可能的上端。用不同的检验分别读出这些项，
+其下界之和等于已知的总质量 $\log p$。
+在经过取分次的过程中，单色子对象的兼容性须另证。
+证明用到有限标签在取分次前后具有相同的精确次数。
+
+\textbf{范围。}
+本文不处理半稳定化后仍有正环面秩的那一部分，也未确定一般无穷因子。
+依赖 OpenAI 和 Wenxuan Chen 的未核验预印本，以及本组前稿。
+下文的分歧比较是对这些构造的延伸，最需复核的是
+第 \ref{s:pg-grade}--\ref{s:pg-graph} 节关于相同图表的兼容性。
+以最后的局部标架比较为独立条件时，第 \ref{s:pg-mass} 节也可单独阅读。
+
+{\renewcommand{\contentsname}{目录}\footnotesize\setlength{\parskip}{0pt}\linespread{0.94}\selectfont\tableofcontents}
+\clearpage
+
+\section{局部目标和输入}\label{s:pg-goal}
+先处理 $X/\Q$ 和有理素数 $p$，设 $X$ 在 $p$ 潜在好约化。
+取一个有限 Galois 扩张 $L/\Q$，在 $p$ 上方有好约化，
+包含要用的有限标签和几何同态的定义域。
+对一个 $p$ 上方的地方 $w$，写
+\[
+   \Gamma=\GalF(L/\Q),\quad D_w\subset\Gamma,\quad I_w\subset D_w,\quad
+   e=|I_w|,\qquad \phi_w\in D_w
+\]
+分别为 Galois 群、分解群、惯性群、分歧指数和一个算术 Frobenius 提升。
+写 $P=\log p$。对 $j\ge1$ 和 $\delta\in\phi_w^j I_w$，
+记 $R_{j,\delta}$ 为协变 Tate 模上一个给定剩余指数 $j$、有限像 $\delta$
+的 Weil 元，除以 $p^{j/2}$ 后的作用。
+惯性在 $L_w$ 上平凡，故这一定义不依赖再提升。
+迹一律按这个约定取，若用反变扭曲则相应取对偶。
+
+\begin{thm}\label{t:pg-main}
+在下列共同输入下，令 $Y$ 为 $X$ 的酉一阶表示和 $\Gamma$ 的表示生成的
+任意张量测试，允许由几何同态、极化、张量置换及有限标签给出的投影项和诱导块，
+要求其迹在上述数据的同时共轭下不变。
+则删点显式公式中 $p$ 的酉幂迹为
+\begin{equation}\label{e:pg-main}
+      b_{p,j}(Y)=\frac1e
+         \sum_{\delta\in\phi_w^j I_w}\chi_Y(R_{j,\delta},\delta)
+              \qquad(j\ge1).
+\end{equation}
+右端与 $w$ 无关。取 $Y$ 的真实权为 $a$，则右端除以
+$j\,p^{j(s-a/2)}$ 就是该幂对真正局部 Euler 对数的贡献。
+此处仅知 [T] 引理 15.1 在几何同态代数中心化子下的共轭，
+故不把任意抽象的 $K$ 稳定子空间都列为测试。
+结论包括 $p=2$。在只采用 [T] 的二幂读取尺度而不作第 \ref{s:pg-scale} 节
+换尺度的版本中，结论先对奇素数成立。
+\end{thm}
+
+固定共同标架，把 $p$ 放在删集中。其他有限删点可以任意增大。
+在 $K$ 的单位化坐标上，$Y$ 是一个紧群表示。
+采用 [V] 的记号，$Z=\R\times K$，$R(t,k)=e^t$，$dx=dt\,dk$，
+$dk$ 为 Haar 概率。删点 $jP$ 处的角测度为
+\begin{equation}\label{e:pg-marginal}
+        \gamma|_{\{jP\}\times K}=P\,\delta_{jP}\otimes\eta_{p,j},\qquad
+        \int_K\chi_Y(k)\,\dd\eta_{p,j}(k)=b_{p,j}(Y).
+\end{equation}
+$\eta_{p,j}$ 是概率。证明不需先知道它的支撑是陪集。
+有限标签坐标采用 [T] 第 14 节的 $\gamma_0^{-1}$，其中 $\gamma_0$ 是颜色。
+记投影 $K\to\Gamma$ 为 $\pi$。原始标架的坐标群记为 $G$，
+可把每个 $s\in G$ 写成 $\sigma(sK)x(s)$，其中 $x(s)\in K$，
+$\sigma$ 的有限坐标为一。
+
+\subsection{调用的输入}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item [R] 第 4--6 章的算术实现、局部数字商、次数和长度，
+特别是式 (4.30)、(5.7)--(5.8)、(6.68) 及其证明；
+[R] 第 9 章的面积论证和取短区间定义的剩余范畴。
+使用共同的有理素数处及各自的求值概率，局部长取平均恢复原长度。
+\item [M] 附录 A 的次数和局部比较传递，[T] 第 3--14 节的
+普通截面、标记、辅助四元数基、逐次商和同时极限的构造。
+使用其在固定有限请求下的结论与证明中的中间比较。
+单独的 [T] 定理 16.2 只有素数求和结论，不足以推出本稿的几何输入。
+\item [S] 引理 11.2 和 [T] 第 16 节的标架坐标。
+对所有保留素数使用 [T] 的正常比较。对指定的 $p$，
+不作为输入假定标架有正确的特殊纤维图，也不假定分歧颜色给出局部直和。
+\item [V] 第 9--10 节中精确次数、分离支撑的接触公式，
+以及其前置解析和几何比较。它们也用于只有有限标签的情形。
+具体地，对于非负光滑且支撑分离的 $a,b$，在充分大的宽度 $w_0$，
+两个对偶条件在一个局部区间上的超额相交长度，按地方权重归一后至多为
+\begin{equation}\label{e:pg-contact}
+       \int_Z R(x)a(x)\int_{Z\setminus\{1\}} b(xy)\,\dd\gamma(y)\,\dd x .
+\end{equation}
+这是 [V] 的次数恒等式与 [R] 式 (5.8)，在一般纤维上两条件独立。
+包括 $R$ 的方向和 $\log p$ 的归一化均固定如上。
+\end{enumerate}
+这些是对前稿及所引预印本的实质性假设。本稿会明确区分普通好处已使用的比较
+与加入分歧处时要多证明的步骤。
+
+\subsection{区分标量周期与角坐标的保留集}\label{s:pg-scalar}
+原文 \href{\oldrh\#L33648-L33652}{[R] 第 33648--33652 行}
+和第 33747--33752 行确实先排除了 $2,3$。
+这里令 $\mathcal P_{\rm ang}$ 为原来的余有限角坐标比较集，
+按需再去掉指定的 $p$，令 $\mathcal P_{\rm sc}=\mathcal P_{\rm ang}\cup\{p\}$。
+[T] 定义 16.1 的整颜色分裂只在 $\mathcal P_{\rm ang}$ 上使用。
+在 $\mathcal P_{\rm sc}$ 上需要保留的是不带标记、取全体颜色的标量周期。
+
+在指定的 $p$ 从 [R] 第 37742--37766、37822--37826 和 37853--37863 行的
+数字模型开始。取全体颜色时乘积因子仍为 $z_j$，
+$0.54<\log 2$ 保证了小带切割。局部还需保留三条规则。
+\href{\oldrh\#L37427-L37434}{[R] 第 37427--37434 行}
+列出的三条依次为一个周期内不交带的独立性、整槽的交叉包含、
+素数割下的深度界。第一条由第 37205--37207 行的逐段相交电荷传递，
+第二条由第 37200--37203 行的斜坡传递，第三条由同段的素数核判据传递。
+这些都是固定地方上完整的无标记检验。
+[M] 附录 A.6 的固定扇区引入 [R] 第 39708--39724 行的相同电荷，
+A.11--A.12 将减宽及局部独立性保留到无限制系统。
+此处不用 A.5 中随素数移动的惯性假设。
+
+激活时先用严格大于 $h\log p$ 的宽度，整周期由内部逼近。
+异素数的基数映射在本处可逆，由中国剩余定理可知。
+在周期测试宽度上，一般纤维和局部的联合评价均为同构，
+中性正合性保持各带映射秩之和。单项秩只能下降，故逐项相等。
+由异素数的基数映射把这一性质传到其余宽度。
+于是核、像和商也保持标量周期和交叉条件，这正是
+\href{\oldrh\#L35727-L35738}{[R] 第 35727--35738 行} 的论证。
+在此过程中没有把分歧颜色当作局部整直和。
+以下所有指定地方上的比较，都采用这一保留标量周期的版本。
+
+
+\section{分歧颜色之间的单对比较}\label{s:pg-pair}
+\subsection{两个生成元的差}
+固定 $w$，在求值时把它提到系数域。选下端带 $I$ 与上端带 $I+jP$，
+长度小于 $\min(0.54,P)$。置 $\nu_-=\inf_{t\in I} e^t$。
+上端颜色为 $c\in\Gamma$，下端颜色为 $\delta c$，
+其中 $\delta\in\phi_w^j I_w$。在 [T] 的行坐标下
+这对应从 $c^{-1}\delta^{-1}$ 到 $c^{-1}$，即右乘 $\delta$。
+\begin{lem}\label{l:pg-branch}
+在普通数字模型中，一对相容颜色的对偶包有两个方向的包含
+\begin{equation}\label{e:pg-cross}
+ J_-(a,d_0)\subseteq J_+(a+d_0/\eta,d_0),\qquad
+ J_+(a,d_0)\subseteq J_-(a+d_0/\eta,d_0),
+ \qquad \eta=P\nu_-/e.
+\end{equation}
+这里 $a$ 是年龄厚度，$d_0$ 是局部区间时长。包含指把两包放到共同的
+充分厚的槽中作比较，保持每个子区间与截断。若两个颜色的相对元
+不在 $\phi_w^j I_w$，则在这个扇区对应不同的系数直因子。
+这些结论在增加于 $w$ 相对未分歧的有限标签时逐细颜色成立。
+\end{lem}
+\begin{proof}
+在 \href{\oldrh\#L26990-L27007}{[R] 式 (4.30) 前的分解}中，
+先只用 $L$ 的整数环。固定一个活动小格，记 $e^{-t}=p^r u$，
+$1<u<p$，上端的整数指标就是 $r-j$。
+令 $A_{\inf}=W(\mathcal O_{\C_p^\flat})$。
+在 $A_{\inf}\otimes_{\Z}\mathcal O_L$ 中，
+先按完成域和最大未分歧子环的嵌入分解。
+在第 $r$ 层，嵌入 $c_-$ 读为 $\theta\varphi^r$ 与 $\iota_w c_-$；
+第 $r-j$ 层同理。两者在剩余域相容恰好给出
+$c_- c^{-1}\in\phi_w^j I_w$。这是因为在剩余域上要分别消去
+$\varphi^r,\varphi^{r-j}$，同一完成要求相对元在分解群。
+
+相容时，这个直因子可写成 $A_{\inf}[\pi]/(f(\pi))$，
+其中 $\pi$ 来自共同完成的一致化元。用 [R] 的 Teichmüller 提升，
+两个分支核的生成元可取为
+\[
+     \beta_-=\pi-[z_-],\qquad \beta_+=\pi-[z_+],\qquad
+     v^\flat(z_-)=P p^{-r}/e,\quad v^\flat(z_+)=P p^{j-r}/e .
+\]
+赋值以自然对数计。第一式来自 $v(\pi)=P/e$ 和 $\varphi^{-r}$，
+另一式用 $\varphi^{j-r}$。由于 $j>0$，$[z_+]-[z_-]$ 是
+$[z_-]$ 乘单位，后一因子可取 $[z_+/z_-]-1$。
+特别它能被该赋值的标准单项 $\Theta_{P p^{-r}/e}$ 整除。
+这里没有把不同惯性分支的幂理想当作互素理想。
+
+设第一厚度为 $a$，第二厚度为 $a'>a$，级别为 $m$。
+展开 $\beta_+^{\lceil ma'\rceil}$，每一项要么含
+$\beta_-^{\lceil ma\rceil}$，要么其单项赋值至少为
+$(\lceil ma'\rceil-\lceil ma\rceil)P p^{-r}/e$。
+由 [R] (4.30)、(6.68) 截断，若
+\[
+                     d_0 <(a'-a)P\nu_-/e ,
+\]
+后一类项在模 $\delta_{d_0}$ 后消失。
+具体地，小格的截断量用 $m u d_0+o(m)$，且
+$p^{-r}/u=e^t$。得到幂理想的包含，从而对偶得到所需包的包含。
+交换两端的展开给出另一个方向。由切割的严格性和长度连续性取端点。
+这与 \href{\oldrh\#L37822-L37826}{[R] 第 37822--37826 行}
+中整组颜色的比较相同，唯一改变是单个一致化元的赋值。
+将系数域扩大时，先对上述理想平坦基变换。这些理想就是
+相应颜色全部延伸分支的乘积理想，见
+\href{\oldrh\#L37785-L37806}{[R] 式 (6.67)--(6.68)}。
+也可逐层检验。扩域后的商到每个延伸分支都为零，
+故映到乘积分支商，按平坦性和扩张次数计算的两边长度相同。
+相对未分歧细化时，在固定粗颜色内各细颜色已由不同的未分歧直因子区分，
+所以此步确实是局部直和。所得细颜色相配关系为一一对应，
+剩余 Frobenius 决定相对未分歧层上的唯一提升。
+\end{proof}
+
+\subsection{从数字模型到单色普通截面}
+下面先在 [T] 命题 4.1 的普通对象上，尚未作第 8 节的辅助变量过滤。
+选 $L$ 足够大，使所用的 $X$ 在所有 $w\mid p$ 均有好模型。
+在模型层加入的各次点表和辅助小格用 [T] 第 4.6 节的顺序处理。
+我们需要的附加比较有两种。
+
+\begin{enumerate}
+\item 在一个颜色内保留那些可以在该处特殊纤维上独立补全的点表。
+\item 对固定的一对相容颜色，传递 \eqref{e:pg-cross}，包括纵向点标签
+相同时的版本。点表需要扩域时，先作相对未分歧的细化。
+\end{enumerate}
+
+为第一点，对 $L$ 用 \href{\ChenM\#page=17}{[M] 附录 A.2} 的同时基，
+在每个 $w\mid p$ 指定好模型。可以先把对称极化延拓并刚性化，
+必要时取固定倍数。特殊纤维的满秩子式给出相应整数环上的直和项。
+对实际行矩阵使用共同的系数坐标，先固定单色。
+系数的完成由 $\iota_w c$ 指定。
+矩阵和逆矩阵在该完成整，在足够细的系数域上可按同一处选择主子式。
+即使相应子式的逆只在这个完成整，也可在相应未分歧直因子内取逆，
+因为系数在该完成中为单位。所用局部基校正都可在有限个完成
+同时指定。这正是 \href{\oldrh\#L38078-L38084}{[R] 引理 6.20 证明}
+的满秩子式论证。其局部分裂只用在同一颜色内新增的相对未分歧表。
+若为若干点块，从独立的行完成为基，对各行组分别投影至年龄前缀。
+所得映射在每个局部区间满，故对偶像已经占满对应的一般割的特化。
+对整组逆像用有限平坦拉回，分开各支只在相应映射为 étale 时使用。
+所需的相对未分歧表确实可得。在好模型的几何特殊纤维上
+取横截截面、避开有限个禁集，再到有限剩余扩域提升并作弱逼近。
+可取整个横截零维纤维，所有共轭都可用。取定义域及正规闭包时在
+$L$ 的所有 $p$ 进处同时要求这个条件。所有所得局部扩张仍相对未分歧。
+
+为第二点，若上端水平点为 $B$，下端取 $\delta B$，在细化层次用对应提升。
+两端纵向点相同，因为
+\begin{equation}\label{e:pg-label}
+          (\delta c)^{-1}(\delta B)=c^{-1}B .
+\end{equation}
+故每个纵向点行矩阵可在数字投影之前作，两个颜色上是同一个矩阵。
+先在有理网格上对各行使用引理 \ref{l:pg-branch}，再取下集的秩极限。
+例如匹配条件 $\nu b+z+\lambda u_0<r_0$ 的相同纵向阶数
+在年龄增加 $\Delta$ 后用 $r_0+\lambda\Delta$，
+其中 $u_0$ 表示年龄。只有年龄方向在这次返回比较中损失厚度。
+在两次经过不同颜色又返回时，标签由 \eqref{e:pg-label} 相消。
+这些都是指定一对颜色及一个分解群分支后的包含，未用到不同分支间的独立性。
+
+\subsection{局部比较在共同限制下的传递}\label{s:pg-transfer}
+为使上段的模型计算可用，具体说明 [T] 从第一组到第二组限制所需的条件。
+固定颜色、扇区及点表的有限请求，在选择随搜索增长的域以前提出。
+用于证明高斯层搜索达到等号的素数仍可避开这组固定地方。
+\href{\ChenM\#page=25}{[M] 附录 A.5} 中“惯性固定标签”的条件
+用于\emph{移动搜索}，那里仍在原有的未分歧大素数上作比较。
+在已经得到成功切割之后，对固定扇区保留局部电荷的步骤是
+\href{\oldrh\#L39710-L39724}{[R] 第 6.40 节的最小值比较}及
+[M] 第 27 页。这里不需要移动搜索所用的未分歧假定。
+在固定域上的每个扇区都保持正权，更细表上的损失可先在整个扇区取非负平均。
+
+具体地，设 $Y$ 为固定目标割，$f$ 是非负的年龄斜坡。
+在任一足够长区间，$\tau f-J_w(Y,R_w(f))$ 是特化在模 $Y$ 后的像长度。
+对 \eqref{e:pg-cross}，取另一端的厚度 $a'$ 为目标，
+取源端的 $f=\eta(a'-u_0)_+$，限于指定的单个颜色和频带。
+每个严格层 $f>s$ 的年龄上界是 $a'-s/\eta$，
+故在时长 $s$ 内映入目标。按网格公式，上述差恰为零。
+两边的电荷相同，故在第二组限制中也为零，给出每一个严格层的包含。
+对相同纵向标签的矩形先按行细分，给每行相应的目标年龄上界。
+也可用线性斜坡 $\eta(r_0-\nu b-z-\lambda u_0)_+/\lambda$，
+在频带细分后先取严格余量。局部满长度的极限给出所需包含。
+这是 \href{\oldrh\#L37200-L37207}{[R] 第 37200--37207 行} 的判据。
+反向用同一个包含检验，复合等于原年龄包含，因为在全槽中
+这两个映射都是同一普通交叉的限制，较小的容许时长仍满足全槽的上界。
+
+通过原始截面商时，若 $B=[g_0>0]$ 为共同去掉的部分，
+对 $Y$ 和 $f$ 先在原空间使用 $\widehat f\vee Mg_0$，
+取 $\widehat Y$ 的电荷减去 $B$ 的电荷，再令 $M\to\infty$。
+这是 \href{\ChenM\#page=32}{[M] 式 (A.13)}，
+先对并割约化然后投影。独立性用 [M] 引理 A.3，以此前全部并割为比较项，
+在固定放大倍数下先作秩逼近，随后令放大倍数趋于无穷。
+于是相对未分歧的完全表及其补表仍在每个指定局部区间独立。
+[T] 第 4.4 节把辅助射影坐标换回原模型时的两个零长度核不改变这些比较。
+对普通截面的每个有限请求，先按 [T] 第 4.6 节通过所有模型和辅助尺度，
+随后才对所需请求作秩极限。只须在最初充分大的标量宽度上作此证明，
+其余宽度由不同于 $p$ 的基数变换在此处局部可逆得到。
+
+
+\section{单色子对象与取分次的次序}\label{s:pg-grade}
+一个分歧颜色在一般纤维是直和项，局部区间上却未必与其余颜色互补。
+[T] 第 8.1 和 12.12 节要沿其他变量上的一个过滤取全体连续商。
+若先取分次再在 $p$ 特化，必须证明这仍给出原来局部子对象的分次。
+
+\subsection{次数损失的量化}
+对丛 $D$ 的一般纤维有理子对象 $W$，$\overline W$ 表示其饱和代表，
+记 $c_D(W)=-\deg\overline W$。
+以下的分次指把每个连续商都取一次直和。过滤
+$0=D_0\subset\cdots\subset D_l=D$ 用饱和丛。
+令 $W_i$ 为在 $D_i$ 上诱导的一般纤维交，$W_i^\circ$ 为其在
+$(D_i/D_{i-1})_{\rm gen}$ 的像。
+\begin{lem}\label{l:pg-grade}
+有非负数
+\begin{equation}\label{e:pg-loss}
+     \epsilon=c_D(W)-\sum_i c_{D_i/D_{i-1}}(W_i^\circ)\ge0 .
+\end{equation}
+在任一给定的局部区间 $J$ 上，
+$\bigoplus_i\overline{W_i^\circ}[J]$ 和在 $\overline W[J]$ 上按
+$D_i[J]$ 诱导的局部分次之间的秩距离，乘相应地方权重后至多为 $2\epsilon$。
+在分解为求值样本的地方，此处长度取相应概率平均。
+此估计不随过滤的步数增长。
+\end{lem}
+\begin{proof}
+逐项考虑一般同构的整映射
+\[
+       \overline W_i/\overline W_{i-1}
+                \longrightarrow\overline{W_i^\circ}
+                     \subset D_i/D_{i-1}.
+\]
+各自的目标次数减源次数非负，和为 \eqref{e:pg-loss}。
+在区间 $J$ 上，其像也落在局部分次中，因为
+$\overline W_i[J]\subset\overline W[J]\cap D_i[J]$。
+由 \href{\oldrh\#L31498-L31522}{[R] 式 (5.7)}，
+全部像在左侧直和中的加权余长总计至多为 $\epsilon$。
+两侧总长度都是 $|J|\,|W|$，故取两倍即得。
+这里 $|J|$ 为时长，$|W|$ 为一般秩，秩距离为和模交的长度。
+\end{proof}
+
+\subsection{为何单色上的损失为零}
+对 $W$ 取一个频带及年龄前缀的\emph{单色}对偶子对象。
+在标量宽度 $w_0$ 足够大时，这个对象也可直接在对偶源中读出。
+采用 [V] 第 9 节的恒等式，对固定有限标签的有界下半连续剖面 $H$ 有
+\begin{equation}\label{e:pg-degree}
+     h_{w_0}(H)=(w_0-\mu H)\nu H+\mathcal S(H),\qquad
+     \mu H=\int H(x)\,\dd x,\quad \nu H=\int R(x)H(x)\,\dd x .
+\end{equation}
+这里 $\mathcal S$ 为谱的纯点部分，所有量按标量乘数归一。
+$h_{w_0}$ 为原向评价核的负次数，等于对偶源中该条件的代价，
+因为原源中性。对开区间、固定颜色及常数厚度，剖面下半连续，取端点不影响条件。
+此时右端有限。可以直接用单色的有限次数，或用有限多个 Artin 分量的
+谱计数 $O((T+1)\log(T+2))$ 和区间变换 $O((1+|u|)^{-1})$。
+
+\textbf{取分次前。}
+在 [T] 命题 4.1 的每个普通截面限制族上，先只取有限标签 $\Gamma$。
+这是 [T] 定义 16.1 在有限群上的情形，其依赖可逐项核对。
+按颜色的年龄、子带和一般秩由 [T] 第 4.6 节的空点表给出，
+在保留处颜色分裂，运输是有限 Frobenius。
+空点表的费用只用 \href{\oldrh\#L37750-L37760}{[R] 式 (6.65)}
+及 [T] 式 (4.7) 不含活动变量的情形。对线性阈值，在每个颜色上取一个
+年龄前缀，再求有限并，得到 (16.3)。归一化后该界只需对当前有限请求成立。
+在平分的几个独立截面块上可直接取乘数之积。
+保留素数在此可与最后的有限标签比较取同一余有限集，
+因为只使用原标量槽及空点表，参见 [T] 第 4.6 节最后一段。
+由有限标签上的 Chebotarev 定理，保留元素生成全体有限群。
+故有限标签的精确次数式适用。特别地，右端与普通截面的变量数、
+固定极化及标量乘数均无关。
+
+\textbf{取分次后。}
+在 [T] 第 12.12 节给出的整个直和及随后的共同极限上，
+仍只取同一组有限标签。[T] 第 8.1 节末段及第 12.12 节末段给出全体分次上
+每一颜色的原质量 $1/|\Gamma|$。在保留处同样有颜色分裂和 Frobenius 运输。
+代价上界也随整个分次传递，见 \eqref{e:pg-loss}。
+所以 \eqref{e:pg-degree} 仍成立，且为\emph{同一数值}。
+事实上有限角 Fourier 分量的分布由保留处的有限 Frobenius 类决定。
+若实际保留表相差有限个素数，补删项的频率分布是有限个绝对可和的指数级数，
+只改变连续部分，不改变 $\mathcal S$。
+
+\textbf{夹逼。}
+在每个有限请求中，先对 [T] 第 12.12 节末的一个完整过滤作比较，
+用共同中性系数归一。省略的少量不成功步骤仍保留原始分裂端，
+对空颜色没有删减。设 $c$ 为 \eqref{e:pg-degree} 的值，
+$c_b$ 为第 $b$ 个代表上全体单色分次的一般代价。
+则 $c_b\le c$。这些一般割在最终秩极限中的对象
+正是同一颜色上的评价条件，因为各个空颜色与过滤一起保留，
+见 [T] 第 8.1 节第 43 页及第 12.12 节第 114 页。
+由代价松弛的下半连续性，
+\begin{equation}\label{e:pg-squeeze}
+               c\le\liminf_b c_b\le \limsup_b c_b\le c .
+\end{equation}
+沿组成滤子理解这些极限。
+若在槽中取 $W$，则直接使用槽的代价版本即可：
+\[
+       C_{w_0}(H)=w_0\nu H-\mu H\,\nu H+\mathcal S(H).
+\]
+由 [T] 式 (16.7) 把 \eqref{e:pg-degree} 中的宽度趋于无穷即得。
+这样无需在不同代表中指定同一个使所有评价都饱和的有限宽度。
+各代表若用普通端的有限直和，就按其归一乘数作加权平均，结论不变。
+
+还可以用 \href{\ChenE}{[E] 命题 4.2 及式 (4.6)} 核对费用的相等。
+在组成极限的每个共同强扩张上，固定一个原始的有限颜色参考族，
+在同一个系统中比较具有相同有限标签的两个族。
+两族的配对恒等式令一个宽度趋于无穷就给同一核费用，
+再按 [T] 式 (16.7) 得同一槽费用。这一核对不需要把两个无关系统直接等同。
+
+由引理 \ref{l:pg-grade}，单色子对象的特化与局部分次在每个固定区间上一致。
+具体而言，先由地方平均得到非负秩距离的积分趋于零。
+固定正权扇区可以除以其权重。取共同极限时，非负函数积分为零才得几乎处处为零。
+对所需可数族取共同满测集，再由秩距离连续性延伸。
+这说明即使过滤长度趋于无穷也无误差。这里没有把原来的分歧颜色
+彼此分开，也没有假设单一分次上各颜色等重。
+所有结论对固定的相对未分歧细化同样成立。
+
+\subsection{相对点包与交叉}
+我们还要对单色内点包传递同一结论。设 $P_0\subset W$ 是一个这样的点包，
+取 $C_0\subset W$ 为独立补表的整组之和，其未填长度至多 $\delta_0$。
+单位子式保证这个和的饱和约化恰是各局部补包的直和。
+二者在给定区间上相互独立。这使用的是第 \ref{s:pg-transfer} 节的比较。
+在选择过滤的另一些变量上，此分解保持到任意精度，
+具体为 [T] 命题 8.1 证明中第 41--42 页的补表、方程及区间论证。
+对固定有限过滤可把 $\delta_0$ 和该近似误差先取到任意小，
+因为辅助补表不参与选择过滤，取在被检验的实际变量上。
+
+为列出所需的严格性，记 $P_i,C_i$ 为 $P_0,C_0$ 与第 $i$ 个过滤端的交，
+此段 $i$ 从 $1$ 起，零过滤端的两交均为零。
+在每个正端有
+\[
+      |W_i|-|P_i|-|C_i|\longrightarrow0\qquad(\delta_0\to0).
+\]
+理由是分离变量上的箭头保持两个独立包，线性方程的解、投影像及区间在
+真正的直和上分别计算。缺失维数对每个固定有限方程的影响至多为缺失维数乘
+有限的坐标复制数。[T] 的极限在固定方程后作。约化后两者仍独立，
+因为它们落在原来两个独立包中。于是
+$\overline P_i[J]\oplus\overline C_i[J]$ 在 $\overline W_i[J]$ 中的
+余长也趋于零。由此连续商的映射
+\[
+   \overline P_i[J]/\overline P_{i-1}[J]\ \longrightarrow\
+              \overline W_i[J]/\overline W_{i-1}[J]
+\]
+的核长度至多是前一端的上述余长。确实，左边的代表若已落到前一端，
+在该端的两个旧补包之和中只能属于旧点包。求和后先令补表误差趋于零。
+这一步的和只对一个固定过滤进行。
+再映到 $D_i[J]/D_{i-1}[J]$，全部新核的加权总长度由引理
+\ref{l:pg-grade} 证明中的 $\epsilon$ 控制。像同时落在点包的两种分次中，
+两者总长相等，故同样由 \eqref{e:pg-squeeze} 得到所需结论。
+这里用完备性和 [T] 第 8.1 节最后的实际端比较，
+没有对点包本身预设独立于图表的解析次数式。
+
+普通交叉由同一个评价给出，在整个限制族的所有态射上交换，故保持过滤端。
+在各次商上先诱导原有的局部包含，再用上面的秩距离零结论，
+就把 \eqref{e:pg-cross} 和 \eqref{e:pg-label} 传给取分次后的两个颜色。
+中间宽度由 [T] 第 12.7、12.10--12.12 节给出的有限完整列及
+集中在一个次数的上同调算出。交叉逐项交换，故仍保持相应的点核与匹配包含。
+这是在原对象上先取完整过滤的必要性。
+
+
+\subsection{饱和单色内的角投影}
+固定 $W$ 后，只在这个粗颜色内部按相对未分歧扩张分成细颜色。
+这一层的直因子彼此分离。用扩张后的群重新作
+\eqref{e:pg-squeeze}，每个细色都恢复其全体分次上的质量。
+[T] 第 12.7、12.11 节所需的任何有限个匹配条件的和与交，
+可由两边分别的下界和长度模律在这个直和内部得到。
+
+在 [T] 第 13 节以半空间逼近的步骤，取两个相反符号的计数事件。
+约化后它们在 $\overline W[J]$ 中交长趋于零，和长趋于 $|J|\,|W|$。
+故在秩距离极限中是该相对对象上的互补投影。
+投影的图由一个分量上的对角和另一分量上的零映射的图给出，
+因而仍在同一相对空间中收敛。用可数的零边界球族及补集同时逼近，
+即可在共同满测集上使用依赖于求值的旋转。
+$G/K$ 的整投影按饱和性限制到单色内，与上述图相容，
+因为一般纤维上相容且极限由秩距离确定。
+这里得到的是单色子对象内部的投影，未在整个局部槽上选择一个投到该粗颜色的整投影。
+
+
+\section{同一对颜色上的特殊纤维图}\label{s:pg-graph}
+
+\subsection{下降同构与相对 Frobenius}
+固定上端颜色 $c$、下端颜色 $\delta c$ 及扇区 $w$。
+好模型 $\mathcal X/\mathcal O_{L_w}$ 给出特殊纤维 $\bar X$。
+$X$ 在 $\Q$ 上的定义给出分解群的半线性下降同构。
+它在好模型上延拓且满足复合律，因为两边都是 Néron 模型，
+复合律可在一般纤维检验。对 $\delta$ 的剩余作用为 $q=p^j$ 次幂。
+因此存在几何特殊纤维上的态射
+\[
+   F_{j,\delta}\colon\bar X \xrightarrow{\mathrm{Fr}_{q,\mathrm{rel}}}
+    \bar X^{(q)}\xrightarrow{\,d_\delta\,}\bar X .
+\]
+$d_\delta$ 为下降同构。其方向规定为对任何在相对未分歧域中取值的点 $B$，
+\[
+       F_{j,\delta}(\bar B)=\overline{\delta B}.
+\]
+在更大的剩余域上用第 $j$ 次算术 Frobenius 的相同提升。
+由极化在 $\Q$ 上定义及相对 Frobenius 与 Verschiebung 的关系，
+$F_{j,\delta}^\dagger F_{j,\delta}=q$。
+对任一 $\ell\ne p$，好约化的素于 $p$ 扭点特化给出
+\begin{equation}\label{e:pg-label-trace}
+  \tr\big(\bar d\, F_{j,\delta}^m\mid V_\ell\bar X\big)
+   =q^{m/2}\tr\big(d\,R_{j,\delta}^{\,m}\big),\qquad
+     m\ge0,\ d\in\End^0_{\overline{\Q}}X .
+\end{equation}
+左边采用协变实现，比较到复数时固定一次系数嵌入。
+这里 $\delta$ 是固定分解群元素，可以与惯性非交换。
+在 $m$ 次幂上自然读 $\delta^m$，没有把 $\delta$ 写成纯 Frobenius。
+
+在 [T] 第 10.8--10.9 节的普通水平截面模型中，加入这张图。
+有两处需要注意。其一，允许好模型在分歧域上。对厚图取该底环
+一致化元 $\pi$ 与各法向参数生成的理想。
+[T] 引理 10.12 中所有的滤过以 $\pi$ 代 $p$，
+第 $a$ 个 $\pi$ 分次的截断仍为 $(r_i-a)_+$，
+各法丛按平移平凡，故式 (10.25) 的长度不变。
+小于 $\varepsilon$ 倍总级别的 $p$ 进阶所对应的坏行比例
+至多 $O(e\varepsilon)+o(1)$，因为固定 $e$ 后 $v_p(\pi)=1/e$。
+先对固定图和扩张趋于剩余范畴，再变动外部参数。
+完全表的额外标签只作相对未分歧扩张。其二，$d_\delta$ 是几何同构，
+普通厚图计算只要求图的输出光滑，允许态射本身不可分。
+在点表上所需的因子分解用 $\overline{\delta B}=F_{j,\delta}(\bar B)$
+以及两横向深度之和严格小于厚图厚度。即使 $\delta$ 含野惯性，
+坐标之差也至少在模型极大理想中，线性增长的阶在剩余极限中仍足够。
+
+于是 [T] 命题 10.13 的路径配对给出
+\[
+      R_{\omega,j,\delta}=q^{-1/2}T_\omega(F_{j,\delta})\in\mathrm{Sp}(\dim X) .
+\]
+这里使用的是紧辛群记号。特殊纤维同态的迹、复合、伴随
+由 [T] 式 (10.29) 与范数为零的比较给出。固定几何同态在模型上的延拓
+也可与其约化的厚图作同一个混合两步迹比较，
+所以固定矩阵仍是普通模型中的 $T_\omega(\bar d)$。
+共同的四元数单位和基列在选择该求值以前已固定。
+由 \eqref{e:pg-label-trace} 和 [T] 引理 15.1，
+$(R_{\omega,j,\delta},\delta)$ 与真实二元组在几何自同态的中心化子下共轭。
+这里可用该引理，因为 $R_{j,\delta}$ 有一个正幂由好模型的纯 Frobenius 给出，
+故半单，而且两个算子对几何同态代数实施相同的 $\delta$ 作用。
+对任意有限个测试取共同图表即可。
+
+\subsection{数字变化与剩余特征二}\label{s:pg-scale}
+[T] 第 14.3 节使用奇素数。对于一个指定 $p$，
+在第 4、9、11--14 节的\emph{点标记读数}中，选定一个素数 $l_0\ne p$，
+奇处可取 $2$，$p=2$ 时取 $3$。下列核对仅改变标记的乘法，
+不改变高斯提升中的二进制排列、二进制网格和剩余范畴的时长。
+
+\begin{enumerate}
+\item [T] 命题 4.1 末段中用 $d_i\in l_0^\Z$ 和 $k$ 为足够大的 $l_0$ 幂。
+其证明的分母在读出后由共同的可除层清除。
+$[k d_i]$ 的次数为 $(k d_i)^{2g}$，
+整组逆像给出相同的秩比。清除其他分母的乘法不作分支拆开，
+使用该文第 4.5 节的平坦整组拉回。
+\item [T] 第 9.1 节的 $B=k^2$ 作同样替换。第 9.5 节取 $l_0$ 幂 $q_0$，
+用 $X[q_0]$ 及指定点的一次 $q_0$ 分点。
+固定点和簇后，扩张度为 $q_0^{O(1)}$，分歧限于固定有限集，
+故原证明的归一对数判别式界 $O(1+\log q_0)$ 不变。
+$q_0$ 每次至多按固定比率放大到下一幂，故该节最后的
+$\log(2q_j)\ll 1+j$ 和级数估计不变。
+\item [T] 第 11.5、12.13、13.3、14.2 节用 $v\in l_0^{2\Z}$，
+用新的选取区间
+\[
+             B_* M_0 h\le v < l_0^2 B_* M_0 h .
+\]
+
+变量的乘数 $v^{\pm1/2}$ 清除分母后仍是同一素数的幂。
+相邻的两个尺度之比是固定数 $l_0^2$，所需的 Schur 补、
+$c/(Nv)$、$\nu/N$ 及 $v/(M_0h)$ 仍在固定正紧区间内。
+在较大的这个紧区间上先选严格较小的试验步长和公共深度，
+再选 $B_*$。式 (14.6) 中的有界量和正下界只改变常数。
+第 14.3 节取 $m=\lfloor\sqrt v\rfloor$，仍有
+$m\to\infty,\ m/v\to0$。所有真正分开的逆像在 $p$ 均为 étale。
+\end{enumerate}
+因此仍有一个余有限正常比较集，在另选 $l_0$ 的版本中可从中去掉 $l_0$。
+为检验不同的指定素数可以用不同版本。最终 \eqref{e:pg-marginal} 对每个几何测试
+由同一组保留素数的迹决定，取共同余有限子集即可比较。
+
+\subsection{整列比较}
+\begin{lem}\label{l:pg-matrix}
+在相容的单对颜色上，普通交叉在 \eqref{e:pg-cross} 的范围内
+使原始行坐标按下式移动：
+\begin{equation}\label{e:pg-k-action}
+             s_+=s_-\,k_{\omega,\delta},\qquad
+             k_{\omega,\delta}=(R_{\omega,j,\delta},\delta).
+\end{equation}
+这里 $s_\pm$ 指上下端的角坐标，结论同时包括每个 Borel 投影的交织。
+\end{lem}
+\begin{proof}
+列出把 [T] 第 14.3--14.5 节用于单对颜色时的参数和所需各项。
+两条带的频率为 $\nu,q\nu$，$\Delta=d_0/\eta$。匹配中用到的标签同一性
+是 \eqref{e:pg-label}，交叉的年龄增量是 $\Delta$。
+对相对未分歧的点表在一个固定的粗颜色内才作细化。
+两次返回时，下端纵向矩形落在相同深度、阈值增加 $2\lambda\Delta$ 的矩形中。
+第 \ref{s:pg-grade} 节给出了在各实际分次上的包含；
+上端使用与下端的有限试验表不交的位置，故仍保持下端点包和独立补包。
+[T] 第 13.4 节的经验频率逼近误差是 $O(1/m)$ 的均方误差，
+阈值变化的相对长度误差为 $O(m\Delta/v)=o(1)$。
+先固定下端表取上端极限，再取下端极限，逆向亦然。
+得到 [T] 式 (14.8)，且共同剩余对象上的两组投影交换。
+因此有下端与上端列的联合概率 $\mu$，取在一个固定颜色上并按其质量归一。
+
+为确定其支撑，固定一个列号 $a$，取尚未使用的位置。
+按 [T] (14.9) 以 $n$ 为大宽度、$S$ 为变动宽度，
+记 $K_1(t)=t^{g-s+a-1}(t+\epsilon)^{s-a}$，$g=\dim X$，
+其中 $s$ 是所用列数。联合事件 $D$ 的纵向长度是
+$\mu(D)S K_1(n)$，这里只用空闲位置与投影交换、正方向的增长
+及补事件给出的反向界，即该文 (14.10)。
+\emph{该联合概率不依赖于 $n$}，因为在加足共同纯对角宽度后，
+两个交叉项不同的读取可通过固定正增量放到同一组交叉项上，
+而纯对角宽度趋于无穷时两个环境长度之比趋于一。
+取两横向标记 $w,w'$ 及其普通长度 $Z_0,Z_1$，在本节的厚图上有
+$w=\sqrt q\,R_{\omega,j,\delta}w'$。
+固定小的横向深度使两者之和严格小于厚度，写 $l,l'$ 为点包长度。
+先取允许试验的 $S_0$，再取 $S_1>S_0$ 使
+$c_*=ll'S_1-Z_0 Z_1 S_0>0$。
+
+用 [T] 第 14.4 节的纵向完整纤维，$L_0=n^2$，在
+$k\Theta$ 的横截纤维上取深度 $L_0/k$，
+$k$ 可在每个 $n$ 固定后取足够大。取相对未分歧的表，
+其分支在单色内按上段一一配对。由该文式 (14.12)，
+纵向表在 $S_1$ 的核长 $b_n=O(K_1(n)/n)$。
+这里所需的是 $L_0[x]$ 的整组插值以及点上正增量的联合单射，
+并没有要求横向厚图无分歧。
+三重评价同时通过两端的匹配商与厚图商。
+由 [T] (14.14) 的逐点增量计算，在事件 $D$ 的像长 $r_D(S)$ 满足
+\[
+       r_D(S_1)-r_D(S_0)
+          \ge c_* K_1(n)\mu(D)-ll' b_{n,D},\qquad
+               \sum_D b_{n,D}\le b_n .
+\]
+在第三个商中，图的有效行
+$\sqrt\nu(w-\sqrt q R_{\omega,j,\delta} w')$ 为零。
+与前两行相加后只剩
+$(\alpha-R_{\omega,j,\delta}\alpha')z_a$，其中 $\alpha,\alpha'$ 是两列。
+使用 [T] 引理 11.7 和式 (14.15) 的正方向比较，细分事件并取极限，得
+\[
+ c_* K_1(n)\int\|\alpha-R_{\omega,j,\delta}\alpha'\|^2\,\dd\mu
+       \ \le\ C\,(B_1+B_2)+4ll'b_n .
+\]
+两端的导数只需各自的边缘测度，因为 $R_{\omega,j,\delta}^*
+R_{\omega,j,\delta}=1$。代入 [T] 第 131 页的式子，
+主导的 $K_1$ 项相消，余项是固定参数乘 $K_1'=O(n^{g-2})$。
+当 $g=1$ 余项为零。除以 $K_1(n)$ 后右边趋于零，故两列几乎处处相配。
+
+由剩余范畴回到任意固定容许区间时，用
+\href{\ChenT\#page=131}{[T] 命题 14.4 的结尾}。
+具体地，取一个投影与另一端对应投影之补的合成 $f$，
+在加厚后再作一次得 $f'$，交换性给 $f'f=\iota f$，$\iota$ 为严格包含。
+因而 $\im f$ 在时长 $b$ 的各分次单射到 $f'$ 的对应分次的像。
+后者长度为 $o(b)$，分割固定区间求和即为零。
+先在较大的容许厚度中作，后用严格包含取消多余厚度。
+对每一列及补投影作此计算，得到行坐标 \eqref{e:pg-k-action}。
+[T] 引理 14.2 的共同求值论证对固定颜色和固定分支适用，
+因为原几何矩阵在选择此后的近似表前已定义。
+\end{proof}
+
+
+\section{从单对下界到全部地方质量}\label{s:pg-mass}
+本节只用 \eqref{e:pg-contact}、单对的包含及运输，以及 [T] 第 16.3 节
+的有限标签和标架坐标。故即使把第 \ref{s:pg-graph} 节的引理
+作为额外输入，下面的推论仍可独立核查。
+
+\subsection{回到实际生成的紧群}
+在引理 \ref{l:pg-matrix} 中先得到 $k_{\omega,\delta}\in G$。
+事实上它几乎处处属于 $K$。按
+\href{\ChenS\#page=44}{[S] 引理 11.2} 和 [T] 第 16.3 节，
+$sK\in G/K$ 的每个 Borel 投影都是整个限制族的整幂等元。
+因而与评价、全槽交叉和颜色割的包含相容。对最后一点，
+一般纤维上的投影保持该颜色，整像由饱和性仍在相应颜色中，
+两投影互补故其在颜色上的限制也互补。
+取 $G/K$ 的可数列有限划分，网格趋于零。
+若 $k_{\omega,\delta}\notin K$，则对每个 $s$，$sK$ 与
+$sk_{\omega,\delta}K$ 的距离相等且正，距离取自 $G$ 的双不变度量。
+细分到网格比该距离小时，每格的交叉像既在原格内又在其补中，
+故为零。对所有格相加与单色包的正长度和 \eqref{e:pg-cross} 矛盾。
+这是 [S] 引理 11.3 的单对版本。
+$\pi(K)=\Gamma$ 由未分歧 Frobenius 的有限标签及标架结论给出，
+可令 $\sigma$ 的有限坐标为一，于是
+\[
+       x(sk_{\omega,\delta})=x(s)k_{\omega,\delta}
+\]
+且保持原来两个颜色。因此以下直接在 $K$ 上使用 \eqref{e:pg-k-action}。
+
+\subsection{两块的长度估计}
+给定一对相容颜色及一次求值。固定早端的一个角单元和时间小带，
+晚端取其像。以 $m_0$ 表示早端单元的时间乘 Haar 质量，
+年龄和时长分开计。由 [T] 命题 16.3 以及特化保持单个割的秩乘时长，
+两个相配单元都有 $|J_\pm(t,d_0)|=m_0 t d_0$。
+在单色内可对两个单元同时使用 Borel 划分，因该处的投影交换。
+记二者规定的厚度为 $a_0,b_0$，取共同区间时长 $D\ge\eta(a_0+b_0)$。
+则
+\begin{equation}\label{e:pg-two}
+        |J_-(a_0,D)\cap J_+(b_0,D)|
+                              \ \ge\ m_0\eta a_0 b_0 .
+\end{equation}
+这里先放入同一充分厚的槽，亦可用足够宽的对偶源，
+单周期的满射在对偶上成为单射。
+
+给出 \href{\oldrh\#L45602-L45677}{[R] 式 (9.43)} 在这里所需的直接计算。
+在 $(t,d_0)$ 平面取三角形
+\[
+           d_0\le\eta(a_0+b_0-t),\quad t,d_0\ge0 .
+\]
+在早端另限 $t\le a_0$，晚端另限 $t\le b_0$。
+每个截断三角形内取有限多个矩形包求和，长度可从下方趋于
+$m_0$ 乘该截断三角形的面积。按时长分割，
+每一步取达右端点的最大允许厚度，严格切割给出下 Riemann 和。
+两端这些包的和长度至多为 $m_0$ 乘原三角形面积。
+事实上投影到时长 $s_0$ 以后的尾部，幸存的每一个包都可以放到晚端，
+厚度至多 $t+(d_0-s_0)/\eta\le a_0+b_0-s_0/\eta$。
+因此每一步的长度增量由该宽度乘时长和 $m_0$ 控制，积分得上界。
+两个截断面积之和减去整个面积为 $\eta a_0 b_0$。
+再扩大到原来的两个包只会增加交长，证明 \eqref{e:pg-two}。
+
+\subsection{逐对测量而后求和}
+固定 $\lambda,\lambda'\in\Gamma$。让 $a,b$ 分别支撑在
+$\pi^{-1}(\lambda)$ 和 $\pi^{-1}(\lambda')$ 上，时间在 $I$ 与 $I+jP$。
+可把 $I$ 取到使两带分离。写 $\delta=\lambda^{-1}\lambda'$。
+在当前求值的扇区 $w=w(\omega)$ 上，若 $\delta\in\phi_w^j I_w$，
+这是恰好一对相容颜色，$c=(\lambda')^{-1}$，$\delta c=\lambda^{-1}$。
+在该处用 \eqref{e:pg-two}。把时间细分，取各段频率的下界；
+对每一段，角向细分用早端划分及晚端划分的右移拉回。
+不同相交项在同一个早端颜色内按投影独立，所以可相加。
+角单元本身不需有有限次数，只需其局部像落在给定光滑试验的特化中。
+这由在严格次水平上从内取整、饱和包含和秩连续性得到。
+时长和对偶源的宽度可先按试验的共同上界选定，细分时不再增大。
+对求值平均，利用 \eqref{e:pg-contact}，
+\begin{align}
+  &\int_Z R(x)a(x)\int b(xy)\,\dd\gamma(y)\,\dd x \notag\\
+  &\quad\ge \frac P e \int_Z R(x)a(x)
+        \Exp_\omega\!\left[
+          1_{\{\delta\in\phi_w^j I_w\}}
+          b\big(x(jP,k_{\omega,\delta})\big)\right]\,\dd x .
+                   \label{e:pg-test}
+\end{align}
+不相容时只用了零下界。对固定 $\lambda,\lambda'$，上式只比较两个条件，
+没有把同一分歧槽中的不同颜色像当成独立项相加。
+
+现在取 $\lambda=1$，令 $a$ 在 $Z$ 单位元邻域内逼近单位点质量，
+$R$ 在该点为一。取 $b(t,k)=\psi(t)f(k)$，$f\ge0$ 光滑且支撑于
+$\pi^{-1}(\delta)$。使 $\psi(jP)=1$，$0\le\psi\le1$，支撑收缩到 $jP$。
+由正边缘和局部有限性，\eqref{e:pg-test} 给出测度下界
+\[
+ \eta_{p,j}|_{\pi^{-1}(\delta)}
+       \ \ge\ \frac1e\Exp_\omega\big[
+            1_{\{\delta\in\phi_w^j I_w\}}\,\delta_{k_{\omega,\delta}}\big] .
+\]
+此时可以对全部 $\delta$ 相加，因为左边是\emph{测度在不交集合上的限制}。
+右边的总质量逐求值就是 $|I_w|/e=1$，恰等于左边的概率质量。
+故所有不等式都取等，得到
+\begin{equation}\label{e:pg-meas}
+    \eta_{p,j}=\Exp_\omega\frac1e
+                 \sum_{\delta\in\phi_w^j I_w}\delta_{k_{\omega,\delta}} .
+\end{equation}
+若只在共同右移平均以后使用 \eqref{e:pg-contact}，
+则先对每个 $h\in K$ 把两个试验的支撑同时右移 $h$。
+两个颜色仍各为单色，匹配的相对元变为
+$\pi(h)^{-1}\delta\pi(h)$。作变量替换后再对 $h$ 平均，
+右端的整张测度即多作一次 $K$ 共轭平均。
+这给出 \eqref{e:pg-meas} 的中心化版本，同样足够。
+按 \eqref{e:pg-label-trace} 后的同时共轭比较，几何测试在各项取真实迹。
+换 $w$ 时由整体 Galois 作用把整个陪集及各自的同态投影同时共轭，
+诱导后的平均不变。式 \eqref{e:pg-main} 遂得证。\hfill$\square$
+
+
+\section{数域推论与无穷处的单独检验}\label{s:pg-cor}
+
+\subsection{从限制纯量读出原数域}
+设 $X=\Res_{F/\Q}A$。若 $A$ 在所有 $v\mid p$ 都潜在好约化，
+则 $X$ 在 $p$ 潜在好约化。取包含各处好约化域及 $F$ 正规闭包的正规扩张，
+在其上 $X$ 分解为各共轭的乘积即可看出。
+域扩张上任意有限标签与 $A$ 的张量经诱导可在该乘积的共同标架内计算。
+具体地，在嵌入 $i$ 上先作所需的张量运算，随后对嵌入取直和及置换。
+每个 $i$ 的投影属于几何同态代数，式 \eqref{e:pg-label-trace} 同时识别这些投影。
+因此 \eqref{e:pg-main} 给出的正是局部诱导的真实不变量公式。
+若只在单个 $v\mid p$ 潜在好约化，其他 $v'\mid p$ 仍有环面部分，
+则本稿对整个 $X$ 的好模型论证尚不适用。
+
+\begin{cor}\label{c:pg-collar}
+设 $A/F$ 处处潜在好约化。对任意有限 $F'/F$ 和任意 $G_{F'}$ 的有限像表示
+$\rho$，在上述输入及 [V] 的解析输入下，
+$L_f(\Hi A_{F'}\otimes\rho,s)$ 在某个 $\Re s>1/2-\kappa$ 上单值全纯，
+其中 $\kappa>0$。该处零点只能在 $\Re s=1$ 或 $\Re s=1/2$。
+对任一固定的共同图表可取 [V] 第 15 节的 $\kappa$。
+\end{cor}
+\begin{proof}
+把各个可能影响该测试的删点逐一比较。若某次比较重选了图表或乘法尺度，
+可在删集的并集上使用同一个纯权测试。
+在原保留处新删除一个素数时，按 [V] 的定义，
+该处的保留原子成为删点项，数值不变。
+比较同一删集上同一测试的两套标架，显式公式的分布由各保留幂迹决定，
+奇异原子与绝对连续部分的分解唯一，因此结论逐处兼容。
+代入 [V] 第 15 节的边界式，真实有限因子恰抵消该测度的全部有限项。
+在 $\Re s=1/2$ 所剩的阶仅为无穷处的非负整数重数，
+奇权的一阶有限扭曲没有整体平凡分量。再用 [V] 的延拓即得。
+\end{proof}
+
+\subsection{在一个点上隔离所有无穷处的不变量}
+以下引理不依赖本稿对分歧颜色的几何延伸。仍采用 [VII] 和 [X] 的标架假设。
+令 $X/\Q$ 为\emph{任意}正维阿贝尔簇，$g=\dim X$，
+$V=\Hi X$。先固定非空删集 $S$，
+取有理椭圆曲线 $E$ 在 $S$ 处均分裂乘法约化，$U=\Hi E$。
+\begin{thm}\label{t:pg-inf}
+存在次数 $m=g+1$ 的全实数域 $B/\Q$ 和有限阶 Hecke 特征 $\xi$，
+令
+\[
+                 \mathcal A_X(w)
+         =L_f\big((V\otimes U)_B\otimes\xi,1+w\big).
+\]
+这个测试在 $w=0$ 有
+\begin{equation}\label{e:pg-arch-test}
+         0\le\ord_0\mathcal A_X\le gm .
+\end{equation}
+达到上界当且仅当 $V$ 的无穷处在整个支撑上为 $g$ 份标准表示，
+从而其全部有限扭曲及张量的无穷处都正确。
+若 $X$ 处处潜在好约化并采用前几节的结论，
+则可将 $E$ 换成 $E_0:y^2=x^3-x$、将 $B$ 换成 $\Q$，
+只取一个在辅助良素数分歧的二次特征。此时上界为 $g$。
+\end{thm}
+\begin{proof}
+在每个 $p\in S$ 指定 $B$ 的完成为 $m$ 次未分歧扩张，
+在无穷处指定完全分裂，由弱逼近和 Krasner 引理取这样的域。
+在这些完成上分别指定剩余域乘法群的生成特征，在一致化元上取值一，
+用 \href{https://arxiv.org/pdf/1401.0389\#page=7}{[W] 定理 2.2} 整体化。
+写 $\rho=\Ind_{G_B}^{G_\Q}\xi$。
+在指定的 $p$，其惯性特征标构成 Frobenius 的一条长 $m$ 轨道。
+故它作为分解群的表示不可约。与 $U$ 张量后在 [X] 第 7.3 节的
+局部紧群 $G_p'$ 上仍不可约，因为有限商与 $\SU(2)$ 的联合像是直积。
+维数为 $2m>2g$。乘任意非分歧酉相位后同样不可约。
+
+令 $Y=V\otimes U\otimes\rho$。对所有 $|\alpha|=1$，
+\[
+                       m_p^Y(\alpha)=m_p^{Y,*}(\alpha)=0,\qquad p\in S .
+\]
+事实上，把按 $\alpha^{-1}$ 作时间扭曲的圆坐标并入紧群，
+左边是 $V^\vee$ 到这个 $2m$ 维不可约表示的同态维数，必为零。
+真正在 $W_{\Q_p}\times\SU(2)$ 上也如此，取模一根只看
+$\SU(2)$ 平凡部分。特别地 $Y$ 没有整体平凡分量。
+$S$ 外的新增处由 [X] 第 2.6 节的有理簇论证处理。
+这里无需预设 $V$ 在 $S$ 上有任何好约化性质。
+
+按 [X] 的边界式，$\ord_0\mathcal A_X$ 恰为 $Y$ 在无穷处紧群 $C$
+上的不变量维数。记 $C^+$ 为其指数二有限标签核。
+由 [VII] 及 [IX]，$U$ 在负支迹为零，在 $C^+$ 上为两条互逆的不同特征
+$\vartheta,\vartheta^{-1}$。故
+\[
+    \ord_0\mathcal A_X=
+         \frac m2\left([V|_{C^+}:\vartheta]+[V|_{C^+}:\vartheta^{-1}]\right).
+\]
+这给出上界。取等时，由酉辛性两种重数相等且各为 $g$。
+负支任一元素的平方落在正支，其在 $U$ 上为 $-1$，故在 $V$ 上也为 $-1$，
+再由辛性得两种平方根等重，完成了整个 $C$ 上的角色比较。
+反向立即成立。
+
+若 $X$ 处处潜在好约化，$X\times E_0$ 也如此。
+对 $E_0$ 可用其复乘及处处整的 $j$ 不变量。
+取一个两者有好约化的辅助奇素数，在该处取分歧二次特征，
+这样 $Y$ 没有平凡分量。有限处由定理 \ref{t:pg-main} 全部抵消，
+同样的维数公式以 $m=1$ 成立。
+\end{proof}
+
+\textbf{有理系数版本。}
+设 $\xi$ 的值生成分圆域 $D$，把取值为 $\xi$ 的一维 $D$ 空间看成
+$\Q$ 向量空间，再从 $B$ 诱导到 $\Q$。
+复化后得到前述 $\rho$ 的全体 $[D:\Q]$ 个共轭之和。
+每个共轭在指定素数处仍用剩余域的生成特征，故上界改为 $gm[D:\Q]$，
+取等的条件不变。该有理有限像表示也可以吸收到一个有理阿贝尔簇中。
+具体地，取其有限像稳定格，由格上的整数矩阵给 $E^{m[D:\Q]}$
+以有限 Galois 下降数据，再作下降。有限群上平均一个极化保证射影性，
+所得一阶实现正是 $U$ 张量此有理表示（按对偶约定可先取对偶格）。
+因此仅对两个有理阿贝尔簇的一阶张量有适当消失阶下界，就足以解决本节的无穷处问题。
+
+对于 $X=\Res_{F/\Q}A$，在 $C^+$ 上每一嵌入块稳定，
+故取等后每块各自只含这两种标准权。负支固定的嵌入照上处理，
+其余按长度二的轨道取返回矩阵。这样即可在原数域及所有有限扩域上使用。
+特别地，对处处潜在好约化的 $A$，若能给出上一个二次扭曲在 $w=0$
+的消失阶下界 $g$，则由 [X] 的证明推出全体张量的全平面结论，
+包括所有一阶 Artin 扭曲的整性与临界线结论。
+标准导子仍需 [X] 第 6.2 节的常数比较。
+本文没有证明所需的无穷处消失阶下界。
+
+\bigskip
+\section*{原稿、依赖和复核次序}
+\small
+\begin{description}[leftmargin=4.5em,style=multiline,itemsep=5pt]
+\item[{[R]}] OpenAI，
+\href{\oldrh}{The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers}，
+2026 年 12 月 19 日。局部生成元见第 26990--27007 行，
+颜色和费用见第 37748--37876 行，局部电荷见第 37200--37207 行。
+\item[{[M]}] W. Chen，
+\href{\ChenM}{The generalized Riemann hypothesis for weight two newforms, their symmetric powers and Rankin--Selberg convolutions}，
+2612.04936v1，附录 A.2、A.5、A.11--A.12。
+\item[{[S]}] W. Chen，
+\href{\ChenS}{Joint Sato--Tate for elliptic curves over arbitrary number fields}，
+2612.04779v1，引理 11.2 和 11.3。
+\item[{[T]}] W. Chen，
+\href{\ChenT}{The strong Tate conjecture for products of abelian varieties of dimension at most three}，
+2612.09165v1。只用其不限于低维的标架构造与中间比较，
+未用最终的代数圈识别结论。
+\item[{[E]}] W. Chen，
+\href{\ChenE}{The central order of an elliptic curve over a number field}，2612.09168v1。
+\item[{[W]}] S. Wang，
+\href{https://arxiv.org/pdf/1401.0389\#page=7}{Grunwald--Wang theorem, an effective version}，定理 2.2。
+\item[{[V]}] 同组稿 \texttt{HW-Beyond}，第 1、9、10、15 节。
+\item[{[VII]}] 同组稿 \texttt{HW-Tensors}，有理椭圆曲线的共同校准及时间零的处理。
+\item[{[IX]}] 同组稿 \texttt{HW-Descent}，第 2 节关于 $C^+$ 的计算。
+\item[{[X]}] 同组稿 \texttt{HW-Boundary}，第 1 节边界阶数，第 2.6 节新增良处，
+第 3、7 节局部紧群及不可约性。
+\end{description}
+\medskip
+\textbf{建议复核的三个位置。}
+先独立核对式 \eqref{e:pg-cross} 中单个分支的赋值，及同一粗颜色内
+相对未分歧细化的局部分裂。再核对式 \eqref{e:pg-squeeze}，尤其是
+普通端与实际全体分次上的有限标签费用确实都可以用同一个精确次数公式计算。
+最后检查第 \ref{s:pg-graph} 节对 [T] 每个有限点表的替换和
+引理 \ref{l:pg-matrix} 取极限的顺序。第 \ref{s:pg-mass} 节的总质量论证
+与定理 \ref{t:pg-inf} 的一般上界不需要先解决这些构造问题。
+\end{document}

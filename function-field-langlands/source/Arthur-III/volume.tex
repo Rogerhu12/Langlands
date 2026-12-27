@@ -1,0 +1,179 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=-4,openany,oneside,fontset=none,scheme=plain]{ctexbook}
+\usepackage[a4paper,left=23.5mm,right=23.5mm,top=25mm,bottom=24mm,headheight=23pt,headsep=7.2mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,bm}
+\usepackage{newtxmath}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=0.90]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\IfFileExists{../Sans600.ttf}{%
+ \setCJKmainfont{Serif400.ttf}[Path=../,BoldFont=Serif700.ttf,ItalicFont=Serif400.ttf,BoldItalicFont=Serif700.ttf]
+ \setCJKsansfont{Sans600.ttf}[Path=../,BoldFont=Sans600.ttf,ItalicFont=Sans600.ttf]
+ \setCJKmonofont{Serif400.ttf}[Path=../,BoldFont=Serif700.ttf]
+}{%
+ \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+ \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+ \setCJKmonofont{FandolFang-Regular.otf}
+}
+\usepackage{xcolor,graphicx,adjustbox,booktabs,longtable,array,calc,etoolbox}
+\usepackage{enumitem,needspace,pdfpages}
+\usepackage[normalem]{ulem}
+\usepackage{fancyhdr,xurl,hyperref,bookmark}
+\definecolor{ink}{HTML}{152C3F}
+\definecolor{link}{HTML}{126668}
+\definecolor{soft}{HTML}{5A7283}
+\definecolor{line}{HTML}{B4C8C8}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=ink,urlcolor=link,citecolor=link,pdfstartview=FitH,pdfdisplaydoctitle=true,pdftitle={函数域上的 Arthur 重数公式 · 谱几何卷},pdfsubject={谱几何与算术参数}}
+\urlstyle{same}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.15em plus .03em minus .03em}
+\setlength{\emergencystretch}{3em}
+\usepackage[titles]{tocloft}
+\setlength{\cftchapnumwidth}{4.8em}
+\setlength{\cftsecnumwidth}{3.6em}
+\setlength{\cftsecindent}{4.8em}
+\setlength{\cftbeforechapskip}{.7em}
+\renewcommand{\cftchapfont}{\sffamily\bfseries\color{ink}}
+\renewcommand{\cftchappagefont}{\sffamily\color{ink}}
+\renewcommand{\cftsecpagefont}{\sffamily\color{soft}}
+\renewcommand{\cftsecleader}{\hfill}
+\renewcommand{\cftchapleader}{\hfill}
+\linespread{1.12}\selectfont
+\newcommand{\tightlist}{\setlength{\itemsep}{0.1em}\setlength{\parskip}{.08em}}
+\setlist{topsep=.4\baselineskip,itemsep=.18\baselineskip,parsep=.12\baselineskip,leftmargin=2em}
+\newcommand{\TagNumber}{\arabic{chapter}}
+\newcommand{\volname}{谱几何卷}
+\newcommand{\voltitle}{谱几何与算术参数}
+\newcommand{\booktitle}{函数域上的 Arthur 重数公式}
+\renewcommand{\contentsname}{目录}
+\ctexset{chapter={name={第,章},number=\arabic{chapter},format=\raggedright\sffamily\bfseries\fontsize{19.5pt}{25pt}\selectfont\color{ink},nameformat=\sffamily\bfseries\large\color{link},aftername=\par\nobreak\vskip.6em,beforeskip=4pt,afterskip=18pt,pagestyle=plain},section={format=\raggedright\sffamily\bfseries\large\color{ink},beforeskip=1em,afterskip=.5em},subsection={format=\raggedright\sffamily\bfseries\normalsize\color{link},beforeskip=.9em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\enspace #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\fancyhead[L]{\footnotesize\color{soft}\sffamily\booktitle}
+\fancyhead[R]{\footnotesize\color{soft}\sffamily\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{soft}\volname\hspace{.75em}\textcolor{line}{/}\hspace{.75em}\voltitle}
+\fancyfoot[R]{\normalsize\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrule}{}\fancyfoot[L]{\footnotesize\sffamily\color{soft}\volname\qquad\voltitle}\fancyfoot[R]{\sffamily\color{ink}\thepage}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\bigboxtimes}{\mathop{\vcenter{\hbox{\scalebox{1.45}{$\boxtimes$}}}}\displaylimits}
+\newfontfamily\cyrillicfont{LibertinusSerif-Regular.otf}
+\providecommand{\Sha}{\mathord{\text{\cyrillicfont Ш}}}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathbbm}{\mathbb}
+\providecommand{\coloneqq}{\mathrel{\mathop:}=}
+\newcommand{\proofskip}{\vskip.25em}
+\renewcommand{\arraystretch}{1.16}
+\AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{4pt}}
+\setlength{\jot}{4pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\allowdisplaybreaks[1]
+\widowpenalty=5500 \clubpenalty=5500
+\raggedbottom
+\begin{document}
+\hypersetup{pageanchor=false}
+\IfFileExists{cover.pdf}{\includepdf[pages={1},pagecommand={\thispagestyle{empty}}]{cover.pdf}}{}
+\frontmatter
+\hypersetup{pageanchor=true}
+\IfFileExists{foreword.tex}{\input{foreword}}{}
+\phantomsection\pdfbookmark[0]{目录}{contents}
+\tableofcontents
+\mainmatter
+\input{00-readme}
+\input{01-conventions}
+\input{02-ordinary-hecke}
+\input{03-cartan}
+\input{04-pure-enhancement}
+\input{05-central-sheaves}
+\input{06-diagram-actions}
+\input{07-horizontal-trace}
+\input{08-coherent-trace}
+\input{09-level-changes}
+\input{10-spherical-generator}
+\input{11-diagonal-class}
+\input{12-spherical-loop}
+\input{13-conjugacy-slice}
+\input{14-koszul-duality}
+\input{15-flag-transform}
+\input{16-spherical-line}
+\input{17-flag-hodge}
+\input{18-open-endomorphisms}
+\input{19-open-flag-module}
+\input{20-bounded-paths}
+\input{21-rotation-hecke}
+\input{22-spherical-costandard}
+\input{23-principal-section}
+\input{24-springer-tests}
+\input{25-hn-bounds}
+\input{26-uniform-upper}
+\input{27-two-flags}
+\input{28-corrected-fibers}
+\input{29-ordered-translations}
+\input{30-rotation-trace}
+\input{31-discrete-and-hilbert}
+\input{32-two-free-legs}
+\input{33-two-degenerations}
+\input{34-commutation}
+\input{35-loop-matrices}
+\input{36-regular-leg}
+\input{37-completion-and-weights}
+\input{38-boundary-nullhomotopy}
+\input{39-frobenius-bound}
+\input{40-perfect-tests}
+\input{41-common-raising-coordinate}
+\input{42-negative-flags}
+\input{43-iterated-open-restriction}
+\input{44-ordinary-quotient}
+\input{45-algebraic-frame}
+\input{46-open-frame}
+\input{47-added-flags}
+\input{48-torsion-and-traces}
+\input{49-pure-direction}
+\input{50-tempered-selection}
+\input{51-pure-regular-reduction}
+\input{52-cyclic-tower}
+\input{53-regular-tests}
+\input{54-isolating-actual-traces}
+\input{55-nonelliptic-vanishing}
+\input{56-integral-traces}
+\input{57-coarse-traces}
+\input{58-continuous-words}
+\input{59-stable-quotients}
+\input{60-stable-support}
+\input{61-geometric-deformations}
+\input{62-arithmetic-graph}
+\input{63-dual-obstruction}
+\input{64-uniform-annihilator}
+\input{65-local-flag-class}
+\input{66-fine-centres}
+\input{67-uniform-index}
+\input{68-many-points}
+\input{69-dj-coefficients}
+\input{70-dj-satake}
+\input{71-dj-whittaker}
+\input{72-dj-fourier}
+\input{73-dj-cuspidality}
+\input{74-dj-positive}
+\input{75-dj-highest}
+\input{76-dj-divided}
+\input{77-dj-bar}
+\input{78-dj-vanishing}
+\input{79-dj-clean}
+\input{80-dj-descent}
+\input{89-residual-constant-term}
+\input{90-integral-jacquet}
+\input{91-integral-family}
+\input{92-fan}
+\input{93-integral-actions}
+\input{94-weighted-traces}
+\input{95-positive-flag-test}
+\input{96-elliptic-tests}
+\input{97-grading}
+\input{98-regular-comparison}
+\input{99-dependence-and-scope}
+\input{99-sources}
+\end{document}

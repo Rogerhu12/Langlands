@@ -1,0 +1,387 @@
+# T · Trace stabilization / 迹公式稳定化
+
+[Arthur volumes](../../) · [All series](../../notes/) · 360 numbered research notes
+
+## T01 – T50
+
+- [T01](T01-deep-character.md) · 深平移的加权谱与墙余数
+- [T02](T02-rootwise-stabilization.md) · 对每一组根的墙项稳定化
+- [T03](T03-global-wall-formula.md) · 普通全局迹的深平移极限
+- [T04](T04-purity-and-prime.md) · 由权二排除残余单幺降轨道，并同时选择次数与系数素数
+- [T05](T05-principal-inertia.md) · 以正则驯字计算主单幺坏处的绝对维数
+- [T06](T06-constant-descent.md) · 主单幺质量从常数扩张回到原曲线
+- [T07](T07-flag-index.md) · 几何变形上加旗的 Frobenius 相交数
+- [T08](T08-local-index.md) · 相交数化为固定 Springer 旗 Euler 数
+- [T09](T09-split-iwahori-descent.md) · 分裂正平移直接匹配循环基变换及有限权
+- [T10](T10-unipotent-check.md) · 任意单幺惯性的交叉检验
+- [T11](T11-twisted-isolation.md) · 非平凡 Arthur 轴的普通与扭离散迹直接比较
+- [T12](T12-jacquet-transfer.md) · 把循环扭匹配沿正室移至 Levi，准确取得极端 Jacquet
+- [T13](T13-one-auxiliary-place.md) · 提升循环字时只增加一个全分歧好点
+- [T14](T14-extreme-tensor.md) · 非温 distinguished 轴的分歧 Langlands 端张量重数
+- [T15](T15-local-stability.md) · 用一个有限 Frobenius 类排除每条真内窥链
+- [T16](T16-variable-torus-norm.md) · 任意范数一致化元上的有序权试验
+- [T17](T17-cyclic-local-full.md) · 满对称群、局部循环时的全部普通非温重数
+- [T18](T18-Klein-four.md) · 局部交换像的非温普通重数
+- [T19](T19-anti-tempered-descent.md) · 反温性沿循环塔下降，满对称群 distinguished 轴的全普通重数
+- [T20](T20-unconditional-support-descent.md) · 反温性下降的加强版，无分别稳定或泛超尖检测假设
+- [T21](T21-self-centralizing-image.md) · 去掉满射，允许任意自中央化子为一的像
+- [T22](T22-faithful-flags.md) · distinguished 轴上的忠实有序旗集与严格弱源
+- [T23](T23-stable-slot.md) · 一个全裂辅助点上的局部稳定检验
+- [T24](T24-projected-comparison.md) · 取恒等分量以后的真实循环比较
+- [T25](T25-affine-directions.md) · 用可变循环域把恒等行的绝对维数定为一
+- [T26](T26-low-flags.md) · 真第一层的有效分量群也有忠实的旗作用
+- [T27](T27-endpoint-sign.md) · 一次恒等维数蕴含端线平凡
+- [T28](T28-ordered-endoscopy.md) · 分量群上的全部有序系数
+- [T29](T29-chain-flag-test.md) · 用共同不动旗逐条消去内窥链
+- [T30](T30-centers-and-labels.md) · 任意分裂物理中心的稳定生成及 distinguished 局部真标签
+- [T31](T31-G2.md) · 补入分裂 $G_2$
+- [T32](T32-semisimple-envelope.md) · 对任意分裂真 Levi 排除整个幺正轴
+- [T33](T33-wild-prime-transfer.md) · 素特征次循环扩张的任意母泛投影和正向平移
+- [T34](T34-pure-axis-general-image.md) · 去掉 distinguished、全域有限像和驯性要求的一个普通公式
+- [T35](T35-unramified-endpoint-phase.md) · 把未歧上域的真实循环端线相位算成原域整体根数
+- [T36](T36-reductive-lift.md) · 从分裂半单提升得到任意分裂约化离散谱的处处相容提升
+- [T37](T37-all-tame-generic.md) · 去掉 R2899 对偶数完全驯分歧阶的下界
+- [T38](T38-affine-weak-classes.md) · 对不唯一严格源和非交换中央化群同时作有限插值
+- [T39](T39-root-sign-and-cyclic-disintegration.md) · 任意轴的根数、循环延拓和非交换稳定权
+- [T40](T40-stable-cyclic-distribution.md) · 实际离散弱类上的主稳定分布与循环等式
+- [T41](T41-anti-tempered-all-split.md) · 分裂群、任意纯 Arthur 轴、任意有限惯性的全普通谱反温性
+- [T42](T42-stable-normalization-one-step.md) · 一次循环可消驯惯性时，任意中央化群的原弱类稳定定标
+- [T43](T43-unramified-reductive-lines.md) · 分裂连通中心约化群的球严格线和域相位
+- [T44](T44-ordinary-average-by-fibres.md) · 从普通离散谱的纤维积分计算正规补全平均
+- [T45](T45-central-inertia-phase.md) · 消去中心惯性后，扭球线与实际泛端线的两个修正相消
+- [T46](T46-endpoint-induction.md) · 按根数归纳到全部分裂节点，定出真实端件总重数
+- [T47](T47-large-prime-invariance.md) · 大素次数，包括特征次数，在普通端点上的刚性
+- [T48](T48-prime-invariance-mod-center.md) · 循环素数只须避开有效分量群，允许整除 Weyl 阶及单连盖中心
+- [T49](T49-ordinary-unique-weak.md) · 弱类严格唯一时的普通全张量公式
+- [T50](T50-positivity-one-sided.md) · 真低已知时由普通非负性得到的单向误差控制
+
+## T51 – T100
+
+- [T51](T51-regular-residue.md) · 用普通 Eisenstein 留数为每个正则轴严格源构造一份端件
+- [T52](T52-even-regular-complete.md) · 任意有限惯性下偶且正则的轴，普通公式与尖、余分离
+- [T53](T53-all-distinguished-residues.md) · 交错留数与开轨，去掉 T51 的正则性
+- [T54](T54-even-all-and-mixed-lower.md) · 纯偶轴的普通全公式，及任意 Deligne 轴的一份独立余件
+- [T55](T55-two-norm-rigidity.md) · 混合轴的双向指数刚性
+- [T56](T56-generic-projections.md) · 用各母 Whittaker 投影同时读取两个方向
+- [T57](T57-mixed-reduction.md) · 偶轴任意 Deligne 单值的全层公式归约到塔顶 Iwahori 两个界
+- [T58](T58-simultaneous-quadratic.md) · 二次扭转同时避开中心零点
+- [T59](T59-two-component-positive.md) · 不要求偶轴的第一类全公式，二阶分量群与正根数
+- [T60](T60-liftable-nonvanishing.md) · 可作高次循环提升的同时非消失二次字
+- [T61](T61-wild-positive.md) · T59 推广至任意野分歧，零剩余域假设
+- [T62](T62-irreducible-odd.md) · 非中央 Arthur 对角负一、奇权不可约时的正则辅助点
+- [T63](T63-ramified-single-place.md) · 一处已有 Deligne 单值即可，循环复制后精确去掉 EP 权重
+- [T64](T64-unipotent-low-span.md) · 分裂低节点的 Iwahori 支撑足以撤销 T63 对指定普通件的限制
+- [T65](T65-centers-unipotent.md) · T64 所需低节点支撑的中心处理
+- [T66](T66-stable-arc.md) · Frobenius 固定旗使参数侧的真性不需要 CT
+- [T67](T67-scattering-correction.md) · 单个正增长射线的反向常数项锥和散射修正
+- [T68](T68-ordered-local-determinant.md) · 普通全域散射中的局部有序 Iwahori 行列式
+- [T69](T69-moving-tangent.md) · 旧 Iwahori 旗的散射阶数等于正负移动切维差
+- [T70](T70-coind-and-real-rank-one.md) · SG80 的格、正增长以及一个中心方向的局部标记
+- [T71](T71-unitary-EP-lattice.md) · 幺正点上的相对 EP 箭头、标记和横交项
+- [T72](T72-tempered-jets.md) · 零实增长的完整喷射分解
+- [T73](T73-rank-one-reflection.md) · 秩一的反射项与 SG80 的整格修正
+- [T74](T74-Weyl-jets-general-rank.md) · 所有秩的幺正关联群、无不动方向的返回与真 Levi
+- [T75](T75-regular-geometric-test.md) · 含一个大素数阶强正则几何元的温非椭圆类
+- [T76](T76-mixed-growth-Weyl.md) · 实扭与幺正连续方向同时存在时的散射分离
+- [T77](T77-Bernstein-homogeneous-ordinary.md) · 任意旧 Hecke 字的同时齐次化
+- [T78](T78-unshifted-Ext-grading.md) · 旧点几何 Ext 的自然分次与未正规化交织
+- [T79](T79-hyperbolic-restriction-old.md) · 任意旧测试的壁差等于整个不动源的移动切维差
+- [T80](T80-normalized-grading-clifford.md) · 带余循环的分次归诱重数比较
+- [T81](T81-reductive-slice-extra-Iwahori.md) · 允许正维全局稳定子的新增 Iwahori 点公式
+- [T82](T82-minimum-with-good-lifts.md) · 去层插值处的加强选点仍允许严格下降
+- [T83](T83-open-coherent-induction.md) · 未歧新增点的普通归诱与自交织的几何定标
+- [T84](T84-interpolation-actual-return.md) · 全部实际孤立 Weyl 返回的多点插值
+- [T85](T85-GAE-reductive.md) · GAE 比较的正维中心版本
+- [T86](T86-GAE-pinned.md) · 有限保钉自同构及 GAE 的比较
+- [T87](T87-pinned-spherical.md) · 新增点的有限群作用及球线相位
+- [T88](T88-uniform-finite-table.md) · 任意个新增未歧 Iwahori 后的实际离散来源统一有限
+- [T89](T89-positive-root-separation.md) · 弱离散返回的分离。连通稳定子有根时的完整归约
+- [T90](T90-toral-integrality.md) · 纯环面正秩的整数判据，无需分类有限群
+- [T91](T91-classical-absolute-rank.md) · 普通分裂经典底的每个双轴地方系数至多一维
+- [T92](T92-G2.md) · $G_2$ 的全部非椭圆严格返回分离
+- [T93](T93-weak-rigidity.md) · 无需全局严格分离的 $A,C,G_2$ 对偶群
+- [T94](T94-weak-orbit-reduction.md) · 有多个严格标签时的弱返回消去
+- [T95](T95-spin-similitude-orbits.md) · GSpin 系列的隐蔽二次扭与整除
+- [T96](T96-central-quotient.md) · 同时处理任意耦合中心的经典导群
+- [T97](T97-visible-component-filter.md) · 无根稳定子的可见分量可以全部删去
+- [T98](T98-tempered-old-vanishing.md) · 有温旧处时，在无根返回中删去可见的局部分量
+- [T99](T99-F4-tempered.md) · $F_4$ 的温非椭圆严格分离
+- [T100](T100-F4-component.md) · $F_4$ 的正秩分量群，有一条非平凡轴时唯一可能的非交换型
+
+## T101 – T150
+
+- [T101](T101-F4-low-height.md) · $F_4$ 纯 Arthur 和最小轴的全部非椭圆分离
+- [T102](T102-F4-mixed-reduction.md) · $F_4$ 双轴均非最小时的两种余例
+- [T103](T103-F4-two-short.md) · 两条短轴的二次锥截面，完成 $F_4$ 的严格非椭圆分离
+- [T104](T104-transparent-mother.md) · 温参数的极小母为 A 型时，所有环境同时闭合
+- [T105](T105-Aubert-intertwiner.md) · Aubert 等价在特殊诱导点也保持标准交织线
+- [T106](T106-E6-index.md) · $E_6$ 的极小母指标以及全 A 型母的纯轴判据
+- [T107](T107-E6-A.md) · $E_6$ 中全部 A 型极小母
+- [T108](T108-E6-triality.md) · $E_6$ 的 $D_4$ 极小母，完成 $E_6$ 的严格非椭圆分离
+- [T109](T109-three-centres.md) · 极小母包单元素、相对秩至多三时的纯轴闭合
+- [T110](T110-orientation-four.md) · 秩四的轨道符号判据
+- [T111](T111-E7-pure-A.md) · $E_7$ 的全部 A 型极小母，纯轴分离
+- [T112](T112-five-signed.md) · 有符号置换的五维判据
+- [T113](T113-six-even.md) · 偶带符号置换的六维判据
+- [T114](T114-E8-pure-A.md) · $E_8$ 全部 A 型极小母的纯轴消失
+- [T115](T115-graded-visible.md) · 极小母全 A 型时混合轴的分级交织比较
+- [T116](T116-D7-classical-comparison.md) · 把 $E_8$ 的外图 $D_7$ 母自交织，和同一物理母上的 $D_8$ 自交织同时计算
+- [T117](T117-D7-local-sources.md) · $D_7$ 母在 $\chi_v=1$ 时的连通反射来源和较小母
+- [T118](T118-D7-global-calibration.md) · 以相同的辅助全域母，确定两个环境的局部相位之比
+- [T119](T119-D7-transfer.md) · 从较小母传回，并完成 $E_8:D_7$ 的温、$\chi=1$ 情形
+- [T120](T120-elementary-orthogonality.md) · 分裂温表的普通正交性，分量商为初等二群时
+- [T121](T121-D7-probe.md) · $\chi\ne1$ 时将外图比较放在带 $GL_2$ 的 $D_8$ 环境
+- [T122](T122-D7-probe-global.md) · 带探针的全域比较只须校准反对称表的一行
+- [T123](T123-D7-quadratic-local.md) · $\chi_v\ne1$ 时的两种连通反射轴
+- [T124](T124-D7-quadratic-spin.md) · 无权二根时的全域辅助和带符号归诱
+- [T125](T125-D7-double-axis.md) · 有权二根时，两个秩一环境的全域校准
+- [T126](T126-D7-three-crossings.md) · 把两个反射相位传回原来的外图
+- [T127](T127-classical-graded-alignment.md) · 分裂经典群的图乘子可同时对齐，含所有低旗
+- [T128](T128-D7-relative-normalization.md) · $D_7$ 的两个高环境和同一底搬运
+- [T129](T129-D7-base-graph.md) · 比较群的图实施在温原点如何确定
+- [T130](T130-D7-fixed-subgroups.md) · $\chi\ne1$ 的图实施向下传递
+- [T131](T131-D7-pseudo-Levi.md) · 非幺二次时的带探针有序行比较
+- [T132](T132-D7-mother-labels.md) · 比较群的经典普通支撑及一条线的归诱
+- [T133](T133-D7-transfer-quadratic.md) · $\chi_v\ne1$ 时由带探针反对称迹读出 $E_8$ 的局部返回
+- [T134](T134-D7-trivial-local.md) · $\chi_v=1$ 时在比较群的每个实际组成上取值
+- [T135](T135-D7-mixed-global.md) · $E_8$ 的 $D_7$ 极大母在任意两轴的全域消失
+- [T136](T136-D5-exceptional-reflections.md) · $D_5$ 底的不动连通反射，只多三种辅助群
+- [T137](T137-D5-thermal-rank-one.md) · 两种 $D_5$ 例外壁的实际热底归一
+- [T138](T138-E7-D5-local.md) · $E_7:D_5+A_1$ 的一般连通热底
+- [T139](T139-E7-D5-calibration.md) · $E_7:D_5+A_1$ 的一般热底校准
+- [T140](T140-E7-D5-global.md) · $E_7:D_5+A_1$ 的一般严格消失
+- [T141](T141-probe-orthogonality.md) · 二次探针的普通反对称表正交，允许非交换分量
+- [T142](T142-graph-origin.md) · $E_8:D_5+A_2$ 的图实施，先到无连通根的母
+- [T143](T143-graph-calibration.md) · 合格辅助头给任意秩图实施的原点
+- [T144](T144-halfspin-walls.md) · 无根母的剩余坐标只可能是一对或四条半旋量轴
+- [T145](T145-pinned-globalization.md) · 把可能不连通的代数中央化群作为辅助群
+- [T146](T146-D4-subsidiary.md) · 四维 $D_4$ 余部的三种辅助群
+- [T147](T147-four-dimensional-complement.md) · 四维正交余部的有限分量增广
+- [T148](T148-graph-lift.md) · 从无根母返回任意原点，包含全部图上的扭实施
+- [T149](T149-graph-rigidity.md) · 非交换探针分量中仍可比较有序标准行
+- [T150](T150-classical-twisted-detection.md) · 允许多个正交槽的连通扭迹仍能检测低端
+
+## T151 – T200
+
+- [T151](T151-E8-D5-A2.md) · $E_8:D_5+A_2$ 的一般严格消失
+- [T152](T152-general-crossing-Euler.md) · 任意有限阶母搬运的 Euler 商和对偶轨
+- [T153](T153-general-crossing-zero.md) · 二阶图商下任意阶搬运的中心变字
+- [T154](T154-one-root-visible.md) · 正交于母导群的一条反向根使任意阶搬运可见
+- [T155](T155-D5-multiple-rank.md) · 所有 $D_5$ 极小母、相对秩至少二的例外环境
+- [T156](T156-central-E7-D5-A1.md) · $E_8$ 中带中心的 $E_7:D_5+A_1$
+- [T157](T157-E7-D4.md) · $E_7$ 中全部含 $D_4$ 而无更大 D 因子的极小母
+- [T158](T158-rootless-paired-centre.md) · 四壁与三壁在零交换字上只须保留一个二阶母分量
+- [T159](T159-no-probe-calibration.md) · 仅在第一陪集校准 T158 的图
+- [T160](T160-minimal-D-dependencies.md) · 分裂例外环境含大 D 母的较短证明路线
+- [T161](T161-elliptic-local-positivity.md) · 由全域椭圆的有符号式推出正规 Morse 正性
+- [T162](T162-simultaneous-primes.md) · 从固定弱类到有限批严格比较的共同系数素位
+- [T163](T163-central-strict.md) · 中心商、直积与全部离散副本上的真实严格标号
+- [T164](T164-e8-simplification.md) · 所有含非 A 因子的 E8 母统一归到四行
+- [T165](T165-simply-laced.md) · 分裂 $E_6,E_7,E_8$ 在伴随交换商上的统一检验
+- [T166](T166-all-e-reduction.md) · 不按相对 Weyl 群分类的 E 型消去法，包含所有 A 型母
+- [T167](T167-zero-orbit.md) · 只用标准行和 R102 的 SG177 简证
+- [T168](T168-low-rank-a.md) · 极小母唯一时的压缩，以及 T166 的全 A 结尾
+- [T169](T169-root-cycle.md) · 一条长根直接产生满阶检测，适用于所有单根型
+- [T170](T170-audit.md) · R95、R96 以下的独立核验与可删依赖
+- [T171](T171-dihedral.md) · E7 中 E6 返回的两套新点简证
+- [T172](T172-cuspidal-chamber.md) · R123 的无分类证明
+- [T173](T173-tame.md) · SG122、128 及 T145 的 Coxeter 辅助点可统一用驯惯性
+- [T174](T174-one-branch.md) · 在幺交换字情形只需每个有效母件的完整归诱一次
+- [T175](T175-orthogonal-flags.md) · 对称矩阵的一族伴随算子给出正交完整旗的余法重数
+- [T176](T176-copy.md) · 四壁、三壁的双点校准只需局部有限截面
+- [T177](T177-two-p.md) · 两条 $P$ 时的辅助群直接分裂为保钉图对合
+- [T178](T178-two-h-and-p.md) · 两条 $H$ 或一条 $P$ 的辅助群也只需拟平凡物理中心
+- [T179](T179-calibration-source.md) · 热底辅助群所用的温来源可统一
+- [T180](T180-marked-centralizer.md) · 共同素位只需带有限标记的线性同伴
+- [T181](T181-audit.md) · R95、R96 之后的分裂连通中心审查结语
+- [T182](T182-SG129.md) · SG129 在非原始简单余根和任意分裂中心上
+- [T183](T183-affine-orbits.md) · 普通与循环扭强正则椭圆项的同一个有理轨判据
+- [T184](T184-split-transfer.md) · 有限个伴随平均、分裂球转移及逐对乘积
+- [T185](T185-local-cyclic.md) · 循环单位的精确有理轨对应与分歧平移
+- [T186](T186-oriented-formula.md) · 强正则椭圆的有向普通与循环公式
+- [T187](T187-uniform-slice-injection.md) · 整份 Kostant 横截面同时单射到 Whittaker 余不变
+- [T188](T188-pro-p-transfer.md) · 任意互素于底特征的循环域上的深投影，及第二中心核
+- [T189](T189-second-kernel-cancellation.md) · 中心扇中的精确常数项消去与扭式首项
+- [T190](T190-integral-kostant.md) · 分裂内窥树的 Kostant 原点及整格界
+- [T191](T191-pointwise-close-fields.md) · 只在一个已给定的正则 Lie 纤维上跨特征
+- [T192](T192-split-fourier-transfer.md) · 同树全部分裂端的普通泛投影转移
+- [T193](T193-lifts-with-fixed-ramification.md) · 普通低群到中心连通补全的全局提升及其确切个数
+- [T194](T194-finite-branch-average.md) · 普通全伴随平均的上群有限分支公式
+- [T195](T195-ordinary-recursion.md) · 无需严格限制或扭相容的普通低树递归
+- [T196](T196-carter-bound.md) · 去掉 T190 的有限整数据附加界
+- [T197](T197-fixed-average-audit.md) · 一次选取全部伴随平均点，并检验分歧独立性
+- [T198](T198-fourier-audit.md) · 泛图转移与同余层的独立核对
+- [T199](T199-generic-bound.md) · R178、R182–185 的初等特征界同样可降到两倍 Coxeter 数
+- [T200](T200-fixed-layer-Jacquet.md) · 固定群层同时给出远移 Jacquet 迹和稳定轨积分
+
+## T201 – T250
+
+- [T201](T201-Levi-descent.md) · 有向普通转移与固定层远移
+- [T202](T202-extreme-generic-Jacquet.md) · 实部抽取、唯一子和泛坐标
+- [T203](T203-center-compatible-ordered-rows.md) · 中心扩充后的局部稳定单位行与有序行
+- [T204](T204-dense-regular-tests.md) · 模中心强正则测试可分离全部普通系数
+- [T205](T205-nongeneric-ordinary-assembly.md) · 全体极端普通列的归一与低端主项
+- [T206](T206-Yu-tangent-quotient.md) · 泛超尖的正深限制，从 Yu 紧型到临界线性空间
+- [T207](T207-Yu-unipotent-scalar.md) · 幺根指数上的两个精确标量
+- [T208](T208-generic-Yu-isotropy.md) · 由幺根交的一个剩余域线性式得到特殊点和有限泛尖
+- [T209](T209-generic-supercuspidal-elliptic.md) · 有限泛尖的绝对非奇异性及泛超尖半单头
+- [T210](T210-generic-all-fibers.md) · 仅由椭圆 Weil 行推出所有半单头的泛件
+- [T211](T211-explicit-character-tests.md) · 正则测试的逐系数分离可用显式根界
+- [T212](T212-OTS-generic-short.md) · 用 Ohara–Tsai 缩短 T206–210 的野分歧泛超尖步骤
+- [T213](T213-wild-Sc-obstruction.md) · 超尖半单头的野惯性中央化 Levi 约束
+- [T214](T214-toral-bounded-no-SC.md) · 有界环面头一步排除超尖
+- [T215](T215-Plancherel-globalization.md) · 分裂模板任意实际内型的 Plancherel 比较所需整体化
+- [T216](T216-Plancherel-Artin-divisor.md) · Plancherel 除子由相反两份部分 Euler 积给出
+- [T217](T217-Plancherel-walls.md) · 有界超尖的零墙及其反射
+- [T218](T218-twisted-elliptic-vanishing.md) · 域不动组成的扭椭圆消失判据
+- [T219](T219-bounded-two-cycles.md) · 有界非椭圆头无超尖，两次循环限制
+- [T220](T220-bounded-all-centres.md) · 任意分裂群的有界支撑与扭椭圆判据
+- [T221](T221-elliptic-moments.md) · 不经过非椭圆分类的有限像矩检验
+- [T222](T222-inner-first-geometric.md) · 连通中心模板各内型的第一条普通边
+- [T223](T223-extreme-flags.md) · 指定实部在各内型上的实际旗与母名
+- [T224](T224-full-minimal-jacquet.md) · 极小母的完整 Jacquet 重数
+- [T225](T225-elliptic-inner-page-average.md) · 任意基本层到分裂层的一条腿与逐超尖的椭圆平均
+- [T226](T226-inner-elliptic-scalar.md) · 逐超尖页平均的符号，矩阵单位的全部普通伙伴
+- [T227](T227-second-jacquet-partners.md) · 第二次远移的显式内型伙伴与完整 Weyl 数
+- [T228](T228-inner-extreme-weighted.md) · 连通中心模板任一内型的全极端加权公式
+- [T229](T229-strict-extreme-minimum.md) · 从双向一列到逐严格公式，只需最小的开列读取
+- [T230](T230-inner-central-branches.md) · 任意内型的同导补全，在全部主动处直接读普通迹
+- [T231](T231-inner-weighted-restriction.md) · 上端正权的整限制，不需先知道自扭标量
+- [T232](T232-arbitrary-center-extreme.md) · 任意中心全极端加权式及严格等号的最后一步
+- [T233](T233-elliptic-sign-Gauss.md) · 直接算出内型符号及椭圆谱作用的移位奇偶
+- [T234](T234-rigid-mother-generic.md) · 由有界高群公式推出实部母的刚性恒等，不更换高带
+- [T235](T235-uniform-projector.md) · 从实点的开矩阵插值到一般幺点，保留原纤维的全部幺零坐标
+- [T236](T236-geometric-calibration.md) · 用原高群一般幺点校准实指数开腿的刚性标号
+- [T237](T237-tower-comparison.md) · 将有限系数滤过直接提升为有理导出同构
+- [T238](T238-full-filtration.md) · 有限挠 Hecke 滤过的全部分次及各腿旋量
+- [T239](T239-actual-minimal-induction.md) · 极小超尖母上形式投影的真实诱导，含非幺正实移位
+- [T240](T240-inner-elliptic-moments.md) · 任意内型有限像的椭圆矩，只在其余分裂处读全部泛维数
+- [T241](T241-calibration-on-all-thickenings.md) · 泛交织在所有开紧不变量上的配准及有界完整权
+- [T242](T242-anti-standard-source.md) · 以实部母的泛件作反标准源
+- [T243](T243-real-descent.md) · 直接在反标准源上做精细自扭下降
+- [T244](T244-compact-access.md) · 将有限厚化的同构送入真正的紧投射及普通共同零化子
+- [T245](T245-motivic-completed-hom.md) · HP 动机端与 FS 端在整 Frobenius 点的紧态射比较
+- [T246](T246-elliptic-extreme-before-labels.md) · 不使用任何高温真标号的稳定极端 Jacquet
+- [T247](T247-compact-reading-through-HP.md) · 用紧源在 HP 定理中直接读内型真空，不要求边界头椭圆
+- [T248](T248-weak-extreme-by-vacuum.md) · 含单值幺部的真实真空比较与弱类极端公式
+- [T249](T249-inner-open-chart.md) · 从内型到分裂端的开放修改，允许移动旁腿
+- [T250](T250-strict-inner-by-spectators.md) · 内型严格来源的极端公式
+
+## T251 – T300
+
+- [T251](T251-restriction-of-strict-classes.md) · 同导补全的恒等分支，直接在带腿空间比较严格限制
+- [T252](T252-global-torus-and-generic-column.md) · 全域乘字和一条实际泛列
+- [T253](T253-torus-on-inner-chart.md) · 只在真空到分裂端的方向核对商环面相位
+- [T254](T254-arbitrary-center-extremes.md) · 任意物理中心的逐严格极端普通公式
+- [T255](T255-full-torus-endpoint.md) · 若干正则惯性点消去全部严格歧义
+- [T256](T256-cyclotomic-fiber-drop.md) · 同一个剩余值的圆分纤维及非零单值的严格下降
+- [T257](T257-residual-lifting-data.md) · 保留真旧层的共同剩余提升问题
+- [T258](T258-flag-perfect-trace.md) · 在整钻石群环上的全域旗指标和迹
+- [T259](T259-characteristic-zero-flag-index.md) · 有旗指标的特征零纤维
+- [T260](T260-ordinary-iwahori-weights.md) · 旗指标恰为普通有向 Iwahori 迹
+- [T261](T261-two-integral-traces.md) · 同一全域层上的两个整迹
+- [T262](T262-strict-ordinary-all-wd.md) · 从弱式到逐严格普通重数，任意幺部
+- [T263](T263-cyclic-last-component.md) · 最后只余循环分量，去掉圆分互素条件
+- [T264](T264-old-local-components.md) · 原始坏点的有限个代数分支，无须假定剩余局部刚性
+- [T265](T265-old-local-multiplier.md) · 有向迹在原始坏点的有限模实现
+- [T266](T266-no-old-inertia-rigidity.md) · 去掉旧点惯性刚性和剩余中央化群不变性
+- [T267](T267-large-prime-residual.md) · 固定球数据的剩余判据，只用矩阵型提升
+- [T268](T268-stable-weights-formal-degree.md) · 固定椭圆温表内，单位行系数正比于形式度
+- [T269](T269-unramified-stable-flag-count.md) · 只用未歧主块求 T260 的稳定旗数
+- [T270](T270-extension-probe.md) · 用一个已知张量块辨认所有超尖延拓
+- [T271](T271-nonregularize.md) · 连通低群有非 A 因子时的统一探针
+- [T272](T272-spin-cuspidal.md) · 两个真 Spin 槽
+- [T273](T273-one-automorphism.md) · 一枚有限自同构的不动群中心
+- [T274](T274-wild-multiplicative.md) · 把行列式问题分到野中央化群的逐个简单槽
+- [T275](T275-small-natural-slots.md) · 野 Levi 为经典槽时的行列式
+- [T276](T276-exceptional-determinant.md) · 两个例外野 Levi 槽与非 A 槽收口
+- [T277](T277-D-vector-slots.md) · 按极小母分解，D 型自然槽的有符号坐标
+- [T278](T278-finite-axis-tests.md) · 把 R266 的任意附加复制点换为有限 Weil 头
+- [T279](T279-long-root.md) · 单个长根轴把困难缩至三个二次自扭的共同作用
+- [T280](T280-sign-invariance.md) · 小自然槽的循环搬运与符号
+- [T281](T281-small-augmented.md) · 十维向量槽在加入低维外方向后仍满足 (280.1)
+- [T282](T282-index-two.md) · 有指数二初等交换子群时只须一次行
+- [T283](T283-oriented-spin-sixteen.md) · D 母的两个方向及其自然符号
+- [T284](T284-D5-complete.md) · 所有含 D5 而不含更大 D 的极小母
+- [T285](T285-wild-orthogonal.md) · 补根张满极小母中心时全部轴、全部内荷
+- [T286](T286-orthogonal-list.md) · 极小母的根对检验表
+- [T287](T287-reduction-through-linear-companions.md) · 固定球资料的充分大系数处，短证 (266.1)
+- [T288](T288-integral-cuspidal-retract.md) · 逐严格化所需的整尖谱直和项
+- [T289](T289-flag-intersection-audit.md) · 整旗交的维数、特征零显示与依赖边界
+- [T290](T290-unramified-calibration.md) · 未歧旗指标无需逐个校正 Bernstein 权
+- [T291](T291-ordered-recursion-audit.md) · 有序边进入普通重数时的中心、标架与严格读数
+- [T292](T292-pal-matrix-euler-audit.md) · 核验 L315–321 中由局部 Euler 整数恢复椭圆普通名的步骤
+- [T293](T293-split-count-to-rectangular-inner.md) · 只取分裂模板的总量，先得内型有序矩形表
+- [T294](T294-elliptic-inner-by-two-copies.md) · 两个同头副本强制全部椭圆内型总量
+- [T295](T295-rectangular-Euler-kernel.md) · 不知高端行数时的 Euler 核
+- [T296](T296-pure-Weil-ordinary-Gram.md) · 纯 Weil 的两次普通 Hom 给出内型精确数
+- [T297](T297-adjoint-Gram-rectangular.md) · 两次几何 Hecke 与矩形表中的椭圆正交补
+- [T298](T298-rectangular-rigidity.md) · 四倍判据的矩形版与内型总量的节约
+- [T299](T299-conditional-closure.md) · 含旧研究稿的依赖图与命题强度
+- [T300](T300-small-ell-Frobenius-ring.md) · 任意系数素位的局部 Frobenius 中心
+
+## T301 – T350
+
+- [T301](T301-integral-Mackey-identity.md) · 小系数位上恒等 Mackey 项的整投影
+- [T302](T302-integral-Jacquet-summand.md) · Jacquet 格是保留有限群作用的整直和项
+- [T303](T303-ep-integral-chains.md) · 全 Levi 的整相对 EP
+- [T304](T304-global-lattices-small.md) · 任意系数素位上的实际层、中心格和次数族
+- [T305](T305-integral-augmented-fan.md) · 小系数位的整常数项扇
+- [T306](T306-PW-centre-fibres.md) · 旧处的完整中心扭族及有限自扭矩阵
+- [T307](T307-full-Levi-characteristic-zero.md) · 全 Levi 到小根系的特征零识别
+- [T308](T308-Mackey-iwahori-comparison.md) · 恒等 Mackey 投影在 Iwahori 角中的精确式
+- [T309](T309-small-ell-finite-difference.md) · 全部外根的有限差分与任意系数位的实际有权迹
+- [T310](T310-excursion-all-ell.md) · 任意系数位的元组作用，含实际内型
+- [T311](T311-empty-leg-finiteness-direct.md) · 空腿的单处整有限性，直接用深处常数项
+- [T312](T312-small-coefficients-inner-centres.md) · 实际相干内型和一般中心，消去系数素数限制
+- [T313](T313-flag-small-transfer.md) · 高阶正则惯性旗给出的粗商迹理想
+- [T314](T314-d-spin-two-detection.md) · 偶 D 的三生成分量由一个二生成子群检测
+- [T315](T315-hp-picard-scalar.md) · HP 比较中的乘字标量只来自一份有限环面挠子
+- [T316](T316-good-place-calibration.md) · 只用一份共同好系数校准跨曲线的比例
+- [T317](T317-common-motivic-base.md) · 把不同系数的局部几何 Hecke 放到一个共同的迹计算里
+- [T318](T318-local-Euler-independent-coefficients.md) · 紧源到可容表示的 Euler 字迹独立于系数位
+- [T319](T319-localized-virtual-characters.md) · 局部整族的选择和有限群虚字迹也独立于系数位
+- [T320](T320-cyclic-twisted-Grothendieck.md) · 取一次自扭迹时的紧对象关系
+- [T321](T321-cyclic-graph-EP.md) · 用矩阵因子把一次自扭改为普通循环分解
+- [T322](T322-elliptic-test-for-virtual-twist.md) · 检测扭紧类只须若干椭圆方向
+- [T323](T323-arithmetic-replicas-of-twisted-elliptic-direction.md) · 把一个椭圆自扭元本身加进 Weil 像
+- [T324](T324-weak-companions-and-elliptic-moments.md) · 所有球弱同伴同时复制
+- [T325](T325-vanishing-on-twisted-open-orbit-kernel.md) · 扭开轨限制的核在全叠紧类中为零
+- [T326](T326-twisted-full-stack-basic-reduction.md) · 任意单值算子下的全叠自扭迹只读基本层
+- [T327](T327-twisted-euler-matrix-is-invertible.md) · 素数幂自扭的局部虚字矩阵可逆
+- [T328](T328-separating-composite-order-slots.md) · 合成阶字在普通限制迹中的处理
+- [T329](T329-rechecking-the-local-motivic-coefficients.md) · 局部公共系数与带扭箭头的核验
+- [T330](T330-uniform-motive-on-the-torus-stratum.md) · 单个非基本环面层可在共同基上直接取迹
+- [T331](T331-derivation-of-the-regular-Igusa-test.md) · R335 的导出测试与广义分量
+- [T332](T332-joint-normalization-for-the-comparison.md) · 为 R334 固定所有比较共用的一面初始抛物
+- [T333](T333-split-Levi-models-for-cyclic-diagrams.md) · 四种循环外图的分裂 Levi 模型
+- [T334](T334-deep-marker-even-at-ramified-graphs.md) · 图可分歧时的深惯性标记
+- [T335](T335-split-only-companions.md) · 循环图同伴的地方逐元比较只用分裂存在性
+- [T336](T336-triality-and-all-companions.md) · 全试旋和全部地方同伴的直接处理
+- [T337](T337-effective-regular-descent.md) · 半单下降的所有局部特征界可取 $p&gt;2h$
+- [T338](T338-stability-without-CGH.md) · 由强正则稳定性推出全测试稳定性，显式 $p&gt;2h$
+- [T339](T339-Yu-numerics.md) · 泛超尖路线的引文、数值与正规化核对
+- [T340](T340-LL-weighted-families.md) · Labesse–Lemaire 全谱中真正出现的返回与球乘子
+- [T341](T341-LL-fixed-center.md) · 固定中央字与次数格上的全迹公式
+- [T342](T342-LL-two-spherical-selectors.md) · 固定一次大平移，再用一个任意高幂的球乘子消去全部正维项
+- [T343](T343-one-place-discrete-tempered-cuspidal.md) · 一处球值与平方可积性直接排除真剩余
+- [T344](T344-zero-return-regular-without-label-transport.md) · 只用一份尖点标号与逐点球同构排尽正则非椭圆目标的全部孤立返回
+- [T345](T345-norm-orbits-coprime-including-characteristic-cycle.md) · 互素次数有理轨双射与特征次循环的几何入口
+- [T346](T346-local-integral-and-deep-units-without-character.md) · 互素回程的两个实际单位传递
+- [T347](T347-elementary-jacquet-r-group.md) · 以 Jacquet 格直接证明超尖诱导的交换代数维数
+- [T348](T348-weak-jacquet-square-integrable.md) · 平方可积支撑的零墙与弱 Jacquet 公式
+- [T349](T349-angular-reduction-on-lattice-cosets.md) · Fourier 格陪集的有限归约
+- [T350](T350-uniform-character-dilation.md) · 对整个定小球上一切测试的特征标伸缩方程
+
+## T351 – T360
+
+- [T351](T351-local-integrability-explicit-p.md) · 普通容许特征标的局部可积性，$p&gt;2h$
+- [T352](T352-full-ordinary-transfer-on-matched-pairs.md) · 任意已匹配普通伙伴的全测试恒等式
+- [T353](T353-discriminant-bound-and-homogeneity.md) · 判别乘积局部有界与有限齐次展开，$p&gt;2h$
+- [T354](T354-wild-cyclic-twisted-slice.md) · 循环域扭横截，允许次数被 $p$ 整除
+- [T355](T355-cyclic-twisted-integrability.md) · 循环域扭普通特征标局部可积，含野次数
+- [T356](T356-any-automorphism-geometric-transversal.md) · 一般自同构扭空间的几何横截
+- [T357](T357-all-automorphism-twisted-integrability.md) · 任意代数自同构扭迹的局部可积性
+- [T358](T358-uniform-ordinary-orbital-bound.md) · 普通轨积分的统一判别界
+- [T359](T359-nice-Fourier-bounded-semisimple-support.md) · 半单不变量有界的任意不变分布的 Fourier 变换
+- [T360](T360-any-p-global-audit.md) · 小特征并行稿 N031、N032 §2 的复核与简化

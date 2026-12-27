@@ -1,0 +1,575 @@
+\documentclass[UTF8,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{mute}{HTML}{4A6272}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Hasse–Weil 延拓的素数判据与闭环相交公式}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace Hasse--Weil $L$ 函数}
+\fancyhead[R]{\small\color{mute}研究稿 \quad 2026.12.27}
+\fancyfoot[L]{\footnotesize\color{mute}候选证明 \quad 依赖原预印本的结果，尚未经独立审查}
+\fancyfoot[R]{\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.65em}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=3pt},subsection={format=\normalsize\bfseries\color{teal},beforeskip=7pt,afterskip=2pt}}
+\renewcommand\proofname{证明}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\End}{\operatorname{End}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\boxtext}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{#1}}}\par\smallskip}
+\newcommand{\base}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/}
+\newcommand{\saci}{\base Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex}
+\newcommand{\saciv}{\base Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex}
+\newcommand{\bsd}{\base The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex}
+\newcommand{\eqbsd}{\base Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex}
+\newcommand{\V}{\base The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex}
+\linespread{1.13}\raggedbottom
+\begin{document}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+{\fontsize{21pt}{28pt}\selectfont\bfseries\color{ink}Hasse--Weil 延拓的素数判据与闭环相交公式\par}
+{\large\color{teal}用增长阶 Hankel 行列式区分极点和分支点\par}
+\medskip
+
+\textbf{目标。}设 $A/K$ 为任意数域上的阿贝尔簇。证明 $L(A/K,s)$ 在整个复平面单值全纯。本文保留所有有限处因子，不乘无穷处因子。
+
+\boxtext{\textbf{进度。}一般延拓问题仍未解决。第一部分给出两个只用有限素数幂和的序列。它们分别精确测出阻碍全纯延拓、阻碍单值亚纯延拓的最右实部。特别地，普通极点即使比全部分支点都靠右，也不会遮住第二种检测。第二部分给出合成算术上同调任意有限图的 Riemann--Roch 候选证明，并在标量情形从中推出整数重数。最后说明两部分之间尚缺的数学步骤。}
+
+\section{输入与问题的精确形式}
+置 $B=\Res_{K/\Q} A$。以下论证以所列 \href{https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15}{预印本版本}的命题为输入。本文没有验证整套底层理论。包含分歧处的恒等式 $L(A/K,s)=L(B/\Q,s)$ 见\href{\bsd\#L314-L341}{一般 BSD 论文}。设
+\[
+ Q(z)=\frac{L'}{L}(B,1+z),\qquad
+ \mathcal P=\{\lambda:Q\text{ 在 }\lambda\text{ 有极点}\},\qquad
+ b_\lambda=\Res_{z=\lambda} Q.
+\]
+由 \href{\saciv\#L807-L836}{SAC IV 的全局对数导数定理}及\href{\eqbsd\#L1079-L1105}{右半平面加强}，$Q$ 在全平面亚纯，极点均为单极点，$b_\lambda\in\R$，$\Re\lambda\le0$，且
+\[
+ \sum_{|\lambda|\le R}|b_\lambda|\ll_B (1+R)^2,\qquad b_0=\rank A(K).
+\]
+若原点可去，按约定 $b_0=0$。记 $t(p^m)$ 为有限处局部因子的逆根的 $m$ 次幂和，取 $L_p(B,s)=\prod_i(1-\alpha_{pi}p^{-s})^{-1}$ 的归一化。用到的\href{\saciv\#L21555-L21594}{正时间显式公式}为
+\begin{equation}\label{pn}
+ \sum_{\lambda\in\mathcal P} b_\lambda e^{\lambda t}\,\dd t
+   =-\sum_{p,\,m\ge1}\frac{\log p}{p^m}t(p^m)\,\delta_{m\log p}
+       \qquad(t>0).
+\end{equation}
+对任意支撑在正半轴的光滑紧支撑函数，左边配对后绝对收敛。
+定义两个集合
+\[
+ \mathcal B_{\rm hol}=\{\lambda:b_\lambda\notin\Z_{\ge0}\},\qquad
+ \mathcal B_{\rm mer}=\{\lambda:b_\lambda\notin\Z\}.
+\]
+局部解具有形式 $(z-\lambda)^{b_\lambda}u(z)$，$u$ 是全纯单位。沿任意闭路的乘子由留数定理给出，故任一右半平面中所求延拓等价于该区域中相应坏点集为空。
+
+\section{从有限素数数据得到两个检测量}
+固定非负 $h\in C_c^\infty((0,\infty))$，积分为 $1$，支撑在 $[a,b]$，其中 $0<a<b$。下面可始终取 $a=1,b=2$，且 $h(t)$ 为 $(1,2)$ 内 $\exp(-1/((t-1)(2-t)))$ 的归一化，区间外为零。写
+\[
+ H(v)=\int h(t)e^{vt}\,\dd t,\qquad f_u(t)=e^{ut}h(t)\quad(u\in\C).
+\]
+上标 $*j$ 表示在实线上做 $j$ 重卷积。定义
+\begin{align}
+ P_j(u)&=-\sum_{ja\le m\log p\le jb}
+    \frac{\log p}{p^m}\,t(p^m)\,e^{um\log p}h^{*j}(m\log p),\label{pj}\\
+ d_0(u)&=1,\qquad n d_n(u)=-\sum_{j=1}^n P_j(u)d_{n-j}(u),\label{dn}\\
+ k&=k_n=\lfloor n^{1/3}\rfloor,\qquad
+ D_n(u)=\det(d_{n+i+j}(u))_{0\le i,j< k}.\label{det}
+\end{align}
+计算到 $D_n$ 只涉及 $p^m\le \exp(b(n+2k-2))$。这里的有限性没有给出低成本的数值算法。
+
+\begin{thm}[区分普通极点与分支点]\label{main}
+记 $x_\lambda=H(u+\lambda)$。除去平面零测集中的 $u$，有
+\begin{align}
+ \lim_{n\to\infty}|d_n(u)|^{1/n}&=\max_{\lambda\in\mathcal B_{\rm hol}}|x_\lambda|,\label{rhol}\\
+ \lim_{n\to\infty}|D_n(u)|^{1/(nk_n)}&=\max_{\lambda\in\mathcal B_{\rm mer}}|x_\lambda|.\label{rmer}
+\end{align}
+空集的最大值记作零。若第一式右边非零，设唯一极大点为 $\lambda_*$，则
+\[
+ d_n(u)=C x_{\lambda_*}^n n^{-1-b_{\lambda_*}}(1+O(1/n)),\qquad C\ne0.
+\]
+若第二式右边非零，设唯一极大点为 $\lambda_\circ$，则
+\[
+ \log |D_n(u)|=nk_n\log|x_{\lambda_\circ}|+O_u(n+k_n^2\log n).
+\]
+常数也可依赖于 $B,h$。上述极限可以沿任意趋于无穷的子列取。
+\end{thm}
+
+\textbf{读出实部。}令 $\mathcal U=\{-1<\Re u<0\}$。分别将 \eqref{rhol}、\eqref{rmer} 左端的上极限记为 $R_\star(u)$。则
+\begin{equation}\label{abs}
+ \esssup_{u\in\mathcal U} R_\star(u)
+     =H(\sigma_\star),\qquad
+ \sigma_\star=\sup_{\lambda\in\mathcal B_\star}\Re\lambda,\qquad H(-\infty)=0 .
+\end{equation}
+上界来自三角不等式和 $H$ 在实轴上严格递增。下界对每个坏点分别令 $u$ 从带内趋向 $-\ii\Im\lambda$，用连续性在正测度集合上逼近该值。故在 $\Re s>1-\delta$ 上能作相应延拓当且仅当左边至多为 $H(-\delta)$。全平面的情形只须在正测度的一组 $u$ 上得到零上极限，甚至沿依赖于 $u$ 的子列成立即可。
+
+\subsection{乘积恒等式与参数选择}
+将 \eqref{pn} 作用于 $f_u^{*j}$，得 $P_j=\sum b_\lambda x_\lambda^j$。分部积分任意多次，在有界的 $u$ 集合上一致有 $|x_\lambda|\ll_N(1+|\lambda|)^{-N}$。因此
+\begin{equation}\label{gen}
+ F_u(w)=\sum_{n\ge0}d_n(u)w^n
+ =\exp\left(-\sum_{j\ge1}\frac{P_j(u)}j w^j\right)
+ =\prod_{\lambda\in\mathcal P}(1-x_\lambda w)^{b_\lambda}
+\end{equation}
+在原点附近成立。任意有界圆盘上，除有限多因子外，尾积均为全纯单位。因子的位置及重数由这条恒等式固定。
+
+每个 $x_\lambda$ 的零点集离散。若 $\lambda\ne\mu$，则 $|H(u+\lambda)|^2-|H(u+\mu)|^2$ 不恒为零。否则两整函数成常模比例，Fourier 唯一性迫使 $e^{(\lambda-\mu)t}$ 在一个区间上为常数。非零实解析函数的零集为零测集。排除可数并后，所有 $x_\lambda$ 非零且模互异。由局部有限性和快速衰减，任一非空子集都有唯一最大模。
+
+在最靠近原点的坏因子附近写 $F_u(w)=(1-x_{\lambda_*}w)^{b_{\lambda_*}}G(w)$，其中 $G$ 全纯到更大圆盘，且在 $1/x_{\lambda_*}$ 非零。由二项展开与 Stirling 公式，或 \href{https://doi.org/10.1137/0403019}{Flajolet--Odlyzko 奇性分析}，定理第一式成立，常数为 $G(1/x_{\lambda_*})/\Gamma(-b_{\lambda_*})$。若无坏因子，直接用 Cauchy 估计。下节处理普通极点先于分支点出现的情形。
+
+
+\section{增长阶 Hankel 行列式的证明}
+以下证明同时适用于任何实指数乘积 \eqref{gen}，条件为 $x_\lambda\to0$、模互异、非零且 $\sum |b_\lambda x_\lambda|<\infty$。论证分两步。先用有限阶差分消去离原点更近的极点。再估计首个分支点贡献的增长阶行列式，避免在病态矩阵上逐项使用固定阶渐近。
+
+\subsection{无分支点时的上界}
+若 $F_u$ 在 $|w|\le R$ 内只有亚纯奇性且圆周无极点，从中减去盘内各极点的主部。系数序列成为有限个 $y^l P(l)$ 与 $O_R(R^{-l})$ 的和，$P$ 的次数为该极点阶数减一。前者的 Hankel 矩阵总秩至多为这些阶数之和 $M_R$。按列展开行列式，至多 $M_R$ 列可取自这些序列。其余列的范数至多为 $\sqrt{k}R^{-n}\max(1,R^{-2k})$，前者每列范数至多为 $e^{O_R(n+k)}$。由 Hadamard 不等式，
+\[
+ \limsup |D_n|^{1/(nk)}\le R^{-1}.
+\]
+若全平面亚纯，放大 $R$ 即得零。这个论证只需要 $k\to\infty$ 且 $k=o(n)$。
+
+\subsection{首个分支点以前的极点}
+记 $x=x_{\lambda_\circ}$，$\beta=b_{\lambda_\circ}\notin\Z$，$\alpha=\beta+1$。将 $F_u(w)$ 换成 $F_u(w/x)$，行列式相应乘以 $x^{-nk-k(k-1)}$。取足够小的 $\epsilon>0$，在 $|w|<1+2\epsilon$ 中仅有 $w=1$ 这一个分支点，其他奇点均为 $1/y_\nu$ 处的极点，$|y_\nu|>1$，阶数 $m_\nu$。作切口 $[1,1+2\epsilon)$，减去各极点主部。于是
+\begin{equation}\label{split}
+ x^{-l}d_l=\sum_\nu y_\nu^l P_\nu(l)+c_l,\quad
+ C(w)=\sum c_l w^l=(1-w)^{\beta}G(w)+J(w)\quad(w\text{ 在 }1\text{ 附近}),
+\end{equation}
+$G,J$ 在 $1$ 附近全纯，$G(1)\ne0$，$\deg P_\nu=m_\nu-1$。记
+\[
+ q(t)=\prod_\nu(t-y_\nu)^{m_\nu},\quad M=\deg q,\quad r=k-M .
+\]
+只看 $k>M$ 的 $n$。把 Hankel 矩阵看作双线性型 $\mathcal L_n(UV)$，其中 $\mathcal L_n(t^j)=x^{-n-j}d_{n+j}$。在行和列同时改用基
+\[
+ 1,t,\ldots,t^{M-1},\quad
+ q(t)\,\varphi_j(n(1-t))\quad(0\le j<r).
+\]
+这里 $\varphi_j$ 为下节给出的 $j$ 次归一化 Laguerre 多项式。凡含 $q$ 的项均消去全部 $y_\nu^l P_\nu(l)$，因为 $(S-y_\nu)^{m_\nu}$ 消去对应序列，$S$ 为前移算子。
+
+左上角 $M$ 阶块中，极点部分在取各 $y_\nu$ 处 $0,\ldots,m_\nu-1$ 阶导数的坐标下是块对角的。该坐标变换可逆，因为次数小于 $M$ 而被 $q$ 整除的多项式必为零。对一个极点，泛函为 $y_\nu^n$ 乘以 $P_\nu(n+t\partial_t)$ 后在 $y_\nu$ 求值。用乘积求导，每块去掉 $y_\nu^n$ 后是关于 $n$ 的多项式矩阵，反对角线以外的高阶侧为零，反对角线为非零常数。因此左上角的极点部分行列式为 $c\prod_\nu y_\nu^{m_\nu n}$，$c\ne0$，逆矩阵范数为 $O(e^{-c_0 n})$，某 $c_0>0$。$M=0$ 时省去此块。
+
+余项 $c_l$ 至多按 $l$ 的幂增长，在系数积分中取半径 $1-1/l$ 即可。下述 $\varphi_j(n(1-t))$ 的系数绝对值之和至多为 $e^{O(k\log n)}$。故左上角块的逆仍指数小，混合块范数至多 $e^{O(k\log n)}$。取 Schur 补给右下角造成的算子范数误差为 $O(e^{-c_1 n})$，其中 $c_1>0$。下文只需估计右下角本身。
+
+\subsection{在分支点处选择正交基}
+使用带符号矩泛函 $\mathcal G_\alpha(X^j)=\Gamma(\alpha+j)$。当 $\alpha>0$ 时，它是权 $X^{\alpha-1}e^{-X}$ 的积分。对其他非整数实 $\alpha$，它表示该积分关于参数的亚纯延拓，在零点作有限部处理。令
+\[
+ L_j^{\alpha-1}(X)=\sum_{m=0}^j
+  \binom{j+\alpha-1}{j-m}\frac{(-X)^m}{m!},\qquad
+ \varphi_j(X)=\left(\frac{j!}{|\Gamma(j+\alpha)|}\right)^{1/2} L_j^{\alpha-1}(X).
+\]
+由 Rodrigues 公式分部积分，再将未归一化恒等式对 $\alpha$ 延拓，得到
+\[
+ \mathcal G_\alpha(\varphi_i\varphi_j)
+   =\operatorname{sgn}(\Gamma(j+\alpha))\,\delta_{ij}.
+\]
+具体地，$e^{-X}X^{\alpha-1}L_j^{\alpha-1}=(\partial_X)^j(e^{-X}X^{j+\alpha-1})/j!$，与低次多项式的积分为零，自身平方的积分为 $\Gamma(j+\alpha)/j!$。乘以 $X$ 满足三项递推
+\[
+ XL_j^{\alpha-1}=-(j+1)L_{j+1}^{\alpha-1}
+ +(2j+\alpha)L_j^{\alpha-1}-(j+\alpha-1)L_{j-1}^{\alpha-1},
+\]
+可逐项核对，取 $L_{-1}^{\alpha-1}=0$。归一化后所有系数仍为 $O_\alpha(1+j)$。于是对每个固定整数 $d\ge0$，
+\begin{equation}\label{gram}
+ \left\|\big(\mathcal G_\alpha(X^d\varphi_i\varphi_j)\big)_{0\le i,j<r}\right\|_{\rm op}
+       \ll_{\alpha,d} (1+r)^d .
+\end{equation}
+只需在前 $r+d$ 个坐标上连乘 $d$ 次三对角矩阵并使用上述符号对角阵。若 $d+\alpha>0$，该矩阵还是真正的正测度 Gram 矩阵。此时可用 Cauchy--Schwarz 控制任意绝对值被该权支配的复权所给的双线性型。
+
+\begin{lem}[增长阶局部估计]\label{local}
+对 $r\le n^{1/3}$，令 $T_{ij}$ 为右下角矩阵元素。则
+\[
+ n^\alpha (T_{ij})_{i,j<r}
+   =\frac{\sin(\pi\alpha)}{\pi} G(1)q(1)^2\,
+       \operatorname{diag}_{j<r}\big(\operatorname{sgn}\Gamma(j+\alpha)\big)
+       +o_{\rm op}(1).
+\]
+\end{lem}
+\begin{proof}
+系数积分的被积式为
+\[
+ \frac{C(w)}{w^{n+1}}q(1/w)^2
+       \varphi_i(n(1-1/w))\varphi_j(n(1-1/w))\,\frac{\dd w}{2\pi\ii}.
+\]
+把围道外移到 $|w|=1+\epsilon$，沿切口两岸返回。取 $\epsilon$ 使 \eqref{split} 的局部表达覆盖这段切口。外圆贡献及其乘以 $n^\alpha$ 后的算子范数均为 $e^{-c n+O(k\log n)}$，由 $\varphi_j$ 的显式系数界可见。$J$ 在切口上没有跳跃。令 $X=n(1-1/w)$，$\delta=\epsilon/(1+\epsilon)$。合并两岸和端点小圆后，$n^\alpha T_{ij}$ 除外圆误差外为
+\begin{equation}\label{int}
+ \frac{\sin\pi\alpha}{\pi}\operatorname{FP}\!\int_0^{\delta n}
+  X^{\alpha-1} e^{-X}\varphi_i(X)\varphi_j(X) W(1/n,X)\,\dd X ,
+\end{equation}
+其中
+\[
+ W(s,X)= e^X(1-sX)^{1/s-\alpha}G((1-sX)^{-1})q(1-sX)^2.
+\]
+当 $\alpha>0$ 直接算跳跃得到 \eqref{int}。对 $\alpha<0$，固定多项式、$G$ 和 $q$，先把奇性指数换成独立复变量 $\alpha'-1$。在端点减去足够多项 Taylor 多项式，再把这些项的积分以 $(\delta n)^{\alpha'+j}/(\alpha'+j)$ 补回。两岸连同小圆的积分由解析延拓给出同一个公式。最后取 $\alpha'=\alpha$。这一处理不要求负指数的普通积分收敛。
+
+取固定正整数 $L$ 使 $\alpha+L>0$。在 $0\le X\le n^{2/5}$ 上有
+\[
+ W(1/n,X)=G(1)q(1)^2+
+ \sum_{l=1}^{L-1} n^{-l} B_l(X)
+ +O_L\big(n^{-L}(X^L+X^{2L})\big),
+\]
+其中 $B_l$ 的各项次数在 $l$ 至 $2l$ 之间。事实上
+\[
+ X+(s^{-1}-\alpha)\log(1-sX)
+ =\sum_{l\ge1}s^l\left(\frac{\alpha X^l}{l}-\frac{X^{l+1}}{l+1}\right).
+\]
+对 $X>0$，在 $|s|\le c/(X+X^2)$ 上右边一致有界，另两因子有界全纯。由 Cauchy 估计得到余项，$X=0$ 直接代入。
+
+在 $n^{2/5}\le X\le\delta n$，原权中的 $(1-X/n)^{n-\alpha}\ll e^{-X}$。多项式在该段的模至多 $\exp(O(k\log n))$。对展开的固定多项式项将积分上限延到无穷也仅产生指数小误差，因 $X^{O(k)}e^{-X/2}$ 在此尾部递减，且 $k\log n=o(n^{2/5})$。因此主项给出所列对角阵。由 \eqref{gram}，第 $l$ 项算子范数为 $O_L(n^{-l}(1+r)^{2l})$。余项在零点绝对可积，利用 \eqref{gram} 的正权情形取 $d=L,2L$，范数为 $O_L(n^{-L}(1+r)^{2L})$。这些误差都趋于零。
+\end{proof}
+
+引理的对角主项非奇异且最小奇异值与阶数无关。故 Schur 补行列式的模的对数为 $-\alpha r\log n+O(r)$。换基矩阵是三角阵，后 $r$ 个对角元的模依次为
+\[
+ \frac{n^j}{\sqrt{j!\,|\Gamma(j+\alpha)|}}\qquad(0\le j<r).
+\]
+两次换基共改变对数 $O(k^2\log n)$，左上角贡献 $O(n)$。还原 $x$，便得定理 \ref{main} 的第二式。这同时解释了为何负整数极点会消失。对应的多项式指数序列只有有限秩，真正的分支点则留下阶数一直增长的非奇异块。
+
+
+\section{现在能证明的相消，和只用素数的版本}
+\subsection{指数与超指数之间}
+对 $\Re u\le0$，在 \eqref{gen} 中先保留原点因子 $(1-wH(u))^{b_0}$。它是多项式。对每个 $\lambda\ne0$ 都有
+\[
+ |H(u+\lambda)|\le H(\Re u),
+\]
+且等号只可能在 $\Re\lambda=0,\ \Im u=-\Im\lambda$ 时成立。取 $u=0$，即使其他因子有共轭碰撞，仍有严格的谱间隙，因 $H(\lambda)\to0$。因此对某个 $\rho<1$，有
+\[
+ |d_n(0)|\ll \rho^n,\qquad |D_n(0)|\le\exp(-c n k_n)\quad(n\gg1).
+\]
+这由 \eqref{gen} 的 Cauchy 估计和行列式展开得到。对虚部避开上述可数共振集的每个 $u$，同一论证给出 $\rho(u)<H(\Re u)$。这里只用了中心整性和输入给出的极点位置。消去一个固定指数底数还不足以排除分支。
+
+对第 2 节指定的 $h$，若所有 $b_\lambda$ 均为整数，则有更强的必要估计
+\begin{equation}\label{gevrey}
+ |D_n(u)|\le\exp(-c_u n k_n^{5/4}) .
+\end{equation}
+若均为非负整数，则 $|d_n(u)|\le\exp(-c_u n^{5/4})$。两式均指充分大的 $n$。
+
+确实，所选 $h$ 满足 $\|h^{(m)}\|_\infty\le C^{m+1}(m!)^2$。在离端点距离 $v$ 的实点处取半径 $cv$ 的复圆，模至多是 $C e^{-c'/v}$，用 Cauchy 估计并对 $v$ 优化即可。分部积分 $m\asymp c\sqrt{|\lambda|}$ 次给 $|x_\lambda|\le C_u e^{-c\sqrt{|\lambda|}}$。由总质量的二次上界，正、负整数重数分别重复排列后，第 $j$ 大的模均至多为 $C_u e^{-c'j^{1/4}}$。写 $F=U/V$，$U,V$ 均为相应简单因子的乘积。对 $R\ge2$ 有
+\[
+ \log\max_{|w|\le R}(|U|+|V|)\ll (1+\log R)^5,
+\]
+因为前 $O((1+\log R)^4)$ 项各贡献 $O(1+\log R)$，余尾可由指数衰减求和。在 $V=1$ 时取 $\log R=\varepsilon n^{1/4}$ 即得结论。
+
+一般整数情形，令 $m=\lfloor k/2\rfloor$，取 $V$ 中最大的 $m$ 个因子组成 $V_m$，不够则补平凡因子。对 $D_n$ 的列指标 $j\ge m$，将第 $j$ 列替换为 $\sum_{l=0}^m [w^l]V_m$ 乘以原第 $j-l$ 列的和。此变换为单位三角变换。新列为 $V_m F$ 的相应系数。在 $\log R=\varepsilon k^{1/4}$ 上，取足够小的 $\varepsilon$，则 $V_m/V$ 一致有界，因为剩余各项的 $R|x_\lambda|$ 之和趋于零。每个新元素至多为 $\exp(-\varepsilon nk^{1/4}+O(k^{5/4}))$，其余列用固定小圆估计为 $e^{O(n+k)}$。行列式展开即得 \eqref{gevrey}。
+
+\subsection{把检测推到 \texorpdfstring{$\Re s>3/4$}{Re s > 3/4} 时可舍去所有高次素数幂}
+取 $B/\Q$ 的一个有理极化，令 $\kappa=\tr(\dagger\mid\End^0_{\Q}B)$ 为 Rosati 对合的迹。把 \eqref{pj} 换成
+\begin{equation}\label{primes}
+ P_j^{\rm pr}(u)=
+ -\sum_{p\ {\rm good}}\frac{\log p}{p}t(p)\,f_u^{*j}(\log p)
+              +\frac{\kappa}{2}H(u)^j .
+\end{equation}
+新序列仍按 \eqref{dn}、\eqref{det} 计算，记相应上极限为 $R_\star^{\rm pr}$。只用到了好素数的一次迹以及一个内在的几何常数。
+
+\begin{thm}[一次迹判据]\label{pr}
+另接受一般 BSD 预印本的\href{\bsd\#L6214-L6245}{联合 Frobenius 律}和\href{\bsd\#L7561-L7654}{二阶矩公式}。当 $0\le\delta\le1/4$ 时，$L(A/K,s)$ 在 $\Re s>1-\delta$ 内有相应的全纯或单值亚纯延拓，当且仅当
+\[
+             \esssup_{u\in\mathcal U} R_\star^{\rm pr}(u)\ \le\ H(-\delta).
+\]
+\end{thm}
+\begin{proof}
+放 $v=\Re u$。先证
+\begin{equation}\label{err}
+ \limsup_{j\to\infty}|P_j-P_j^{\rm pr}|^{1/j}\le H(v-1/4).
+\end{equation}
+写 $g_j=f_u^{*j}$。对固定 $c$ 和任意固定阶 $l$，
+\[
+ \|\partial^l(e^{-ct}g_j)\|_\infty\ll_{c,u,l} H(v-c)^j,
+\]
+因为导数可全落在一个因子上，对其余因子取 $L^1$ 范数。对 $m=2,3$，令 $T_m(p)=p^{-m/2}t(p^m)$。这两个归一化迹都是归一化特征多项式系数的多项式。均值分别为 $-\kappa,0$。前者来自 Rosati 公式，后者可用三次 Adams 运算写成权三的张量表示的虚差，由\href{\bsd\#L5994-L6059}{奇权没有 Tate 主项}得到。例如在特征零上 $\psi^3 V=V^{\otimes3}-3V\otimes\bigwedge^2 V+3\bigwedge^3 V$。
+
+在 $y=\log p$ 上取光滑单位分拆 $\psi(y-l)$，支撑长度固定。联合律的光滑误差对固定支撑由有限阶导数范数控制。这也可直接由逐测试函数的估计和 Fréchet 空间上的一致有界原理得到。应用到 $e^{(1-m/2)y}g_j(my)$ 乘分拆函数，在 $l$ 窗内误差至多
+\[
+ C_\varepsilon e^{(1/2-m/2+\varepsilon+mc)l} H(v-c)^j.
+\]
+取 $c<1/4$ 充分接近 $1/4$，再取小 $\varepsilon>0$，两类误差均可求和。$m=2$ 的主项含 \eqref{pj} 中的负号，故为
+$\kappa\int g_j(2y)\,\dd y=\kappa H(u)^j/2$，与 \eqref{primes} 同号。有限个例外素数对应的固定 $m=1,2,3$ 项最终消失。较高幂连同坏素数由
+\[
+  \sum_{m\ge4}\sum_p(\log p)p^{-m(1/2-c)}<\infty
+\]
+控制，因为 $4(1/2-c)>1$。令 $c\uparrow1/4$ 得 \eqref{err}。
+
+由 \eqref{gen}，替换后生成函数在 $|w|<1/H(v-1/4)$ 内与原函数相差一个全纯单位因子。若该盘有相应障碍，定理 \ref{main} 的局部证明仍检测到最近者。若无，则第 3 节的圆盘上界仍适用。于是几乎处处
+\[
+  \max(R_\star^{\rm pr}(u),H(v-1/4))
+        =\max(R_\star(u),H(v-1/4)).
+\]
+对 $\mathcal U$ 取本质上确界并用 \eqref{abs}，结论成立。
+\end{proof}
+
+特别地，以 $h$ 支撑在 $[1,2]$ 为例，$H(-1/4)$ 介于 $e^{-1/2}$ 与 $e^{-1/4}$ 之间。要进入这个固定左邻域，所需的是一个明确的指数底数。上文证明的逐参数严格间隙尚未达到该一致目标。
+
+
+\clearpage
+{\large\color{teal}\bfseries 第二部分 \quad 多轴相交数能否强迫整数重数？\par}
+\section{标量框架上的闭环公式}
+\href{\saci\#L859-L866}{SAC I 的引言}将三角形的修正项列为未知量。这里尝试处理任意有限图。动机是用完全二部图计算外幂的长度。只知道两轴能量非负，无法分辨重数 $1/2$ 和 $1$。所有外幂的符号可以分辨它们。
+
+\subsection{约定与公式}
+以下用 SAC I 的\href{\saci\#L5783-L5816}{框架公理}和\href{\saci\#L8090-L8126}{星形定理的长度假设}。只考虑有限 $N$ 条轴上的单个除子，宽度为实数。长度在含宽扭转截面的满 Abel 子范畴上有限、非负、可加，包含函子正合。各有限槽的上同调均在该范畴内，允许非零对象长为零。单位矩形的截面长度记为 $\lambda$。所有构造在一个共同的有限全虚 Galois 层上进行，群为 $G$，概率 Haar 测度记为 $\dd g$。令 $Z=\R\times G$，$R(t,g)=e^t$。
+
+按有向边 $i\to j$ 读缝的厚度 $p_{ij}$，相对标号为 $x_i x_j^{-1}$。厚度可有符号，$R^{1/2}p$ 光滑且各阶导数有大于 $1/2$ 的指数衰减率。设
+\[
+ p_{ji}(x)=R(x)^{-1}p_{ij}(x^{-1}),\quad
+ \mu(p)=\int_Z p,\quad \nu(p)=\int_Z Rp,\quad
+ w_i=\text{轴 }i\text{ 的一元质量}+\sum_{j\ne i}\mu(p_{ij}).
+\]
+特别地 $\mu(p_{ji})=\nu(p_{ij})$。按\href{\saci\#L8072-L8088}{原文的谱归一化}，对不可约酉表示 $\rho$ 和相应的 Artin 零点纵坐标 $\gamma$ 定义
+\begin{align*}
+ M_{\rho,\gamma}(p)&=\int_Z e^{(1/2+\ii\gamma)t}p(t,g)\rho(g)^{-1}\,\dd t\,\dd g,\\
+ \E(p)&=\tfrac12\sum_{\rho,\gamma}\|M_{\rho,\gamma}(p)\|_{\rm HS}^2,\qquad
+ \mathcal B(p,r)=\E(p+r)-\E(p)-\E(r).
+\end{align*}
+按重数计数。以下称全体 $M$ 为谱数据，称全部为零的缝为零谱缝。卷积 $p*q$ 对应群乘法 $xy$，所以 $M(p*q)=M(q)M(p)$，$M(p_{ji})=M(p_{ij})^*$。$\mu,\nu$ 在卷积下均乘法性。有限卷积仍可用，必要时略减衰减指数。谱和的绝对收敛也可由两因子的平方可和与其余因子的一致有界性推出。
+
+把顶点分成单点、无向边、无向简单环三类互不交的块。每个长度至少三的环只算一次，循环置换和反向均不重算。各块的权为
+\begin{equation}\label{weights}
+ \begin{aligned}
+ i&:\quad w_i,\\
+ \{i,j\}&:\quad-\E(p_{ij}),\\
+ (1,2,\ldots,l)&:\quad
+ -\mathcal B(p_{12}*\cdots*p_{l-1,l},p_{1l})\\
+ &\hspace{32mm}=-\sum_{\rho,\gamma}\Re\tr\!\left(M_{l1}M_{l-1,l}\cdots M_{12}\right).
+ \end{aligned}
+\end{equation}
+最后一式中以环的顺序重新编号，省略共同的谱下标。迹的循环性与取伴随保证定义良好。用 $\mathfrak C$ 表示对所有这类覆盖的权的乘积求和。删去顶点时，保留其余顶点的\textbf{原宽度}，空覆盖取值一。
+
+\begin{thm}[有限图 Riemann--Roch，候选证明]\label{graph}
+在以上假设及 SAC I 所用的正插值和显式公式下，
+\[
+                       \chi(D)=\lambda\,\mathfrak C(D).
+\]
+特别地三角形多出的项为 $-\lambda\mathcal B(p_{12}*p_{23},p_{13})$。每个环的权都有一个负号，长度的奇偶性不改变该符号。
+\end{thm}
+
+\section{可以消去的轴}
+写 $\Delta_A f(D)=f(D+A)-f(D)$。按\href{\saci\#L5698-L5729}{槽的约定}，$K_{\mathbf I}R(D)$ 表示顶点在 $D$ 的 Koszul 复形，外次数在 $[-|\mathbf I|,0]$，其 Euler 长度等于从 $D-\sum_{A\in\mathbf I}A$ 开始的相应混合差分。此处 $R(D)$ 为框架图，与标号上的函数 $R(x)$ 依自变量区分。割指有效增量，边割指紧支撑的有效缝。下文所用的钉是有限处或无穷处的一元割，锚是时间区间上的一元割。
+
+设 $F$ 为 $k$ 条轴，其上有恰好 $k$ 个割组成的列表 $\mathbf I$。作下列假设。对每个 $i\in F$，可以在该轴沿某个固定的一元方向把宽度任意升高或降低，而相应的增加映射在 $K_{\mathbf I}R$ 上对所有扭转均为拟同构。称这样的轴组可消去。这个性质在追加任意有限个割后保持，因为可以逐角点比较再作有限全复形。空集符合要求。一个带一元割的单轴也符合要求，在其支撑以外取锚即可。互不相交的这类列表可以合并。
+
+\begin{lem}[沿时间同向的环]\label{freeze}
+沿 $1\to2\to\cdots\to l\to1$ 取 $l\ge3$ 个边割，各自的时间支撑紧含于 $(0,\infty)$。这 $l$ 条轴与 $l$ 个割构成可消去的轴组。
+\end{lem}
+\begin{proof}
+令 $\mathbf A$ 为前 $l-1$ 个割形成的路径，将最后一割反向读成 $1\to l$ 的 $C$，故其时间严格负。沿路径逐次用公理 4 取连接首末点的保护割 $G$，其时间严格正。具体地，把相邻两段的标号支撑相乘，在乘积紧集的一个小邻域上用光滑函数盖住两厚度换到公共单位后的和。相对时间有界，换算因子有界。每次可使时间仍严格正。
+
+用 $I_T$ 表示图表层上由增加 $T$ 得到的像。相邻两边为森林，故正则。由\href{\saci\#L6130-L6148}{关联命题}，每次合并所得保护割的像包含于两输入像的和中。反复代入给出
+\[
+                  I_G\subseteq\sum_{A\in\mathbf A}I_A .
+\]
+整条路径也由\href{\saci\#L6433-L6450}{森林定理}正则，故 $G$ 在路径槽及其任何追加槽上诱导零映射，这里在导出范畴中取零。
+
+另一方面，$G,C$ 在同一对轴上时间分离。按\href{\saci\#L5685-L5688}{分离性}和公理 3，存在末轴上的钉除子 $P$ 保护该对。对末轴任意锚 $U$ 考察 $K_{G,C,U,\mathbf A}R$。$P$ 在其上既为零映射，又因与 $U$ 不交而是拟同构。故该槽无上同调。这说明 $G$ 在 $K_{\mathbf A,C,U}R$ 上是拟同构。上段已知该映射为零，故后一个槽也无上同调。它正是末轴锚增加的锥。轮换起始点即可处理每条轴。
+\end{proof}
+
+\subsection{剩余变量上的计算}
+固定 $F$ 的一元部分和所有碰到 $F$ 的缝，余下 $d=N-k$ 条轴称为活动轴。置 $Y(D)=K_{\mathbf I}R(D)$，以 $\chi_Y$ 表示其 Euler 长度。只在活动轴间取覆盖，宽度始终含连向 $F$ 的质量。令 $\lambda_Y$ 为活动轴之间无缝、各活动宽度均为一时的 $\chi_Y$。
+
+\begin{lem}\label{reduce}
+$\lambda_Y$ 定义良好且非负。对每个活动轴取一元增量 $P_i$，则在任意背景上有
+\begin{equation}\label{fulldiff}
+           \prod_i\Delta_{P_i}\chi_Y=\lambda_Y\prod_i\operatorname{mass}(P_i).
+\end{equation}
+若活动轴间非零谱缝构成森林，则 $\chi_Y=\lambda_Y\mathfrak C$。在活动角点充分宽时，增加任一有效缝不会减少 $\chi_Y$。
+\end{lem}
+
+
+\begin{proof}
+逐项核对\href{\saci\#L9256-L9415}{原文森林证明中的降维论证}。原文的已割轴只带一元割，这里需检查允许引理 \ref{freeze} 的列表。以下关于度数的界都可在模掉零长度对象的 Serre 商中读。
+
+\textbf{惯性界。}为兼容删叶步骤，还允许两组固定轴 $U,V$，各有 $q$ 个。要求 $U$ 宽度为零，且从 $U$ 出发的非零谱缝只到 $F$ 或 $V$。这时用 $K_{\mathbf I}R(D)[q]$，$N=k+2q+d$。给活动子集 $T$ 作下惯性检验，即每个宽度不超过其在 $T$ 内的许可量之和的负值。先令 $U\cup T$ 的相应不等式严格。按\href{\saci\#L5653-L5688}{许可量的性质}，所有通向 $F$ 的缝可使在 $U\cup T$ 一端所需许可量任意小。再在 $F$ 的每条轴上把宽度降到充分负，使所有角点均可计入 $F\cup U\cup T$。这一步不改变槽。由下惯性、外次数和移位，最低次数为至少
+\[
+                        k+q+|T|-k-q=|T|.
+\]
+上惯性同理给出最高次数至多 $N-k-q-|T|-q=d-|T|$。
+
+严格化不需要假设长度连续。按\href{\saci\#L9287-L9306}{原文的细分论证}，把一个固定深度的区间锚分成 $M$ 个互不相交的子锚。中国剩余规则在加上任意进一步的槽后仍把整个锚槽分成这 $M$ 个直和项。选总上同调长度最小的一项，其长至多为原来的 $1/M$。相应缩小宽度对每个上同调长度的影响不超过此值。增加时在加过整锚的顶点作同一分解，余下子锚不影响所选项。逐轴操作令总误差任意小即可。于是活动宽度充分大时只有零次可能有正长度。
+
+\textbf{一元差分。}无活动缝时，惯性界给出 $\chi_Y\prod w_i\ge0$。同轴不交增量的二重差分为零，故由\href{\saci\#L8281-L8320}{符号线性引理}得到 $\chi_Y=\lambda_Y\prod w_i$，其中 $\lambda_Y\ge0$。有活动缝时，先在除任意轴 $j$ 外的每条活动轴各加一个有效一元割。通过不交锚可以任意移动这些已割轴。按刚才的惯性计数，最后的差分结果与 $w_j$ 同号或为零，仍满足同轴不交差分恒等式，故它是 $w_j$ 的常数倍。再加第 $j$ 个割，结果只线性依赖其质量，与该轴的起点无关。对每个 $j$ 使用此论证，归约到互异有理素数上的单位钉。由\href{\saci\#L6321-L6341}{网格不变性}，可去掉所有活动缝，该性质允许已有的 $\mathbf I$。于是得到 \eqref{fulldiff}，有符号的情形由平移和相减得到。$d=0$ 时取 $\lambda_Y=\chi_Y$。
+
+\textbf{星形与森林。}星形计算只用上述惯性、差分、网格不变性及两个紧支撑割的长度比较。比较涉及同对轴上的两条分离边，或一条边和端点上的钉。按\href{\saci\#L9343-L9373}{原文的比较证明}，这两种双槽都可沿两端锚任意移动。对有给定钉的一端用不交性，对其他端点用保护钉在锚槽上既为零又可逆。关联命题允许附加 $\mathbf I$。降低两端宽度可计入两个端点，故双槽没有负次正长度上同调。在宽角点无正次上同调，单槽也无正次上同调。于是原文比较中的零次满射和长度不等式仍成立。其后\href{\saci\#L8602-L8653}{局部积分}和\href{\saci\#L8674-L8818}{用正插值消去差值}只涉及标量不等式，得到活动星形公式。
+
+对于森林，取叶 $i$ 和邻点 $j$。在 $i$ 加质量 $t$ 的钉并把它并入 $F$，其归一化由 \eqref{fulldiff} 为 $t\lambda_Y$。再把 $w_i$ 设为零，并把 $i,j$ 分别放入 $U,V$，移位增加一。计算新归一化时清空剩余活动缝，剩下以 $j$ 为中心的星形，故新归一化为 $\lambda_Y\E(p_{ij})$。由活动轴数归纳得到
+\[
+ \chi_Y=\lambda_Y\big(w_i\mathfrak C(\Gamma-i)
+              -\E(p_{ij})\mathfrak C(\Gamma-i-j)\big).
+\]
+这就是森林的覆盖和。此处 $U,V$ 仅用于删叶，以后均取空集。
+
+\textbf{单调性及带标记路径。}对 $q=0$，在 $Y$ 上追加活动森林割，仍无负次正长度上同调。事实上\href{\saci\#L6452-L6568}{森林证明}中的两处转移允许任意附加割。每条边从子轴向父轴转移，先从叶开始，子轴减少的量至少覆盖本身宽度绝对值、角点偏差、所需许可量以及来自每个孩子的两份保护费用。标记根另沿与标记不交的方向降低。由活动惯性界，可在每个角点计入每个非根及带标记的根，恰好抵消外次数。故在充分宽的角点，带一个标记的路径槽只有零次可能有正长度。
+
+单个一般有效缝可用光滑分拆写成两个各自时间有单侧界的有效缝，适当定向后各有时间上界。森林证明的单侧变体给两个单槽均无负次正长度上同调。用两次增加的复合锥三角形得到总单槽也有此性质。其两角点都宽时，又无正次正长度上同调。因此其 Euler 长度非负，正是所需单调性。
+\end{proof}
+
+\section{从单向估计得到任意图上的等式}
+我们对活动轴数 $d$ 同时证明一切可消去轴组上的公式 $\chi_Y=\lambda_Y\mathfrak C$。$d\le2$ 已由引理 \ref{reduce} 处理。设更少活动轴的结论成立。记
+\[
+                   \Phi(D)=\chi_Y(D)-\lambda_Y\mathfrak C(D).
+\]
+对任一活动轴 $i$ 作质量 $t$ 的有效一元差分，把 $i$ 连同该割并入 $F$。由 \eqref{fulldiff}，新归一化为 $\lambda_Y t$。由归纳，两项的变化同为 $\lambda_Yt\,\mathfrak C(D-i)$。故 $\Phi$ 与所有活动一元部分无关。特别地，估计有限多个差分时可把所有角点同时推宽。
+
+\subsection{环差分的代数}
+依引理 \ref{freeze} 的方向，取一个长度 $l$ 的同向环。以 $A_1,\ldots,A_{l-1}$ 表示路径增量，末边反向读为 $C$。置
+\[
+ A=A_1*\cdots*A_{l-1},\quad
+ \Delta_\circ=\Delta_{A_1}\cdots\Delta_{A_{l-1}}\Delta_C,\quad
+ J(A,C)=\mu(A)\nu(C)+\nu(A)\mu(C)-\mathcal B(A,C).
+\]
+若环的顶点集为 $S$，则在任意背景上
+\begin{equation}\label{cdiff}
+                    \Delta_\circ\mathfrak C=J(A,C)\,\mathfrak C(D-S).
+\end{equation}
+逐项看覆盖展开。单点因子能取一个相邻增量。二点块至多涉及一条不同的环边，却占去两个环顶点。更长的块若只含给定环的若干真子路径，也必占去多于所取增量数的环顶点。为了取齐 $l$ 种增量，只能取整个环块，或让每个环顶点都以单点因子取一个增量。后者有两个方向，恰是 $J$ 的前两项。所有弦及外部缝均可保留在背景中。
+
+若 $l<d$，按引理 \ref{freeze} 把环并入 $F$。归纳给出 $\Delta_\circ\chi_Y=\lambda'\mathfrak C(D-S)$。为计算 $\lambda'$，在余下每个顶点作质量一的一元差分，利用 \eqref{fulldiff}。交换差分次序，先消去这些带单位割的轴。此时有 $l<d$ 条活动轴，归一化仍为 $\lambda_Y$。对它用归纳结论和 \eqref{cdiff}，得 $\lambda'=\lambda_YJ(A,C)$。故
+\[
+                       \Delta_\circ\Phi=0\qquad(l<d).
+\]
+
+
+\subsection{使用所有活动顶点的环}
+现在 $l=d$。我们将证明
+\begin{equation}\label{signloop}
+                          \Delta_\circ\Phi\le0 .
+\end{equation}
+先将每个 $A_i$ 分成有限个单一群标号的光滑非负小片，时间直径与高度均至多为 $\varepsilon$。这可用单位分拆后再等分高度做到。把各方向的差分依次望远镜求和。固定其中一组小片 $a_1,\ldots,a_{d-1}$，写 $\mathbf a$ 为该路径，$a=a_1*\cdots*a_{d-1}$。每个小格的背景可不同。
+
+如引理 \ref{freeze}，沿小片路径取保护割 $G$。它只用一个群标号，可取时间直径及高度均为 $O(\varepsilon)$，并在小片支撑的乘积上严格正。确实，合并时在时间和区间左右各加 $\varepsilon$，乘一个光滑截断即可。换算系数只依赖原有的有界时间范围，合并次数固定。$G$ 与 $C$ 的时间支撑一致分离。令 $P$ 为轴 $d$ 上满足这两割局部传播费用的钉除子。
+
+\textbf{长度比较。}对这次有限分拆，取足够大的共同一元增量，使所有下述角点都宽。活动轴的这种改变不影响 $\Delta_\circ\Phi$，已消去轴则用定义中的方向。设当前小格顶点为 $T$。在 $H^0R(T)$ 中记从 $T-W$ 来的像为 $I_W^0$。有
+\begin{equation}\label{guard}
+  I_P^0\subseteq I_G^0+I_C^0
+               \subseteq\sum_{a_i\in\mathbf a}I_{a_i}^0+I_C^0 .
+\end{equation}
+这里用的是宽角点的截面。若 $W$ 保护 $(B_1,B_2)$，宽角点上 $H^0K_{B_1,B_2}R(T)$ 就是 $H^0R(T)$ 模两个像。通过 $T-W$ 的同一商映到此商，保护性质使映射为零，故 $I_W^0\subseteq I_{B_1}^0+I_{B_2}^0$。沿合并链逐次使用即可得到 \eqref{guard}。这样避免了从层上满射推出全局截面满射的问题。
+
+任意有限列表在宽角点上的零次槽，均为顶点截面模去各增加像。因此再把 $\mathbf I$ 的像加入 \eqref{guard} 两边，得到满射
+\[
+ H^0 K_{\mathbf a,P}Y(T)\twoheadrightarrow H^0 K_{\mathbf a,C}Y(T).
+\]
+左边由带标记路径的界只在零次有正长度。右边由路径的界再取 $C$ 的锥，可能有正长度的次数仅为 $-1,0$。于是
+\begin{equation}\label{comparison}
+ \chi(K_{\mathbf a,C}Y(T))\ \le\ \chi(K_{\mathbf a,P}Y(T))
+             =\lambda_Y\operatorname{mass}(P)\prod_{i=1}^{d-1}\mu(a_i).
+\end{equation}
+最后的等号先作 $P$ 的一元差分，再用 $d-1$ 轴归纳。去掉末轴后，最后一个增量只改变倒数第二轴的宽度。为同时取齐其余增量，从末端往前依次只能取每个单点的 $\mu(a_i)$。比较中未假设闭环列表正则。
+
+\textbf{局部费用。}以 $C$ 定义\href{\saci\#L8485-L8548}{极化显式公式的核} $V_v$。为明确归一化，若 $v$ 在无穷处，令 $h_+=1$，$h_-$ 为该处复共轭，则
+\[
+ V_v(t,g)=\frac12\sum_{\sigma=\pm1}
+  \int\frac{C(y,gh_\sigma)}{|e^{-t}-\sigma e^{-y}|}\,\dd y .
+\]
+若 $v$ 在有理素数 $p$ 上，记 $L=\log p$，$I_v$ 为惯性群，$\phi_v$ 为算术 Frobenius 的提升，则
+\[
+ V_v(t,g)=L\sum_{m\in\Z\setminus\{0\}}
+ \frac{e^{\min(t,t+mL)}}{|I_v|}\sum_{h\in I_v\phi_v^m} C(t+mL,gh).
+\]
+令 $\beta_v$ 为局部次数与全局次数之比，$V=\sum_v\beta_v V_v$。在所有乘积支撑的固定小邻域内只涉及有限多个处，$V_v$ 一致连续。
+
+按\href{\saci\#L8602-L8639}{单小片的局部估计}，可取 $P$ 使得对所有 $x\in\supp a$，
+\[
+                       \operatorname{mass}(P)\le V(x)+o(1),
+\]
+误差对所有小格一致。这里小片估计作用于 $G$，积分权却用 $a$。两者的支撑在同一标号上相距 $O(\varepsilon)$。具体地，在无穷处沿两个坐标间的线段距第一点 $\sqrt{\varepsilon}$ 处估算。$G$ 的贡献为 $O(\varepsilon^{3/2})$，$C$ 的误差为 $O(\sqrt{\varepsilon})$。有限处每条轨道至多遇到 $G$ 的一个点，截断费用为 $O(\varepsilon)$。另一个割只涉及非零位移，费用至多为所列 $V_v$。对所有活跃点取上确界，最后用一致连续性即可。
+
+以 $a(x)$ 积分，因 $\int a=\prod_i\mu(a_i)$，把 \eqref{comparison} 对各小格求和得
+\[
+          \Delta_\circ\chi_Y\le
+          \lambda_Y\int_Z A(x)V(x)\,\dd x+o(1)\lambda_Y\mu(A).
+\]
+令 $\varepsilon\to0$，极化显式公式给该积分正好为 $J(A,C)$。再用 \eqref{cdiff} 得 \eqref{signloop}。虽然分拆越细时所选宽度可能变大，左侧差值 $\Delta_\circ\Phi$ 始终与这些宽度无关。
+
+\subsection{把同一个背景放在两个相邻角点}
+在固定活动轴数 $d$ 上对非零谱边的条数归纳。森林已知。若有简单环，给它任选一个环向，把每条缝按该方向读作 $p_i$。对每个 $i$，由\href{\saci\#L2283-L2322}{指定支撑的正插值}取时间支撑在 $[1,\infty)$ 的有效缝 $B_i$，其谱数据等于 $-M(p_i)$。将其平滑截断到 $[1,L+1]$，记为 $B_{i,L}$。在原背景 $D$ 上沿这些增量取混合差分。由前两节，所得 $\Phi$ 的混合差分非正。除空集角外，各角至少一条边的谱数据等于截去的一条尾部的负谱数据。
+
+先证明这些角点的 $\Phi$ 都趋于零。这需要一个夹逼，因为没有预设上同调长度随缝连续。写 $r_L$ 为在某个非空角本应消去的各边的谱数据，用有符号的尾部来代表。平衡后的尾部在固定 $0<\eta<1/2$ 的任意固定阶带权导数范数中趋于零。再用一次正插值，分别得到有效增量 $T_L^+,T_L^-$，只放在这些边上，谱数据分别为 $-r_L,+r_L$，各自的两端质量皆为 $o(1)$。故若当前角为 $D_L$，则 $D_L+T_L^+$ 和 $D_L-T_L^-$ 都已严格消去这些边。
+
+可选择共同的充分大活动一元部分，令这些修改及逐边增加经过的角全宽。理由是截断和尾部的加权范数一致有界，正插值在固定层、固定半轴上对任意固定阶给出一致估计。对每个谱数据在互离的支撑上各取两套正负代表，便给出一致有界的许可量。各角的宽度也一致有界。由引理 \ref{reduce} 的单调性，
+\[
+          \chi_Y(D_L-T_L^-)\le\chi_Y(D_L)\le\chi_Y(D_L+T_L^+).
+\]
+两端按边数归纳等于相应的覆盖和乘 $\lambda_Y$。它们与 $\lambda_Y\mathfrak C(D_L)$ 的差均为 $o(1)$。事实上，宽度只变 $o(1)$，谱矩阵族之差的平方和趋零，这由带权导数界和分部积分得到，亦见\href{\saci\#L8674-L8706}{原文的谱估计}。覆盖和中每项由有限次乘法、迹及绝对收敛的谱和构成。故 $\Phi(D_L)\to0$。
+
+此时令 $L\to\infty$，只剩下原背景，给出 $(-1)^l\Phi(D)\le0$。下一次把第一条边的 $B_1$ 改成谱数据为 $+M(p_1)$ 的正代表，起点改成 $D-B_{1,L}$，其余增量不变。原背景恰在只取第一条增量的角。每个别的角都有至少一条边可用同样的尾部夹逼。这次得到 $(-1)^{l-1}\Phi(D)\le0$。故 $\Phi(D)=0$。完成两层归纳，取 $F=\varnothing$ 即得定理 \ref{graph}。\hfill$\square$
+
+
+\section{完全二部图与 Hasse--Weil 的缺口}
+\subsection{外幂的符号}
+取 $2m$ 条轴，分左右各 $m$ 条，每条从左向右的缝均为同一个 $p$，同侧无缝，调整所有宽度为零。置
+\[
+ \theta_j=\frac12\sum_{\rho,\gamma}\tr\!\left((M(p)^*M(p))^j\right),\qquad
+ e_m(\theta)=[z^m]\exp\left(\sum_{j\ge1}(-1)^{j-1}\theta_j z^j/j\right).
+\]
+若 $\lambda>0$，定理 \ref{graph} 给出
+\begin{equation}\label{bin}
+      \frac{(-1)^m\chi(D)}{\lambda}=(m!)^2 e_m(\theta)\ \ge0 .
+\end{equation}
+事实上，同侧的 $m$ 条轴同时通过上、下惯性检验，上同调集中在次数 $m$。覆盖中一条二点边的权为 $-\theta_1$，长度 $2j\ge4$ 的环权为 $-2\theta_j$。一对有序完美匹配的并集在每个长环上有两种分解，在二点边上有一种。固定第一匹配后，第二匹配用 $\sigma\in S_m$ 参数化，故
+\[
+ \frac{(-1)^m\chi(D)}{\lambda}=
+ m!\sum_{\sigma\in S_m}(-1)^{m-\#\text{循环}(\sigma)}
+              \prod_{c\text{ 是 }\sigma\text{ 的循环}}\theta_{|c|}.
+\]
+按各长度循环数分组即为 \eqref{bin}。
+
+例如对一对共轭的非实 Riemann 零点，用\href{\saci\#L8887-L8949}{单点插值}令这两个标量矩阵为一，其他为零。若每点重数为 $b$，则 $\theta_j=b$ 对所有 $j$ 成立。因而
+\[
+             \frac{\ell H^m(D)}{\lambda}=(m!)^2\binom bm .
+\]
+只要各阶皆有正归一化的框架，右边的符号便强迫 $b\in\Z_{\ge0}$。$m=1$ 先得 $b\ge0$。若 $b$ 非整数，取 $m=\lfloor b\rfloor+2$ 即得负值。这里零点重数本来已知为整数，这个计算检验的是几何机制。用同一标量缝在三角形的三边上取值一，宽度为零，所得 $\chi/\lambda=-2b$，将一条缝反号则得 $+2b$。
+
+\subsection{对真正的 Hasse--Weil 谱，所需的局部检验}
+回到 \eqref{gen}，固定一个模互异的参数 $u$。对任意指定的 $\lambda$，定义
+\[
+ q_L(t)=\left(\frac{t}{x_\lambda}\right)^L
+       \prod_{|x_\mu|>|x_\lambda|}\frac{t-x_\mu}{x_\lambda-x_\mu},
+ \qquad \Theta_j(L)=\sum_{a\ge1}[t^a]q_L(t)^j\,P_a(u).
+\]
+这里 $L$ 为正整数。每个检验只涉及有限多个 $P_a$，选择 $q_L$ 时则用到了谱位置。由 \eqref{pn}，
+\[
+ \Theta_j(L)=\sum_\mu b_\mu q_L(x_\mu)^j
+      \longrightarrow b_\lambda,\qquad
+ e_m(\Theta(L))\longrightarrow\binom{b_\lambda}{m}.
+\]
+事实上较大模的项全为零，较小模的项有统一的几何衰减，留下一个 $|x_\mu|$ 因子即可绝对求和。对每个固定的 $m$，只需控制前 $m$ 个矩。
+
+因此，若能从算术构造给出对每个 $\lambda,m$ 的
+\begin{equation}\label{missing}
+                 \liminf_{L\to\infty}\Re e_m(\Theta(L))\ge0,
+\end{equation}
+就能推出一般全纯延拓。这甚至允许相交公式有随 $L$ 消失的误差。但 \eqref{missing} 尚未证明。\href{\saciv\#L20969-L20986}{SAC IV 的盘上公式}给出的是
+\[
+ b_\lambda=\tfrac12\sum_j(-1)^j\operatorname{len}H^j_{B,S_0}(\text{小圆盘},\mathrm{id})
+               -\operatorname{ord}_\lambda D_{B,S_0}.
+\]
+其中存在交替和、实值长度以及删去局部因子后的修正。第二部分用到的矩阵则在 \emph{Artin} 零点上取值。两种谱没有在这里被认同。
+
+\begin{lem}[直接把素数矩当作正矩的障碍]
+若 $\dim B>0$，存在非负的光滑概率密度 $h$，支撑紧含于正半轴，使 \eqref{pj} 的 $P_1(0)=0$ 而 $P_2(0)\ne0$。故不能对所有这样的 $h$ 直接令 $\theta_j=P_j(0)$，即使只要求前两阶的极限相等也不行。
+\end{lem}
+\begin{proof}
+令 $n_0$ 为最小的满足 $t(p^a)\ne0$ 的素数幂。在任一好素数处非空逆根组的各次幂和不能全零，由 Newton 恒等式即知 $n_0$ 存在。取 $h$ 集中于 $\tfrac12\log n_0$ 的充分小邻域内，并在中心为正。第一阶和没有非零项，第二阶和只有 $n_0$ 一项，且 $h*h(\log n_0)>0$。而 \eqref{bin} 的矩满足 $0\le\theta_2\le2\theta_1^2$，把所有奇异值平方列在一起即可看出。
+\end{proof}
+
+\boxtext{\textbf{尚待解决的核心。}第一个方向需要将第 4 节中逐个参数的指数相消加强到第 2 节要求的程度。第二个方向需要对已经分离的算术谱分量证明 \eqref{missing}。全图公式即使成立，也只完成了第二个方向的标量部分。}
+
+\section{复核说明}
+文中的链接均指向固定版本或给出所用分析工具的出处。SAC I 的定义、插值、传播、显式公式及森林计算作为输入使用。本文提出的增长阶行列式分析与全图推广尚未经独立审查，未作优先权断言。
+
+随附的 \texttt{check\_cycles.py} 可用 Python 3 与 \texttt{mpmath} 运行。脚本用整数运算核对带弦的三至六点图的混合差分和八阶以内的完全二部图计数。另用
+\[
+                     F(w)=\frac{(1-w)^\beta}{(1-2w)^2},
+             \qquad \beta=\tfrac12,\ -\tfrac52
+\]
+检查一个更近的二阶极点下首个分支点的渐近。取 $k=5,8,11$，$n=k^3$，直接从原系数求行列式。若 $r=k-2$，相应主项为
+\[
+ T=-2^{2n+2-2\beta}\,n^{-r(\beta+1)-r(r-1)}
+                  \prod_{j=0}^{r-1}\frac{j!\,(\beta+1)_j}{\Gamma(-\beta)} .
+\]
+当 $k=11$ 时，普通系数比值均约为 $2.0015$，而 $\log|D_n/T|/r$ 分别约为 $-0.055$ 和 $-0.045$。这些测试只检查公式及符号，不检验框架的存在性，也不构成 Hasse--Weil 延拓的证据。
+\end{document}
+

@@ -1,0 +1,81 @@
+\renewcommand{\thechapter}{F9}\renewcommand{\TagNumber}{F9}
+\chapter{平方可积支撑的交换代数与弱 Jacquet 模}\label{TF9-ecd256b0ecde}
+
+本篇把 F4、F5 提高到任意不可约平方可积模中心的支撑。尤其给出主稿 R253、R254 所需的维数及无零墙时的弱 Jacquet 半单性。仍允许任意非阿基米德局部域，除子与 GLa 参数的比较仅在等正特征使用。
+
+\section{未歧扭族中的弱 Jacquet 直和项}\label{TF9-47cae950d08b}
+
+设 \(P=MN\) 和 \(Q\) 是 \(G\) 的两个以 \(M\) 为 Levi 的抛物，\(\delta\) 为 \(M(k)\) 的不可约平方可积模中心表示，中心字幺正。取 F4.1 中同样的扭变量 \(\nu\) 及局部环 \(\mathcal O\)，考察 \[
+                        J=r_Q i_P^G\delta_\nu .
+\] 它有一个直和项 \(J^{\rm w}\)，满足
+
+\begin{itemize}
+\tightlist
+\item
+  在原点的特化是 \(r_Q i_P^G\delta\) 对 \(A_M(k)\) 的幺正广义指数直和，亦即弱 Jacquet 模。
+\item
+  继承 F4.1 的胞腔过滤，恰保留 \(W(G,M)\) 各胞腔各一份 \({}^w\delta_\nu\)。其分次同构仍为 (F4.2)。
+\item
+  在各未歧变量下，以 \({}^w\delta_\nu\) 为靶的亚纯 \(M(k)\) 同态都杀掉互补项。原点处到任一幺正中心字不可约表示的同态亦然。
+\end{itemize}
+
+取 \(z\in A_M(k)\) 严格收缩 \(Q\) 的幺根。对 \(P\dot w^{-1}Q\) 取适应公共极大分裂环面的代表，置 \[
+     R=M\cap {}^{w^{-1}}Q,\qquad L=M\cap{}^{w^{-1}}M .
+\] 若 \(w\) 不正规化 \(M\)，则 \(R\) 是 \(M\) 中真抛物，\(L\) 为其 Levi，且 \(\dot w^{-1}z\dot w\) 属 \(A_L(k)\)，严格收缩 \(R\) 的幺根。
+
+该分次按几何引理为将 \(r_R^M\delta_\nu\) 经 \(w\) 搬运再在 \(M\) 内作归一诱导。这仍由 F4.1 所述的纤维余不变、商积分给出。故 \(z\) 在此分次的指数恰来自 \(\dot w^{-1}z\dot w\) 在 \(r_R\delta_\nu\) 的指数。按 \href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FF540ECB59B31AFC0A7874C87F54EE0A/S1474748003000082a.pdf\#page=29}{Waldspurger，命题 III.1.1} 的平方可积判据，在 \(\nu=0\) 它们模全小于一。反之 \(w\) 正规化 \(M\) 的分次在此全部模一。
+
+未歧扭与 Jacquet 相容，故各分次的指数是原指数乘未歧变量的单项式。将各分次的各指数按足够大的幂取一次因子的乘积，即得湮灭 \(z\) 的作用的多项式。幂次可取相应的原 Jacquet 模长度，经归诱仍湮灭该层。把乘积分为特化模一与特化模小于一的两组，在 \(\mathcal O\) 上互素。由中国剩余定理得到所需直和项。此投影由中央元 \(z\) 的多项式给出，因而保持胞腔过滤。三个性质随即成立。对 \(P=Q=G\) 直接取全体。
+
+\section{维数公式}\label{TF9-977c1e70a5e4}
+
+有 \[
+       \dim\operatorname{End}_{G(k)} i_P^G\delta
+                        =[W_\delta:W_\delta^0],                \tag{F9.1}
+\] 且每一条 Plancherel 零墙均有保持 \(\delta\) 的实际反射。\(W_\delta^0\) 是这些反射生成的群。
+
+逐步应用 F4、F5，凡 \(r_Q i_P\delta_\nu\) 均改用 \(J^{\rm w}\)。秩一的 (F4.3) 对此直和项正合，开层被保留。亚纯幺点评价杀掉互补项，故由同一中央元差给出一阶极点上界。若有极，其留数经闭胞商的反射搬运仍是可逆，且为标量至多差固定同构。全秩时，一般位置 End 仍为标量，因为保留的各分次具有不同的中心字。交织分解与伴随公式原本就对平方可积支撑成立，故 (F4.4)、(F4.5) 不变。
+
+在 F5.1 先投到 \(J^{\rm w}\)，再取 \(C\) 和 \(E\)。满射到 \(\delta\) 的同态只经 \(J^{\rm w}\)，故 (F5.1) 仍为单射。F5.2 的三角性与单位对角元不变，因为第一个投影保持过滤且在保留分次上为恒等。因此 F5.3 的中心格计算给出 (F9.1)。F5.4 也仍成立。
+
+\section{单值的贡献}\label{TF9-029746c2791e}
+
+假设 \(k\) 等正特征。设 \(\delta\) 的 GLa 标记来自一份温和的完整 Weil--Deligne 参数 \(\Phi=(u,\iota)\)，即在所给复实现中 \(u\) 有界，\(\iota:\operatorname{SL}_2\to\widehat M\) 为 Deligne 轴。令 \(Y\supset M\) 为一相邻秩一扩大。沿 F6.1 的横截变量有 \[
+              \operatorname{ord}_{s=0}\mu_{Y,M}(\delta_{s\nu})
+                       =2\dim R_{Y,M}^{\Phi}.                  \tag{F9.2}
+\] 这里右边取整个 \(W_k\times\operatorname{SL}_2\) 的不变量。
+
+按横截权再按 Deligne 轴写 \(R_{Y,M}\circ\Phi\) 为 \(E_n\otimes\operatorname{Sym}^n\mathbb C^2\) 的直和。在 (A3.1) 中取未带单值的半单头，几何 Frobenius 根的形式为 \[
+      \zeta\,q^{j/2},\qquad
+          j=-n,-n+2,\ldots,n,\qquad |\zeta|=1
+\] 其中 \(\zeta\) 遍历 \(E_n\) 的惯性不变量上 Frobenius 根。横截权均非零。\(L(0)\) 和 \(L(1)\) 的极分别来自 \(\zeta=1\) 且 \(j=0\) 和 \(j=2\)。故奇数 \(n\) 无贡献，正偶数 \(n\) 两项相消，只剩 \(n=0\) 的不变量。对偶因子同数，得到 (F9.2)。
+
+例如在分裂模板及其内型中，若 \(U\) 是 \(\Phi\) 在对偶导群内的连通中央化群的极大环面，且 \(\widehat M=C_{\widehat G}(U)\) 是实际相关母，则 \[
+             W_\delta^0=W(C_{\widehat G_{\rm der}}(\Phi)^\circ,U).
+\] 此处容许对偶导群换成单连盖并取逆像的单位部。计算同 F6.3。因实际母为对应分裂母的内型，中心分裂方向相同，外根空间的 \(U\) 权仍按相同的射线分组。实际反射的存在由 F9.2 节已给，不需预设所有模板 Weyl 元均可在内型上实现。
+
+\section{无零墙时的弱 Jacquet}\label{TF9-f47aa63e905f}
+
+记 \(I=i_P^G\delta\)。若 \(W_\delta^0=1\)，则对于任意 Levi \(B\) 和任一以之为 Levi 的抛物 \(Q\)，每个 \(I\) 的不可约组成 \(\pi\) 的 \(r_Q^{\rm w}\pi\) 半单，并且 \[
+              [r_Q^{\rm w}\pi:\tau]=[i_Q^G\tau:\pi]             \tag{F9.3}
+\] 对任意不可约温和 \(\tau\) 成立。
+
+先对整份 \(I\) 取弱 Jacquet。把 F9.1 的 \(Q\) 换成当前 \(Q\)，取 \(z\in A_B(k)\) 严格收缩其幺根。相同的平方可积判据恰保留满足 \({}^w M\subset B\) 的胞腔。分次为 \(I_\kappa=i_{M_\kappa}^B\delta_\kappa\)，其中 \[
+                   \kappa=(M_\kappa,\delta_\kappa)
+                                  =({}^wM,{}^w\delta).
+\] 这里 \(\kappa\) 按 \(B(k)\) 共轭计。对固定 \(\kappa\)，其出现次数为 \[
+           e_\kappa=\frac{|W(G,M)_\delta|}
+                                {|W(B,M_\kappa)_{\delta_\kappa}|}.
+\] 确满足包含关系的胞腔代表就是 \(M\) 到 \(B\) 内一份 Levi 的有理共轭搬运，模左 \(B(k)\)、右 \(M(k)\)。可先搬到公共极大分裂环面，再用两边 Levi 的 Weyl 群取相应的双陪集。固定一个搬运后，所有送到同一母和表示的搬运在右只差 \(W(G,M)_\delta\)，在左须除去 \(W(B,M_\kappa)_{\delta_\kappa}\)。
+
+各 \(I_\kappa\) 半单。不同 \(\kappa\) 给出的诱导没有公共组成。确由第一伴随在一个母上取另一个诱导的弱 Jacquet。其两母维数相同，故上述包含关系强迫两母对齐；再有一个非零映到给定平方可积件的同态，就有一个分次的表示也对齐。这正是 \(\kappa\) 相同。
+
+把 \(D=r_Q^{\rm w} I\) 与 \(D^{\rm ss}\) 映到 \(I_\kappa\)，有 \[
+\begin{split}
+ \dim\operatorname{Hom}_B(D,I_\kappa)
+       &=\dim\operatorname{End}_G I=|W(G,M)_\delta|,\\
+ \dim\operatorname{Hom}_B(D^{\rm ss},I_\kappa)
+       &=e_\kappa\dim\operatorname{End}_B I_\kappa
+         =e_\kappa |W(B,M_\kappa)_{\delta_\kappa}|.
+\end{split}
+\] 第一行用第一伴随、归诱传递及换抛物，第二行用 (F9.1)，因为中间群亦无零墙。两数相等，故对每个简单商的 Hom 维数都达到总组成重数。于是 \(D\) 半单。任一 \(r_Q^{\rm w}\pi\) 为其直和项，再用第一伴随得 (F9.3)。若无满足包含关系的搬运，则 \(D=0\)，亦无例外。

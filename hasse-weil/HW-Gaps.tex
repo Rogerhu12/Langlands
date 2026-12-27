@@ -1,0 +1,332 @@
+\documentclass[UTF8,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{mute}{HTML}{4A6272}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Hasse–Weil 对数导数的局部谱密度与大间隙概率}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace Hasse--Weil $L$ 函数}
+\fancyhead[R]{\small\color{mute}研究稿 \quad 2026.12.27}
+\fancyfoot[L]{\footnotesize\color{mute}候选证明 \quad 依赖原预印本的结果，尚未经独立审查}
+\fancyfoot[R]{\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.65em}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=3pt},subsection={format=\normalsize\bfseries\color{teal},beforeskip=7pt,afterskip=2pt}}
+\renewcommand\proofname{证明}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\End}{\operatorname{End}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\boxtext}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{#1}}}\par\smallskip}
+\newcommand{\base}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/}
+\newcommand{\saci}{\base Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex}
+\newcommand{\saciv}{\base Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex}
+\newcommand{\bsd}{\base The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex}
+\newcommand{\eqbsd}{\base Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex}
+\newcommand{\V}{\base The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex}
+\linespread{1.13}\raggedbottom
+\newcommand{\EE}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\HS}{\mathrm{HS}}\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+{\fontsize{20pt}{27pt}\selectfont\bfseries\color{ink}Hasse--Weil 对数导数的局部谱密度与大间隙概率\par}
+{\large\color{teal}任意数域上的阿贝尔簇 \quad $e^{-c\sqrt R}$ 型的大间隙概率上界\par}
+\medskip
+
+\textbf{问题。}设 $A/F$ 为数域上的正维阿贝尔簇。沿中心线随机选一个高点，离最近的第 $k$ 个不同的对数导数极点会有多远？这里研究的是全局解析延拓问题中已经可以定义的谱。若 $L$ 全纯，这些点恰为其零点。在所引用的输入下，极点的留数仍可能为负或非整数。以下论证允许这种情况。
+
+\section{结论与已知结果的界限}
+令 $B=\Res_{F/\Q}A$。可以取 $X=B$，也可以取 $X=B-B'$，其中 $B,B'$ 是两个在 $\Q$ 上不同源的阿贝尔簇，允许是不同数域上簇的限制标量。对差按线性延伸。令
+\[
+      Q_B(z)=\frac{L'}{L}(B,1+z),\qquad b_\lambda=\Res_{z=\lambda}Q_X(z).
+\]
+只取 $b_\lambda\ne0$ 的位置，重合点先合并。固定 $0<\theta\le1$，$y$ 在 $[T,T+T^\theta]$ 上均匀随机，$M=\log T$。定义
+\[
+   N_X(y,R)=\sum_{|\lambda-\ii y|\le R/M}\min(1,|b_\lambda|),\qquad
+   \Delta_k(y)=M\cdot\text{从 }\ii y\text{ 到第 }k\text{ 个不同极点的距离}.
+\]
+
+\begin{thm}[候选结果]\label{gap}
+采用第 2 节列出的输入。存在只依赖 $X,\theta$ 的 $a,c,C>0$，使得对一切充分大的 $T$ 和 $1\le R\le M^{3/2}$，
+\begin{equation}\label{tail}
+       \PP_y\{N_X(y,R)<a\sqrt R\}\le C e^{-c\sqrt R}.
+\end{equation}
+若再采用等变 BSD 预印本的逐中心定理，则对每个固定 $k\ge1$，
+\begin{equation}\label{exp}
+            \sup_{T\ge T_0}\EE_y\exp\big(c'\sqrt{\Delta_k(y)}\big)<\infty
+\end{equation}
+对某个 $c'>0$ 成立。第 6 节还给出 $1\le k\le\sqrt M$ 时随 $k$ 变化的统一估计。
+\end{thm}
+
+\textbf{比较。}\href{\eqbsd\#L11153-L11215}{等变 BSD 预印本第 14 节}在自然尺度 $R/\log T$ 的窗口中已有 $\gg R$ 个不同极点的结论，例外概率对每个固定 $p$ 为 $O_p(R^{-p})$。\href{\eqbsd\#L11892-L11910}{第 15 节的距离推论}给出 $\Delta_k$ 的所有固定正阶矩一致有界。本文让取矩阶数随 $R$ 增大，得到明确的 $e^{-c\sqrt R}$。为得到这一概率，\eqref{tail} 要求的计数降到了 $\sqrt R$，同时对每个留数的贡献截顶。两种结论在不同的范围有用。
+
+\boxtext{\textbf{与全纯延拓的关系。}定理针对原算术谱，排除了大段没有足够谱质量的行为。它没有定出每个 $b_\lambda$ 的符号和分母。一般 Hasse--Weil 全纯延拓仍待证明。另稿讨论直接检测这些障碍的素数判据。}
+
+\section{算术输入和参数}
+本文使用同一\href{https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15}{预印本版本}的以下结论，作为假设。限制标量保留所有有限处的 $L$ 因子，见\href{\bsd\#L314-L341}{一般 BSD 预印本}。
+\begin{enumerate}
+ \item $Q_X$ 在全平面亚纯，只有单极点，均在 $\Re\lambda\le0$。记 $t_B(p^m)$ 为有限 Euler 因子中逆根的 $m$ 次幂和，$c_n=(\log p)t_X(p^m)/p^m$，其中 $n=p^m$。有 $|c_n|\ll_X(\log n)/\sqrt n$。对支撑紧含于 $(0,\infty)$ 的光滑测试函数 $f$，
+ \begin{equation}\label{explicit}
+      \sum_\lambda b_\lambda\int e^{\lambda t}f(t)\,\dd t
+                  =-\sum_{n=p^m}c_n f(\log n).
+ \end{equation}
+ 见\href{\eqbsd\#L10779-L10805}{等变 BSD 论文的素数计算}、\href{\eqbsd\#L1079-L1105}{极点位置}及\href{\saciv\#L21545-L21594}{SAC IV 的显式公式}。
+ \item 对每个 $r>0$，有\href{\eqbsd\#L10935-L10950}{平均局部总变差估计}
+ \begin{equation}\label{mean}
+     \EE_y\sum_{|\lambda-\ii y|\le r}|b_\lambda|\ll_X r(M+r).
+ \end{equation}
+ \item 存在 $\eta>0$，对紧支撑在 $[v,\infty)$，$v\ge1$ 的有界变差函数 $F$，有
+ \begin{equation}\label{diagonal}
+ \sum_p |c_p|^2F(\log p)
+  =h_X^2\int_v^\infty t F(t)\,\dd t+
+      O_X\big(e^{-\eta v}(\|F\|_\infty+\operatorname{Var} F)\big).
+ \end{equation}
+ 这里 $h_X^2=\dim_\Q\End^0_\Q B$ 对单个 $B$ 成立。对差取 Hom 配对给出的平方范数，即两个自同态代数的维数之和减去两倍 $\dim_\Q\operatorname{Hom}^0_\Q(B,B')$。由同源范畴的半单性 $h_X^2>0$。见\href{\eqbsd\#L10776-L10807}{素数对角项}和\href{\bsd\#L7563-L7654}{带误差的二阶矩}。
+\end{enumerate}
+
+\textbf{参数的选择。}只需证 $R\ge R_0$。令
+\begin{equation}\label{parameters}
+       L=\alpha M/\sqrt R,\quad W=R/(2M),\quad
+       D=LW=\alpha\sqrt R/2,\quad d=\lfloor D/(8K)\rfloor .
+\end{equation}
+$K\ge1$ 是下文选择的固定大间距，$\alpha>0$ 是依赖 $\theta$ 的充分小常数。可将 $R_0$ 取得足够大，使 $D,d$ 均大。对 $R\le M^{3/2}$ 有
+\[
+                L\ge\alpha M^{1/4},\qquad d\ll M^{3/4},
+      \qquad dL\le\alpha^2 M/(16K).
+\]
+证明中 $d$ 同时控制矩阵尺寸与可使用的矩阶。第一条界使 $e^{-\eta L}$ 比 $M$ 的任何负幂都小。第三条界使长度 $e^{4L}$ 的 Dirichlet 多项式能取 $O(d)$ 阶矩。
+
+\section{将每个极点变成一个秩一矩阵}
+取固定非负 $\psi\in C_c^\infty((5/4,7/4))$，积分一。设 $m=\lfloor D/128\rfloor$，用 $m$ 个 $[-1/(8m),1/(8m)]$ 上的均匀概率密度与 $\psi$ 卷积得 $g$。则 $g$ 支撑于 $[1,2]$，积分一，每个固定阶导数一致有界。对 $1\le j\le d$ 定义
+\[
+ g_j(u)=g(u)e^{-\ii Kju},\quad F_j(z)=\int g_j(u)e^{zu}\,\dd u,
+ \quad F(z)=(F_j(z))_{j=1}^d .
+\]
+设 $z_\lambda=L(\lambda-\ii y)$。考虑复对称矩阵
+\begin{equation}\label{matrix}
+ \begin{aligned}
+ Z(y)&=\sum_\lambda b_\lambda F(z_\lambda)F(z_\lambda)^{\mathsf T},\\
+ Z_{ij}(y)&=-\frac1L\sum_{n=p^m}c_n n^{-\ii y}
+                   (g_i*g_j)(\log n/L).
+ \end{aligned}
+\end{equation}
+第二行由 \eqref{explicit} 取 $f(t)=L^{-1}e^{-\ii yt}(g_i*g_j)(t/L)$ 得到。此处转置不取共轭，从而卷积严格对应乘法。所有可能的 $n$ 都在 $[e^{2L},e^{4L}]$。
+
+\begin{lem}[局部化]\label{loc}
+对 $\Re z\le0$，$\|F(z)\|_2^2\le C$。把 \eqref{matrix} 首行限于 $|\lambda-\ii y|\le W$ 得 $Z_0(y)$，则
+\[
+                    \PP_y(\|Z-Z_0\|_1>1)\ll e^{-cD}.
+\]
+矩阵的 $\|\cdot\|_1$ 表示奇异值之和。
+\end{lem}
+\begin{proof}
+对 $\int g(u)e^{(z-\ii Kj)u}\dd u$ 分部积分两次，得
+$|F_j(z)|\ll e^{\Re z}(1+|z-\ii Kj|)^{-2}$。求平方和即得一致界。对于 $|z|\ge D$，有 $|z-\ii Kj|\ge7|z|/8$。每个均匀卷积的变换在 $\xi=z-\ii Kj$ 处至多为
+$e^{|\Re z|/(8m)}8m/|\xi|$。原始 $\psi$ 的变换至多 $e^{5\Re z/4}$。因此
+\[
+             |F_j(z)|\ll e^{\Re z}(D/(8|z|))^m .
+\]
+秩一矩阵的迹范数是向量的模平方。按 $2^lW<|\lambda-\ii y|\le2^{l+1}W$ 对 $l\ge0$ 求和，\eqref{mean} 给出
+\[
+       \EE_y\|Z-Z_0\|_1
+        \ll d\sum_{l\ge0}(2^{-l}/8)^{2m}\,2^lW(M+2^lW)
+        \ll d(R+R^2/M^2)e^{-cD}.
+\]
+由于 $R$ 是 $D$ 的固定二次函数，可以略减 $c$ 吸收多项式。用 Markov 不等式即可。
+\end{proof}
+
+
+\section{高阶矩的比较只做一次}
+把 \eqref{matrix} 中每个 $p^{-\ii y}$ 换成独立的单位圆均匀变量 $\xi_p$，于是 $(p^r)^{-\ii y}$ 变成 $\xi_p^r$。用星号标出此模型中的矩阵。将 $Z=P+U$ 分为一次素数项和指数至少二的项。记 $P_l$ 为矩阵 $P$ 上第 $l$ 条对角线的向量，即 $P_{i,i+l}$，$1\le i\le d-l$，$0\le l<d$。对 $U$ 使用相同记号。因矩阵对称，只论 $l\ge0$。
+
+\begin{lem}[增长阶矩的转移]\label{transfer}
+取 $\alpha$ 充分小。对 $Z,P,U$ 中的条目及其共轭的任意至多 $4d$ 次单项式，实际的 $y$ 平均与独立圆模型平均相差至多 $e^{-\theta M/2}$。若多项式系数绝对值和至多 $\exp(O(d\log M))$，误差至多 $e^{-\theta M/3}$。这里多项式系数可依赖 $T,R$。
+\end{lem}
+\begin{proof}
+展开每个单项式，独立圆模型恰保留两边整数乘积相等的项，和实际平均的对角部分完全相同。若两整数 $a\ne b$，则 $a,b\le e^{16dL}$，从而 $|\log(a/b)|\ge e^{-16dL}$。对应的实际平均至多 $2e^{16dL-\theta M}$。每个条目的系数绝对值和至多 $C_Xe^{4L}$，因为卷积有界且 $n\le e^{4L}$。所以总误差至多
+\[
+                       2 C_X^{4d}\exp(32dL-\theta M).
+\]
+由 \eqref{parameters} 可取 $32dL\le\theta M/4$。又 $d\log M=o(M)$，故结论成立。
+\end{proof}
+
+\textbf{关键区别。}如果先把越来越高的矩与高斯矩逐个比较，固定阶估计中的常数可能吃掉全部误差。引理 \ref{transfer} 直接比较真正的独立素数模型。算术二阶矩的误差只在下面的协方差估计使用一次。
+
+\subsection{各条对角线的方差}
+令
+\[
+ H_l(v)=\int g(v-u)g(u)e^{-\ii Klu}\,\dd u,\qquad
+ (g_i*g_{i+l})(v)=e^{-\ii Kiv}H_l(v),\qquad s_l=(1+Kl)^{-2}.
+\]
+对 $H_l$ 及其任意固定阶导数分部积分，均得 $O_j(s_l)$，支撑在 $[2,4]$。写 $P_l^*=\sum_p v_{p,l}\xi_p$，协方差为 $\Sigma_l=\sum_p v_{p,l}v_{p,l}^*$，此处矩阵右上角的星号表示共轭转置。
+
+\begin{lem}\label{cov}
+对 $K\ge1$ 固定且 $T$ 充分大，有
+\[
+              \|\Sigma_l\|_{\op}\le C_1s_l^2,\qquad
+           c_1d\le\tr\Sigma_0\le C_1d .
+\]
+正数 $c_1,C_1$ 可独立于 $K$ 选取。对单位向量 $u$ 和 $q\ge1$ 还有
+\[
+ \|\langle u,P_l^*\rangle\|_{L^{2q}}\le C_2s_l\sqrt q,\qquad
+ \|\langle u,U_l^*\rangle\|_{L^{2q}}\le s_l e^{-L/3}\sqrt q .
+\]
+\end{lem}
+\begin{proof}
+在 \eqref{diagonal} 中用
+$F(t)=L^{-2}|H_l(t/L)|^2 e^{-\ii K(i-j)t/L}$。矩阵 $(i,j)$ 元为
+\[
+ h_X^2\int_2^4 v|H_l(v)|^2e^{-\ii K(i-j)v}\,\dd v
+      +O_X(s_l^2 e^{-2\eta L}(1+Kd)).
+\]
+主项对 $i-j$ 有 $O_X(s_l^2(1+K|i-j|)^{-2})$ 的界，故行和有界。误差对每行求和为 $o(s_l^2)$。$H_0$ 非负且积分为一，故 $\int v|H_0(v)|^2\dd v$ 一致有正下界。这给出前两式。
+
+若 $Y_p$ 独立、均值为零且 $|Y_p|\le b_p$，则
+\[
+      \Big\|\sum Y_p\Big\|_{L^{2q}}\ll\sqrt q\,\Big(\sum b_p^2\Big)^{1/2}.
+\]
+对实部、虚部分别用凸性将指数矩控制在 $\prod\cosh(t b_p)\le\exp(t^2\sum b_p^2/2)$，优化 $t$ 再积分尾概率即得。一次项的 $b_p$ 可取 $|\langle u,v_{p,l}\rangle|$。高次项按底素数分组，组内不需要独立。单位向量投影后的第 $p$ 组模长至多
+\[
+           C_X\sqrt d\,s_l\sum_{\substack{r\ge2\\e^{2L}\le p^r\le e^{4L}}}p^{-r/2}.
+\]
+括号中的和的平方再对 $p$ 求和为 $O(e^{-L})$。当 $p\le e^L$ 时每个和为 $O(e^{-L})$，当 $p>e^L$ 时为 $O(p^{-1})$，由等比级数即得。因此高次项的界也成立，因为 $\sqrt d\,e^{-L/2}=o(e^{-L/3})$。
+\end{proof}
+
+\subsection{对角线总能量的下尾}
+在本节及下节中，常数均可依赖 $X$。令 $v_p=v_{p,0}$，$S=\sum_p v_p\xi_p$。有
+\begin{equation}\label{quad}
+        \Big\|\|S\|_2^2-\tr\Sigma_0\Big\|_{L^{2q}}
+                 \le C\sqrt q\,(\sqrt d+\sqrt q)\qquad(q\ge1).
+\end{equation}
+证明如下。独立于 $\xi_p$，以概率 $1/2$ 将每个素数放入一个随机子集 $I$。设 $S_I$ 为部分和。因为 $|\xi_p|=1$，去掉对角项后每个有序异素数对恰以概率 $1/4$ 落在 $I\times I^c$，所以
+\[
+               \|S\|_2^2-\tr\Sigma_0
+                    =4\,\EE_I\langle S_I,S_{I^c}\rangle.
+\]
+固定 $I$，先给定 $S_I$。由引理 \ref{cov} 的投影矩估计，右边内积的条件 $L^{2q}$ 范数至多 $C\sqrt q\|S_I\|_2$，因为删项只会减小协方差。又
+\[
+         \big\|\|S_I\|_2\big\|_{L^{2q}}\le C(\sqrt d+\sqrt q).
+\]
+事实上，$\C^d$ 单位球面有至多 $5^{2d}$ 个点的 $1/2$ 网，由不交小球的体积比较即得。范数至多为这些点上投影模的最大值的两倍。对每个投影用上面的指数尾界，再作并集估计，得 $\PP(\|S_I\|_2>A\sqrt d+t)\le C e^{-c t^2}$，其中 $A$ 足够大。积分即得所需矩界。最后对 $I$ 用 Jensen 不等式，得到 \eqref{quad}。
+
+取 $q=\lfloor\epsilon d\rfloor$，固定充分小的 $\epsilon>0$，使 \eqref{quad} 的右侧至多 $c_1d/4$。由引理 \ref{transfer} 把 $\big(\|P_0\|_2^2-\tr\Sigma_0\big)^{2q}$ 的平均搬回真实高度，随后用 Markov 不等式。得到
+\begin{equation}\label{lower}
+            \PP_y\{\|P_0\|_2^2<c_1d/2\}\ll e^{-cd}.
+\end{equation}
+次数至多 $4d$，系数绝对值和至多 $(d+C_1d)^{2q}$，均在引理允许范围内。
+
+
+\section{防止少数极点承担全部能量}
+\subsection{删除少数坐标}
+记 $\tau=\sqrt{c_1}/16$。我们证明存在固定 $\rho>0$，使得以至少 $1-Ce^{-cd}$ 的概率，
+\begin{align}
+   &\max_{J\subseteq\{1,\ldots,d\},\ |J|\le\rho d}
+                  \|(P_0)_J\|_2\le \tau\sqrt d,\label{sparse}\\
+   &\|P_l\|_2\le C_3s_l\sqrt d,\qquad
+     \|U_l\|_2\le e^{-L/8}s_l\sqrt d\quad(0\le l<d).\label{lines}
+\end{align}
+在 \eqref{lines} 中，$C_3$ 可独立于 $K$ 选取。
+
+先证 \eqref{sparse}。对任意固定单位向量 $u$，用引理 \ref{cov} 取 $q=\lfloor\epsilon' d\rfloor$，令 $\epsilon'>0$ 足够小，使 $C_2\sqrt q\le\tau\sqrt d/4$。用引理 \ref{transfer} 转移 $|\langle u,P_0\rangle|^{2q}$，得
+\[
+           \PP_y\{|\langle u,P_0\rangle|>\tau\sqrt d/2\}\le C e^{-c_2d}.
+\]
+取所有大小为 $\lfloor\rho d\rfloor$ 的坐标集，并在各单位球面取 $1/2$ 网。总点数至多 $\exp(C\rho\log(2/\rho)d)$。取 $\rho$ 充分小，用并集估计即得。
+
+对 \eqref{lines}，在每条对角线所在的球面取同样的网。一次素数项用 $q=d$ 和充分大的 $C_3$，则每个投影过界的概率至多 $(2C_2/C_3)^{2d}$ 加转移误差。高次项的对应概率至多 $(2e^{-L/3+L/8})^{2d}$ 加转移误差。前者可取小于 $e^{-10d}$，后者对大 $T$ 也如此。网和对角线的总数至多 $d\,5^{2d}$。
+
+这里有一个随参数变化的误差需要保留。投影的幂展开后系数绝对值和至多 $d^d$。高次项的 Markov 分母可能很小。转移误差除以 $(s_l e^{-L/8}\sqrt d/2)^{2d}$ 后至多
+\[
+             \exp(-\theta M/3+dL/4+O(d\log M))\le e^{-\theta M/4},
+\]
+由 \eqref{parameters} 缩小 $\alpha$ 即可。一次项只需去掉 $dL/4$。故所有网点同时使用是合法的。
+
+\subsection{从投影界到谱质量}
+选择固定大间距 $K$ 使 $2C_3^2\sum_{l\ge1}s_l^2\le \tau^2$。矩估计中的常数对 $K$ 的选取无循环依赖。令 $A$ 为对角矩阵，对角线是 $P_0$。在 \eqref{lower}、\eqref{sparse}、\eqref{lines} 的好事件上有
+\[
+    \|Z-A\|_{\HS}\le 2\tau\sqrt d,\qquad
+    \|Z\|_{\HS}\le C_4\sqrt d.
+\]
+第一式来自一次项非主对角线的平方和及全部高次项的平方和，第二式再加主对角线的上界。
+
+记 $r=\lfloor\rho d\rfloor$。任意秩至多 $r$ 的矩阵 $B_0$ 到 $A$ 的 Hilbert--Schmidt 距离的平方，至少为 $A$ 的对角元模平方删去最大 $r$ 项后的和。事实上，投影到 $B_0$ 像空间的正交补，每个对角元模平方损失的比例在 $[0,1]$ 内，这些比例之和至多 $r$。因此
+\[
+ \inf_{\rank B_0\le r}\|Z-B_0\|_{\HS}
+       \ge \big(\sqrt{c_1/2-\tau^2}-2\tau\big)\sqrt d
+       \ge c_3\sqrt d .
+\]
+按递减顺序记 $Z$ 的奇异值为 $\sigma_i$。用截断奇异值分解和总平方和上界分别得到
+\[
+            \sum_{i>r}\sigma_i^2\ge c_3^2d,\qquad
+            \sigma_{r+1}\le C_4\sqrt{d/(r+1)}\ll_\rho1 .
+\]
+所以 $\sum_{i>r}\sigma_i\ge c_4d$。对任意秩至多 $r$ 的 $B_0$，在奇异值的极小极大原理中与 $\ker B_0$ 取交，有 $\sigma_j(Z-B_0)\ge\sigma_{j+r}(Z)$。于是
+\begin{equation}\label{rank}
+               \inf_{\rank B_0\le r}\|Z-B_0\|_1\ge c_4d.
+\end{equation}
+
+现在回到极点。由引理 \ref{loc}，除去概率 $O(e^{-cD})$，$Z_0$ 也满足 \eqref{rank}，右边改为 $c_4d-1$。若半径 $W$ 内已有至少 $r+1$ 个 $|b_\lambda|>1$ 的位置，截顶后的总和至少为 $r+1$。否则把所有这些位置的秩一贡献之和取作 $B_0$。剩余项的迹范数之和至多为
+\[
+                 C\sum_{|\lambda-\ii y|\le W,\ |b_\lambda|\le1}|b_\lambda|.
+\]
+由下界，该和至少为常数乘 $d$。两种情况均给出 \eqref{tail}，因为 $W\le R/M$ 且 $d\asymp D\asymp\sqrt R$。取 $R$ 在有界范围时放大概率估计中的常数即可。
+
+\subsection{允许删改谱数据}
+同一事件上还得到一个对抵消稳定的版本。对左半平面上的复测度定义
+\[
+  \|\mu\|_{\rm BL}=\sup\left\{\left|\int f\,\dd\mu\right|:
+  \|f\|_\infty\le1,\ \operatorname{Lip}(f)\le1,\
+  \supp f\subseteq\{|\lambda-\ii y|\le 2W\}\right\}.
+\]
+允许复值测试，支撑相对于闭左半平面。令 $\mu_X=\sum b_\lambda\delta_\lambda$。除去概率 $O(e^{-c\sqrt R})$，对于一切支撑在至多 $c_5\sqrt R$ 个位置的任意复测度 $\nu$，有
+\begin{equation}\label{bl}
+                \|\mu_X-\nu\|_{\rm BL}\ \gg\ R/\log T.
+\end{equation}
+此处要求 $R\ge R_0$。这也限制符号相反的留数在极短距离内彼此抵消。
+
+取光滑截断 $\zeta$，在半径 $W$ 内为一，半径 $2W$ 外为零，Lipschitz 常数 $O(1/W)$。将引理 \ref{loc} 中的硬截断换成 $\zeta$，同一个外部绝对值上界仍适用。矩阵核 $\zeta(\lambda)F(z_\lambda)F(z_\lambda)^{\mathsf T}$ 的迹范数一致有界，以迹范数计的 Lipschitz 常数为 $O(L)$。事实上对 $F'$ 用 $ug(u)$ 代替 $g(u)$ 作同样的两次分部积分，得 $\|F'\|_2\ll1$，且 $1/W\le L$。对任意算子范数至多一的矩阵取迹配对，再除以 $CL$，所得标量测试就在上述上确界内。由迹范数对偶，核对 $\mu_X-\nu$ 的积分的迹范数至多 $CL\|\mu_X-\nu\|_{\rm BL}$。而核对 $\nu$ 的积分秩至多 $r$，由 \eqref{rank} 及局部化，该差的迹范数至少 $c_4 d-1$。因 $d/L\asymp R/M$ 得 \eqref{bl}。
+
+\section{最近极点和结论的适用范围}
+对最后的极端高度，用\href{\eqbsd\#L11616-L11662}{等变 BSD 论文的逐中心定理}。取其半高 $H=M^{1/2}/3$，则 $H\log H\gg \sqrt M\log M$，超过该定理要求的 $C\log\log(3+|y|+H)$。其盒深为
+\[
+ O_X\left(\frac{1+\log(\log(3+|y|+H)/\log H)}{\log H}\right)=O_X(1).
+\]
+所以对每个 $y\in[T,T+T^\theta]$，半径 $M^{1/2}$ 的圆盘包含 $\gg_X\sqrt M\log M$ 个不同极点。这里不使用截顶后的总量。对所有 $1\le k\le \sqrt M$，确定地有 $\Delta_k\le M^{3/2}$。
+
+若 $R\ge \max(1,(k/a)^2)$，则 $\Delta_k>R$ 蕴含 $N_X(y,R)<a\sqrt R$，因为每个位置只能贡献至多一。结合 \eqref{tail} 和刚才的确定上界得到
+\[
+     \PP_y(\sqrt{\Delta_k}>t)\le C e^{-ct}
+         \quad\big(t\ge\max(1,k/a),\quad 1\le k\le\sqrt M\big).
+\]
+积分后可取任意 $0<c'<c$，得到
+\[
+          \EE_y \exp\!\left(c'\big(\sqrt{\Delta_k}-k/a\big)_+\right)\ll1
+                \qquad(1\le k\le\sqrt M).
+\]
+这证明 \eqref{exp}，并明确给出 $k$ 变化时的界。\hfill$\square$
+
+\subsection{需要区分的三个量}
+\begin{itemize}
+\item $N_X$ 计的是\textbf{不同位置的截顶绝对留数}。它不允许一个很大的留数代替大量极点，许多很小的留数也必须贡献足够的总量。
+\item 对 $X=B-B'$，只统计相减后有非零留数的位置。双方在同一位置的留数不同也算。不能据此推出这些极点全都只见于一方。
+\item 对 $X=B$，若另外知道 $L(B,s)$ 全纯，则 \eqref{tail} 中的计数就是不同零点的个数。没有全纯性时，本文不把这些极点统称为零点，也没有证明它们全落在中心线上。
+\end{itemize}
+
+\subsection{一个有限的算术核对}
+随附 \texttt{check\_gaps.py} 用 Python 3 和 \texttt{mpmath} 直接数 $E:y^2=x^3-x$ 在奇素数处的点，递推素数幂的迹。取 $L=(\log 7)/2$，把 $g$ 换成 $[1,2]$ 上的 $30(u-1)^2(2-u)^2$，只检验有限和恒等式。此时贡献来自 $9,13,17,25,29,37,41$。脚本枚举一次项中的 $32$ 个子集，核对第 4 节的随机划分公式，再按乘积分组计算 $Z_{11}$ 的四阶矩。在 $[10^{14},10^{14}+10^{12}]$ 上用指数函数的原函数计算平均，与独立素数模型相差约 $8.00\cdot 10^{-12}$，逐项取绝对值得到的误差上界约为 $8.02\cdot10^{-11}$。此例不涉及对未知极点的数值推断。
+
+\boxtext{\textbf{复核重点。}增长阶矩的有效性取决于 $dL\ll\alpha^2 M$ 和 $d\log M=o(M)$。第 4 节在真实素数长度上保留所有对角项，第 5 节对很小的高次素数幂阈值显式支付了 $e^{dL/4}$。本文尚未经过独立审查，引用预印本的结论未在这里重证。}
+\end{document}
+

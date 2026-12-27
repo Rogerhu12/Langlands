@@ -1,0 +1,405 @@
+# R · Main argument / 全局论证
+
+[Arthur volumes](../../) · [All series](../../notes/) · 378 numbered research notes
+
+## R01 – R50
+
+- [R01](R01-ordered-flags.md) · 好旗、Bernstein 顺序与常数项的符号
+- [R02](R02-ordinary-discrete.md) · 用有限阶商的对偶恢复实际离散谱
+- [R03](R03-unramified-comparison.md) · 从 Arthur 过滤到真正的离散谱
+- [R04](R04-ramified-analytic-quotient.md) · 从一个好点的代数 Hecke 商恢复任意层的解析过滤
+- [R05](R05-spherical-weight-formula.md) · 球表示有序广义权的计算
+- [R06](R06-Weil-and-level.md) · 任意层、任意谱点的权与试验点
+- [R07](R07-open-comparison.md) · 由开轨道恢复实际的分歧离散谱
+- [R08](R08-stabilizer-slice.md) · 严格参数在开轨上的形式邻域与非椭圆消失判据
+- [R09](R09-discrete-parameters.md) · 离散谱的代数性、严格 Arthur 增强和坏处相容性
+- [R10](R10-Euler-trace.md) · 只用一阶算子排除非椭圆原子
+- [R11](R11-first-variation.md) · 从一次移动腿的积分到消失判据
+- [R12](R12-diagonal-class.md) · 伴随 Satake 次数二态射的对角线差
+- [R13](R13-completed-integration.md) · 整条好曲线上的完成与最高权投影
+- [R14](R14-Iwahori-boundary.md) · Iwahori 边界上的零伦与旋转误差
+- [R15](R15-tempered-Iwahori-vanishing.md) · 纯权零的 Iwahori 层上排除非椭圆离散贡献
+- [R16](R16-Hecke-parity-projectors.md) · 双轴光滑临界轨道上的普通 Hecke 奇偶投影
+- [R17](R17-local-quotient.md) · 双轴坏点上的惯性等变商
+- [R18](R18-weight-slice-over-completion.md) · 先分权再取开轨，控制完成环上所有参数
+- [R19](R19-two-row-integration.md) · 非零 Arthur 轴时的曲线上同调和相对边界
+- [R20](R20-relative-top-projection.md) · 双轴情况下的最高投影与一次变分
+- [R21](R21-Iwahori-vanishing.md) · 两条轴均可非零的 Iwahori 消失定理候选
+- [R22](R22-periodic-wall.md) · 单根辅助点的周期尾与整体可约修正
+- [R23](R23-global-epsilon-and-tail.md) · 任意分歧下的整体符号与二周期复形
+- [R24](R24-fixed-graph-index.md) · 带半不变函数的光滑不动点图的指标
+- [R25](R25-geometric-deformation-graph.md) · 单根辅助点的整体图与开曲线局部化
+- [R26](R26-integral-graded-index.md) · 混合特征下的正分次商与周期项
+- [R27](R27-single-root-integral-slice.md) · 剩余单根处的整截面和零权有限性
+- [R28](R28-integral-flag-comparison.md) · 单根辅助点的整有旗比较
+- [R29](R29-arithmetic-index.md) · 同余组的有符号参数计数
+- [R30](R30-Iwahori-index.md) · 一个负 Bernstein 权与球角的二项指标
+- [R31](R31-integral-automorphic-index.md) · 整系数自守指标和同余组的绝对误差
+- [R32](R32-retained-ramification.md) · 保留原有幺惯性和每个 Bernstein 权
+- [R33](R33-primes-and-finite-systems.md) · 固定曲线上的有限表、剩余单性与系数处
+- [R34](R34-one-new-point.md) · 一个新增点隔离固定曲线上的一个弱类
+- [R35](R35-root-axis-multiplicity.md) · 根 $\mathrm{SL}_2$ 的 Iwahori 层绝对重数
+- [R36](R36-rank-one-many-roots.md) · 整体中央化子一维时的多根共振
+- [R37](R37-automorphic-cube.md) · 辅助点的 Hecke 复形与整体常数项
+- [R38](R38-integral-many-relations.md) · 多条关系同伦的整比较
+- [R39](R39-surplus-frame-sign.md) · 多根指标的符号来自余下的框方程
+- [R40](R40-rank-one-formula.md) · 整体对角中央化子一维的重数公式
+- [R41](R41-E8-four-points.md) · 四个坏点的 $E_8$ 非温重数一算例
+- [R42](R42-general-regular-parameter.md) · 正则辅助点与任意维的对角中央化子
+- [R43](R43-Eisenstein-growth-filtration.md) · 按常数项实指数过滤有限阶自守函数
+- [R44](R44-all-rank-automorphic-index.md) · 正则多根处任意整体秩的自守指标
+- [R45](R45-torus-integral-slices.md) · 任意秩的整环面商和部分固定图
+- [R46](R46-closed-orbit-geometry.md) · 闭轨横截面与惯性坐标的对数余切丛
+- [R47](R47-cancellation.md) · 固定分支的交错和只留下椭圆增强
+- [R48](R48-arithmetic-all-rank.md) · 从纤维差到带符号的任意秩算术指标
+- [R49](R49-regular-Iwahori-formula.md) · 具有正则辅助点的 Iwahori 普通重数公式
+- [R50](R50-Euler-Fourier-identity.md) · 带稳定子作用的 Euler–Fourier 公式
+
+## R51 – R100
+
+- [R51](R51-free-discriminant.md) · 奇异半单值处的自由判别式
+- [R52](R52-two-auxiliary-points.md) · 两个辅助点同时检验使全部非完整升元消失
+- [R53](R53-distinguished-parameters.md) · 奇异辅助点的剩余群、权和算术闭轨
+- [R54](R54-interpolating-at-new-places.md) · 多处换字后的去层插值
+- [R55](R55-completion-along-the-frame-orbit.md) · 沿全部标架的剩余闭轨代数化
+- [R56](R56-proper-stable-index.md) · 加完整旗扰动的真指标
+- [R57](R57-nonabelian-closed-orbit.md) · 特征零保留全部框的闭轨计算
+- [R58](R58-wild-model-and-deck-actions.md) · 保留完整框时的一般旧分歧与甲板迹
+- [R59](R59-distinguished-point-formula.md) · 无需正则点的一类实际普通重数公式
+- [R60](R60-several-places-and-real-parts.md) · 若干处的联合条件与非完整升元
+- [R61](R61-relative-logarithmic-index.md) · 正维稳定子下的相对 Euler 指标
+- [R62](R62-parabolic-return-integral-graph.md) · 相对检验的整图及秩检验
+- [R63](R63-unipotent-return-deformation.md) · 非半单返回的变形与特征零算术图
+- [R64](R64-joint-auxiliary-place-formula.md) · 用若干处共同检测的普通重数公式
+- [R65](R65-stable-support-without-CT.md) · 不要求共同余权条件的算术稳定支撑
+- [R66](R66-weight-polynomial-of-a-quotient.md) · 带分量迹的商的权多项式
+- [R67](R67-unstable-cone-identity.md) · 将稳定性写成余权锥的交错和
+- [R68](R68-stable-Euler-Fourier-expansion.md) · 一般秩稳定指标的 Euler–Fourier 展开
+- [R69](R69-cancellation-and-real-Levi-twists.md) · 任意秩时非完整方向的消去与实 Levi 扭
+- [R70](R70-homogeneous-hyperbolic-localization.md) · 齐次层差的双曲局部化
+- [R71](R71-refined-flag-model.md) · 按母标记细化的旗与稳定方向
+- [R72](R72-localization-to-centralizing-tori.md) · 将每份有向锥的贡献化到中央化环面
+- [R73](R73-twisted-Weyl-and-all-faces.md) · 把全部余权面统一到扭 Weyl 元
+- [R74](R74-basis-cone-coefficients.md) · 有向基的精确权与所有阶的消极点
+- [R75](R75-grouping-by-elliptic-Levi-return.md) · 按椭圆返回和 Levi 分组
+- [R76](R76-regular-element-and-tempered-absence.md) · 含一枚正则元的纯零非椭圆消失，允许野分歧及无限惯性
+- [R77](R77-Jacquet-of-an-ordered-standard-row.md) · 带分量作用的整个 Jacquet 模与部分旗
+- [R78](R78-clean-elliptic-coefficients.md) · 旧点母系数的干净延拓与全部余权方向
+- [R79](R79-mixed-lifts-of-old-tests.md) · 有向锥积分的首项不依赖旧点系数的混合提升
+- [R80](R80-old-hyperbolic-flag-formula.md) · 旧点全双曲限制与几何引理的每一位置
+- [R81](R81-wild-orders-and-oriented-rays.md) · 任意旧点的正负切维差与有序交织阶数
+- [R82](R82-complete-scattering-order-by-duality.md) · 完整散射阶数与参数切权逐射线相等
+- [R83](R83-the-marked-Levi-coefficient.md) · 固定底上的母群迹，含辅助标记
+- [R84](R84-local-open-family.md) · 局部开轨整族上的 Hecke 像及其中心
+- [R85](R85-simultaneous-intertwiner.md) · 完整母代数上的换旗标量与有序角
+- [R86](R86-weak-Levi-cancellation.md) · 按母弱类消去全部正维次数项
+- [R87](R87-uniform-extra-points.md) · 无需先枚举所有隐藏来源的新增点插值
+- [R88](R88-total-weak-identity.md) · 整个弱类的离散返回公式
+- [R89](R89-fixed-ell-geometric-discriminant.md) · 在同一系数素位筛去新单值的几何判别式
+- [R90](R90-integral-Jacquet-tests.md) · 同一素位上有序 Jacquet 测试的整实现
+- [R91](R91-marked-integral-flags.md) · 带商母中心字的算术旗及可反复使用的 Iwahori 层
+- [R92](R92-inherited-auxiliary-centre.md) · 固定系数素位的辅助页、中心和低母继承
+- [R93](R93-strict-identity-with-weights.md) · 严格迹的逐母比较及误差的统一分母
+- [R94](R94-common-discriminant-induction.md) · 同一批的公共判别式与严格标签归纳
+- [R95](R95-strict-return-theorem.md) · 逐严格标签的全离散返回公式
+- [R96](R96-global-Morse-projector.md) · 全局 Morse 投影与普通重数公式
+- [R97](R97-hyperbolic-Morse-transport.md) · 双轴的正规 Morse 与双曲限制在函子上交换
+- [R98](R98-Springer-adjunction.md) · 整体幂零锥上的伴随给出分级 Hecke 归纳
+- [R99](R99-equivariant-Morse-induction.md) · 沿母中心的等变 Morse 族和特殊点归诱
+- [R100](R100-geometric-normalizer.md) · 双轴归诱族中的正规化子与分式交织线
+
+## R101 – R150
+
+- [R101](R101-invisible-operators.md) · 两根轴同时非平凡时，不可见的换旗仍为标量
+- [R102](R102-connected-trace-test.md) · 一般母的连通分级迹和三个消项条件
+- [R103](R103-rank-one-Euler-ratio.md) · 单墙的分式标量由两个欧拉类确定
+- [R104](R104-relative-Euler-product.md) · 从单墙到任意母，以及去掉超尖分解
+- [R105](R105-connected-reflection-absolute.md) · 连通反射的绝对归一化
+- [R106](R106-contact-involutions.md) · 接触母及其真母的二次自扭实施
+- [R107](R107-twisted-Jacquet-restriction.md) · 二次自扭的分级迹与任一不动旗的 Jacquet
+- [R108](R108-twisted-restriction-detection.md) · 不动抛物限制在实中央特征上的核
+- [R109](R109-connected-cuspidal-dimensions.md) · 连通超尖底的维数比
+- [R110](R110-regular-bottom-trace.md) · 按底纤维维数加权后还原温头的正规表示
+- [R111](R111-contact-twisted-standard-comparison.md) · 接触反射的二次陪集比较
+- [R112](R112-E6-outer-reflection-embedding.md) · 把 $E_7$ 的 $E_6$ 外图搬到 $E_8$
+- [R113](R113-deep-orthogonal-probe.md) · 使旧点分离、新点出现一对符号的二维参数
+- [R114](R114-flag-transport.md) · 沿两组旗比较实际外图算子
+- [R115](R115-split-probe-ordinary-readout.md) · 全裂二面体位置的逐个普通读数
+- [R116](R116-two-signs-ramified.md) · 新分歧点的一对普通表示及其实际符号
+- [R117](R117-outer-quotient-epsilon.md) · 两个外图返回的全局商
+- [R118](R118-vanishing-E7-E6.md) · $E_7$ 中 $E_6$ 极小母的全轴消失
+- [R119](R119-orthogonal-variation.md) · 变动二面体参数而保留所有旧处
+- [R120](R120-E8-orthogonal-two.md) · $E_8$ 的 $E_6+A_1$ 母，正交二维情形
+- [R121](R121-unitary-switch.md) · 行列式一时的幺正换序
+- [R122](R122-minuscule-fusion.md) · $E_7$ 中相同中央字的两个极小方向
+- [R123](R123-connected-reversal.md) · 连通紧部中反转 $T$ 与底超尖对
+- [R124](R124-twisted-induction-detection.md) · 反转迹在连通低代数上的单射
+- [R125](R125-F4-origin.md) · 一份 $F_4$ 里的温头同时校准两次换旗
+- [R126](R126-equal-tempered-normalizations.md) · $E_7,E_8$ 两个温归一在同一实施下相等
+- [R127](R127-positions-and-bottom.md) · 两环境的底位置及图元
+- [R128](R128-E7-E8-assembly.md) · 从 $E_7$ 的普通迹复原 $E_8$ 的加权迹
+- [R129](R129-one-even-root.md) · 若 $E_7$ 端有额外图元，必留下一条偶权根
+- [R130](R130-even-wall-comparison.md) · 偶权墙的实际算子
+- [R131](R131-odd-wall-phase.md) · 奇权墙的相位在 $E_7$ 端读出中央图元
+- [R132](R132-central-graph-trace.md) · 将中央二阶图元的读数从零主模传到所有实支撑
+- [R133](R133-E8-E6-A1.md) · $E_8$ 中 $E_6+A_1$ 极小母的全轴消失
+- [R134](R134-E6-plane.md) · $E_8$ 中 $E_6$ 极小母的平面返回
+- [R135](R135-Klein-variation.md) · 同时变动两个二次字，只在两处引入满四元群
+- [R136](R136-Klein-local-tests.md) · 平面反转在两种新地方的普通测试
+- [R137](R137-plane-minus.md) · $E_8$ 平面中负恒等返回的全轴消失
+- [R138](R138-cubic-multiplier.md) · 平面三轮换的母乘子和三次方向
+- [R139](R139-diagonal-A2.md) · 可由连通分量实施的三轮换给出三重性 $D_4$
+- [R140](R140-triality-auxiliary.md) · 三重性辅助群的固定环面与真实极小母
+- [R141](R141-cubic-Fourier.md) · 三次探针的带轴 Fourier 等式
+- [R142](R142-central-cubic-twist.md) · 一次只在惰性处加分歧的中心三次扭
+- [R143](R143-three-ordinary-extensions.md) · 惰性处分歧以后出现三份延拓
+- [R144](R144-cyclic-exterior.md) · 三轮换的外部因子
+- [R145](R145-cyclic-vanishing.md) · $E_8/E_6$ 三轮换的全轴消失
+- [R146](R146-D4-table.md) · $E_8$ 中含 $D_4$ 而不含 $D_5,E_6$ 的极小母
+- [R147](R147-root-number-invariance.md) · 有限中心扭在旧处不变时，整体符号不变
+- [R148](R148-last-D4-A2.md) · $E_8$ 内最后一类 $D_4+A_2$ 的实际母和五个返回
+- [R149](R149-triality-fixed-labels.md) · 三轮换保持的地方母标号
+- [R150](R150-fixed-mother-trace-test.md) · 用首轨的一条线校准连通测试
+
+## R151 – R200
+
+- [R151](R151-cubic-marginal.md) · 三次返回在每份固定母上的校准
+- [R152](R152-cubic-sum.md) · 逐个普通张量的两份三轮换之和
+- [R153](R153-principal-A2-inversion.md) · $A_2$ 是主 Arthur 轴时的反转，在低端不产生额外相位
+- [R154](R154-principal-A2-conclusion.md) · 主 $A_2$ 槽的全域结论
+- [R155](R155-split-deep-type.md) · 在 $GL_2$ 全球化中保留一个只能是主系列的变深点
+- [R156](R156-orthogonal-three-globalization.md) · 自对偶三维尖槽的替换，只在主系列处留自由度
+- [R157](R157-variable-slot-induction.md) · 主系列槽的局部归诱矩阵
+- [R158](R158-Klein-test.md) · 把 $A_2$ 槽换成 Klein 四群时的两份普通测试
+- [R159](R159-D4-A2-completion.md) · $D_4+A_2$ 的剩余返回及 $E_8$ 的 $D_4$ 型消失
+- [R160](R160-split-assembly.md) · 分裂、中心连通时的组装和归纳次序
+- [R161](R161-simultaneous-primes.md) · 比较中同一系数处的量词
+- [R162](R162-inner-detection.md) · 有非中性内荷的 $E_6,E_7$，交换商非幺
+- [R163](R163-inner-zero-projection.md) · 交换商平凡的五行，首先排除 $E_6$
+- [R164](R164-inner-principal-series.md) · 内型里换一份 $A_2$ 主系列，改旗的实际相位
+- [R165](R165-inner-Klein.md) · $E_7$ 内型，三维因子为不可约算术头
+- [R166](R166-inner-single-test.md) · 唯一椭圆返回的内型与一份重数一测试
+- [R167](R167-inner-A5-wall.md) · $E_7$ 内型的 $A_5+A_1$ 母，奇数三的作用
+- [R168](R168-D5-inner-frame.md) · $E_7:D_5+A_1$ 的共同实际 Levi
+- [R169](R169-D5-thermal-calibration.md) · $E_7$ 内型在两种温反射上的共同校准
+- [R170](R170-D5-relative-transfer.md) · 从 $E_7:D_5+A_1$ 的温原点恢复双轴迹
+- [R171](R171-D5-final.md) · $E_7$ 内型最后一行的全域组装
+- [R172](R172-tempered-negative-line.md) · 算术椭圆来源的处处温性只需要一条商线
+- [R173](R173-minors-on-Eisenstein.md) · 商线的满阶小式在局部 Eisenstein 函子上幂零
+- [R174](R174-global-open-output.md) · 从有开口的局部整除关系到尖点上的实际商线
+- [R175](R175-global-Whittaker-from-II.md) · 直接从第二篇的非零迹得到每个分裂算术椭圆块的全域 Whittaker 系数
+- [R176](R176-spherical-base-with-center.md) · 含分裂中心的无分歧底层，按严格来源总数给上界
+- [R177](R177-rational-norm-direct.md) · 次数素于 Weyl 阶时的直接有理范数比较
+- [R178](R178-selfdual-cyclic-generic-tests.md) · 含野素次的实际局部传递与泛测试的统一上界
+- [R179](R179-exact-cuspidal-selector.md) · 椭圆球类的有限 Hecke 投影，能精确消掉全体真常数项
+- [R180](R180-elliptic-translation-compact.md) · 一次固定层平移使所有有理支撑椭圆，及核的绝对可积性
+- [R181](R181-cyclic-generic-bound.md) · 全泛次数在保像循环扩张下不减
+- [R182](R182-two-towers.md) · 循环域的选择、两次新曲线与有界部分的整理
+- [R183](R183-finite-whittaker-parabolic.md) · 有限泛向量的循环子模不能支撑在真抛物
+- [R184](R184-globalizing-compact-whittaker.md) · 把局部紧诱导的泛向量放到射影直线另一端
+- [R185](R185-tame-generic-supercuspidals.md) · 驯的泛超尖，以及分裂驯半单标签的唯一泛组成
+- [R186](R186-sign-and-parahoric.md) · 反球重数与变字抛物层
+- [R187](R187-integral-cuspidal-retraction.md) · 剩余球块上的整尖点回缩
+- [R188](R188-automorphic-alternation.md) · 纯幺惯性的全泛计数等于有限惯性严格来源的交错和
+- [R189](R189-specialized-monodromy-cycles.md) · 由固定旗的交循环到纯幺惯性循环
+- [R190](R190-companions-elliptic-residue.md) · 换系数、保像与两个剩余消失
+- [R191](R191-fixed-lifts-full-count.md) · 逐项不动提升如何去掉自同构分母
+- [R192](R192-finite-global-deformation.md) · 固定交换投影时，无框全域变形环有限
+- [R193](R193-presentation-and-intersection.md) · 全局方程和两种次序的 Koszul 交
+- [R194](R194-generic-multiplicity-unipotent.md) · 纯幺惯性和互素惯性下的逐严格全泛重数
+- [R195](R195-unitary-principal-cyclicity.md) · 用 Jacquet 格的行列式证明幺主系的单件判据
+- [R196](R196-cyclic-extensions-and-new-places.md) · 非互素循环扩张的全部延拓与新增测试点
+- [R197](R197-exact-downward-generic.md) · 有 Weyl 素因子的循环步中，恰一从上向下传递
+- [R198](R198-split-generic-all-ramification.md) · 分裂中心连通群的算术椭圆全泛行，允许任意分歧
+- [R199](R199-inertial-slices-count.md) · 把未知的 Frobenius 对应消去，椭圆 Weil 包的总容量
+- [R200](R200-elliptic-local-realization.md) · 椭圆 Weil 标记的实现只用全域泛存在
+
+## R201 – R250
+
+- [R201](R201-tame-coxeter-density.md) · 一处驯 Coxeter 条件强制全域导像
+- [R202](R202-two-cuspidal-places.md) · 把任一真实超尖放到满导像的全域参数中
+- [R203](R203-coxeter-test.md) · 在同一个 Coxeter 点读出非零迹，并迫使几何和稳定
+- [R204](R204-stable-local-lines.md) · 每个超尖都有一条全测试稳定行，含本人且系数为正整数
+- [R205](R205-orbital-density-lie.md) · 正特征李代数上，正则半单轨积分检测全部余不变
+- [R206](R206-orbital-density-group.md) · 群的正则轨检测与超尖特征标的椭圆独立性
+- [R207](R207-completion-stable-restriction.md) · 椭圆 Weil 行在正规补全下的限制
+- [R208](R208-oriented-coxeter-orbits.md) · 只用一处正则驯图，固定一条有向内窥边的普通迹
+- [R209](R209-normalizer-filter.md) · 用有限环面字分开正规化子各轨，保留指定方向
+- [R210](R210-ordered-character-transfer.md) · 椭圆 Weil 头上逐有序边的真实虚超尖行
+- [R211](R211-independence-without-norms.md) · 每个分量共轭类一条独立行，直接按有理轨作 Fourier 投影
+- [R212](R212-elliptic-weil-packets.md) · 椭圆 Weil 包，稳定行与有序转移的完整维数
+- [R213](R213-deep-frequency-exclusion.md) · 半单横截面中非幂零的高频最终没有迹
+- [R214](R214-no-supercuspidal-cancellation.md) · 椭圆零的有限虚特征标没有任何超尖系数
+- [R215](R215-full-torus-norm.md) · 中心不取字，Coxeter 处使任意循环次数的几何恒等式只剩普通范数
+- [R216](R216-unweighted-actual-test.md) · 实际扭测试与普通各条有理轨的匹配
+- [R217](R217-any-cyclic-twisted-elliptic.md) · 任一含超尖的半单标记，经任意素于特征的循环限制仍有扭椭圆成员
+- [R218](R218-elliptic-regular-action-without-orbit-classification.md) · 椭圆谱作用从泛件出发逐个给出单件
+- [R219](R219-multileg-pinning-cocycle.md) · 用有限条 Hecke 腿识别母表示的射影乘子
+- [R220](R220-parameter-Rgroup.md) · 有界 Weil 头的实际相对群与分量扩张
+- [R221](R221-genuine-intertwining-algebra.md) · 普通交织代数、中央误差与有界反像数
+- [R222](R222-elliptic-low-transfer-and-Levi-descent.md) · 只要求直接内窥低端的参数椭圆，以及沿 Levi 的下降
+- [R223](R223-all-bounded-ordered-transfer.md) · 逐个半单方向的转移及稳定空间的整个维数
+- [R224](R224-bounded-regular-embeddings.md) · 不连通中心、混合稳定性与分裂直接方向的范围
+- [R225](R225-neutral-trace-verification.md) · R218 的等特征几何迹输入核对
+- [R226](R226-Weil-Euler-saturation.md) · 将全部单值算子的逐包上界归于一次欧拉示性数等式
+- [R227](R227-finite-inertia-and-constructible-parameters.md) · 有界基底的有限型及特殊点有限
+- [R228](R228-tempered-characters-as-semialgebraic-space.md) · 温和表示集合的欧拉示性数与半单参数
+- [R229](R229-close-fields-Euler-integrals.md) · 跨特征只搬两边的总量
+- [R230](R230-implementing-classes-and-tempered-fibre-counts.md) · 温和计数只需正规化群的实现障碍
+- [R231](R231-depth-zero-Euler-comparison.md) · 深度零处的积分相等
+- [R232](R232-wild-reduction-total-equality.md) · 合并野块，得任意深度的总量等式
+- [R233](R233-tempered-density-and-discrete-detection.md) · 同余角上的温迹密度、伪系数与椭圆消失
+- [R234](R234-existence-discrete-parameter.md) · 对任一完整椭圆温和参数，先在分裂群上取得一件平方可积表示
+- [R235](R235-discrete-globalization-stable-positive-row.md) · 每个内型的每份平方可积表示在非负稳定温行中出现
+- [R236](R236-inner-compensating-place.md) · 任意内型的有向直接边，补偿点的相位和倒数
+- [R237](R237-transfer-without-low-uniqueness.md) · 不预设低端包已知，直接构造完整 WD 的温和转移
+- [R238](R238-regular-classes-and-non-cancellation.md) · 完整参数的正则分量类、母群和内型上的不抵消
+- [R239](R239-count-and-ellipticity-of-all-tempered-packets.md) · 所有完整温和参数的精确成员数及双向离散判据
+- [R240](R240-all-directions-of-tempered-transfer.md) · 从精确计数到所有方向的精细温和转移
+- [R241](R241-ordinary-arithmetic-elliptic.md) · 算术椭圆弱类上的普通重数
+- [R242](R242-calibration-on-a-regular-tame-torus.md) · 用一个正则驯环面同时标定全部内形式
+- [R243](R243-genuine-restrictions-to-common-tori.md) · 局部系数在所有可同时进环面的方向上是真特征标
+- [R244](R244-Euler-test-on-the-building.md) · 在楼上构造固定中心字的 Euler 测试函数
+- [R245](R245-fixed-center-Ext-of-discrete-support.md) · 平方可积支撑的固定中心 Ext
+- [R246](R246-exact-Euler-pairing-by-two-tests.md) · 两次使用 Euler 测试直接求有序列的配对
+- [R247](R247-fusion-from-a-Tate-curve.md) · 用一条椭圆曲线同时实现多个副本，取得非负整乘法表
+- [R248](R248-Fourier-comparison-before-enhancement.md) · 在真增强之前使用等变 Fourier 比较
+- [R249](R249-true-labels-off-the-cuspidal-sector.md) · 由酉性和对偶三角性强迫非超尖标号
+- [R250](R250-restriction-of-cuspidal-rows.md) · 连通 Weil 中央化群的中心字分离
+
+## R251 – R300
+
+- [R251](R251-projecting-the-Fourier-comparison.md) · 只比较非温商空间就能恢复一整批真标号
+- [R252](R252-the-only-remaining-support-geometry.md) · 幺正超尖支撑所剩的中央化群形状
+- [R253](R253-removing-common-fixed-directions.md) · 去掉全体共同不动方向，保留整张温和矩阵
+- [R254](R254-weak-adjunction-and-transport-orthogonality.md) · 无零墙时的弱 Jacquet 伴随及各非椭圆列的普通配对
+- [R255](R255-Euler-spectrum-and-constant-determinant.md) · Euler 算子的谱及行列式常数时的普通正交
+- [R256](R256-independence-of-central-model.md) · 同一单连导槽的比较及多因子公式
+- [R257](R257-classical-dimensions-and-central-values.md) · 经典单连导对偶的维数和标量值
+- [R258](R258-the-four-copy-spin-argument.md) · Spin 的四副本校正及全部经典温真标号
+- [R259](R259-elliptic-twist-tests.md) · 把非椭圆完整局部头放在算术椭圆的全域来源上
+- [R260](R260-generic-Euler-probe.md) · 泛件的一次 Euler 测试正好给全部行列式
+- [R261](R261-elliptic-place-spectral-projection.md) · 在一个椭圆开集上直接截出相对离散分布
+- [R262](R262-stable-elliptic-transfer.md) · 在指定分裂椭圆处可把每个低群直接换成正规补全
+- [R263](R263-pure-one-place-return.md) · 只置一处 Euler 测试的完整纯零返回公式，含内型
+- [R264](R264-all-Levi-sum.md) · 同一份泛 Euler 测试沿所有母求和，除去参数端的分母
+- [R265](R265-fourier-of-the-actual-intertwiners.md) · 先有一个真正的双群作用，再收缩泛 Euler 测试
+- [R266](R266-all-inner-integral-moments.md) · 非椭圆完整温头的任意阶整矩，允许混合内荷
+- [R267](R267-disconnected-pair-classification.md) · 两个交换升的共同中央化群，逐根格枚举
+- [R268](R268-pair-centres.md) · 两个外作用型中整份中心环面的检查
+- [R269](R269-regular-inertia-subtori.md) · 在折叠后的惯性环面上避开环境根
+- [R270](R270-permuted-split-factors.md) · 用分裂群在有限覆盖上同时实现若干交换的局部轴
+- [R271](R271-wild-use-and-character-test.md) · 由一个辅助惯性检验恢复整个有限子群上的真特征标
+- [R272](R272-reduce-to-folded-distinguished-axes.md) · 把一般轴的两个方向化到 Levi 中的 distinguished 轴
+- [R273](R273-all-A-component-tests.md) · 交换对检验，普通循环的 $A$ 因子及带外作用的 $A$ 因子
+- [R274](R274-outer-orthogonal-fold.md) · $E_8$ 中两个互换的 $A_1$ 伴随一个二阶外作用 $D_4$
+- [R275](R275-swapped-orthogonal-pair.md) · 两份互换的 $D_4$
+- [R276](R276-triality-and-abelianization.md) · 三重对称与辅助处的交换商
+- [R277](R277-outer-E6-proper-Levi.md) · 外 $E_6$ 的真 Levi
+- [R278](R278-outer-E6-distinguished.md) · 外 $E_6$ 的 distinguished 轴
+- [R279](R279-any-two-commuting-elements.md) · 所有根型上任意两个交换分量的联合检验
+- [R280](R280-type-A-Levi-reduction.md) · 最小 Levi 的导群全为 $A$ 时，只须少数相对群
+- [R281](R281-small-relative-groups.md) · 初等、三角形及其二重扩张的中央荷
+- [R282](R282-F4-nonelliptic.md) · $F_4$ 的非椭圆完整头
+- [R283](R283-index-two-and-primitive-A.md) · 指数二、活动中心及一个无须查表的开轨判据
+- [R284](R284-enlarge-wild-inertia.md) · 以椭圆完整头为起点的增野法
+- [R285](R285-D7-in-E8.md) · $E_8$ 的 $D_7$ 最小母，含全部 $A$ 型活动重数
+- [R286](R286-E6-finite-centralizer.md) · 有非零轴的 $E_6$ 椭圆完整头，一个小群界
+- [R287](R287-E6-relative-groups.md) · $E_6$ 最小母及其与 $A_1$ 的积
+- [R288](R288-D4-index-and-small-quotients.md) · 最小母含 $D_4$ 简单因子时的符号群
+- [R289](R289-orthogonal-frames.md) · 正交补的根标架与三阶元
+- [R290](R290-local-labeling-synthesis.md) · 完整温和参数的标号，按最小 Levi 汇合
+- [R291](R291-integral-eigenvalue-rigidity.md) · 用一个泛坐标消除整矩阵的全部伸缩
+- [R292](R292-unramified-input-family.md) · 沿输入端的未歧族求和，避开中央化群的正规性条件
+- [R293](R293-Euler-kernel-and-nonzero-Levi-weights.md) · 非零母权的消失只需在紧对象的 Grothendieck 群
+- [R294](R294-q-sum-all-directions.md) · 对所有相对位置求和恰给一次真角色
+- [R295](R295-dual-virtual-and-generic-determinant.md) · 只凭整数提升就能算出泛件的 Euler 测试
+- [R296](R296-relative-determinants.md) · 相对 Weyl 群的行列式筛
+- [R297](R297-four-A1-exclusion.md) · 四个 $A_1$ 的二阶行列式排除
+- [R298](R298-E8-image-bound.md) · 同一 Weil 像压低剩余行列式的比值
+- [R299](R299-fourfold-rigidity.md) · 四倍界与两个正向量决定整表
+- [R300](R300-unramified-family-synthesis.md) · 不以一般几何 KL 比较为前提的温和标号路线
+
+## R301 – R350
+
+- [R301](R301-supportwise-kernel.md) · 按平方可积支撑比较 Euler 核，不用高内型的精确计数
+- [R302](R302-small-projective-stabilizers.md) · 相对秩二、三的射影类数
+- [R303](R303-E7-D4-active-slots.md) · $E_7$ 的垂直 $D_4$ 与活动槽
+- [R304](R304-split-count-only.md) · 温和标号只需分裂模板的精确计数
+- [R305](R305-SL2-twisted-trace.md) · 用交换对换基从真不动子空间恢复全部扭类数
+- [R306](R306-normalizer-transport.md) · 真母上的标号怎样读出高群扭代数的正规化子迹
+- [R307](R307-proper-cuspidal-rows.md) · 真母超尖支撑的完整计数
+- [R308](R308-split-supercuspidal-total.md) · 只比较分裂群的有限超尖总数
+- [R309](R309-finite-packet-saturation.md) · 按幺正超尖支撑逐点配平温和成员数
+- [R310](R310-closure-audit.md) · 完整重数公式的证明链是否闭合
+- [R311](R311-any-ell-discriminant.md) · 任意系数素位的判别式与合格点筛选
+- [R312](R312-high-order-diamond.md) · 只用高阶字的循环线
+- [R313](R313-centre-and-diamond.md) · 真 Levi 上高阶惯性的全域中心归一
+- [R314](R314-Grassmann-weight-separator.md) · 用有限元组和 Grassmann 簇代替剩余权分离
+- [R315](R315-strict-multiplicities-by-moments.md) · 用带字迹的平均恢复全部严格块
+- [R316](R316-finite-arithmetic-sheets.md) · 任一旧处的有限算术覆盖及开集
+- [R317](R317-ordered-old-test-family.md) · 任意旧点的有序普通测试与精细旗族
+- [R318](R318-integer-extension-and-trace-down.md) · 旧位置的整延拓、分支求和和单个换框群
+- [R319](R319-integral-excursion-separation.md) · 在任意系数素位用整 excursion 字切分剩余轨道
+- [R320](R320-fixed-character-induction.md) · 指定系数位和指定自扭字的正则端归纳
+- [R321](R321-graph-torus-reduction.md) · 图核、局部平凡的一余圈与单连环面
+- [R322](R322-exceptional-cyclic-tori.md) · 例外型的余项只可能是常数字扭
+- [R323](R323-unramified-stabilizers.md) · 常数字歧义在地方逐项消去的判据
+- [R324](R324-same-field-torus-lifting.md) · 在原函数域内指定有限处的扭环面提升
+- [R325](R325-same-field-replica.md) · 保持全域乘子的同场比较参数
+- [R326](R326-generic-line-normalization.md) · 分裂泛件上实际自扭算子的标量
+- [R327](R327-parallel-transport.md) · 无限层动机比较和曲线上的平行移动
+- [R328](R328-mixed-HP.md) · 附加全域腿的局部修改比较
+- [R329](R329-transport-through-cones.md) · 有限维平行移动对任意紧测试的三角可加
+- [R330](R330-Igusa-moving-legs.md) · 非基本层带额外腿的代数 Igusa 模型
+- [R331](R331-strict-Euler-functional.md) · 严格参数投影下的整叠交错迹
+- [R332](R332-common-multiplier-array.md) · 不同基本内荷及局部名字共用的一个全域因子
+- [R333](R333-upper-weak-orbit.md) · 上群的球弱类是有限中心扭轨
+- [R334](R334-effective-twist-orbit.md) · 球弱类中哪些项相同，哪些项消失
+- [R335](R335-one-modification-comparison.md) · 一处正则修改测出全域虚表示的每个扭坐标
+- [R336](R336-companion-frames.md) · 预分离余项的同伴可以同时保留哪些标架
+- [R337](R337-return-to-real-twisted-traces.md) · 从虚坐标回到指定普通自守重数空间上的算子
+- [R338](R338-regular-endpoint-any-place.md) · 逐字归纳、矩阵槽的消去和任意中心的正则端
+- [R339](R339-free-auxiliary-on-regular-branch.md) · 正则端的单点比较如何取得自由辅助边界
+- [R340](R340-joint-integral-index.md) · 任意指定系数位的共同有权指标
+- [R341](R341-fixed-coefficient-assembly.md) · 把带权等式恢复到任意指定素位的逐严格重数公式
+- [R342](R342-explicit-generic-characteristic.md) · 全泛计数中底特征的显式选择
+- [R343](R343-explicit-tempered-characteristic.md) · 分裂超尖有限总数和温和标号所需的特征
+- [R344](R344-sha-and-brauer-tests.md) · 前两项校准。纯内分量、严格标签和 Brauer 符号
+- [R345](R345-two-axes-and-twisted-branches.md) · 同一超尖分量的两条轴，野分歧同余的两个特征零分支，以及矩阵群
+- [R346](R346-open-topologically-unipotent-tests.md) · 拓扑幺幂开集内只用强正则测试
+- [R347](R347-regular-twisted-partners.md) · 正则拓扑幺幂测试的循环伙伴
+- [R348](R348-two-changes-of-physical-group.md) · 正则消失中只改变两次物理群
+- [R349](R349-finite-list-before-regular-tests.md) · 先圈定所有可见的尖表示，再造强正则测试
+- [R350](R350-regular-vanishing-with-only-regular-transfer.md) · 非椭圆正则消失的强正则证明
+
+## R351 – R378
+
+- [R351](R351-local-norm-selectors.md) · 两个只用范数的地方选择
+- [R352](R352-globalization-by-one-cusp-vector.md) · 用一个尖向量同时达到所有局部邻域
+- [R353](R353-exact-WD-from-tempered-neighbourhoods.md) · 邻近超尖支撑给精确的 WD 约束，及三处应用
+- [R354](R354-finite-integral-diagrams.md) · 给定秩后可有效枚举全部绝对根数据和有限图作用
+- [R355](R355-common-characteristic-threshold.md) · 合并充分大底特征的范围
+- [R356](R356-the-twisted-weighted-dependency.md) · 旧索引中的 Arthur–Mok 条件究竟留下什么
+- [R357](R357-closed-bound-for-old-BC.md) · 旧经典型取界的整数上界
+- [R358](R358-unitary-orbit-recovery.md) · 用真自守扭转逐项解开外 A 的轨道平均
+- [R359](R359-direct-unitary-generic-rows.md) · 仅用酉群的局部有序行
+- [R360](R360-unitary-two-cosets.md) · 两个有理陪集给出的严格泛数
+- [R361](R361-unitary-tempered-only.md) · 把 R360 的酉群输入再缩到纯温链
+- [R362](R362-based-corners-tempered-transfer.md) · 从双陪集基直接比较全部矩阵系数的可积性
+- [R363](R363-projective-euler-pseudodeterminant.md) · 由真不动空间上的带权迹恢复扭 Euler 伪行列式
+- [R364](R364-support-pseudodeterminant-comparison.md) · 按平方可积支撑比较两份伪行列式
+- [R365](R365-tempered-central-connected.md) · 中心连通模板的温参数，最终归纳次序
+- [R366](R366-integral-test-place.md) · 任取系数素位时的整球位置
+- [R367](R367-actual-inner-Weil.md) · 内型整份紧支撑空间的有限商与严格 Weil 同态
+- [R368](R368-separating-the-mother.md) · 在共同幺正次数族上把大群等变加强为母标签搬运
+- [R369](R369-rigid-support-for-each-inner-class.md) · 逐内荷的超尖支撑比较
+- [R370](R370-supercuspidal-count-on-every-inner-form.md) · 每一实际内型上的有限超尖数
+- [R371](R371-regular-tame-spectral-lines.md) · 正则驯辅助点上的谱线丛
+- [R372](R372-one-affine-torus-suffices.md) · 正则谱线只需一份未歧椭圆环面上的伴随迹
+- [R373](R373-regular-tame-moments-without-general-fibres.md) · 只在正则驯点比较同一重数，消去移位
+- [R374](R374-elliptic-scalar-matrices.md) · 椭圆半单点的标量中心和矩阵作用
+- [R375](R375-all-degree-elliptic-comparison.md) · 任意椭圆纯 Weil 头的逐次重数等式
+- [R376](R376-symplectic-uniform-powers.md) · 辛因子的孤立元上也只有统一幂
+- [R377](R377-auxiliary-type-cancellation.md) · 用于 Igusa 可容性的旁处不必读泛页
+- [R378](R378-building-two-places.md) · 由两个闭凸子复形直接取得两点迹公式的变层等式

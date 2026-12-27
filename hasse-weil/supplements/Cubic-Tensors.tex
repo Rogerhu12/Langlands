@@ -1,0 +1,3160 @@
+\documentclass[UTF8,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{mute}{HTML}{4A6272}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={全实域上阿贝尔曲面三次张量与三次对称幂的函数方程}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace Hasse--Weil $L$ 函数}
+\fancyhead[R]{\small\color{mute}研究稿 \quad 2026.12.27}
+\fancyfoot[L]{\footnotesize\color{mute}独立研究稿 \quad 待同行复核}
+\fancyfoot[R]{\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.65em}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=3pt},subsection={format=\normalsize\bfseries\color{teal},beforeskip=7pt,afterskip=2pt}}
+\renewcommand\proofname{证明}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\End}{\operatorname{End}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\boxtext}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{#1}}}\par\smallskip}
+\linespread{1.13}\raggedbottom
+\newcommand{\HHs}{\operatorname{HS}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\hs}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pa}{\partial}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\Qtau}{\overline{\Q}}
+\newcommand{\kkII}{\mathbb F}
+\newcommand{\GI}{\mathrm{GL}}
+\newcommand{\SiI}{\mathrm{SL}}
+\newcommand{\GSI}{\mathrm{GSp}}
+\newcommand{\FI}{\operatorname{Frob}}
+\newcommand{\WI}{\operatorname{WD}}
+\newcommand{\InI}{\operatorname{Ind}}
+\newcommand{\adI}{\operatorname{Ad}}
+\newcommand{\bclink}{https://www.math.uchicago.edu/~fcale/papers/surfaces.pdf}
+\newcommand{\bcpage}[2]{\href{\bclink\#page=#1}{[BCGP] #2}}
+
+\newcommand{\symC}{\operatorname{Sym}}
+\newcommand{\stdC}{\operatorname{Std}}
+\newcommand{\AIc}{\operatorname{AI}}
+\newcommand{\wC}{\bigwedge\nolimits}
+\newcommand{\langC}{\operatorname{rec}}
+\newcommand{\LiC}{\mathcal L}
+\newcommand{\kshC}{\href{https://www.math.purdue.edu/~fshahidi/articles/Kim\%20\%26\%20Shahidi\%20\%5B2002\%2C\%2021pp\%5D---Cuspidality\%20of\%20symmetric\%20powers\%20with\%20applications.pdf\#page=18}{Kim--Shahidi，Duke Math.\ J.\ 112 (2002)，命题 4.7 的证明}}
+\newcommand{\shC}{\href{https://www.math.purdue.edu/~fshahidi/articles/Shahidi\%20\%5B1990\%2C\%2058pp\%5D---A\%20proof\%20of\%20Langlands\%27\%20conjecture\%20on\%20Plancherel\%20measures\%2C\%20complementary\%20sereis\%20of\%20p-adic\%20groups.pdf\#page=18}{Shahidi，Ann.\ of Math.\ 132 (1990)，定理 3.5}}
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace 阿贝尔曲面的三次张量}
+{\color{teal}\bfseries 算术几何\quad 独立研究稿}\par
+{\LARGE\bfseries\color{ink}全实域上阿贝尔曲面三次张量\\[2pt]与三次对称幂的函数方程\par}
+\medskip
+{\color{mute}2026 年 12 月 27 日 \qquad 候选证明 \quad 供独立复核}
+
+\section{主要结论}
+
+设 $A$ 是全实数域 $F$ 上的阿贝尔曲面，$H=H^1(A)$。
+本文考察 $H^{\otimes3}$ 与 $\symC^3 H$，后者的秩为 $20$。
+为避免将坏位收进未定因子，我们在所有有限位使用几何的
+Frobenius 半单化 Weil--Deligne 参数，在无穷位使用 Hodge 结构的 Weil 参数。
+底层上同调一律取反变的 $H^1$，Frobenius 取几何 Frobenius。
+
+\begin{thm}\label{thm:cube}
+设 $B/F$ 由有限次循环扩张得到，允许 $B=F$。
+令 $\rho$ 为 $G_B$ 的一个有限像表示，假设其像是幂零群。
+下列各个 $X$ 的 $L$ 函数 $L(s,X_B\otimes\rho)$
+均在全平面有单值亚纯延拓，并满足标准函数方程：
+\begin{enumerate}
+\item $H^{\otimes3}$、$\symC^3H$；
+\item 对任意 $n\ge1$，$H^j(A^n)$，其中 $\min(j,4n-j)\le3$；
+\item 若 $A$ 是一条二亏格光滑射影曲线 $C/F$ 的 Jacobian，
+则还有 $H^j(C^n)$，其中 $\min(j,2n-j)\le3$。
+\end{enumerate}
+\end{thm}
+
+标准的含义如下。写 $Y=X_B\otimes\rho$，权为 $w$，秩为 $d$，Artin 导子为 $\mathfrak f$。
+则
+\[
+ \Lambda(s,Y)=(|D_B|^d N_{B/\Q}\mathfrak f)^{s/2}
+           L_\infty(s,Y)L(s,Y)
+       = \epsilon(Y)\,\overline{\Lambda(w+1-\bar s,Y)} .
+\]
+其中 $\epsilon(Y)$ 为标准局部根数之积，绝对值一。
+在有限位，惯性不变子空间还要取单值算子 $N$ 的核。
+对上述各个 $\rho$，完成函数为有限阶整函数之商。
+这里不声称一般的整性或临界带内的零点结论。
+
+\boxtext{\textbf{一个关键等式。}
+设 $V$ 是四维辛相似表示，乘子为 $\nu$。
+从 $(\wC^2 V)\otimes\nu^{-1}$ 中去掉一条不变线，记余下的五维正交表示为 $D$。
+则
+$\symC^2 V\simeq\nu\otimes\wC^2 D$。
+所以三次张量中的新项是四维标准表示乘五维表示的外平方。
+它属于分裂 $E_8$ 的 Langlands--Shahidi 方法。
+本文的主要局部工作是给这种乘积在全部坏处确定算术 $\gamma$ 因子。}
+
+对权 $w$ 的系统，先把自变量改为 $s+w/2$，在酉归一化下证明函数方程。
+此时一阶上同调的辛乘子为一。
+这种写法只在复局部参数上使用，不需选取半次圆分特征。
+
+
+\section{五维正交参数的全局实现}
+
+本节的辅助数域与定理 \ref{thm:cube} 中给定的 $F$ 无关。
+对局部域 $k$，写 $W_k$ 为 Weil 群。
+有限位的局部 Langlands 对应记为 $\langC$，在酉归一化下使用。
+我们需要在给定的一个地方构造可计算外平方的五维尖点表示。
+
+\begin{lem}\label{lem:cube-monomial}
+设 $k$ 为非阿基米德特征零局部域。
+若 $D:W_k\to\mathrm{O}_5(\C)$ 不可约、惯性像有限，
+则 $D$ 是一个五次域 $e/k$ 上有限特征的诱导。
+$e/k$ 的正规闭包群为 $C_5\rtimes C_d$，$d=1,2,4$，
+其中对 $C_5$ 的作用忠实。
+\end{lem}
+\begin{proof}
+某个 Frobenius 幂中心化惯性像。
+由 Schur 引理它是标量，因正交性只能是 $\pm1$。
+所以像 $G$ 有限，表示经一个有限 Galois 群分解。
+令 $P$ 为野惯性像，它是一个 $p$ 群。
+Clifford 理论把 $D|_P$ 写成一个共轭轨道上的不可约表示之等重直和。
+若轨道不止一个元素，则恰有五条不同的线，它们由 $G$ 传递置换。
+若只有一个不可约型，其维数是 $1$ 或 $5$。
+后者要求 $p=5$，但奇数阶有限群的非平凡不可约表示不可能自对偶，
+因为平方映射为双射，故其 Frobenius--Schur 指标为零。
+这与正交性矛盾。
+
+余下情形 $P$ 按标量作用。整个惯性像模 $P$ 循环，
+故惯性像交换。它不能都按标量作用，否则 $G$ 也交换。
+再用一次 Clifford 理论就得到传递置换的五条特征线。
+取一条线的稳定子给出所需诱导。
+有限局部 Galois 群可解，故五个字母上的传递置换像可解。
+这个像的一个极小非平凡正规子群为初等阿贝尔群，
+因其轨道大小相同且次数为素数，它必传递，故为正则的 $C_5$。
+于是置换像包含在 $C_5$ 的正规化子 $C_5\rtimes C_4$ 内，得到所述形式。
+
+顺便记录，上述结论对任意有限像不可约五维表示都成立，
+唯一待排除的情形是 $p=5$ 且野惯性已经不可约。
+证明中只在排除这个情形时用了正交性。
+一般不可约 Weil 表示总能先作未分歧扭曲使像有限，
+因为某个 Frobenius 幂按标量作用。
+\end{proof}
+
+\begin{lem}\label{lem:cube-field}
+给定正规闭包群为 $C_5\rtimes C_d$ 的局部五次域 $e/k$，设 $d\mid4$。
+可取全实域 $K^+$、
+一个完成 $K^+_v=k$ 以及全实 Galois 扩张 $M^+/K^+$，
+使其 Galois 群和 $v$ 处的局部 Galois 群均为上述 $C_5\rtimes C_d$，
+且该处实现 $e/k$ 的正规闭包。
+\end{lem}
+\begin{proof}
+全实域 $K^+$ 可用 Krasner 引理及有理多项式系数的弱逼近构造，
+在实位同时逼近一个具有相同次数且根全实互异的多项式。
+设 $m/k$ 为所给正规闭包，$n=m^{C_5}$。
+用 \href{https://arxiv.org/pdf/1401.0389\#page=7}
+{Grunwald--Wang 定理的特征形式}，取全实循环扩张 $N^+/K^+$
+在 $v$ 处实现 $n/k$，次数恰为 $d$。
+这是因为 $d\mid4$ 时无例外，且可在所有实位规定平凡特征。
+$d=1$ 时直接取 $N^+=K^+$。
+记 $\Delta=\Gal(N^+/K^+)=\Gal(n/k)$。
+
+
+把切出 $m/n$ 的非零局部特征写成 $\mathbb F_5$ 值，记为 $\theta_v$。
+$\Delta$ 在这条特征线上按某个特征 $\eta$ 作用，
+因为局部扩张 $m/k$ 正规。
+再次用 Grunwald--Wang 定理，把 $\theta_v$ 提升成 $N^+$ 的全局五次特征 $\theta$。
+由于 $v$ 在 $N^+$ 只有一个上方，限制到当地与 $\Delta$ 作用相容。
+将 $\theta$ 改成
+\[
+                \frac1d\sum_{\alpha\in\Delta}
+                             \eta(\alpha)^{-1}\alpha\theta .
+\]
+这是在 $\mathbb F_5$ 上计算，限制到当地仍为 $\theta_v$。
+其核被 $G_{K^+}$ 保持，故给一个 $K^+$ 上正规的扩张 $M^+$，
+次数为 $5d$。五次循环扩张在实位分裂。
+局部已经有全次数 $5d$，所以整个 Galois 群和指定完成均符合要求。
+\end{proof}
+
+\begin{lem}\label{lem:cube-global5}
+设 $D$ 是从局部五次域 $e/k$ 的一条有限阶特征诱导的不可约表示。
+则存在一个 CM 域 $K$ 和
+完成 $K_u=k$，以及 $K$ 上的幺正尖点表示 $\Sigma$，秩为五，
+使 $\langC(\Sigma_u)$ 等于 $D$ 的一个未分歧幺正扭曲。
+此外有一个幺正等压自守表示 $\Xi$，秩为十，使得对 $K$ 的所有地方 $w$，
+\begin{equation}\label{eq:cube-ai}
+                   \langC(\Xi_w)=\wC^2\langC(\Sigma_w).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+\textbf{选择诱导特征。}
+取引理 \ref{lem:cube-field} 的域。
+在 $K^+$ 中用弱逼近选一个全负元，在 $v$ 处为平方。
+给它开平方得到 $K$，并在 $v$ 的两个上方选择一个 $u$。
+令 $M=M^+K$，$N=N^+K$，且在 $M/K$ 中取次数五的中间域 $E$，
+在 $u$ 实现原来的 $e/k$。这里按给定的局部稳定子选不动域。
+所有这些域均为 CM，复共轭 $c$ 与 $\Gal(M/K)$ 作用交换。
+$u$ 在 $E$ 只有一个上方，仍记为 $u$，其复共轭记为 $\bar u$。
+
+取 $E$ 的一个 CM 型，按 $K$ 的一个固定 CM 型向上取全部延拓。
+在每个所选复嵌入 $\tau$ 处指定
+$(z/\bar z)^{a_\tau}$ 的无穷型，$a_\tau$ 为互异的正整数，
+使任意两个不同下标之和 $a_\tau+a_{\tau'}$ 也互异。
+例如可取互异的三的幂同乘 $|\mu(E)|$，其中 $\mu(E)$ 为 $E$ 中的单位根群。
+对任一整单位 $x$，$x/c(x)$ 是单位根，故此无穷型在全体整单位上平凡。
+把它在有限位整单位上取平凡，即可延拓为幺正的代数 Hecke 特征 $\chi_0$。
+具体可先在主理想群上指定抵消无穷型的值，再延伸到理想群。
+类群有限，开有限次根就足够。
+
+把 $D$ 的局部诱导特征记为 $\theta$。
+取 $E$ 的一个有限阶 Hecke 特征 $\xi$，
+在 $u$ 为 $\theta$，在 $\bar u$ 为一。
+这里用 Grunwald--Wang 定理，允许扩大整体特征的阶。
+令
+\[
+                 \chi=(\chi_0\xi)/(\chi_0\xi)^c .
+\]
+于是 $\chi^c=\chi^{-1}$，无穷型指数为 $2a_\tau$，
+而 $\chi_u$ 是 $\theta$ 的一个未分歧扭曲。
+$e$ 的未分歧幺正特征总是 $k$ 的未分歧幺正特征的限制，
+因为可对 Frobenius 上的值取剩余次数次根。
+
+\textbf{正规子群上的轨道。}
+对任意 $\ell$ 使用代数 Hecke 特征的 $\ell$ 进实现，取
+\[
+               S_\ell=\InI_{G_E}^{G_K}\chi_\ell ,
+                  \qquad T_\ell=\wC^2 S_\ell .
+\]
+在 $G_M$ 上前者分为五条线，由五个嵌入编号；
+后者分为十条线，由五元集的无序二元子集编号。
+所有这些线在各自的直和内均彼此不同，
+因为在同一个复嵌入上它们的代数权分别是五个不同指数或十个不同的两两和。
+同一论证适用于每个无穷位。
+$G_N/G_M=C_5$ 在五个指标上传递作用，
+在十个二元子集上有两个长度五的轨道。
+所以 $S_\ell|_{G_N}$ 和 $T_\ell|_{G_N}$ 的两个轨道和
+都是从 $M/N$ 的一条代数特征诱导的、彼此按指标区分的五维不可约表示。
+在第二种情形，交换两条线产生的负号包含在外幂的作用中；
+限制到 $G_M$ 后是普通特征乘积，$C_5$ 在各轨道上的稳定子平凡。
+
+
+\textbf{用正则权下降。}
+在 $N$ 上，对上述三个五维项作 Arthur--Clozel 的循环自守诱导。
+由于五条线互异，所得表示均为尖点。
+在复位，五个整指数不同，故为正则代数表示。
+按 $\GI_5$ 附加 Galois 表示的常用归一化，
+需把上述每个五维项另扭 $\varepsilon_\ell^{-2}$，
+其中 $\varepsilon_\ell$ 为圆分特征。
+确切地说，这正是局部对应中把幺正表示乘 $|\det|^{(1-5)/2}$ 的修正。
+对已知的循环诱导，未分歧处比较和 Chebotarev 给出这个等式。
+
+现取 $G_K$ 中保持某条五元轨道的子群，写 $K'$ 为其固定域。
+$S_\ell$ 时 $K'=K$，二元子集情形则 $K'=K$ 或为 $K$ 上二次域。
+相应五元轨道和已在 $K'$ 上定义。
+因为 $N/K'$ 为可解 CM Galois 扩张，且该轨道和在 $G_N$ 上仍不可约，
+可用
+\href{https://arxiv.org/pdf/1812.09999\#page=175}
+{Allen 等，命题 6.5.13(2)}
+对这个五维 Galois 表示施行可解下降。
+所得是 $K'$ 上的正则代数尖点表示。
+此处只对五维项在正规扩张上下降；
+并未使用一般非正规五次扩张上的自守诱导定理。
+
+说明全处比较。
+无穷位在 $N/K'$ 分裂，故沿循环基变换已确定全部参数。
+在有限位可用
+\href{https://arxiv.org/abs/1411.2520}{Varma 的局部整体相容定理}
+比较忘掉单值算子的半单 Weil 表示，
+所用系数素位可任取不同于该处剩余特征的一处。
+确实，所有系数下的相容性均由几乎处处比较和 Chebotarev 给出。
+这里的五维 Galois 对象在去掉上述归一化修正后，
+各局部 Weil 参数都由幺正特征的有限诱导取直和项给出，
+单值算子为零。底层 Weil 参数的各条线或不可约项权相同，
+所以匹配的参数也不可能有非零单值算子。
+因此在每个有限位都得到完整参数。
+这也表明所得表示幺正且局部缓增。
+
+若两条二元子集轨道被交换，则 $K'/K$ 二次，
+对已得的五维项再作一次二次自守诱导。
+两个轨道在 $G_N$ 上互不同构，故诱导仍为尖点。
+若都被保持，直接在 $K$ 上把两份五维尖点表示等压相加。
+沿这些循环扩张的基变换与诱导，包括分歧处的局部参数，
+可见 \href{https://www.numdam.org/article/BSMF_2012__140_1_1_0.pdf\#page=7}
+{Henniart 定理 4、5} 及局部 Langlands 对应。
+两种情形分别得到所需 $\Xi$。
+$S_\ell$ 给出的五维表示记为 $\Sigma$。
+所有计算都在去掉归一化修正后进行，
+从而 $\Xi$ 和 $\Sigma$ 的逐处公式是 \eqref{eq:cube-ai}，不带额外范数幂。
+\end{proof}
+
+
+\section{四维标准表示乘五维外平方的坏位因子}
+
+记
+\[
+          r:\GI_4(\C)\times\GI_5(\C)\longrightarrow\GI_{40}(\C),
+           \qquad (g,h)\longmapsto g\otimes\wC^2 h .
+\]
+局部乘积表示记为 $\pi\boxtimes\Pi$，这里只表示直积群上的外张量积。
+$\gamma_{\rm LS}(s,\pi\boxtimes\Pi,r,\psi)$
+表示由分裂 $E_8$ 给出的 Langlands--Shahidi 因子。
+
+\begin{thm}\label{thm:cube-gamma}
+设 $k$ 为特征零局部域，$\pi,\Pi$ 分别是 $\GI_4(k),\GI_5(k)$ 的
+不可约通有表示，参数为 $P,D$。
+在有限位，假设 $D$ 的底层半单 Weil 表示满足任一条件：
+\begin{enumerate}
+\item 可约；
+\item 是从一个五次域的一条特征诱导的不可约表示。
+这包括五维正交表示的未分歧扭曲，
+也包括剩余特征异于五的任何不可约五维表示。
+\end{enumerate}
+无穷位无附加条件。则
+\begin{equation}\label{eq:cube-gamma}
+    \gamma_{\rm LS}(s,\pi\boxtimes\Pi,r,\psi)
+       =\gamma(s,P\otimes\wC^2D,\psi)
+\end{equation}
+对任一非平凡加性特征 $\psi$ 成立，右端为 Deligne--Langlands 因子。
+\end{thm}
+
+\subsection{使用的 Langlands--Shahidi 性质}
+
+这里说明群与归一化，以固定乘法性中所需的因子。
+取分裂 $E_8$ 的极大抛物子群，其 Levi $M$ 的导群为
+$\SiI_4\times\SiI_5$。
+在对偶侧，幂零根空间按所去简单根的系数分级。
+第一次分量是四维标准表示乘五维外平方，
+允许各自选取适当的 Dynkin 图编号。
+这里选取未分歧 $L$ 因子为 $r$ 的方向。
+确切地说，在 Shahidi 1990 定理 3.5 的记号下，
+本文的 $r$ 是该定理部分函数方程左边所用的 $\widetilde r_1$。
+若从相反的根空间作识别，须把两个矩阵群同时取对偶。
+具体对应及幂次可见 \kshC，原刊第 190--191 页。
+
+在对偶侧，$\widehat M$ 忠实作用在上述第一次分量。
+事实上其作用核在中心内，且幂零根空间由第一次分量生成，
+故核也中心化相反的根空间，从而包含在 $E_8(\C)$ 的平凡中心内。
+所以 $\widehat M$ 可识别为 $r$ 的像，
+对偶同态 $\GI_4\times\GI_5\to\widehat M$ 由 $r$ 给出。
+相应数域或局部域上的同态 $M\to\GI_4\times\GI_5$
+在导群上是同构：两边导群均单连通，根子群逐一对应。
+因此对两份通有表示，可用与给定 Whittaker 数据相符的唯一通有成分。
+在全局同样适用，因为两份尖点形式适当右移后，
+沿同一极大幺幂群的 Whittaker 系数在单位元非零；
+限制后仍为尖点，所有常数项均在相同的根子群上积分。
+上述解释对下文的子 Levi 也成立。
+
+引用 \shC 的以下三条性质。
+\begin{enumerate}
+\item 在无穷位以及有 Iwahori 不变向量的地方，
+因子同相应参数的算术 $\gamma$ 因子一致。
+\item 对底层超尖点支撑有乘法性。把两边的通有表示写成适当排序的
+标准化抛物诱导的通有子表示，限制 $r$ 到较小的对偶 Levi，
+各个分量给出较小群上的因子之积。
+这个步骤也适用于有单值算子的参数。
+\item 对全局通有尖点数据，保留有限集 $S$ 外的非分歧 $L$ 因子，
+用 $S$ 上局部 $\gamma$ 的乘积写部分函数方程。
+第二项中每个较小群的因子也有自己的部分函数方程。
+\end{enumerate}
+
+
+更显式地，$\ker r=\{(t^{-2} I_4,t I_5):t\in\C^\times\}$，
+故原群上可写
+\[
+          M=\{(g,h):\det h=(\det g)^2\}.
+\]
+中心连通分量按 $(x^5 I_4,x^8 I_5)$ 参数化，
+因此中心特征是 $\omega_\pi^5\omega_\Pi^8$，同上述文献吻合。
+而且 $(g,h)\mapsto\det h/(\det g)^2$ 有中心截面
+$t\mapsto(t^3I_4,t^5I_5)$，因为 $25-24=1$。
+所以两个矩阵群的直积就是 $M$ 与一个分裂一维环面的直积，
+上文的限制在此甚至保持不可约性。
+对其块对角子群，同一截面仍成立，所得小 Levi 只增加了同一行列式条件，
+不会给某个局部因子另加特征扭曲。
+
+设 $P^{\rm ss}=\oplus_i P_i$、$D^{\rm ss}=\oplus_j D_j$
+为底层 Weil 表示的不可约分解，包括全部范数幂。
+对上述第二条，所涉及的对偶表示之和正是
+\begin{equation}\label{eq:cube-small}
+  \bigoplus_{i,j} P_i\otimes\wC^2D_j
+       \ \oplus\
+  \bigoplus_{i,\ j<l}P_i\otimes D_j\otimes D_l .
+\end{equation}
+等号在此是对参数代入后的记法，限制对偶表示时各指标按独立矩阵块理解。
+式中零维项删去。
+这是直接对块对角矩阵展开外平方得到的。
+在小 Levi 上，乘法性正是将这些根空间对应的局部因子相乘。
+参考 \shC 中的归纳性质及
+\href{https://arxiv.org/pdf/1701.01516\#page=6}
+{Henniart--Lomelí，第 2 节中关于限制及局部乘法性的记法}。
+这里并未把后文献只对 $\GI_2$ 类群证明的对应定理用于高秩群。
+
+算术侧同样可使用式 \eqref{eq:cube-small}。
+虽然 $L$ 因子取决于 $N$，$\gamma$ 因子只取决于底层半单 Weil 表示。
+这是 Deligne 的 $\epsilon$ 因子中 $N$ 的修正和
+$L(1-s)/L(s)$ 中相应项抵消的结果，
+也可在每条特殊表示链上直接计算，见 Shahidi 上述论文命题 3.4 的证明。
+
+\subsection{只在一个有限位指定超尖点成分}
+
+以下使用一个基本的全局化事实。
+设 $K$ 是数域，$K_u=k$，给定 $\GI_n(k)$ 的不可约超尖点表示。
+则存在 $\GI_n(\mathbb A_K)$ 的尖点表示，
+在 $u$ 具有给定的局部成分，在其余所有有限位均未分歧。
+允许先以范数幂化成幺正，最后再扭回。
+这是 Shahidi 上述论文命题 5.1 的 Poincaré 级数构造在一般线性群的情形。
+这里需要几个不同表示使用同一数域，故补充其选取细节。
+
+先把给定的幺正中心特征延拓成一个全局幺正 Hecke 特征，
+在 $u$ 以外的有限位未分歧。
+的确，$\{u\}$-单位群在无穷位乘法群中的像是离散闭子群。
+由通常单位定理，它的对数像是通常的单位格加上沿总范数方向的一个生成元，
+核只有有限多个单位根。
+故在无穷位可用闭子群的特征延拓定理抵消所给的局部中心特征。
+再延拓至 idèle 类群即可，此时商只余有限理想类群。
+$n=1$ 时到此即止。
+
+$n>1$ 时，在 $u$ 取给定超尖点表示的一个模中心紧支撑矩阵系数，
+在单位元非零。在其余有限位取中心等变、模中心支撑在极大紧子群的球函数，
+在无穷位取中心等变、模中心光滑紧支撑的函数。
+把这些局部函数的乘积对 $Z(K)\backslash\GI_n(K)$ 作 Poincaré 求和。
+因 $\mathrm{PGL}_n(K)$ 在 $\mathrm{PGL}_n(\mathbb A_K)$ 中离散，
+收紧无穷位的支撑可使级数在单位元只余非零的单位项。
+展开沿任一真抛物的常数项，$u$ 处的超尖点性使其消失。
+由此得到非零的平方可积模中心尖点函数；
+取非零不可约谱分量，在 $u$ 上使用矩阵系数的卷积正交性，
+在其余有限位使用极大紧不变性，便得到所说的全局化。
+
+
+\subsection{用两种整体函数方程隔离一个地方}
+
+\begin{proof}[定理 \ref{thm:cube-gamma} 的证明]
+无穷位已由第一条性质处理。以下设 $k$ 为非阿基米德域。
+
+\textbf{第一种情形。}
+设 $D^{\rm ss}$ 可约。
+在任意具有完成 $K_u=k$ 的数域 $K$ 上，
+逐项全局化 $P_i,D_j$ 的超尖点表示，
+记作 $\pi_i,\Pi_j$，在其余有限位都未分歧。
+重复出现的项可分别选择。
+按小 Levi 的方式对这些尖点数据使用式 \eqref{eq:cube-small} 中
+各个 Langlands--Shahidi 因子的部分函数方程，并将它们相乘。
+换言之，这是先全局化小 Levi 的尖点数据，再对乘法性中的每一个因子作比较，
+不要求由各个 $\Pi_j$ 抛物诱导而成的五维全局表示是尖点的。
+
+另一方面，式 \eqref{eq:cube-small} 给出若干普通 Rankin--Selberg 乘积。
+确实每个 $D_j$ 的维数至多四，$\wC^2\Pi_j$ 有全处等压自守实现。
+二维情形为行列式，三维情形为对偶乘行列式，
+四维情形用 Kim 的外平方提升及
+\href{https://doi.org/10.17323/1609-4514-2009-9-1-33-45}
+{Henniart 的坏位补全}。
+同样因 $\dim D_j+\dim D_l\le5$，两条不同的块相乘，
+除去特征扭曲以外只用到 $\GI_2\times\GI_2$ 及 $\GI_2\times\GI_3$ 的张量提升。
+使用的是逐处比较，见
+\href{https://arxiv.org/pdf/math/0007203}{Ramakrishnan，定理 M、注 4.3.2 及第 4.3 节}
+和 \href{https://arxiv.org/pdf/math/0409607\#page=2}
+{Kim--Shahidi，定理 A 及附录}，结合一般线性群局部 Langlands 对应。
+因此可以把 $\pi_i$ 分别同这些等压表示作
+Rankin--Selberg 配对。其 $\gamma$ 因子正是各个张量参数的算术因子。
+
+两种部分函数方程的未分歧乘积以及对偶的未分歧乘积完全相同。
+若有非幺正的范数幂，可逐一平移以上公式。
+将两式相除，所有无穷位由 Shahidi 的无穷处公式消去，
+$u$ 以外的有限位由未分歧公式消去。
+因此 $u$ 处各小因子之积等于式 \eqref{eq:cube-small} 的算术 $\gamma$ 因子。
+再次使用乘法性，得到 \eqref{eq:cube-gamma}。
+
+\textbf{第二种情形。}
+现在 $D^{\rm ss}$ 不可约，必有 $N=0$。
+因未分歧扭曲只平移自变量，可先假设 $D$ 是从有限阶特征诱导的。
+用引理 \ref{lem:cube-global5} 取 $K,u,\Sigma,\Xi$。
+仍在这同一个 $K$ 上全局化全部 $P_i$ 得到 $\pi_i$，
+在 $u$ 外的有限位未分歧。
+这次在五维侧直接使用尖点表示 $\Sigma$。
+一边将小 Levi 上的各个标准乘外平方因子的部分函数方程相乘，
+另一边用各个 $\pi_i\times\Xi$ 的 Rankin--Selberg 函数方程。
+式 \eqref{eq:cube-ai} 确保两边的未分歧乘积完全相同。
+
+还要消去 $u$ 之外 $\Sigma$ 有分歧的有限位 $w$。
+此时 $\pi_{i,w}$ 全都未分歧，再按乘法性将它们拆成未分歧的一维特征 $\alpha$。
+每个因子现在就是 $\Sigma_w$ 的外平方因子扭上 $\alpha$。
+这里相应的根空间是一次五维外平方，
+可直接用分裂 $D_5$ 的 Siegel Levi 读取。
+由于 $\alpha$ 未分歧，它只平移普通外平方的自变量。
+由 \href{https://arxiv.org/pdf/1412.1448}
+{Cogdell--Shahidi--Tsai，定理 1.1 及等价的 $\gamma$ 因子陈述}，
+该因子正是 $\alpha\otimes\wC^2\langC(\Sigma_w)$ 的算术因子。
+于是所有这些额外地方也逐处消去。
+在 $u$ 得到所需的 $\gamma$ 因子等式，
+再平移以撤去引理 \ref{lem:cube-global5} 留下的未分歧扭曲。
+在这一步，五维表示扭 $|\det|^z$ 时外平方的变量平移 $2z$。
+
+以上可先用整体迹所给的局部加性特征。
+取全局标量的所有倍数给出其稠密子集上的等式。
+两种 $\gamma$ 因子对非零标量均局部常值，
+故得到任一非平凡加性特征下的等式。
+\end{proof}
+
+\begin{cor}\label{cor:cube-lfactor}
+在定理 \ref{thm:cube-gamma} 的条件下，若两个局部表示都缓增，
+则两边的局部 $L$ 因子和 $\epsilon$ 因子也分别相等。
+\end{cor}
+\begin{proof}
+有限位记 $q$ 为剩余域的阶。
+缓增情形下 Langlands--Shahidi 局部 $L$ 因子是 $\gamma$ 因子
+作为 $q^{-s}$ 的有理函数约净、略去非零单项式并将常数项归一为一后的分子之倒数，
+见 \href{https://arxiv.org/pdf/0908.0699\#page=2}{Heiermann--Opdam，第 2 页}。
+算术侧的张量参数仍缓增，因而
+$L(s,Z)^{-1}$ 的零点在 $\re s\le0$，
+$L(1-s,Z^\vee)^{-1}$ 的零点在 $\re s\ge1$，
+二者不能相消。它们所确定的 $\gamma$ 因子有完全相同的分子规则。
+再由 $\gamma$ 因子定义得到 $\epsilon$ 因子相等。无穷位直接使用局部参数。
+\end{proof}
+
+
+\section{从局部因子到三次张量}
+
+对数域 $J$ 上的一般线性群的幺正等压表示，以下假定其各局部成分均缓增。
+这是为涵盖后文的几何参数而取的方便假设。
+以 $P,D$ 记相应的全套局部参数。
+若用一个代数表示处理各局部参数后得到系统 $Z$，以
+\[
+   \LiC(s,Z)=\prod_{w\text{ 为全部地方}} L(s,Z_w)
+\]
+表示连同无穷因子的乘积，尚未把导子并入。
+下文的标准函数方程均指使用 $Z_w$ 的原参数和同一个整体加性特征 $\psi$，
+取自对偶测度后有
+\begin{equation}\label{eq:cube-global}
+ \LiC(s,Z)=\left(\prod_w\epsilon(s,Z_w,\psi_w)\right)
+                    \LiC(1-s,Z^\vee).
+\end{equation}
+各种有限阶 Hecke 扭曲在右端取逆。
+
+\begin{cor}\label{cor:cube-e8}
+设 $P,D$ 分别是 $J$ 上秩 $m\le4$ 及秩五的上述等压自守参数。
+假定 $D$ 的每个有限位都满足定理 \ref{thm:cube-gamma} 的局部条件。
+则 $Z=P\otimes\wC^2D$ 及其任意幺正 Hecke 扭曲有全平面单值亚纯延拓，
+是有限阶整函数之商，并满足 \eqref{eq:cube-global}。
+\end{cor}
+\begin{proof}
+可把扭曲加在 $P$ 上。先设 $m=4$ 且两者都是尖点。
+由 \kshC 给出的极大抛物子群和 \shC 的部分函数方程，
+取 $S$ 包含无穷位和所有分歧处，有
+\[
+    L^S(s,Z)
+        = L^S(1-s,Z^\vee)\prod_{w\in S}
+                  \gamma_{\rm LS}(s,\pi_w\boxtimes\Pi_w,r,\psi_w).
+\]
+此处 $\pi,\Pi$ 对应于 $P,D$，部分 $L$ 函数有亚纯延拓。
+代入定理 \ref{thm:cube-gamma}，
+用 $\gamma(s,Z_w,\psi_w)=\epsilon(s,Z_w,\psi_w)L(1-s,Z_w^\vee)/L(s,Z_w)$
+立即得到 \eqref{eq:cube-global}。
+因此无需预先把 Langlands--Shahidi 定义的个别分歧 $L$ 因子同局部参数逐个比较。
+
+若 $P$ 为尖点项的等压和，仍设 $m=4$，
+则以这些尖点项的块对角小 Levi 替代原 Levi。
+如式 \eqref{eq:cube-small}，逐一使用各个小因子的部分函数方程再相乘，
+在每个地方由乘法性恢复定理 \ref{thm:cube-gamma} 左端的因子。
+这里用到缓增性保证局部归一化诱导为通有表示。
+若 $D$ 也分解，可作同样处理，
+或直接如定理 \ref{thm:cube-gamma} 证明中的第一种情形将 $\wC^2D$
+实现为一个等压表示，再用 Rankin--Selberg。
+若 $m<4$，用 $4-m$ 个平凡特征补足，再除去相应份数的普通外平方函数。
+普通外平方的函数方程由同一方法以及前引 Cogdell--Shahidi--Tsai 定理给出。
+
+有限阶断言使用 Langlands 幂零根表示的部分 $L$ 函数作为亚纯函数具有有限阶，
+见 \href{https://arxiv.org/pdf/1603.05475\#page=19}
+{Finis--Lapid 第 3 节引 Gelbart--Lapid 定理 2}。
+这些 $L$ 函数在补回有限多个局部有理因子和无穷处 Gamma 因子后仍有此性质。
+有限阶亚纯函数可写成两个有限阶整函数的商，
+该类函数关于有限次相乘、相除与平移封闭。
+\end{proof}
+
+\begin{lem}\label{lem:cube-formal}
+设 $V$ 是一套四维辛参数，局部乘子恒为一，
+$D$ 是从 $\wC^2 V$ 中去掉一条不变线所得的五维参数。
+假设 $V,D$ 都是逐处缓增的等压自守参数。
+则下列各套参数及其幺正 Hecke 扭曲都满足推论 \ref{cor:cube-e8} 的分析结论：
+\[
+  V,\quad V^{\otimes2},\quad\wC^2 V,\quad
+  V^{\otimes3},\quad V\otimes\wC^2 V,\quad
+  \symC^3 V,\quad \wC^3 V,\quad \wC^4 V.
+\]
+\end{lem}
+\begin{proof}
+对于四维辛空间，楔积给 $\wC^2V$ 一个正交型，辛形式的逆给一条非退化不变线。
+在正交补 $D$ 上得到同态 $\mathrm{Sp}_4\to\mathrm{SO}_5$。
+由于左侧李代数单且作用非平凡，其微分单射。
+两边维数均为十，所以微分为同构。
+把两边李代数分别按辛型及正交型识别，即得自然的模同构
+\[
+                         \symC^2V\simeq\wC^2D .
+\]
+这在全体 Weil--Deligne 参数上成立，包括其中的 $\SiI_2$ 作用。
+特别地 $D$ 的底层五维 Weil 参数正交，故推论 \ref{cor:cube-e8} 适用。
+
+现用
+\begin{align*}
+ V^{\otimes3}&=(V\otimes\wC^2D)\oplus(V\otimes\wC^2V),\\
+ [\symC^3 V]&=[V^{\otimes3}]-2[V\otimes\wC^2V]+[\wC^3V] .
+\end{align*}
+第二式是表示环中的恒等式，可由三次完整对称函数的初等对称函数展开得到。
+$\wC^2V=\one\oplus D$，$\wC^3V=V^\vee$，$\wC^4V=\one$，
+故除 $V\otimes\wC^2D$ 之外都归结为已知等压参数的标准函数和两两
+Rankin--Selberg 函数。
+这些函数均满足所述延拓、有限阶及全处函数方程。
+所有参数恒等式都保持局部 $L$、$\epsilon$ 和无穷因子，
+故取商时也给出原来系统的精确函数方程。
+\end{proof}
+
+
+\section{把曲面的上同调归入前述公式}
+
+\subsection{潜在自守输入}
+
+\begin{lem}\label{lem:cube-surface}
+设 $A/F$ 为全实域上的阿贝尔曲面，非潜在 CM 型。
+存在全实 Galois 扩张 $L/F$，使得对每个满足
+$L/J$ 为可解 Galois 扩张的中间域 $J$，
+$H_J$ 经酉归一化后的全套参数 $V$ 和相应的 $D=\wC^2 V-\one$
+都是逐处缓增的等压自守参数。
+\end{lem}
+
+\begin{proof}
+使用 \bcpage{253}{第 9.2 节开头的分类}。
+这里 [BCGP] 指 Boxer、Calegari、Gee、Pilloni 的
+\href{\bclink}{\emph{Abelian surfaces over totally real fields are potentially modular}}。
+所需可解下降范围正是 \bcpage{258}{定理 9.3.1 的证明}
+采用的范围。下文把去掉一条线的步骤写清楚，另给 $E[D_n]$ 一种直接处理。
+一次和二次的几何参数都是纯的，
+见 \bcpage{34}{命题 2.8.1} 及其张量与外幂。
+因此酉归一化的参数缓增。这里指作为 $W_{J_v}\times\SiI_2(\C)$
+的表示在第一个因子上有界，允许第二个因子非平凡。
+
+\textbf{类型 A 和 $\mathrm B[C_2]$。}
+按 \bcpage{257}{定理 9.2.8} 和 \bcpage{258}{定理 9.3.1 的证明}，
+可取上面的 $L$，使得每个这样的 $J$ 上都有全处对应于 $H_J$ 的
+平行权二 $\GSI_4$ 模形式。可解下降的全处公式见
+\bcpage{246}{引理 8.3.2}。
+在这些中间域上，所用的四维 Galois 表示仍不可约。
+由 \bcpage{38}{引理 2.9.1 前的定义和该引理}，
+对应表示为一般型，故给出 $\GI_4$ 上一份尖点表示，
+逐处参数为 $V$，且 $L^S(s,\wC^2V)$ 在 $s=1$ 有极点。
+这里乘子已由酉归一化化为平凡。
+形式上 [BCGP] 使用中心特征 $|\cdot|^2$ 的 $\GSI_4$ 表示，
+附加 Galois 表示时乘 $|\nu|^{-3/2}$，再作权一的酉归一化，
+净修正即 $|\nu|^{-1}$。
+
+由 Kim--Henniart，$\wC^2 V$ 的全套参数对应于一份等压自守表示。
+各尖点组成幺正，因为各处参数缓增。
+除平凡的一维项之外，幺正尖点标准 $L$ 函数在 $s=1$ 无极点。
+故等压和中必有一份平凡特征。删去它就给出 $D$。
+即使在某个地方有多条不变线也无妨，
+因为半单化的 Weil--Deligne 参数在直和下有消去律。
+
+\textbf{类型 $\mathrm B[C_1]$、C、$\mathrm E[C_n]$。}
+由 \bcpage{254}{命题 9.2.1 的证明}
+和 \bcpage{258}{定理 9.3.1 的证明}，
+$H$ 是两个秩二正则全奇弱相容系的和。
+按 \href{https://arxiv.org/pdf/1010.2561}{Barnet-Lamb、Gee、Geraghty、Taylor，
+定理 5.4.1 和引理 2.2.2}，缩写为 [BLGGT]，
+可同时取上述 $L$，使两者在每个 $J$ 上有全处自守比较。
+这时最方便的做法是直接展开三次张量。
+任意两个秩二尖点项之积由 Ramakrishnan 给出一份秩四等压表示，
+再与第三项作 Rankin--Selberg 配对。
+为验证引理所说的 $D$ 也自守，可作如下消去。
+若 $V=V_1\oplus V_2$ 中某一块有非退化辛型，
+那么正交补提供另一块，外平方中两个行列式均平凡。
+否则两块通过不变配对互为对偶，
+$V_1\otimes V_2$ 是一个有 Rankin--Selberg 极点的等压表示。
+这两种说法在此均可在 Galois 侧判定，
+因其分解及极化对整个 $G_J$ 成立。
+对偶等式及行列式等式在自守侧由几乎处处比较和强重数一得到。
+因此 $\wC^2 V$ 总含一个全局平凡组成，删去即可。
+
+\textbf{类型 $\mathrm E[D_n]$。}
+这一类的几何自同态代数是中心为 $\Q$ 的不定四元数代数或 $M_2(\Q)$，
+见 \href{https://arxiv.org/pdf/1307.6478}{Johansson 第 4.5--4.6 节}。
+以下给一个显式秩二分解，避免要求在下降时保持四维不可约。
+在一个充分大的数域系数 $C$ 上，把几何自同态代数写为 $\End_C(U)$，
+$\dim U=2$。在反变上同调上用 Rosati 对合把右作用改为左作用。
+$F$ 上选定的极化在这个代数上给出一个对称双线性型的伴随对合，
+因为实分裂矩阵代数上的正对合是正交型。
+$G_F$ 对矩阵代数的作用因而来自 $\operatorname{PGO}(U)$ 中一个有限像表示。
+用 \href{https://arxiv.org/abs/1207.6724}{Tate 的投影提升定理}
+$H^2(G_F,\Q/\Z)=0$ 取它的有限像线性提升 $\tau$。
+具体可取行列式一的代表元并用有限阶标量消去所得的二上循环，
+必要时有限增大 $C$。则 $\tau$ 取值在 $\operatorname{GO}(U)$，记乘子为 $\delta$。
+
+对每个 $\lambda\mid\ell$，
+取 $\End(U)$-线性映射 $U\to H_\lambda$ 的空间 $R_\lambda$，
+在其上由 $g f=H_\lambda(g)f\tau(g)^{-1}$ 定义作用。于是
+\begin{equation}\label{eq:cube-E}
+            H_\lambda=R_\lambda\otimes\tau,\qquad
+            \det R_\lambda=\varepsilon_\ell^{-1}\delta^{-1}.
+\end{equation}
+因为极化是 $U$ 上对称型与重数空间上交错型的乘积，行列式公式成立。
+在每个实位作 Betti 比较，Hodge 分解的两项都是 $U$ 乘一条重数直线，
+复共轭交换这两条线。所以 $R_\lambda$ 全奇，且 Hodge--Tate 权为 $0,1$。
+
+为说明相容性，取杀死 $\tau$ 并定义全部几何自同态的有限 Galois 扩张 $F'/F$。
+$H\otimes\tau^\vee$ 是 $\Res_{F'/F}A_{F'}$ 的一次上同调若干份之和的直和项，
+因为正则表示的有限直和包含 $\tau^\vee$。
+取 $\End(U)$-线性映射又是由矩阵代数的分离幂等元给出的投影，
+它和 $G_F$ 作用交换。
+这两个投影都由同一个 $C$ 系数代数自同态实现。
+具体地，在 $F'$ 上把 Weil 限制写成若干份 $A$ 的乘积，
+有限群矩阵和 $A$ 的自同态均是代数矩阵。
+投影到 $\End(U)$-线性映射用
+$f\mapsto \tfrac12\sum_{i,j} e_{ij} f e_{ji}$，
+此算子与矩阵单位选取无关，且在上述作用下不变，故下降至 $F$。
+因此好处的带投影 Frobenius 各次幂的迹都与 $\lambda$ 无关，
+可直接在特殊纤维上用阿贝尔簇自同态的次数多项式计算。
+这给出 $R_\lambda$ 的弱相容性、纯性及除有限处外的晶性。
+Faltings 同态定理在 $F'$ 的每个有限扩张上给出
+$\End_G(H_\lambda)=\End(U)$，等式取在代数闭系数上。
+由半单性，$R_\lambda$ 在每个这样的扩张上都绝对不可约。
+
+于是可用 [BLGGT] 定理 5.4.1 和引理 2.2.2 于 $R_\lambda$，
+在同样的范围内得到秩二尖点表示 $R$。
+我们继续用酉归一化，故 $\det R=\delta^{-1}$。
+有限处的逐处识别也可取系数特征异于该处的 $\lambda$，
+由自守附加表示的局部整体相容作比较。
+在 $\tau$ 的两条零向量线上，正交相似群的作用只允许保持或交换。
+故 $\tau$ 为两个特征之和，或从一个二次扩张诱导一个特征。
+这在每个 $J$ 上都保持，因而 $\tau$ 有全处等压自守比较。
+由 Ramakrishnan，$V=R\otimes\tau$ 也是如此。又有
+\[
+   \wC^2V=(\symC^2R\otimes\det\tau)
+             \oplus(\det R\otimes\symC^2\tau).
+\]
+第一项用 Gelbart--Jacquet 的对称平方，
+或在 $R\otimes R^\vee$ 中由其极点删去一份平凡特征后扭曲。
+第二项中两条零向量线的混合乘积按 $\delta$ 作用，
+两条平方线仍给出两个特征或二次诱导。
+故第二项含全局的平凡特征，去掉它即给出所求的等压 $D$。
+\end{proof}
+
+
+\subsection{潜在 CM 情形}
+
+若 $A$ 为潜在 CM 型，则在任意底域扩张后 $H_\lambda$ 是半单、几何的潜在阿贝尔表示。
+它对应一个代数整体 Weil 参数 $W$，参见
+\href{https://arxiv.org/pdf/1307.6478\#page=6}{Johansson 命题 7、推论 10 和引理 14}。
+这里说明为何可用于全处函数方程。
+
+限制到一个有限 Galois 扩张后，该表示为一维特征之和。
+对每个共轭轨道，在其一个特征的等型部分的稳定子上，
+表示的投影像有限。再由 Tate 投影提升，
+在该稳定子上它是有限像表示与一条几何特征的张量。
+这条几何特征由代数 Hecke 特征给出。
+沿稳定子诱导回来，就得到 $W$。
+换系数素数后得到的同一组 Hecke 特征与有限表示的诱导，
+仍与 $H$ 在几乎处处相符，因此由 Chebotarev 和半单性仍给出 $H$。
+这样每个有限位都可用不同剩余特征来比较，
+局部类域论与诱导相容给出全处的 Weil 参数，且单值算子为零。
+在复位，代数 Hecke 特征的指数由各嵌入的 Hodge--Tate 权给出，
+故为 $H^1$ 的 $(1,0)$ 与 $(0,1)$ 各两份。
+在实位，这两类互异且交换，延拓到实 Weil 群的同构类由复位限制唯一决定。
+所以 $W$ 在所有地方与几何参数一致。
+
+同一参数的各种张量、外幂、对称幂与有限扭曲仍为潜在阿贝尔。
+对这些表示各自按等型部分分解，用同一投影提升方法，
+再对有限像因子作 Brauer 诱导。
+所有函数都归结为代数 Hecke $L$ 函数及其商，
+从而满足全处标准函数方程并有有限阶亚纯延拓。
+这一情形对底域扩张及有限像扭曲均无可解性限制。
+
+\subsection{循环基变换和下降}
+
+\begin{proof}[定理 \ref{thm:cube} 的证明]
+按上段，可设 $A$ 非潜在 CM 型。取引理 \ref{lem:cube-surface} 的 $L$。
+先让 $\rho$ 为一维有限阶特征。
+$LB/B$ 是 Galois 扩张。取一中间域 $J$ 满足 $LB/J$ 可解，
+令 $J_0=J\cap L$。则
+\[
+       \Gal(LB/J)=\Gal(L/J_0),\qquad J=BJ_0 .
+\]
+事实上左边限制到 $L$ 后为单射，其像的不动域为 $J_0$，
+再取不动域即得第二个等式。
+所以 $J/J_0$ 仍由循环扩张逐次构成。
+引理 \ref{lem:cube-surface} 给出 $J_0$ 上的 $V,D$。
+沿循环塔依次对两者用 Arthur--Clozel 基变换，
+在分歧处也由前引 Henniart 定理及局部 Langlands 对应得到参数的限制。
+这些参数保持缓增，可能分裂成较小的尖点块。
+故引理 \ref{lem:cube-formal} 在 $J$ 上适用，
+也适用于 $J$ 上各个一维有限阶扭曲。
+
+对曲面自乘，Künneth 公式与 $H^j(A)=\wC^jH$ 给出
+\begin{align*}
+ H^2(A^n)&=n\,\wC^2 H\ \oplus\ \binom n2 H^{\otimes2},\\
+ H^3(A^n)&=n\,\wC^3H\ \oplus\ n(n-1)\,(H\otimes\wC^2 H)
+                         \ \oplus\ \binom n3 H^{\otimes3}.
+\end{align*}
+前置整数表示直和重数。
+曲线自乘的公式中以 Tate 线 $\Q_\ell(-1)$ 代替 $\wC^2 H$，
+删去 $\wC^3H$，因为 $H^1(C)=H$。
+次数零、一次的情形直接成立。Poincaré 对偶处理各自的高次项。
+由此 $J$ 上所需的每一项都满足结论。
+
+最后对 $\Gal(LB/B)$ 的平凡表示作 Brauer 诱导，
+用基本子群上的一维特征及整系数组合。
+相应中间域 $J$ 总满足上段的可解条件。
+先将 $\rho$ 限制到 $J$，再乘 Brauer 式中的特征。
+由局部 $L$ 因子的诱导公式和 $\epsilon$ 因子的全局诱导公式，
+乘回各个全处函数方程就得到 $B$ 上的结论。
+这里局部诱导的 $\lambda$ 常数随地方相乘为一，
+取整体加性特征在各扩张上沿迹复合。
+这一步包括判别式、导子和所有无穷因子，
+可参见 \bcpage{36}{第 2.8 节} 及 \bcpage{258}{定理 9.3.1 的证明}。
+有限阶整函数之商的性质同样保持。
+
+若 $\rho$ 的像为任意有限幂零群，再对该群使用 Brauer 诱导。
+有限幂零群的每个子群都是次正规的，
+并可取逐次商为素阶循环群的次正规链。
+故此处出现的各个中间域仍是 $B$ 上的循环扩张塔。
+在这些域上应用已经证明的一维情形并再次使用诱导公式，即得一般结论。
+最后撤去酉归一化，得到定理中以 $(w+1)/2$ 为中心的函数方程。
+\end{proof}
+
+\section{结论的范围}
+
+定理 \ref{thm:cube} 在三次张量中引入了
+$V\otimes\wC^2D$ 的四十维因子。
+即使 $V$ 与 $D$ 都是尖点参数，也没有使用
+$\wC^2D$ 在一般情形的十维等压自守提升。
+引理 \ref{lem:cube-global5} 的这种提升只用于比较给定单个有限位的
+$\gamma$ 因子。将该局部结论用于曲面时，辅助全局表示已经消去。
+
+这里的整函数之商结论允许在临界带内有极点。
+例如 $\symC^3 H$ 的公式中出现 Rankin--Selberg 函数的负幂，
+而从部分函数方程恢复所有坏处因子本身并不提供其零点消去性。
+因此一般的整性、边界上的精确极点阶以及所有自乘的全次数结论仍需进一步输入。
+\appendix
+\section{去掉五维参数的限制}\label{app:cube-all}
+
+前文只对正交参数应用了定理 \ref{thm:cube-gamma}。
+本附录另证一个纯局部的推广，不参与定理 \ref{thm:cube} 的证明。
+所需额外输入为带特征的外平方局部比较和一个紧酉群上的全局化。
+
+\begin{thm}\label{thm:cube-fullgamma}
+对任一特征零局部域，定理 \ref{thm:cube-gamma} 的
+$\gamma$ 因子等式对所有不可约通有表示成立，不需对 $D$ 作额外假设。
+这同样适用于其中的秩 $m$ 乘五维外平方因子，$1\le m\le4$。
+因此推论 \ref{cor:cube-lfactor} 及 \ref{cor:cube-e8} 均可删去有关 $D$ 的额外条件。
+\end{thm}
+
+下文把 $\GI_m$ 标准表示乘 $\GI_5$ 外平方的局部因子记为 $\gamma_{m,5}$。
+含义为在 $E_8$ 的四维一侧取一个大小为 $m$ 的矩阵块，
+用乘法性选出这个块乘完整五维外平方的分量。
+也可在 Dynkin 图上把四维一侧从远端逐个删去简单根，
+留下 $m=3,2,1$ 各自对应的 $E_7,E_6,D_5$ 图及分裂中心。
+块的次序可以通过同一侧的置换改变，
+保留下来的中心特征由对偶表示
+$(g,h)\mapsto g\otimes\wC^2h$ 指定。
+下文的逐项比较对每个这样出现的因子均适用，
+因此亦可始终把其余位置填入平凡的一维特征，在原来的小 Levi 上计算。
+
+\subsection{第一批已知因子}
+
+若 $D$ 满足定理 \ref{thm:cube-gamma} 的假设，
+该定理的证明适用于 $\gamma_{m,5}$。
+这是因为同一全局化、乘法性和部分函数方程可只对指定的一个块应用。
+若 $m=1$，不论 $D$ 如何，也有
+\begin{equation}\label{eq:cube-she}
+  \gamma_{1,5}(s,\eta\boxtimes\Pi,\psi)
+                =\gamma(s,\eta\otimes\wC^2D,\psi).
+\end{equation}
+此处 $\eta$ 为任意局部乘性特征。
+这就是 \href{https://arxiv.org/pdf/1910.02525\#page=2}
+{She，定理 1.1} 的带扭外平方比较。
+为了明确不同群实现的归一化，也可如下论证。
+只需考虑底层 $D$ 不可约的情形。
+把 $\eta$ 和 $\Pi$ 全局化为仅在目标有限位允许分歧的特征及尖点表示，
+比较所选 $D_5$ 块和 She 所用的 $\mathrm{GSpin}_{10}$ 的部分函数方程。
+在二者的未分歧因子中按 $\eta\otimes\wC^2D$ 取向，
+无穷处和其余有限位均给相同的算术因子。
+消去后得到 \eqref{eq:cube-she}。
+这一证明不要求 $\eta$ 具有平方根。
+
+由引理 \ref{lem:cube-monomial} 证明末尾的观察，
+以下仅剩局部域 $k$ 的剩余特征为五，
+且 $D$ 在野惯性上已经不可约的情形。
+由乘法性，只需对 $P$ 也不可约的 $\gamma_{m,5}$ 作比较。
+两边均允许先以范数幂扭曲，所以可假设 $P,D$ 的像有限。
+
+\begin{lem}\label{lem:cube-tame}
+在剩余特征五下，任意维数 $m\le4$ 的有限像不可约 Weil 表示 $P$
+都可写成 $P=\InI_{W_e}^{W_k}\theta$，
+其中 $\theta$ 为有限阶特征，$e/k$ 是次数 $m$ 的驯分歧扩张。
+除非 $m=3$ 且其正规闭包群为 $S_3$，扩张 $e/k$ 可写成循环扩张的塔。
+\end{lem}
+\begin{proof}
+野惯性是五群，其在 $P$ 中出现的不可约表示都是特征。
+选一个特征，令 $G_1$ 为稳定子，在对应等型空间上考虑 $G_1$ 的不可约作用。
+野惯性在这个空间上按标量作用，
+而 $G_1$ 的惯性子群模野惯性循环，所以该惯性子群像交换。
+再选其中一个特征及其稳定子 $G_2\subset G_1$。
+$G_2$ 的惯性子群在新等型空间上按标量作用，商群循环，
+故这个空间是一维。两次 Clifford 理论给出所需诱导。
+$G_2$ 包含野惯性，故相应的域扩张及其正规闭包均驯分歧。
+
+正规闭包群是 $S_m$ 的传递子群，且有循环正规子群使商循环。
+$m=4$ 时群阶为 $4,8,12,24$ 中之一。
+后两种给 $A_4,S_4$，均无上述性质。
+所以四次情形的群是二群，任意子群可经指数二的链上升到全群。
+次数二、三的情形直接检查即可。
+\end{proof}
+
+\subsection{特征诱导和外平方的比较}
+
+设 $K$ 为数域，$K_u=k$，$E/K$ 为次数 $m$ 的扩张，
+$u$ 在 $E$ 只有一个上方，完成为 $e/k$。
+设 $\xi$ 是 $E$ 上的一条幺正 Hecke 特征，在 $u$ 实现 $\theta$，
+允许差一个未分歧扭曲。
+假定已有以下三份全局尖点数据：
+\begin{enumerate}
+\item $\GI_m(\mathbb A_K)$ 上的 $\pi$，
+在每个地方的参数均为 $\xi$ 的诱导。
+\item $\GI_5(\mathbb A_K)$ 上的 $\Pi$，其 $u$ 处参数为 $D$ 的未分歧扭曲。
+\item $\GI_5(\mathbb A_E)$ 上的 $\Pi_E$，其参数处处是 $\Pi$ 的参数的限制。
+\end{enumerate}
+对分裂的地方，限制和诱导按局部域的各因子取直和。
+整体比较所用的参数恒等式为
+\begin{equation}\label{eq:cube-ind}
+ \langC(\pi)\otimes\wC^2\langC(\Pi)
+       =\InI_{E/K}\bigl(\xi\otimes\wC^2\langC(\Pi_E)\bigr).
+\end{equation}
+它在每个地方只是投影公式和外平方与限制相容。
+左边由秩 $m$ 乘五维外平方的部分函数方程处理，
+右边由 $E$ 上的带扭外平方函数方程及 She 的全处局部比较处理。
+用 \eqref{eq:cube-ind} 和诱导公式把右边的算术因子整理到 $K$ 上。
+局部的诱导常数不能在单处略掉，但全部相乘为一。
+因此，若已在 $K$ 的 $u$ 以外各处证明 $\gamma_{m,5}$ 等于算术因子，
+比较两个部分函数方程即得 $u$ 处的等式。
+最后可撤去未分歧扭曲，并同定理 \ref{thm:cube-gamma} 的证明一样改变加性特征。
+
+\begin{lem}\label{lem:cube-cyclic}
+若引理 \ref{lem:cube-tame} 的 $e/k$ 为循环塔，
+则上述比较可行。特别地 $\gamma_{2,5}$ 与 $\gamma_{4,5}$ 在
+左侧参数不可约时均满足定理 \ref{thm:cube-fullgamma} 的结论。
+\end{lem}
+\begin{proof}
+任选 $K$ 及完成 $K_u=k$。
+沿循环塔逐层用 Grunwald--Wang 定理实现各层的局部域扩张。
+这里各层次数为二或三，无例外。再取全局有限阶特征 $\xi$ 实现 $\theta$，
+允许扩大整体阶。
+以逐次循环自守诱导得到 $\pi$，在每个地方都兼容诱导。
+它在 $u$ 的参数不可约，故等压和只有一块且为尖点。
+
+用前文的 Poincaré 级数实现 $\Pi$，
+使其在 $u$ 以外的每个有限位未分歧。
+以循环基变换取 $\Pi_E$。
+因 $e/k$ 驯分歧，$W_e$ 包含 $k$ 的野惯性，
+所以 $D|_{W_e}$ 不可约，基变换仍为尖点。
+现在各处均有 \eqref{eq:cube-ind}。
+目标位以外的有限位在五维侧均为可约 Weil 参数，已知局部等式。
+故上文比较给出本引理。
+\end{proof}
+
+
+\subsection{非正规三次扩张}
+
+此时 $m=3$，设 $e/k$ 的正规闭包为 $m_0/k$，群为 $S_3$。
+先取偶数次全实域 $K^+\ne\Q$，有完成 $K^+_v=k$。
+例如可在五处同时逼近两个互素的次数 $[k:\Q_5]$ 的局部不可约多项式的乘积，
+在实处逼近全实根互异多项式，另在一个有限处要求 Eisenstein 条件。
+取 $K=K^+(\sqrt{-1})$，则 $K/K^+$ 是 CM 二次扩张，
+在五以上的每个地方分裂。选 $v$ 的一个上方 $u$，记另一个为 $\bar u$。
+
+如引理 \ref{lem:cube-field} 的证明，先在 $K^+$ 上实现 $m_0^{C_3}/k$
+为全实二次扩张，再把切出 $m_0/m_0^{C_3}$ 的三次特征
+提升并对二次群作反不变投影。
+这里在 $\mathbb F_3$ 上使用 $(1-\sigma)/2$。
+所得全实 $S_3$ 扩张与 $K$ 合成，
+给出 $M/K$，在 $u$ 处有指定的整群分解群。
+取 $E=M^{C_2}$，在 $u$ 实现 $e/k$，并记 $N=M^{C_3}$。
+所有这些域均为 CM，且 $E/K$ 的复共轭由全实形式给出。
+故 $E$ 在 $\bar u$ 的完成也是这个三次局部域。
+
+\begin{lem}\label{lem:cube-reg3}
+存在上文 \eqref{eq:cube-ind} 所要求的 $\xi$ 和 $\pi$，
+使得 $\langC(\pi_{\bar u})$ 可约，所有不可约块均至多二维。
+\end{lem}
+\begin{proof}
+在 $E$ 上按引理 \ref{lem:cube-global5} 中构造 $\chi_0$ 的办法，
+取有限位处处未分歧的代数幺正 Hecke 特征。
+其无穷处指数在每个 $K$ 的复嵌入的三个延拓上互异。
+再用 Grunwald--Wang 取有限阶特征在 $u$ 为 $\theta$，
+在 $\bar u$ 为一。令 $\xi$ 为二者的乘积。
+\emph{这里不再除以复共轭特征}，
+从而 $\xi_{\bar u}$ 仍未分歧，且 $\xi_u$ 是 $\theta$ 的未分歧扭曲。
+
+$S_\ell=\InI_{G_E}^{G_K}\xi_\ell$ 限制到 $G_M$ 有三条权互异的直线，
+$G_N/G_M=C_3$ 传递置换这些线。
+故限制到 $G_N$ 是不可约三维循环诱导。
+这项在 $N$ 上有正则代数尖点自守比较，附加 Galois 表示的修正是
+$S_\ell|_{G_N}\otimes\varepsilon_\ell^{-1}$。
+用 \href{https://arxiv.org/pdf/1812.09999\#page=175}
+{Allen 等命题 6.5.13(2)} 沿 $N/K$ 下降，
+再如引理 \ref{lem:cube-global5} 用 Varma 的半单 Weil 比较和
+同权性恢复全部参数。这里使用的下降并不要求 $\xi$ 共轭自对偶。
+得到所需 $\pi$，在每处的参数都是 $\xi$ 的诱导。
+$\bar u$ 处未分歧特征可延拓为底域的未分歧特征，
+所以诱导为三点置换表示的一个未分歧扭曲，
+分解成一维与二维之和。
+\end{proof}
+
+\begin{lem}\label{lem:cube-reg5}
+存在 \eqref{eq:cube-ind} 所要求的 $\Pi$ 和 $\Pi_E$，
+使得 $\Pi$ 在所有五以上而异于 $u,\bar u$ 的有限位均未分歧。
+\end{lem}
+\begin{proof}
+\textbf{紧酉群的全局化。}
+在 $K/K^+$ 上取五元标准正定 Hermite 型的酉群 $G$。
+它在实位紧，在分裂位为 $\GI_5$，
+在非分裂有限位因维数为奇数而拟分裂。
+后一点也可从局部 Hermite 型的维数及行列式分类得到，
+乘以标量可以匹配任意五维 Hermite 型的行列式类而不改变酉群。
+
+在 $v$ 处取与 $D$ 对应的超尖点幺正表示 $\sigma$，
+并取在单位元非零的矩阵系数，截至 $\operatorname{val}(\det g)=0$ 的开闭集。
+所得函数模去中心的整单位后仍紧支撑，且自身紧支撑。
+它在其他惯性类上的卷积为零。
+事实上若一个不可约幺正表示与 $\sigma$ 的中心特征在整单位上不同，
+积分即为零。否则先作未分歧扭曲使中心特征完全相同。
+对全体五个在中心上平凡的未分歧扭曲取平均，
+在模中心的矩阵系数正交公式中就截到了
+$\operatorname{val}(\det g)\equiv0\pmod5$ 的类。
+在这一类内模去中心等同于在行列式赋值零处模去中心的整单位。
+这就证明了上述断言。模中心的正交公式也可由对算子作群平均得到，
+因超尖点矩阵系数模中心紧支撑，该积分收敛且给出表示之间的交织算子。
+
+在 $v$ 之外的五上地方取极大紧子群指示函数，
+实位取常数一，其余处先取常见的整开紧条件。
+用这些紧支撑函数的乘积对 $G(K^+)$ 作 Poincaré 求和。
+实位紧，故只需在一个不在五以上的辅助有限位收紧支撑，
+就可使单位元处只有单位项。
+因 $G$ 在 $K^+$ 上各向异性，商紧，所得非零函数贡献离散谱。
+取一个非零不可约分量。在 $v$ 得到 $\sigma$ 的幺正未分歧扭曲，
+在其余五上地方有球向量，在实位取平凡表示。
+
+对它应用 \href{https://www.math.toronto.edu/~herzig/supersingular.pdf\#page=45}
+{Herzig--Koziol--Vignéras 命题 6.5.1 及 Shin 所作附录 A}
+中的紧酉群基变换，这里在分裂位取矩阵群本身。
+所得 $\GI_5(\mathbb A_K)$ 表示在每个分裂有限位都有指定成分，
+而无穷位为正则代数型。
+由于 $u$ 处是超尖点，不可能有多个等压组成或非尖点离散谱组成。
+因此得到一份共轭自对偶正则代数尖点表示 $\Pi$，
+具有所需的五以上局部性质。
+
+\textbf{跨过三次中间域。}
+取 $\ell\ne5$，令 $R_\ell$ 为附加于 $\Pi$ 的 Galois 表示。
+由 \href{https://arxiv.org/pdf/1010.2561\#page=33}
+{[BLGGT] 定理 2.1.1} 的局部整体比较，
+在 $u$ 处其 Weil 参数为 $D$ 的未分歧扭曲。
+$M/K$ 在 $u$ 的扩张是驯分歧的，
+故 $R_\ell|_{G_M}$ 仍在这一地方不可约，特别是绝对不可约。
+对 $M/K$ 用 Allen 等命题 6.5.13(1) 基变换，
+再对可解 Galois 扩张 $M/E$ 用同一命题的 (2) 下降，
+得到 $E$ 上的正则代数尖点表示 $\Pi_E$，
+其附加表示为 $R_\ell|_{G_E}$。
+
+为完全确定局部参数，注意 $\Pi_E$ 也共轭自对偶，
+因为 $\Pi$ 共轭自对偶且上述限制与复共轭作用相容，
+在几乎处处比较后用强重数一即得。
+两者均可用 [BLGGT] 定理 2.1.1。
+若有必要，改换系数素数以避开一个指定的地方。
+限制等式由于几乎处处相同及 Chebotarev 定理对每个系数素数均成立。
+于是每个有限位都有完整参数的限制公式。
+两个数域全是 CM，无穷位也可从 $M$ 上的比较读出，
+因为无穷位沿所有这些扩张都分裂。
+这样就得到了 $E/K$ 的全处比较，
+而中间的两次可解运算只用了 Galois 扩张。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:cube-fullgamma} 的证明]
+只余非正规三次的情形。用引理 \ref{lem:cube-reg3}、
+\ref{lem:cube-reg5} 进行 \eqref{eq:cube-ind} 的整体比较。
+在剩余特征异于五的有限位，已知定理 \ref{thm:cube-gamma} 的局部等式。
+在五以上除 $u,\bar u$ 外各处，$\Pi$ 未分歧，仍适用同一结论。
+在 $\bar u$ 处，三维侧分为一维和二维。
+由乘法性、式 \eqref{eq:cube-she} 及引理 \ref{lem:cube-cyclic}，
+此处也有算术比较。消去以上各处及无穷处的因子，就得到 $u$ 处的等式。
+配合此前各情形及乘法性，给出对任意通有表示的 $\gamma$ 因子等式。
+缓增情形下的 $L$ 和 $\epsilon$ 等式及整体版本分别沿用
+推论 \ref{cor:cube-lfactor} 和 \ref{cor:cube-e8} 的证明。
+\end{proof}
+
+\section{另一类外平方乘积，含七维侧}\label{app:cube-seven}
+
+仍在特征零上考虑分裂 $E_8$。
+这次取导群为 $\SiI_2\times\SiI_7$ 的极大 Levi，
+第一次分量取
+\[
+          r_{2,7}(g,h)=g\otimes\wC^2h .
+\]
+为直接核实这一点，把 $E_8$ 图写成有一个三叉点、三支的长度为 $1,2,4$。
+删去长二的支上紧接三叉点的顶点，剩下 $A_1$ 和 $A_6$。
+被删点的简单根向量是第一次分量的最低权向量，
+在两个剩余图上的负配对分别位于唯一点和从一端数第二点。
+故在选定方向上得到标准表示及外平方。
+这里第一次分量不可约也可直接从根空间看出：
+每个含被删简单根一次的正根向量均由该简单根向量及 Levi 的正根向量作括号生成，
+而最低权向量所在的不可约子模包含所有这些括号。
+同前文，中心的忠实作用确定整个对偶 Levi。
+在原群上仍有 $\det h=(\det g)^2$，
+中心截面可取 $t\mapsto(t^5I_2,t^3I_7)$，因为 $21-20=1$。
+
+\begin{thm}\label{thm:cube-seven}
+设 $n=6,7$，取上述分量，以及在七维侧拆出一条线后所得的
+$r_{2,6}=\stdC_2\otimes\wC^2\stdC_6$。
+对于 $\GI_2(k),\GI_n(k)$ 的任意一对不可约通有表示，
+其 Langlands--Shahidi $\gamma$ 因子分别等于对应局部参数
+$P\otimes\wC^2 D$ 的算术 $\gamma$ 因子。
+缓增时局部的 $L$ 与 $\epsilon$ 因子也分别相等。
+在数域上，若两边都是局部处处缓增的幺正等压表示，
+则 $P\otimes\wC^2 D$ 和任意幺正 Hecke 扭曲都有
+有限阶亚纯延拓并满足式 \eqref{eq:cube-global} 的标准函数方程。
+\end{thm}
+
+\subsection{约化到剩余特征二的不可约表示}
+
+按 $n$ 递增证明局部断言。若 $D$ 的底层 Weil 参数可约，
+逐个处理乘法性中的
+\[
+                  P_i\otimes\wC^2 D_j ,
+                 \qquad P_i\otimes D_j\otimes D_l .
+\]
+第一种当 $\dim D_j\le4$ 时已由全局化和 Kim--Henniart 的提升处理。
+$\dim D_j=5$ 时使用附录 \ref{app:cube-all}，
+$\dim D_j=6$ 则归入归纳假设。
+各小因子均可在本次的块 Levi 上直接重作相同的整体比较，
+其未分歧对偶表示决定比较的对象。
+第二种中 $\min(\dim D_j,\dim D_l)\le3$。
+先把较小块与维数至多二的 $P_i$ 全局化后作张量提升，
+只涉及特征、Ramakrishnan 和 Kim--Shahidi，
+再与剩余一块作 Rankin--Selberg 比较。
+这完全类似于式 \eqref{eq:cube-small} 后的证明。
+
+若 $P$ 的底层 Weil 参数可约，则归结到式 \eqref{eq:cube-she} 的
+$n$ 维版本；She 的定理允许任意 $n$。
+若不可约而从二次域诱导，沿这个二次扩张作引理 \ref{lem:cube-cyclic}
+中的基变换即可。此时不需要 $D$ 限制到二次扩张后仍不可约。
+如发生分裂，基变换是两个等压尖点块的和，
+其带扭外平方为两个带扭外平方和一个带扭 Rankin--Selberg 积，
+均有逐处比较，故式 \eqref{eq:cube-ind} 仍适用。
+
+至此可以假定 $P,D$ 都是有限像不可约 Weil 表示，且 $P$ 非单项。
+如引理 \ref{lem:cube-tame} 的证明所示，后一个条件迫使剩余特征为二。
+我们将在这种情形证明如下全局化命题。
+
+\begin{lem}\label{lem:cube-sixgoal}
+设 $k$ 为剩余特征二的特征零局部域，$n=6,7$。
+对 $W_k$ 的任意 $n$ 维有限像不可约表示 $D$，
+可以取数域 $K$、完成 $K_u=k$、幺正尖点表示 $\Sigma$ 及幺正等压表示 $\Xi$，
+使得 $\langC(\Sigma_u)$ 为 $D$ 的一个未分歧扭曲，
+且 $\langC(\Xi_w)=\wC^2\langC(\Sigma_w)$ 对每个地方 $w$ 成立。
+\end{lem}
+
+先说明引理蕴含定理。把 $P$ 另行全局化为 $u$ 外各有限处均未分歧的
+$\GI_2$ 尖点表示 $\pi$。用 $\pi\times\Xi$ 比较
+$\pi\boxtimes\Sigma$ 的部分函数方程。
+$u$ 外各有限位在 $\pi$ 一侧可分解为两条未分歧特征，
+因此由带扭外平方的局部比较已知所需等式。
+无穷位用 Shahidi 的比较定理，消去即得结论。
+余下的 $L,\epsilon$ 及整体应用与推论
+\ref{cor:cube-lfactor}、\ref{cor:cube-e8} 相同。
+
+\subsection{用于轨道下降的归一化}
+
+以下全局化都在 CM 域上进行，并同时带有相容的 $\ell$ 进对象。
+用 $U$ 表示欲自守实现的一套局部幺正参数，
+其伴随的 Galois 对象 $T_\ell$ 取使得有限处参数为 $U|\cdot|^{-a}$ 的归一化，
+其中 $a\in\tfrac12\Z$。一维代数幺正特征时可取 $a=0$，
+后面出现的二元正则代数幺正尖点表示取 $a=1/2$。
+张量时 $a$ 相加，诱导时不变。
+选取无穷型时使 $U|\cdot|^{-a}$ 在每个复位具有整指数，
+且第一个坐标的指数互异。
+
+以下反复使用这种情形下的可解下降。
+设 $K_1/K_0$ 为可解 Galois 的 CM 扩张，
+$T_\ell$ 在 $G_{K_1}$ 上绝对不可约，
+且 $U|_{K_1}$ 已由秩 $d$ 的尖点表示 $\Pi_1$ 实现。
+则
+\[
+             \Pi_1|\det|^{(d-1)/2-a}
+\]
+为正则代数尖点表示，附加的 Galois 表示为 $T_\ell|_{G_{K_1}}$；
+在几乎处处的比较及 Chebotarev 足以验证后一等式。
+对 $d\ge2$ 用 Allen 等命题 6.5.13(2) 下降，撤去同一范数幂后得到
+$K_0$ 上所需的幺正尖点表示。$d=1$ 的情形直接由类域论给出。
+无穷处沿分裂扩张的参数已确定。
+有限处由 Varma 的半单 Weil 比较、相容性及更换系数素数得到底层半单参数。
+为说明单值算子也吻合，注意欲实现的 $U$ 在下文总是缓增参数。
+它对应一个通有表示，而尖点表示的每个局部成分也通有。
+在一般线性群上，底层半单 Weil 参数决定超尖点支撑，
+且给定支撑的通有表示唯一。这是因为相应超尖点表示的归一化抛物诱导
+只有一个通有子商，由 Whittaker 模型的遗传性和对合成列的可加性可知。
+所以两者的完整参数相等。
+
+这里的缓增性对于特征及其酉诱导直接成立，
+对所用的二元共轭自对偶正则代数尖点表示由
+\href{https://arxiv.org/pdf/1010.2561\#page=33}{[BLGGT] 定理 2.1.1}
+的纯性及局部整体相容性给出。直和、张量及有限诱导保持相应的有界性。
+下文为验证等压组成是尖点，常用附加 Galois 表示的不可约性。
+在这些地方也可以先在给定有限扩张上逐个检查，
+使各个用到的自守诱导均在每一步具有互异的共轭组成。
+
+
+\subsection{七维及六维中的单项情形}
+
+七维时，野惯性为二群，由引理 \ref{lem:cube-monomial} 的证明
+将五换成七可知 $D$ 是从七次域诱导的特征，
+正规闭包群为 $C_7\rtimes C_d$，其中 $d\mid6$。
+引理 \ref{lem:cube-field} 中的构造适用。
+具体用全实域上的 $d$ 次循环扩张，再在 $\mathbb F_7$ 上对其作用平均，
+不存在 Grunwald--Wang 的例外。
+最后合成在目标位分裂的 CM 二次扩张。
+同引理 \ref{lem:cube-global5}，记所得域为
+$M\supset N\supset K$，其中 $\Gal(M/N)=C_7$。
+
+取七次域上实现原特征至多差未分歧扭曲的代数幺正 Hecke 特征，
+无穷指数及两两和均互异。七维诱导在 $G_N$ 上是七条线的一个轨道和，
+外平方在 $G_N$ 上是二元子集的三个轨道和，
+每个都是从 $M/N$ 的七次循环诱导。
+按 $G_K$ 在这些轨道上的置换，
+对一条轨道先在其稳定子的不动域上用前小节的下降。
+它在 $G_N$ 上仍不可约，故下降适用。
+稳定子的不动域在 $N/K$ 内，故为循环扩张。
+最后作循环自守诱导，将共轭轨道合并。
+上述各步给出 $\Sigma,\Xi$ 的完整参数。
+
+现考虑六维。设野惯性限制中出现的不可约表示维数为 $b$，
+则 $b=1$ 或 $2$。先设 $b=1$。
+由引理 \ref{lem:cube-tame} 证明中的稳定子论证，
+$D$ 是从一个驯分歧六次域 $e/k$ 的特征诱导的。
+因剩余特征为二，分歧指数只能为 $1,3$。
+故 $e$ 含有 $k$ 的未分歧二次扩张 $l$。
+且 $e/l$ 为循环三次，未分歧时显然，
+全驯分歧时则用 $l$ 的剩余域的阶模三为一，故含三次单位根。
+
+分别用 Grunwald--Wang 定理把二次、三次步骤实现为全实域的塔，
+再与目标位分裂的 CM 二次域合成，得 $E/L/K$，分别对应 $e/l/k$。
+记 $\sigma$ 为 $L/K$ 的非平凡元，$M=EE^\sigma$。
+则 $M/L$ 的群为 $C_3$ 或 $C_3^2$，且 $M/K$ 正规。
+同前选取 $E$ 上的代数幺正特征 $\chi$，
+在指定处符合要求，在每一复处六个指数及其两两和互异。
+令 $S_\ell=\InI_{G_E}^{G_K}\chi_\ell$。
+从 $E/L$ 再从 $L/K$ 作自守诱导即得 $\Sigma$，
+局部不可约性也保证这是尖点表示。
+
+在 $G_M$ 上，六条线分为对应 $L$ 的两个嵌入的两组三条。
+在外平方中有两类无序二元子集。
+\begin{enumerate}
+\item 同组内的二元子集。每组在 $G_L$ 下为一个长度三的轨道，
+是从 $E$ 或 $E^\sigma$ 到 $L$ 的循环诱导，
+再从 $L$ 到 $K$ 作二次诱导把两组合并。
+\item 两组各取一条的二元子集。
+每个这样的对子在 $\Gal(M/L)$ 中的稳定子平凡：
+若一个元素固定它，则它在两个三次循环商中均为恒等。
+所以每个轨道和都是从 $M$ 到 $L$ 的一维特征的诱导，
+秩为三或九。若为九，沿两次三次循环塔作诱导。
+各步因指数互异，均有互异的共轭组成。
+若一个 $G_L$ 轨道被 $G_K$ 保持，则轨道和是定义在 $K$ 上的
+$\wC^2 S_\ell$ 的一个直和项，在 $G_L$ 上仍不可约，
+可用前小节的下降。若两个轨道被交换，则从 $L/K$ 作二次自守诱导。
+\end{enumerate}
+在每种情形，外幂交换的符号都由 $\wC^2 S_\ell$ 上的实际作用固定。
+将所得表示等压相加，即得 $\Xi$。
+
+
+\subsection{六维中野惯性的二维组成}
+
+现在设 $b=2$。在一个有限商上讨论。
+惯性群模野惯性为循环群，
+若一个野惯性不可约型在惯性中被保持，
+便可延拓到相应稳定子。事实上循环商生成元的交织矩阵取适当幂
+只与给定作用差一个标量，取根后可校正该标量。
+所以惯性不可约型的维数是二乘以它所含的野惯性型的轨道长度。
+
+若 $D$ 限制到野惯性时有三个不同的二维型，
+取其中之一的稳定子便得到
+\begin{equation}\label{eq:cube-ind6}
+                   D=\InI_{W_e}^{W_k}\delta,\qquad
+                   [e:k]=3,\quad\dim\delta=2 .
+\end{equation}
+若只有一个型，前一段表明惯性不可约型的维数为二。
+又因为整个群模惯性循环，相同的延拓论证表明
+$D$ 限制到惯性恰为三个互异二维型的和。
+这时取其中之一的稳定子，也得到式 \eqref{eq:cube-ind6}，
+且 $e/k$ 未分歧。在两者中 $\delta$ 都不可约。
+
+\paragraph{域的选择。}
+取偶数次全实域 $K^+\ne\Q$ 及完成 $K^+_v=k$。
+如附录 \ref{app:cube-all}，取一个全实三次扩张 $E^+/K^+$ 实现 $e/k$，
+并使其正规闭包 $M^+/K^+$ 有相同的局部和整体群，均为 $C_3$ 或 $S_3$。
+对 $C_3$ 情形直接用 Grunwald--Wang 即可。
+与一个在 $v$ 分裂的 CM 二次扩张合成，得 $M\supset E\supset K$，
+在 $v$ 上选 $K$ 的一个地方 $u$。令 $N=M^{C_3}$，
+其相对于 $K$ 为平凡或二次扩张。
+这里所有实际选用的 CM 域都有偶数次的极大全实子域。
+
+\paragraph{全局化二维表示并分开其三个共轭。}
+将 $E$ 的一个 CM 型选成 $K$ 的一个 CM 型的全部延拓。
+我们在 $E$ 上取一份共轭自对偶幺正尖点表示 $\Theta$，要求如下。
+\begin{enumerate}
+\item 在 $u$ 以上的唯一地方，其参数等于 $\delta$ 的未分歧扭曲。
+\item 每个选定复位 $\tau$ 有两个角特征 $(z/\bar z)^{a_{\tau,i}}$，
+$i=1,2$，指数为半奇整数。
+可使所有这些指数互异，而且在取不同下标时两两和也互异。
+半奇整数幂在这里表示 $(z/|z|)^{2a_{\tau,i}}$。
+\item 另取剩余特征为奇数、在 $M/K^+$ 中完全分裂的一个有限位。
+在其上方 $E$ 的三个同向的地方中，选一个使 $\Theta$ 的局部参数
+在惯性上不可约，另两个使其未分歧。
+\end{enumerate}
+
+这些条件可用引理 \ref{lem:cube-reg5} 的紧酉群方法同时实现。
+说明各细节。对 $E/E^+$ 取二元 Hermite 型，
+在实位全部正定，在所有有限位拟分裂。
+因 $[E^+:\Q]$ 偶，局部行列式类的乘积条件满足。
+等价地，可取一个全负元 $b_0\in E^+$，
+它在每个有限位是 $E/E^+$ 的局部范数。
+这是二次扩张的局部范数类正合列，
+其唯一条件为所有实处的负号相乘为一。
+取对角形式 $\langle 1,-b_0\rangle$ 即可。
+有限处的局部范数类正合列亦可由 Brauer 群的局部不变量正合列
+及循环代数的范数判据得到。
+
+在辅助分裂位的第一个地方，设当地的局部域为 $k'$。
+从其一个分歧二次扩张 $e'/k'$ 诱导一个有限阶特征，
+使其在第一层主单位模第二层主单位上非平凡。
+可取一个平方在 $k'$ 的均匀化元，
+故二次群在此商上按负号作用。
+因剩余特征为奇数，该特征及其共轭在惯性上不同。
+又因 $e'/k'$ 全分歧，
+诱导到 $k'$ 的二维参数在惯性上已不可约。
+这给出所需辅助超尖点表示。
+
+在原来的有限位和这个辅助位分别放入相应超尖点表示的
+行列式赋值零截断矩阵系数。
+在辅助位其余两个同向地方取球条件。
+在各个实位选紧酉群的不可约表示，以指定其最高权。
+实位基变换有通常的 $\rho$ 平移，
+故任意两条严格递减的半奇整数指数都可实现。
+例如取互异的三的幂各加 $1/2$，然后在每一处降序排列。
+Poincaré 求和时在这些紧群上用在单位元非零的矩阵系数，
+另找一个有限位收紧支撑。这与引理 \ref{lem:cube-reg5} 完全相同。
+再由该引理所引的紧酉群基变换得到 $\Theta$。
+局部未分歧扭曲不改变辅助位的惯性条件。
+
+\paragraph{秩四乘积的不可约性。}
+记 $\rho_\ell$ 为附加于 $\Theta$ 的二维表示，取
+$\ell$ 异于二及辅助位的剩余特征。
+令
+\[
+      S_\ell=\InI_{G_E}^{G_K}\rho_\ell,\qquad
+      S_\ell|_{G_M}=R_1\oplus R_2\oplus R_3.
+\]
+三个部分按 $E$ 在 $M$ 内的嵌入编号。
+由辅助位的指定和局部整体相容，
+对每个 $i$ 均有 $M$ 的一个地方使 $R_i$ 在惯性上不可约，
+而其余两者未分歧。
+故三个 $R_i$ 不可约且互异。
+若 $i\ne j$，则 $R_i\otimes R_j$ 也不可约。
+事实上设 $\adI^0R$ 为无迹自同态，
+则 $\adI^0 R_i$ 在上述惯性下无不变向量，而 $\adI^0R_j$ 不分歧，
+故
+\[
+       \operatorname{Hom}_{G_M}(\adI^0R_j,\adI^0R_i)=0 .
+\]
+展开张量积的自同态空间，取不变量，因而其维数为一。
+这里可使用半单性，因为 $R_i\oplus R_j$ 半单，
+其 Zariski 闭包的单位分支为约化群，张量表示仍半单。
+各个不同对子所得的秩四表示也互不同构，
+由所选无穷处的两两和互异可知。
+三个 $\det R_i$ 同样互异。
+
+\paragraph{三种轨道。}
+在 $G_M$ 上分别看下列三组表示：
+\[
+ \{R_i\}_{i=1}^3,\qquad
+ \{\det R_i\}_{i=1}^3,\qquad
+ \{R_i\otimes R_j\}_{1\le i<j\le3}.
+\]
+后两组构成 $\wC^2 S_\ell$ 的限制。
+每一组在 $G_K$ 下保持，且在 $G_N/G_M=C_3$ 下是一个自由传递的轨道。
+因而每个轨道和在 $G_N$ 上为不可约循环诱导。
+它们的秩依次为六、三、十二，前文的 $a$ 依次是 $1/2,1,1$。
+
+在 $M$ 上，$R_i$ 由 $\Theta$ 的共轭作平凡或二次基变换得到。
+行列式是特征，四维项由 Ramakrishnan 的全处张量提升得到。
+为检查最后的提升为尖点，可用其尖点性判据：
+两份二维表示不是彼此的特征扭曲，
+因为一个在所选辅助位的惯性上不可约，另一个未分歧。
+若两者从同一二次扩张诱导，
+则在这个地方该扩张不可能分裂，且必须分歧，
+因为未分歧二次诱导在惯性上可约；
+然而从分歧二次扩张诱导的参数不可能未分歧，
+因为有惯性元素交换两条线。
+故也排除了共同二次诱导的例外。
+若其中一份为从二次扩张的一条特征 $\mu$ 诱导，
+另一个判据涉及另一份基变换后是否有
+$\mu^\sigma/\mu$ 这一自扭，$\sigma$ 为二次群生成元。
+这也不可能，因为底域是 CM 域，复位分裂，
+该特征在无穷处是两个不同角特征之比，因而无限阶。
+而二维表示的自扭比较行列式后必至多二阶。
+对这里用到的准确判据，见
+\href{https://arxiv.org/pdf/math/0007203}{Ramakrishnan 定理 M}。
+
+从 $M$ 到 $N$ 作三次自守诱导，各步均因轨道自由而给出尖点表示。
+由指数互异和两两和互异，三组均可使用前述正则权的下降。
+从 $N$ 返回 $K$，第一组给出所需 $\Sigma$，
+后两组等压相加即得 $\Xi$。
+无穷位的指数及有限位的范数修正均按三组各自的 $a$ 计算，
+故在幺正归一化下 $\Xi$ 精确对应 $\wC^2\Sigma$。
+而在 $u$ 处，$\Theta$ 的未分歧扭曲可由 $k$ 上未分歧特征限制而来；
+于是式 \eqref{eq:cube-ind6} 给出了 $\Sigma_u$ 的指定参数。
+这完成了引理 \ref{lem:cube-sixgoal} 和定理 \ref{thm:cube-seven} 的证明。
+
+\section{外立方的局部因子与留下的常数}\label{app:cube-ext}
+
+本节讨论另一组三阶表示，即 $\GI_n$ 的 $\wC^3$。
+分裂单连通群 $E_6,E_7,E_8$ 中有相应的极大 Levi，
+导群为 $\SiI_n$，分别给出 $n=6,7,8$ 的外立方。
+具体取向、乘法性所需的小因子和已有局部比较范围，
+见 \href{https://arxiv.org/pdf/1710.04285\#page=20}{Shahidi 第 7 节}。
+使用该文的 $\GI_n$ 外立方归一化，
+在未分歧处 $L$ 因子为参数的外立方。
+以下 $\eta$ 表示局部乘性特征，$\psi$ 非平凡加性特征，
+$D$ 是不可约通有表示 $\Pi$ 的 Weil--Deligne 参数。
+
+\begin{thm}\label{thm:cube-exterior}
+设 $k$ 为非阿基米德特征零局部域，$n=6,7,8$。
+则存在一个绝对值为一的常数 $c(\Pi)$，使得对任意 $\eta$，
+\begin{equation}\label{eq:cube-phase}
+ \gamma_{\rm LS}(s,\Pi\otimes\eta,\wC^3,\psi)
+      =c(\Pi)\,\gamma(s,(\wC^3D)\otimes\eta^3,\psi).
+\end{equation}
+特别在缓增情形，局部 $L$ 因子、导子及其任意幺正扭曲完全匹配。
+若 $\Pi$ 为超尖点表示，以下两种情形有 $c(\Pi)=1$。
+\begin{enumerate}
+\item $n=6,8$，且 $D$ 从一个二次扩张诱导。
+\item $n=7$，且 $D$ 从七次扩张的一维特征诱导。
+\end{enumerate}
+所有 $n=6$ 的 $c(\Pi)$ 均为一。
+这可由下一节的独立证法或
+\href{https://arxiv.org/pdf/2606.28091\#page=2}{Deng--She 预印本定理 1.1}
+的稳定性推出。
+$n=7$ 的未定情形只可能出现于剩余特征七的
+野惯性已不可约的七维项，
+$n=8$ 还可能出现剩余特征二的野惯性已不可约的八维项。
+\end{thm}
+
+\subsection{分开局部的扭曲变量}
+
+先处理超尖点 $\Pi$。
+对剩余特征和 $n$ 均不加限制。
+作未分歧扭曲后可以假定 $D$ 的像有限。
+取 CM 域 $K$ 及 $K$ 的一个在 $K/K^+$ 中分裂的地方 $u$，
+使 $K_u=k$，并取 $[K^+:\Q]$ 为偶数。
+在紧酉群上使用前两节的构造，全局化为 $K$ 上的
+正则代数、幺正、共轭自对偶尖点表示 $\Sigma$，
+使 $\Sigma_u$ 是 $\Pi$ 的一个未分歧扭曲。
+这里 $n$ 为奇数时用标准 Hermite 型，偶数时用局部范数类正合列
+构造实处正定、有限处拟分裂的型。
+在实位的紧酉群上选最高权使转移后的每个 $K$ 的复位的指数
+$a_1,\ldots,a_n$ 满足
+\[
+        a_i\in\tfrac{n-1}2+\Z,\qquad
+        \{a_i+a_j+a_l:i<j<l\}
+         \text{ 有 }\tbinom n3\text{ 个不同元素}.
+\]
+例如把互异的四的幂同加 $(n-1)/2$ 即可。
+在共轭嵌入取相反指数。
+
+记 $R$ 为附加于 $\Sigma$ 的相容系。
+由 [BLGGT] 定理 2.1.1，它是纯、全奇、可极化的，
+有局部整体相容，且 $\wC^3 R$ 由上述权选择仍然正则。
+外立方保持纯性和半单性。
+全奇极化给出的共轭对称配对取三阶行列式，
+仍是共轭对称的，乘子变为原乘子的三次幂。
+故 $\wC^3 R$ 仍全奇且可极化。
+对 $K$ 上任意有限阶 Hecke 特征 $\chi$，
+相容系 $(\wC^3 R)\otimes\chi^3$ 也有这些性质。
+确实 $\chi\chi^c$ 为 $\chi|_{C_{K^+}}$ 沿范数的拉回，
+且该限制在所有实位平凡，故给极化乘子的校正不改变奇性。
+这里 $C_{K^+}$ 为 idèle 类群，$c$ 表示 CM 复共轭。
+
+因此对每个 $\chi$，可以使用
+\href{https://arxiv.org/pdf/1307.1640\#page=12}
+{Patrikis--Taylor 定理 2.1 及推论 2.2}。
+该结果不要求外立方不可约。
+它给出的标准函数方程包括全部局部参数。
+将自变量平移 $3(n-1)/2$ 后，
+这些局部参数恰为
+$\wC^3\langC(\Sigma_w)\otimes\chi_w^3$。
+特别地，有限位的单值算子由 [BLGGT] 给出的原参数取外立方，
+无穷位因 $K$ 为 CM 域直接由复指数确定。
+
+在同一套未分歧参数上，另写 $\Sigma\otimes\chi$ 的外立方部分函数方程。
+记 $\mathcal R_w(s,\chi_w)$ 为该处 Langlands--Shahidi
+$\gamma$ 因子除以算术 $\gamma$ 因子的商。
+比较两份函数方程，得到
+\[
+                         \prod_w\mathcal R_w(s,\chi_w)=1 .
+\]
+无穷位因子为一。
+当 $\Sigma_w$ 未分歧时，即使 $\chi_w$ 分歧，该商仍为一：
+此时底层参数是若干条线之和，乘法性归结至单条线的 Tate 因子。
+因此可能出现的非一因子始终包含在固定有限集内，与 $\chi$ 无关。
+
+令 $\chi$ 在此集合中的 $u$ 以外各处为一，
+在 $u$ 处取任意有限阶特征 $\eta$。
+这是 Grunwald--Wang 定理的直接应用，允许增大 $\chi$ 的阶。
+将上式同 $\chi=1$ 的等式相除，得到
+\[
+                   \mathcal R_u(s,\eta)=\mathcal R_u(s,1).
+\]
+特别取所有有限阶未分歧 $\eta$，
+即知 $\mathcal R_u(s,1)$ 作为 $q_u^{-s}$ 的有理函数，
+在自变量乘任意单位根的三次幂时保持不变，所以是常数。
+这一点同时消去了最初全局化所留的未分歧扭曲。
+任意局部特征均为有限阶特征与未分歧特征的乘积，
+从而得到式 \eqref{eq:cube-phase} 的扭曲不变性。
+
+上面也可对整体迹特征的任意整体非零倍数重复计算。
+商不依赖加性特征的选择。具体地，
+用 $K^\times$ 在有限多个非阿基米德完成乘法群的稠密性，
+在 $u$ 处独立改变加性特征的标量而在其他可能有贡献处保持其局部因子，
+再将两次乘积公式相除即可。
+最后，在幺正归一化下，两种 $\gamma$ 因子沿 $\re s=1/2$ 均绝对值一，
+由各自的局部函数方程及复共轭相容性可见。
+所以这个常数的绝对值为一。
+
+\subsection{从超尖点支撑恢复一般参数}
+
+对底层半单 Weil 参数 $D^{\rm ss}=\bigoplus_i D_i$，
+外立方的乘法性使用以下三类分量：
+\[
+        \wC^3D_i,\qquad
+        D_i\otimes\wC^2 D_j\quad(i\ne j),\qquad
+        D_i\otimes D_j\otimes D_l\quad(i<j<l).
+\]
+先说明后两类没有额外常数。
+第二类若外平方一侧维数至多四，用 Kim--Henniart 及低秩公式。
+若外平方一侧维数为五或六，
+使用定理 \ref{thm:cube-fullgamma}、\ref{thm:cube-seven} 的整体比较。
+若为七，另一侧只能是一维，适用 She 的带扭外平方。
+第三类中最小维数为一时用通常 Rankin--Selberg，
+否则两个最小维数至多为二和三。
+因而用 Ramakrishnan、Kim--Shahidi 再作 Rankin--Selberg 比较。
+在这些比较中可以直接对所涉及的块使用它的部分函数方程，
+如式 \eqref{eq:cube-small} 后所作的那样。
+
+第一类中维数不超过五时，外立方为零维、行列式、一次对偶乘行列式，
+或五维对偶的外平方乘行列式。
+最后一种用 She 的带扭比较。
+在这里以及维数六、七的小外立方上，
+若需核对与不同极大 Levi 实现的归一化相同，
+把指定的超尖点块全局化为目标位以外所有有限位未分歧的尖点表示，
+将两种实现的部分函数方程比较并消去其余局部因子即可。
+所以式 \eqref{eq:cube-phase} 的常数就是
+所有维数至少六的超尖点支撑块的相应常数之积。
+本节范围内这种块至多一个。
+这就证明了对任意通有表示的式 \eqref{eq:cube-phase}。
+对缓增表示用推论 \ref{cor:cube-lfactor} 的分子规则，
+常数不影响 $L$ 因子。它也不改变 $\epsilon$ 因子中 $q^{-s}$ 的幂，
+所以不改变导子。
+
+
+\subsection{二次诱导与六维的稳定性}
+
+设 $D=\InI_{W_e}^{W_k} Q$，
+$e/k$ 为二次扩张，$\dim Q=d=3$ 或 $4$。
+取数域 $K$、完成 $K_u=k$ 和二次扩张 $E/K$ 实现 $e/k$。
+把 $Q$ 对应的超尖点表示全局化为 $E$ 上的 $\Theta$，
+使它在唯一目标位以外的各有限位均未分歧。
+记 $\sigma$ 为二次群生成元，
+$\Sigma=\AIc_{E/K}\Theta$ 是尖点表示，因为在 $u$ 的诱导不可约。
+局部参数上的恒等式
+\begin{equation}\label{eq:cube-wedge3ind}
+   \wC^3\InI_{E/K} Q
+       =\InI_{E/K}\bigl(\wC^3 Q\oplus(\wC^2 Q\otimes Q^\sigma)\bigr)
+\end{equation}
+由外立方双次数 $(3,0),(2,1)$ 与其交换项成对得到。
+该式亦适用于分裂位。
+右边用低秩外幂、Kim--Henniart 和 Rankin--Selberg 函数给出算术全处函数方程。
+左边用 $\Sigma$ 的外立方部分函数方程。
+在目标位以外的有限位，$\Theta$ 的参数为未分歧线之和，
+其诱导为维数至多二的块之和，所以这些地方的算术比较已经成立。
+消去后即得 $c(\Pi)=1$。此论证不使用六维的稳定性输入。
+
+现在另取 $n=6$，并采用
+\href{https://arxiv.org/pdf/2606.28091\#page=2}
+{Deng--She 定理 1.1}。
+只需对幺正超尖点 $\Pi$ 证明 $c(\Pi)=1$。
+取一份幺正主系列 $\Pi_0$，使其中心特征与 $\Pi$ 相同。
+其算术比较已由一维分量得到。
+所附的六维参数有相同行列式，
+故外立方参数也有相同行列式，均为原行列式的十次幂。
+取 $\eta$ 使 $\eta$ 和 $\eta^3$ 都充分分歧。
+这样的特征存在，因为局部域有特征零，
+在足够深的主单位上由对数可把三次幂视为乘三，
+导子损失有上界。
+对两份表示用上述解析稳定性，
+对两份外立方参数用 Deligne 的算术稳定性，即得
+\[
+  \gamma_{\rm LS}(s,\Pi\otimes\eta,\wC^3,\psi)
+       =\gamma_{\rm LS}(s,\Pi_0\otimes\eta,\wC^3,\psi)
+       =\gamma(s,(\wC^3D)\otimes\eta^3,\psi).
+\]
+故 $c(\Pi)=1$。
+下一节给出不依赖该预印本的六维证明，并进一步处理八维中的所有非本原块。
+
+
+\subsection{把诱导特征的额外分歧限制在分裂位}
+
+七次情形还要控制全局化时新产生的分歧。
+下面给出所需的单位群引理。
+
+\begin{lem}\label{lem:cube-splitaux}
+设 $K\subset E\subset M$ 是数域塔，$M/K$ 有限 Galois。
+给定 $E$ 的有限多个有限位及这些地方整单位上的有限阶特征，
+可以选 $E$ 的一条有限阶 Hecke 特征实现它们，
+且其余分歧仅在位于 $M/K$ 完全分裂素点上方的有限位。
+辅助分裂素点可避开事先指定的任一有限集。
+\end{lem}
+\begin{proof}
+令 $U=\mathcal O_E^\times$。
+只需证明对任意正整数 $m$，
+有若干这样的辅助素点 $w$ 使得
+\begin{equation}\label{eq:cube-units}
+       \ker\left(U\longrightarrow\prod_w\kkII_w^\times\right)\subset U^m .
+\end{equation}
+事实上，令 $m$ 被已指定特征的阶整除，
+式 \eqref{eq:cube-units} 就允许在辅助素点的剩余域乘法群上
+选取特征以抵消已指定特征在所有整单位上的值，
+因为有限交换群的子群特征可延拓。
+这在全部有限整单位上给出一条有限阶特征，
+取无穷位平凡并在主 idèle 上取一，
+再跨越有限理想类群延拓即可。
+
+先取一个辅助素点 $w_0$，使 $E$ 的有限单位根群模 $w_0$ 单射。
+写 $U=\mu(E)\times U_0$，其中 $U_0$ 为自由部分。
+令 $m'$ 同时被 $m$ 和 $|\kkII_{w_0}^\times|$ 整除。
+对每个 $\ell^b\parallel m'$，以下构造有限多个辅助素点，
+使模这些素点全为一的单位在 $U_0$ 上的指数均被 $\ell^b$ 整除。
+
+取 $N=\ell^a$，令 $M_N=M(\mu_N)$。
+存在只依赖 $M,\ell$ 的常数 $c$，使
+\[
+       x\in U\cap (M_N^\times)^N
+             \quad\Longrightarrow\quad
+       x^{\ell^c}\in (M^\times)^N .
+\]
+为证此式，Kummer 正合列和膨胀限制给出的核来自
+$H^1(\Gal(M_N/M),\mu_N)$。
+$\ell$ 进圆分像在 $\Z_\ell^\times$ 中是开子群，
+故可固定其中一个元素使其与一之差的 $\ell$ 进赋值为 $c<\infty$。
+其在 $\Gal(M_N/M)$ 中的像 $z$ 是中心元，
+对任一上循环 $f$ 有
+$(z-1)f(g)=(g-1)f(z)$，故 $\ell^c$ 消去该上同调群。
+这就给出上述断言。
+
+写 $x^{\ell^c}=y^N$，其中 $y\in\mathcal O_M^\times$，
+对 $M/E$ 取范数可知 $x$ 在 $U_0$ 上的每个指数都被
+$\ell^{a-c-\operatorname{val}_\ell[M:E]}$ 整除。
+将 $a$ 取到使这个幂至少为 $\ell^b$。
+现在考虑有限群 $U/U^N$。
+若某一类的代表 $x$ 在 $M_N$ 不是 $N$ 次幂，
+由 Chebotarev 可选 $K$ 的一个素点在 $M_N/K$ 完全分裂，
+但在某一上方使 $x^{1/N}$ 不被 Frobenius 固定。
+具体可在 $M_N(x^{1/N})/K$ 的正规闭包中，
+取一个固定 $M_N$ 而移动 $x^{1/N}$ 的元素指定 Frobenius，
+并避开 $\ell$ 和全部例外素点。
+因 $\mu_N$ 已在底层，所有 $N$ 次根同时被移动，
+故 $x$ 在该上方的剩余域中不是 $N$ 次幂。
+在相应的 $E$ 素点处，整个类都不可能约化为一。
+每个需排除的类取一个素点，就完成了自由部分的控制。
+
+对 $\ell\mid m'$ 合并所得的有限集后，
+其公共核中任一单位都有形式 $\zeta y^{m'}$，
+其中 $\zeta\in\mu(E)$，$y\in U_0$。
+在 $w_0$ 再要求约化为一，便得 $\zeta=1$。
+这证明了式 \eqref{eq:cube-units}。
+\end{proof}
+
+
+\subsection{单项参数的精确比较}
+
+这里给出比定理 \ref{thm:cube-exterior} 中七维情形更广的结果。
+
+\begin{lem}\label{lem:cube-monoall}
+若 $n=6,7,8$，且 $D$ 不可约并为单项表示，
+则 $c(\Pi)=1$。这一结论不需要六维稳定性预印本。
+\end{lem}
+\begin{proof}
+先扭成有限像，写 $D=\InI_{W_e}^{W_k}\theta$，$[e:k]=n$。
+若 $e/k$ 含二次子扩张，前面已经证明了结论。
+以下给出所需域的全局化及其额外分歧控制。
+
+\paragraph{七次。}
+用附录 \ref{app:cube-seven} 的七次域构造。
+有 CM 域塔 $M\supset E\supset K$，
+$M/K$ 正规，群为 $C_7\rtimes C_d$，$d\mid6$。
+$\Gal(M/M^{C_7})$ 在 $E$ 的七个嵌入上传递作用。
+
+\paragraph{六次。}
+有限局部 Galois 群可解，且六不是素数幂，
+所以存在严格中间域。
+事实上，一个有限可解本原置换群的非平凡极小正规子群
+是传递的初等阿贝尔群，必为正则置换群，故次数为素数幂。
+于是余下的六次域为一个三次扩张上再作二次扩张。
+如附录 \ref{app:cube-seven}，先以全实域塔实现这个三次域及其正规闭包，
+再用弱逼近取一个全实二次扩张实现最后一步。
+合成在目标位分裂的 CM 二次扩张后，写三次域为 $E_0/K$，二次域为 $E/E_0$。
+记 $M$ 为 $E/K$ 的正规闭包，
+它在 $E_0/K$ 的正规闭包之上为初等阿贝尔二扩张。
+将三次置换群中的 $C_3$ 拉回到 $\Gal(M/K)$ 中，所得正规子群记为 $H$。
+可令最后一步的二次扩张在一个新的、三次正规闭包完全分裂的底域素点上，
+只在三个上方之一分歧。这里事先令辅助 CM 二次扩张也在该点分裂即可。
+这样三个二次共轭独立，$H$ 在六条嵌入上传递作用。
+从 $M^H$ 到 $EM^H$ 是先作循环三次再作二次扩张。
+
+\paragraph{八次的本原部分。}
+若无二次中间域，则要么 $e/k$ 本原，
+要么它有本原四次中间域，余下一步为二次。
+我们说明如何实现一个给定的本原 $2^r$ 次扩张的正规闭包，
+其中 $r=2,3$。
+如上所述，正规闭包群为 $V\rtimes B$，
+$V=\mathbb F_2^r$，$B\subset\GI_r(\mathbb F_2)$ 不可约地作用。
+$B$ 中没有非平凡正规二子群，因为该子群的不动空间非零且被 $B$ 保持。
+在剩余特征不等于二的情形，野惯性正规子群与 $V$ 交换，
+而 $V$ 在对称群中的中心化子等于 $V$，故野惯性平凡。
+循环惯性若非平凡，在本原群上必传递且正规，便成为正则群并包含 $V$，
+这与 $V$ 非循环矛盾。惯性平凡也不可能给出这种本原群。
+所以剩余特征必为二。
+
+此时野惯性像就是 $V$，因为它非平凡且 $B$ 没有正规二子群。
+故 $B$ 有循环奇阶正规子群且商循环。
+当 $r=2$ 时，$B=C_3$ 或 $S_3$。
+当 $r=3$ 时，若其循环奇阶正规子群非平凡，
+生成元在三维空间上无不动向量，因而在 $\mathbb F_2$ 上有不可约三次特征多项式。
+它生成七阶群，其正规化子为 $\mathbb F_8^\times\rtimes\Gal(\mathbb F_8/\mathbb F_2)$。
+若 $B$ 本身循环，同样由不可约性得到它为七阶群。
+故此时 $B=C_7$ 或 $C_7\rtimes C_3$。
+
+在全实底域 $K^+$ 上，首先如前用 Grunwald--Wang 和较小素数阶群上的平均，
+实现 $B$ 的全实 Galois 扩张 $N^+/K^+$，目标位具有全分解群。
+要实现更上层的 $V$，
+在该唯一地方 $v$ 的 $N^+_v{}^\times/N^+_v{}^{\times2}$ 中，
+由 Kummer 对偶给出一个与 $V^\vee$ 同构的 $B$ 子模。
+从 $N^+$ 的全正元模平方到这个局部平方类空间有满射，由弱逼近可知。
+$V^\vee$ 是 $\mathbb F_2[B]$ 的投射模。
+若 $|B|$ 为奇数这是平均法；
+若 $B=S_3$ 且 $r=2$，限制到一个 Sylow 二子群时，
+其生成元作非平凡幺幂二阶矩阵，故为正则模。
+先对这个二子群提升，再对其三个陪集求和就给出 $B$ 等变提升，
+因为三在 $\mathbb F_2$ 中等于一。
+于是可以在全正元的平方类中等变提升给定的 $V^\vee$。
+开这些平方根得到全实的正规扩张，目标位具有全次数，
+故其 Galois 群及指定局部扩张都与原来相同。
+按目标位的稳定子取不动域即得本原扩张。
+
+如果最后还要从本原四次域取二次扩张，仍如六次情形取全实扩张，
+并在新的完全分裂素点的某一个上方分歧以确保各共轭独立。
+再合成目标位分裂的 CM 二次扩张，得 $M\supset E\supset K$。
+在本原八次情形，以 $V$ 为 $H$；
+在四次后再二次的情形，取 $V$ 在整个正规闭包群中的逆像为 $H$。
+两者均为传递的正规二子群。
+所以 $EM^H/M^H$ 可写成二次扩张塔。
+
+
+\paragraph{全局特征与比较。}
+在七次情形记 $H=C_7$。
+现在三种情形都有一个传递的正规子群 $H$，
+使得 $EM^H/M^H$ 是循环塔，$M^H/K$ 为可解 Galois 扩张。
+取 $E$ 上代数幺正 Hecke 特征 $\chi$，使无穷处指数互异，
+并使其在 $u$ 上方的唯一位置实现 $\theta$ 至多差未分歧扭曲。
+具体先取在有限位处处未分歧的代数幺正特征以指定无穷型，
+再乘引理 \ref{lem:cube-splitaux} 给出的有限阶特征。
+其余分歧均在 $M/K$ 完全分裂的素点上方。
+这里不用再除以复共轭特征。
+
+$\InI_{G_E}^{G_K}\chi_\ell$ 在 $G_{M^H}$ 上不可约，
+因为 $H$ 传递置换那些以不同无穷指数区分的特征线。
+其限制由 $EM^H/M^H$ 的循环塔自守诱导得到。
+用附录 \ref{app:cube-seven} 的正则权下降，$a=0$，
+得到 $K$ 上的幺正尖点表示 $\Sigma$，
+所有地方的参数均为 $\chi$ 的诱导。
+它的外立方作为整体 Weil 参数，
+按照三元子集的轨道分解成若干 Hecke 特征的诱导。
+因而由类域论及诱导公式，其算术局部因子有标准函数方程。
+这里一条线在自己的稳定子上的作用已包含外幂的符号，
+无需求三元子集轨道的自守诱导。
+
+在 $u$ 外的有限位，若 $\chi$ 在某个上方分歧，
+则底域素点完全分裂，参数只是若干一维特征的和。
+否则每个局部域上的诱导特征未分歧，都可先延伸为更小局部域的未分歧特征，
+故每一局部轨道项是置换表示的一个未分歧扭曲。
+六次情形有三个大小二的块，四次后再二次的八次情形有四个大小二的块。
+对分解群的每个轨道，投到这些块上，
+各非空纤维有相同大小一或二。
+故相应置换表示中的纤维常数项及其补空间各自维数都至多四。
+本原八次情形若分解群不传递，
+它在某个轨道上出现维数六的不可约组成，就必须有大小七的轨道。
+这时它固定余下的一点，包含在 $C_7\rtimes C_3$ 内，故不可能有此组成。
+若分解群传递，置换表示总含一条平凡线。
+它没有六维不可约组成，因为正规二子群交 $V$ 传递，
+且 $V$ 是八阶正则群，所以分解群包含整个 $V$。
+这里实际只需注意分解群的二部分的阶为八，而 $B$ 是奇阶群。
+因此置换表示在 $V$ 上是八条不同的线，
+其余组成的维数是奇阶群在七条非平凡线上的轨道长度。
+若有七维组成，它是单项表示，可先用下面的七次结论。
+
+七次的置换群为 $C_7\rtimes C_d$。
+若分解群不传递，则不含 $C_7$，嵌入循环商 $C_d$，
+所以只有一维组成。
+若它传递，则是 $C_7\rtimes C_{d'}$，$d'\mid6$。
+按 $C_7$ 的特征线分解，除一条平凡线外的各轨道长度均为 $d'$。
+唯一需另处理的是 $d'=6$。这时该六维轨道和是从 $C_7$ 特征诱导，
+在通往全群的链上有指数二的中间群，
+故也是二次诱导，已经有不依赖稳定性预印本的精确比较。
+
+依次处理七次、八次即可见所有额外地方的常数均为一。
+与上述算术函数方程比较，便得目标位的等式。
+\end{proof}
+
+\paragraph{定理 \ref{thm:cube-exterior} 的最后一步。}
+若剩余特征不除 $n$，野惯性的不可约组成维数为一，
+如引理 \ref{lem:cube-tame} 的证明，整个不可约 Weil 表示为单项。
+在 $n=7$、剩余特征为七时，野惯性组成的维数只能是一或七，
+故剩下的未定项必在野惯性上不可约。
+对 $n=8$、剩余特征二时，
+若野惯性出现多个不同的不可约型，设其轨道长度为 $r$。
+惯性模野惯性为奇阶循环群，
+所以惯性在这 $r$ 个型的每个轨道大小均为一，
+因为各轨道同大，且 $r$ 为二的幂。
+因此当 $r>1$ 时，稳定子给出偶数次未分歧扩张上的诱导，
+从而是二次诱导。
+若只有一个野惯性型，则该型可延拓至惯性，
+而所有出现的惯性型维数等于这个野惯性型的维数。
+又因整个群模惯性循环，惯性限制为互异型的单个轨道。
+若有多个型，同样是二次诱导。
+所以八维中只有野惯性已不可约的情形可能留下未知常数。
+再合并乘法性与前面六维的结果，即得所列范围。
+
+\section{全实域上的二元诱导与外立方常数}\label{app:cube-real-ai}
+
+这里用全实域和三次张量诱导，去掉附录 \ref{app:cube-ext} 中的六维稳定性输入。
+称不可约 Weil 参数为本原，如果它不是从任一严格有限扩域的表示诱导而来。
+本节证明如下结论。
+\begin{thm}\label{thm:cube-real-ai}
+在定理 \ref{thm:cube-exterior} 的记号下，
+若 $n=6$，则所有通有 $\Pi$ 均有 $c(\Pi)=1$。
+若 $n=7,8$，则只要超尖点支撑中不含维数七或八的本原参数，
+同样有 $c(\Pi)=1$。这里均不使用 Deng--She 的解析稳定性。
+\end{thm}
+
+\subsection{具有实无穷型的全局化}
+
+\begin{lem}\label{lem:cube-real-two}
+设 $K\subset E\subset M$ 是全实域塔，$M/K$ 有限 Galois，
+$[E:\Q]$ 为偶数。
+给定 $E$ 的有限多个有限位及这些地方的不可约二维幺正 Weil 参数，
+再给定每个实嵌入 $\tau$ 上的偶权 $k_\tau\geq 2$。
+有一个 $E$ 上的幺正正则代数尖点表示 $\Theta$，满足以下条件。
+\begin{enumerate}
+\item 所给各有限位的参数至多相差未分歧幺正扭曲。
+其余分歧只在 $M/K$ 完全分裂的底域素点上方，
+可避开另给的有限素点集。
+还可令每个新增分歧的底域素点至多有一个上方分歧。
+\item 中心特征有限阶，各实位为权 $k_\tau$ 的离散系列，中心特征平凡。
+\item 附加的二维系在任一有限扩张上仍绝对不可约，
+各系数素数处代数单值群的连通导群都是 $\SiI_2$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+先在一个新选的完全分裂素点的某个上方，
+再指定一个不可约二维有限像参数，例如从未分歧二次域诱导非共轭不变的驯特征。
+由引理 \ref{lem:cube-splitaux}，选有限阶中心特征 $\omega$，
+在指定处的单位上等于指定参数的行列式。
+该引理用有限 idèle 单位群延拓，故可取实位平凡。
+其中各次应用 Chebotarev 均可避开先前已选的底域素点，
+故每个新辅助素点只用其一个上方。
+在指定处改变参数的未分歧幺正扭曲，使行列式准确地等于 $\omega$；
+这只须对一个模一复数开平方。
+
+在两个不同剩余特征、$\omega$ 未分歧的新的完全分裂素点上各选一个上方。
+取 $E$ 上每个实位及这两个有限位分歧、其余均分裂的四元数代数 $B$。
+存在性来自实位个数为偶数。
+在 $B^\times(\mathbb A_E)$ 上取按中心特征 $\omega$ 变换的纯张量函数 $f$，
+模中心紧支撑。在指定处取所给超尖点表示的矩阵系数，
+在实位取
+\[
+      \symC^{k_\tau-2}\C^2\otimes\det^{-(k_\tau-2)/2}
+\]
+限制到 Hamilton 四元数乘法群的矩阵系数。
+均取在单位元非零的对角系数，并采用右平移实现所给表示。
+在 $B$ 分歧的两个有限位，取 $\omega$ 的未分歧平方根沿约化范数的拉回。
+其余有限位取在局部中心乘紧开群上按 $\omega$ 延拓的示性函数。
+若 $\omega$ 未分歧，紧开群先用标准极大紧群；
+否则取小到其与中心之交在 $\ker\omega$ 中。
+
+将 $f$ 对 $E^\times\backslash B^\times(E)$ 作 Poincaré 求和。
+在单位元处能有贡献的有理类只有限多个，
+因为射影乘法群的有理点在其 adèle 群内离散，且模中心支撑紧。
+在另一个新的完全分裂素点的一个上方缩小紧开群，
+使单位元处只剩恒等类，因而级数非零。
+这里每个非恒等有理类在任一完成中仍非恒等。
+模中心商紧，所得自守函数的非零不可约投影
+具有指定的局部矩阵系数类型，在其余要求处有极大紧群不动向量。
+指定了超尖点成分，所以不是一维表示。
+按 Jacquet--Langlands，\textit{Automorphic Forms on $\GI(2)$}，
+LNM 114，定理 16.1 及其实位对应，转移给出所需 $\Theta$。
+
+二维表示以中心特征为乘子极化，偶权保证该中心特征在实位平凡。
+应用 \href{https://arxiv.org/pdf/1010.2561\#page=33}
+{[BLGGT] 定理 2.1.1} 得全处纯性、缓增性和局部整体相容。
+在 $B$ 分歧的两个有限位，转移均为 Steinberg 的未分歧扭曲。
+任一系数素数至少避开其中一处，
+所以相应的局部 Galois 表示含有非平凡幺幂元。
+全局半单二维表示若可约则为两条特征之和，不可能含有这样的元。
+其代数单值群的单位连通分支为约化群，又含有非平凡幺幂元，
+故导群为 $\SiI_2$。这也证明了任一有限扩张上的不可约性。
+\end{proof}
+
+\subsection{从三次及本原四次域诱导}
+
+设 $d=3$ 或 $4$，$n=2d$，且
+\[
+        D=\InI_{W_e}^{W_k}\delta,\qquad [e:k]=d,\qquad
+        \dim\delta=2 .
+\]
+若 $d=4$，暂设 $e/k$ 无二次中间域。
+取一个偶次全实数域 $K$ 和 $u$ 使 $K_u=k$。
+例如在目标有理素点指定一个可分多项式的不可约因子，
+必要时加上互异的一次因子补足偶次数，
+再用弱逼近同时令实根互异，另在一个新素点保证多项式不可约。
+按引理 \ref{lem:cube-monoall} 证明中合成 CM 域前的构造，
+取全实域塔 $K\subset E\subset M$，实现 $e/k$ 及其正规闭包，
+使 $u$ 在 $M$ 中只有一个上方。
+三次时 $\Gal(M/K)$ 为 $C_3$ 或 $S_3$，
+本原四次时为 $A_4$ 或 $S_4$。
+令 $H$ 分别为正则作用的正规子群 $C_3$ 或 $V_4$，
+$N=M^H$，则 $M=EN$，且 $N/K$ 为可解 Galois 扩张。
+
+由引理 \ref{lem:cube-real-two} 取 $\Theta$，
+实现 $\delta$ 至多差未分歧扭曲，且所有实权互异。
+记 $Q$ 为其幺正局部参数族，$R_\ell$ 为相应的算术表示。
+则 $R_\ell|_{G_M}$ 及其对应于 $E/K$ 的 $d$ 个共轭两两不同，
+因其在任一固定实嵌入处给出不同的权对。
+这些共轭均不可约。
+沿 $M/E$ 可解基变换，再沿 $M/N$ 作循环塔的自守诱导。
+每一步仍尖点，这也可直接由共轭的互异性及不可约性看出。
+在 $N$ 上得到的尖点表示 $\Sigma_N$ 的参数正是
+\[
+  U|_N,\qquad U=\InI_{E/K} Q.
+\]
+实位处的 $d$ 对指数为 $\pm(k_\tau-1)/2$，
+互异且全为半奇整数，故 $\Sigma_N$ 是正则代数的。
+令 $T_\ell=\InI_{G_E}^{G_K}R_\ell$，它限制到 $G_N$ 仍不可约，
+因为 $H$ 对上述 $d$ 个不同的不可约块传递作用。
+
+应用附录 \ref{app:cube-seven} 的下降，取 $a=1/2$，
+即先将 $\Sigma_N$ 乘 $|\det|^{d-1}$，
+使附加的 Galois 表示为 $T_\ell|_{G_N}$。
+此处用的是
+\href{https://arxiv.org/pdf/1812.09999\#page=175}
+{Allen 等命题 6.5.13(2)} 的全实域情形。
+撤去同一范数幂后得到 $K$ 上的幺正尖点表示 $\Sigma$。
+全体实位在全实扩张中分裂。
+有限位由 \href{https://arxiv.org/pdf/1411.2520\#page=2}
+{Varma 的半单比较} 及同样的通有子商唯一性，
+得到含单值算子的完整参数 $U$。
+这里的缓增性由引理 \ref{lem:cube-real-two} 及有限诱导给出，
+更换系数素数可避开任一待比较的有限位。
+在 $u$ 处，$e^\times$ 的未分歧特征均可写成
+$k^\times$ 的未分歧特征沿范数的拉回，故 $U_u$ 是 $D$ 的未分歧扭曲。
+
+
+\subsection{带符号的三次张量诱导}
+
+将 $E$ 的 $K$ 嵌入编号为 $i=1,\ldots,d$，相应的共轭域记为
+$E_i\subset M$，参数记为 $Q_i$。
+以下分解可在直积 $\GI_2^d$ 与置换群的半直积中完成，
+所以也对每个局部参数成立，包括分解群不传递和存在单值算子的情形。
+我们要为 $\wC^3 U$ 建立算术全处函数方程。
+取三个次数按它们落入哪些二维块分类。
+\begin{enumerate}
+\item 次数分配为 $(2,1)$。每个有序对 $(i,j)$，$i\ne j$，给出
+$\det Q_i\otimes Q_j$。
+其稳定子的不动域为 $E_iE_j$。
+交换两个出现的块不保持这组次数，所以其稳定子上没有换位符号。
+从 $E_j$ 到 $E_iE_j$ 可能为非正规的三次扩张，
+因为四次 $S_4$ 情形中 $\Gal(M/E_j)=S_3$，
+且同时固定两点的子群为 $C_2$。
+\item 次数分配为 $(1,1,1)$。
+设 $\{i,j,l\}$ 为对应无序三元子集，其稳定子的不动域为 $A$。
+在三次情形 $A=K$，在四次情形 $A$ 是被略去的那个共轭域。
+该稳定子在这三个元素上传递作用，
+令 $B=AE_i$，于是 $[B:A]=3$。
+在稳定子上，这个八维参数是
+\begin{equation}\label{eq:cube-sign-asai}
+        \operatorname{As}^{(3)}_{B/A}(Q_i|_B)\otimes\xi,
+\end{equation}
+其中 $\operatorname{As}^{(3)}$ 是普通张量诱导，
+$\xi$ 是在这三个元素上的置换符号。
+这一符号来自交换外积中两个奇次数因子。
+\end{enumerate}
+
+这里须留意 $S_3$ 的二阶子群未必正规。
+以下给出不依赖把该非正规三次扩张写为循环塔的论证。
+设 $C=E_iE_j$ 或 $C=B$，并固定其中所用的共轭域 $E_j$ 或 $E_i$，
+记为 $E_*$。
+$M/E_*$ 及 $M/C$ 都是可解 Galois 扩张。
+先将相应的 $\Theta_*$ 基变换至 $M$，
+再以 $R_{\ell,*}|_{G_C}$ 为给定表示，
+沿 $M/C$ 用上述全实域的可解下降。
+引理 \ref{lem:cube-real-two} 的第三项保证适用。
+故 $Q_*|_C$ 在每个地方均由 $C$ 上的尖点表示实现。
+这同时处理 $C/E_*$ 非正规的情形。
+
+第一类遂由二元标准函数方程处理。
+第二类中将 $B$ 上的二元表示扭以 $\xi\circ N_{B/A}$，
+其张量诱导中的扭曲正是 $\xi^3=\xi$。
+按 \href{https://arxiv.org/pdf/1701.01516\#page=3}
+{Henniart--Lomelí 定理 1.1 和第 5 节}，
+式 \eqref{eq:cube-sign-asai} 在每个有限位的算术 $\gamma$ 因子
+与拟分裂三重对称型 $D_4$ 的 Langlands--Shahidi 因子相符。
+该定理也处理 $B\otimes_A A_v$ 有多个域因子的情形。
+无穷处对应为通常的阿基米德比较。
+故三次张量诱导的部分函数方程给出算术全处函数方程。
+最后逐个轨道从相应不动域诱导到 $K$，
+由局部常数的诱导公式及全局 $\lambda$ 因子乘积为一，
+得到 $\wC^3 U$ 所需的算术函数方程。
+
+另写 $\Sigma$ 的外立方部分函数方程。
+在 $u$ 以外，若某个上方的 $\Theta$ 分歧，则所在底域素点完全分裂，
+所有块的半单参数维数至多二。
+否则每个上方的参数是两条未分歧线的和，
+每条线的诱导维数至多 $d\le 4$。
+所以这些地方的 $\gamma$ 因子比较均由附录 \ref{app:cube-ext} 的乘法性得到，
+无须六维稳定性。
+消去后得到 $c(\Pi)=1$。
+
+\subsection{本原性归约}
+
+\begin{proof}[定理 \ref{thm:cube-real-ai} 的证明]
+按乘法性只需处理维数至少六的超尖点块。
+七维非本原参数必为单项。
+八维非本原参数从次数 $2,4,8$ 的扩张诱导。
+二次和单项情形已证，四次情形若有二次中间域就用诱导的传递性，
+否则由上面的本原四次域论证处理。
+六维非本原参数同理由二次、三次和单项三种情形处理。
+
+最后说明六维参数必非本原。
+未分歧扭曲后可设有限像，令 $P$ 为野惯性像。
+若 $P$ 有多个互异的不可约型出现，则型空间的稳定子给出真诱导。
+否则唯一出现的型维数为一个剩余特征的幂，故至多为三。
+它可延拓到惯性，因为惯性模 $P$ 循环，
+每个惯性型因而有同一维数。
+全群模惯性仍循环，故总表示限制到惯性为互异型的单个轨道。
+轨道长度至少二，仍是真诱导。
+这证明了结论。
+\end{proof}
+
+\section{不预设局部完全分裂的整系数消去}\label{app:cube-dress}
+
+这里给出一个可脱离外立方问题使用的步骤。
+设 $T/K$ 为任意有限 Galois 数域扩张，$G=\Gal(T/K)$。
+对 $H\leq G$ 写 $K_H=T^H$。
+通常把一个整体恒等式从 $T$ 降到 $K$ 时，会用 Brauer 诱导并处理特征扭曲。
+若可以验证所有可解群 $H$ 所对应的 $K_H$ 上的恒等式，
+则还可直接作如下整系数消去，连局部因子的诱导公式都不用假设。
+
+\begin{lem}\label{lem:cube-dress}
+存在只依赖于 $G$ 的整数 $a_H$，$H$ 遍历可解子群的共轭类代表，
+使得对每个可解子群 $\Delta\leq G$，在有限 $\Delta$ 集的 Burnside 环内
+\[
+        \sum_H a_H [\Res^G_\Delta(G/H)]=[\{\ast\}].
+\]
+特别地，对 $K$ 的任一地方 $v$，给每个有限扩张 $L/K_v$ 任意指定一个值
+$b_v(L)$，只依赖于 $K_v$ 同构类，取值于某个交换群。
+则
+\begin{equation}\label{eq:cube-dress}
+        b_v(K_v)=
+        \prod_H\left(\prod_{w\mid v \ {\rm in}\ K_H}
+                             b_v((K_H)_w)\right)^{a_H}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+这是 Dress 的整幂等元在可解子群族上的情形，
+参见 \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Bohme2.pdf\#page=19}
+{Böhme 定理 3.4}。给出直接的整性证明。
+对每个 $J\leq G$ 令 $m(J)$ 在 $J$ 可解时为一，其余为零。
+欲取一个虚 $G$ 集使它在 $J$ 的不动点数等于 $m(J)$。
+从大群到小群，按共轭类递归。
+对任何虚 $G$ 集 $X$，数 $x(J)=|X^J|$ 满足
+\[
+    \sum_{gJ\in N_G(J)/J}x(\langle J,g\rangle)
+                        \equiv 0\pmod{|N_G(J)/J|},
+\]
+因为这是 $N_G(J)/J$ 在 $X^J$ 上的轨道计数公式。
+$m$ 也满足同一同余式，因 $\langle J,g\rangle/J$ 循环，
+所以和式中各项恒为 $m(J)$。
+已从 $m$ 减去较大群的相应倍数后，
+对当前 $J$，同余式中除 $gJ=J$ 外全为零。
+余下的值恰能被 $|(G/J)^J|=|N_G(J)/J|$ 整除，
+故可减去整倍的 $[G/J]$。
+不可解群不会在此得到非零系数，因为不可能包含于先前的可解群中。
+
+所得虚 $G$ 集限制到可解 $\Delta$ 时，
+每个子群的不动点数均为一。
+同样的三角递归给出标记映射的单射性，所以该限制等于一个点。
+对数域，取 $T$ 的一个 $v$ 上方，分解群 $\Delta$ 必可解。
+$G/H$ 上每个 $\Delta$ 轨道对应 $K_H$ 的一个 $v$ 上方，
+其点稳定子在选定的 $T$ 的完成中的不动域与相应完成同构。
+把每个轨道按该完成赋值并对不交并取积，即得式 \eqref{eq:cube-dress}。
+\end{proof}
+
+\begin{cor}\label{cor:cube-dress-fe}
+给定一族局部参数 $U_v$，
+并对每个 $L/K_v$ 由 $U_v|_L$ 指定局部因子。
+若每个可解 $H$ 的 $K_H$ 上相应 Euler 乘积在某一右半平面绝对收敛，
+有亚纯延拓及以所给局部因子写成的完整函数方程，
+则 $K$ 上的函数同样如此。
+也可只用于两套局部 $\gamma$ 因子之商，
+只要每次比较均只有有限多个地方的贡献且参数逐处相符。
+\end{cor}
+\begin{proof}
+对局部 $L$、对偶 $L$、$\epsilon$ 因子或所比较的商
+分别应用式 \eqref{eq:cube-dress}，取非零亚纯函数乘法群。
+加性特征均取自 $K$ 的同一非平凡整体特征沿迹的拉回。
+绝对收敛区内的 Euler 乘积可逐处相乘，
+然后在两个半平面分别作延拓和函数方程比较。
+因指数为整数，所得函数均单值亚纯。
+\end{proof}
+
+\paragraph{用途。}
+例如 $U$ 为一个纯正则系的幺正参数，
+它在 $T$ 上自守，且附加表示限制到 $G_T$ 仍绝对不可约。
+当 $K$ 和 $T$ 全实或均为 CM 域时，
+各可解 $H$ 上的自守性可由 Allen 等命题 6.5.13(2) 得到。
+若只知道各 $K_H$ 上某种解析局部因子与算术局部因子的整体乘积相等，
+式 \eqref{eq:cube-dress} 已足以恢复 $K$ 上的乘积等式。
+不要求 $T$ 的任何指定地方完全分裂，
+也不要求高次表示本身能沿 $T/K$ 作自守下降。
+
+\section{八维三次张量诱导的外立方}\label{app:cube-triple}
+
+本节令 $e/k$ 为三次 étale 代数，可为域、二次域与 $k$ 的积或 $k^3$。
+对每个域因子取一个不可约二维 Weil 参数，合写为 $Q$，
+令 $\operatorname{As}^{(3)}_{e/k}Q$ 为其张量诱导，
+其中不同域因子的张量诱导再取普通张量积。
+\begin{thm}\label{thm:cube-triple}
+设 $\Pi$ 为 $\GI_8(k)$ 的超尖点表示。
+若 $D=\langC(\Pi)$ 至多相差一个特征扭曲等于
+$\operatorname{As}^{(3)}_{e/k}Q$，
+则其外立方的局部 $\gamma$ 因子与算术因子精确相同。
+\end{thm}
+
+\subsection{外立方内的置换符号}
+
+对三个二维空间 $X_i$，记 $A_i=X_i\otimes\det X_i$，
+$B_i=\symC^3 X_i$。
+有相容于三个空间的同构及置换的分解
+\begin{equation}\label{eq:cube-triple-decomp}
+ \wC^3(X_1\otimes X_2\otimes X_3)
+    = \bigotimes_{i=1}^3 A_i\ \oplus\
+           \bigoplus_{i=1}^3 B_i\otimes A_j\otimes A_l
+                       \otimes\operatorname{or}\{j,l\}.
+\end{equation}
+这里 $\{i,j,l\}=\{1,2,3\}$，
+$\operatorname{or}\{j,l\}$ 为对调 $j,l$ 时变号的取向线，
+即以 $j,l$ 为基的二维空间的最高外幂。
+右边第一项上置换三个 $A_i$ 不带额外符号。
+
+为证此式，在三次张量幂的槽位上用 $S_3$。
+记 $P$ 为其二维标准表示，则
+$X_i^{\otimes3}=B_i\boxtimes\one\oplus A_i\boxtimes P$。
+取三个这样的式子的张量积，再抽出对角 $S_3$ 的符号部分。
+$P^{\otimes2}$ 的符号部分是 $\wC^2P$，
+故交换给出这两项的两个空间时变号。
+$P^{\otimes3}$ 的符号部分维数一，且落在 $\symC^3 P$ 中，
+因为对坐标和为零的三元组，
+三对坐标差的交错乘积给出非零的三次交错多项式。
+故交换三个空间时这一部分无额外符号。
+余下的 $P$ 次数零与一均不贡献。
+这也给出维数核查 $8+3\cdot 16=56$。
+
+\subsection{张量诱导及其各个组成的正则化}
+
+\begin{proof}[定理 \ref{thm:cube-triple} 的证明]
+由定理 \ref{thm:cube-exterior}，可以忽略特征扭曲。
+每个局部参数经未分歧扭曲可取幺正且有限像。
+该扭曲在张量诱导中只产生基域的一个特征扭曲。
+
+如附录 \ref{app:cube-real-ai}，选偶次全实域 $K$ 及 $K_u=k$，
+并将 $e/k$ 的每个域因子全局化为全实扩张 $E_a/K$，
+使其在 $u$ 的完成就是所给域。
+这里域因子分别处理，故也允许 $E_a=K$ 重复出现。
+写 $E=\prod_a E_a$，$M$ 为全部正规闭包的合成。
+在每个 $E_a$ 上用引理 \ref{lem:cube-real-two}，
+将给定的局部二维参数全局化为 $\Theta_a$，
+记其幺正参数族为 $Q_a$，算术系为 $R_{a,\ell}$。
+各次选择的新增分歧底域素点相互避开，均在 $M/K$ 完全分裂。
+每个这样的素点之上，在所有 $E_a$ 中共有且仅有一个分歧位。
+给所有的实嵌入互异的偶权 $k_\tau$，
+使 $b_\tau=k_\tau-1$ 为互异的七的幂。
+重复出现的域按不同的因子分别编号。
+
+置
+\[
+          U=\operatorname{As}^{(3)}_{E/K} Q,\qquad
+          R_\ell=\operatorname{As}^{(3)}_{E/K} R_{a,\ell}.
+\]
+写 $I$ 为 $E$ 到 $M$ 的三个 $K$ 嵌入组成的带标号集合。
+在 $G_M$ 上，$R_\ell$ 是三个共轭二维项 $X_{i,\ell}$ 的张量积。
+按式 \eqref{eq:cube-triple-decomp}，$\wC^3 R_\ell$
+由 $K$ 上的一个八维项及各 $i\in I$ 的轨道给出的诱导项组成。
+每个代表 $i$ 在其稳定子的不动域 $C_i$ 上给出
+\[
+   W_{i,\ell}=\symC^3 X_{i,\ell}\otimes
+     (X_{j,\ell}\otimes\det X_{j,\ell})\otimes
+     (X_{l,\ell}\otimes\det X_{l,\ell})\otimes\operatorname{or}\{j,l\}.
+\]
+这里两个可被交换的因子按张量诱导理解。
+八维项记为 $W_{0,\ell}$，即 $R_\ell$ 乘三个行列式的张量诱导特征。
+
+逐项核对应用潜在自守定理所需的条件。
+\begin{enumerate}
+\item \textbf{相容性及纯性。}
+有限位外的 Frobenius 特征多项式由各置换循环的相应幂
+在单个二维块上的特征多项式决定。
+确实，一次循环中可以依次改变各块的基，
+使除了最后一步外的各个映射为恒等，
+最后一步即循环合成。
+此描述也适用于 Schur 函子及取向线，
+所以得到弱相容系。
+限制到 $M$ 后均为 de Rham，因而在原域也为 de Rham。
+在 $M$ 不分歧且原系晶性的系数素点，
+张量诱导在未分歧扩张后晶性，故本来就晶性。
+幺正自守参数与其算术系相差 $|\cdot|^{-1/2}$ 的规范化。
+$R_\ell$ 的纯权为三，$W_{0,\ell}$ 及 $W_{i,\ell}$ 的纯权为九，
+因为在 $M$ 上逐项如此。
+对任一指定的非系数有限位，
+Weil--Deligne 构造与这些运算相容。
+具体地，将参数先限制到正规闭包，
+单值算子是各张量槽位算子的和，
+而对原 Weil 群的作用由置换各槽位的诱导构造给出。
+因此幺正化后的参数分别为 $U$ 和式 \eqref{eq:cube-triple-decomp} 的相应局部项，
+且全部缓增。
+\item \textbf{全奇极化。}
+每个二维因子有行列式交错配对。
+张量三项取乘积仍交错，乘子为行列式的张量诱导，
+在每个实位取复共轭时为 $(-1)^3=-1$。
+$\symC^3 X$ 和 $X\otimes\det X$ 均有交错配对，乘子为 $(\det X)^3$，
+故 $W_{0,\ell},W_{i,\ell}$ 同样全奇且可极化。
+置换相同性质的槽位不改变配对，取向线平方平凡。
+\item \textbf{正则性。}
+在任一实位，$U$ 及 $W_0$ 的幺正无穷指数是
+$\frac12(\pm b_i\pm b_j\pm b_l)$，
+$W_i$ 的幺正指数为
+$\frac12(m b_i\pm b_j\pm b_l)$，其中 $m=-3,-1,1,3$。
+对每一项，这些指数各自互异。
+将两式之差按七的幂比较，最低次项的系数若非零，
+绝对值至多三，不能被七整除。
+\item \textbf{不可约性。}
+由引理 \ref{lem:cube-real-two}，
+在 $G_M$ 上每个二维因子的代数单值群的连通导群为 $\SiI_2$。
+三者联合的连通导群投影到每个因子均满，
+若不为完整直积，必有两个 $\mathfrak{sl}_2$ 投影在一个单因子上对角耦合。
+这是因为半单 Lie 代数分解为简单理想，
+每个投影恰好在一个简单理想上非零。
+但 $\mathfrak{sl}_2$ 的自同构均为内自同构，
+故在某个有限扩张上，这两个二维表示的伴随无迹表示同构。
+其 Hodge--Tate 权应相等，与两组权 $\{0,\pm b_i\}$ 不同矛盾。
+于是连通导群确为 $\SiI_2^3$，
+由直积群的不可约表示分类，
+$R_\ell,W_{0,\ell},W_{i,\ell}$ 各自在任一有限扩张上仍绝对不可约。
+\end{enumerate}
+
+
+\medskip
+由 \href{https://arxiv.org/pdf/1010.2561\#page=74}
+{[BLGGT] 推论 5.4.2}，有全实有限 Galois 扩张 $T/K$，
+使 $R$ 在 $T$ 上自守。
+对每个可解 $H\le\Gal(T/K)$，
+由 Allen 等命题 6.5.13(2) 沿 $T/K_H$ 下降，
+并按附录 \ref{app:cube-seven} 的归一化取 $a=3/2$，
+得到 $K_H$ 上幺正尖点表示 $\Sigma_H$，
+其全处参数为 $U|_{K_H}$。
+此处仍可由半单比较与通有性恢复单值算子，
+无穷处因全实扩张完全分裂，且权正则无中间指数，参数由权决定。
+
+对于 $\wC^3 R|_{G_{K_H}}$，在 $C_i\otimes_K K_H$
+的各个域因子上以及 $K_H$ 上，
+分别对上述 $W_i$ 和 $W_0$ 用
+\href{https://arxiv.org/pdf/1010.2561\#page=75}
+{[BLGGT] 推论 5.4.3}。
+这给出每个组成所需的算术全处函数方程。
+再用参数诱导的局部常数乘积公式，合成
+$\wC^3 U|_{K_H}$ 的算术函数方程。
+另一方面 $\Sigma_H$ 有外立方的 Langlands--Shahidi 部分函数方程。
+两者在每个未分歧处相合，
+故各处 $\gamma$ 因子之商的乘积为一。
+由推论 \ref{cor:cube-dress-fe}，
+$K$ 上亦有相同的乘积等式。
+
+在 $u$ 以外的有限位，若有一个二维项分歧，
+该素点在 $M/K$ 完全分裂，其余两个二维项未分歧，
+所以参数是至多二维的块之和。
+若所有二维项都未分歧，则每个为两条线的直和。
+取这些线的张量积所给的八条基向量直线，
+Weil 群置换它们，故得到若干单项诱导。
+若参数不可约便是单项；若可约，也须排除出现本原七维块。
+这里每个置换轨道大小至多三，
+因为任选每个域因子上的两条线的一个编号，
+再沿嵌入搬运到三个槽位，槽位的置换保持所取第一条线的总数。
+因此各块维数至多三。
+在这些地方，算术比较均已成立。
+无穷处同样如此。剩余的 $u$ 处即给出所需的精确等式。
+\end{proof}
+
+\section{二维乘本原辛四维的外立方}\label{app:cube-fourspin}
+
+\begin{lem}\label{lem:cube-fourspin-global}
+设 $K$ 全实，$u$ 为有限位，$Y$ 是 $K_u$ 上一个本原的
+四维幺正 Weil 参数，并有一个非退化交错型使 $Y$ 取值于
+$\GSI_4(\C)$。
+则有 $K$ 上的幺正正则代数尖点表示 $\Theta_4$，满足
+\begin{enumerate}
+\item $\langC(\Theta_{4,u})$ 等于 $Y$ 的一个未分歧扭曲。
+除 $u$ 外的分歧可避开另给的有限集。
+\item 每个实位的参数是
+$\phi_{15}\oplus\phi_7$，其中
+$\phi_b=\InI_{W_\C}^{W_\R}((z/|z|)^b)$。
+\item $\Theta_4^\vee\otimes\omega\simeq\Theta_4$，
+其中 $\omega$ 有限阶且在所有实位平凡。
+其附加系在任意有限扩张上仍不可约，
+这里系的不可约性只要求在密度一的系数素数处成立。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+\textbf{有限位和实位。}
+用引理 \ref{lem:cube-splitaux}，选上述 $\omega$，
+使它在 $u$ 的单位上等于 $Y$ 的辛乘子。
+改变未分歧扭曲使乘子恰为 $\omega_u$。
+由 \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n3-p12-p.pdf}
+{Gan--Takeda 的局部对应主定理}，
+这个不可约四维参数对应分裂 $\GSI_4(K_u)$ 的一个超尖点表示，
+中心特征为 $\omega_u$。
+这里其参数不经真 Levi，且单值算子为零。
+每个实位取幺正全纯离散系列，极小 $U(2)$ 型最高权为 $(12,6)$。
+按 \bcpage{32}{第 2.6 节}，即 $m_1=11,m_2=4$，
+中心特征平凡，标准四维参数为 $\phi_{15}\oplus\phi_7$。
+其两侧极大紧有限的矩阵系数模中心绝对可积，
+见 \href{https://arxiv.org/pdf/2405.02966\#page=10}
+{Žunar 引理 3.5}，因 $6>4$。
+从实辛群到模中心的实辛相似群只涉及有限分支。
+
+\textbf{Poincaré 级数。}
+写 $G=\GSI_4$，$Z$ 为其中心。
+按中心特征 $\omega$ 构造函数。
+在 $u$ 处取上述超尖点表示的一个非零对角矩阵系数，
+在实处取上述可积的离散系列对角矩阵系数，
+在其余有限位按引理 \ref{lem:cube-real-two} 的作法，
+取由 $\omega$ 延拓的紧开群示性函数。
+在实位还可作一个充分接近单位的光滑紧支撑左卷积，
+使在单位元的值仍非零，并保持右侧离散系列类型。
+
+为核对收敛，写 $\bar G=G(\mathbb A_K)/Z(\mathbb A_K)$，
+$\Gamma=G(K)/Z(K)$。
+绝对值下降到 $\bar G$。
+上述卷积后的函数 $f$ 满足
+\[
+                   |f|\le h*g,\qquad
+                 h\ge0\text{ 有界紧支撑},\quad 0\le g\in L^1(\bar G).
+\]
+在实位这是卷积不等式，在有限位则用一个使绝对值左不变的紧开子群作平均。
+故对任意 $x$，
+\[
+ \sum_{\gamma\in\Gamma}|f(\gamma x)|
+ \le \int_{\bar G}g(y)\sum_{\gamma\in\Gamma}h(\gamma xy^{-1})\,\dd y
+ \le \|g\|_1\|h\|_\infty
+     \big|\Gamma\cap(\supp h)(\supp h)^{-1}\big|.
+\]
+最后一式来自任意两个有贡献的 $\gamma$ 的商。
+$\Gamma$ 为离散子群，所以上界有限。
+截去 $g$ 在紧集之外的尾部可见局部一致收敛。
+同样论证适用于右侧 Lie 代数导数，因为原离散系列的极大紧有限导数
+仍给出可积系数。
+
+在一个新的辅助有限位缩小紧开群至模中心的单位元。
+单位元处的绝对收敛给出控制收敛，
+故相应的 Poincaré 级数在单位元的值趋向 $f(1)\ne0$。
+这里每个非恒等有理类在该完成中仍非恒等。
+固定一个级数非零的层次。上式也说明级数有界，故模中心平方可积。
+沿每个真抛物子群的幺幂根基展开常数项，
+由 $u$ 处超尖点矩阵系数的常数项消失得零；
+展开时绝对收敛来自上式及幺幂群的整体商紧。
+取非零的尖点谱投影，得到含所指定成分的 $\GSI_4$ 尖点表示。
+此处 Poincaré 求和对 $u$ 处的右作用、实处的
+$(\mathfrak g,K_\infty)$ 作用均等变，
+故非零投影保留这两个不可约类型。
+
+\textbf{转移与不可约性。}
+按 \href{https://arxiv.org/pdf/1807.03988\#page=35}
+{Gee--Taïbi 第 6.1 节、定理 7.4.1} 的分类，
+含非平凡 Arthur $\SiI_2$ 的各型在四维无穷小特征中至少有两个数相差一。
+这是因为每个 $[m]$，$m\ge 2$，给出步长一的连续指数。
+但这里四个数为
+$15/2,7/2,-7/2,-15/2$，故只能是一般型或 Yoshida 型。
+后者在 $u$ 的四维参数可约，也不可能。
+一般型的四维转移是尖点且有所述的自对偶关系，
+每个地方的四维参数确为原参数的标准复合，
+参见同文命题 7.3.1、定理 7.4.1 及注 7.4.7。
+由实位的四个指数可知这是正则代数表示。
+
+由 [BLGGT] 定理 2.1.1，
+对于与 $u$ 剩余特征不同的任一系数素数，
+所附表示在 $u$ 处不可约，故全局亦不可约。
+对任一有限正规扩张作限制。
+如果出现多个互异的不可约型，则全局 Galois 群传递置换对应的真型空间。
+$u$ 的分解群也必须传递置换它们，否则局部可约。
+但这使 $Y$ 从一个严格子群诱导，与本原性矛盾。
+因此限制是单型的，而重数大于一与 Hodge--Tate 权互异矛盾。
+这就给出最后一个断言。
+\end{proof}
+
+
+\begin{thm}\label{thm:cube-fourspin}
+设 $D$ 在扭以一条特征后为 $X\otimes Y$，
+其中 $X$ 为不可约二维参数，$Y$ 为本原四维辛相似参数。
+若 $D$ 不可约，则相应的 $\GI_8$ 外立方有 $c(\Pi)=1$。
+\end{thm}
+
+\begin{proof}
+由定理 \ref{thm:cube-exterior} 可忽略特征扭曲，
+尤其可将 $X,Y$ 均取为幺正。
+如上选偶次全实数域 $K$ 及 $K_u=k$。
+用引理 \ref{lem:cube-fourspin-global} 和 \ref{lem:cube-real-two}
+在 $K$ 上分别全局化 $Y,X$，
+令二元权为 $32$，并使两者在 $u$ 外的分歧素点互不相交。
+以下仍用 $X,Y$ 表示两族幺正参数，$R_X,R_Y$ 表示所附的算术系。
+令 $U=X\otimes Y$，$R=R_X\otimes R_Y$。
+
+四个系
+\[
+                 R_X,\quad \symC^3 R_X,\quad R_Y,\quad R
+\]
+均纯、正则、全奇可极化且在任意有限扩张上不可约，
+在最后一项只需检验密度一的系数素数。
+前三个系的结论由两条引理和 $\SiI_2$ 的对称幂理论得到。
+关于 $R$，两因子的交错配对相乘给出对称配对，
+乘子在每个复共轭处为 $+1$，这正是正交情形的全奇性。
+其纯权为四，幺正无穷指数是
+$\pm31/2$ 与 $15/2,7/2,-7/2,-15/2$ 各自的和，
+故互异且没有零。
+为核对不可约性，考虑联合代数单值群的连通导群。
+它的某一简单 Lie 理想以 $\mathfrak{sl}_2$ 投影到二元因子。
+若该理想在四元因子上的投影也非零，则在通过有限扩张使单值群连通后，
+$\adI^0 R_X$ 嵌入 $\End(R_Y)$，这是把该理想看作共轭作用的子模。
+前者有 Hodge--Tate 权 $31$，后者的所有权绝对值至多 $15$。
+故该理想在四元因子上作用平凡。
+连通导群遂有独立的二元因子，
+其余因子在四元空间上不可约，故张量积不可约。
+
+用 \href{https://arxiv.org/pdf/1010.2561\#page=74}
+{[BLGGT] 定理 5.4.1} 同时实现这四个系的潜在自守性，
+取全实 Galois 扩张 $T/K$，
+再对每个可解 $H\le\Gal(T/K)$ 用前述下降。
+于是 $K_H$ 上几何归一化撤去后，$X,\symC^3 X,Y,U$
+均为全处参数已知的幺正尖点表示。
+这里 $R$ 的归一化为 $a=2$，故先下降正则代数表示，
+再撤去 $|\det|^{7/2-2}$；半整数范数幂没有问题。
+各实位的正则对称权无中间零指数，
+有限位用半单比较和通有性，理由同前。
+
+下面的表示环恒等式避免了对重复权的 Schur 表示直接用正则提升：
+\begin{align}
+   \wC^3(X\otimes Y)={}&\symC^3 X\otimes\wC^3 Y
+      \ \oplus\ (U\otimes\det X)\otimes\wC^2Y \notag\\
+      &{}-\ (X\otimes\det X)\otimes\wC^3Y .
+                                    \label{eq:cube-24}
+\end{align}
+确实，外立方的两项是 $(3),(1,1,1)$ 及 $(2,1),(2,1)$，
+且 $S_{(2,1)}Y=Y\otimes\wC^2Y-\wC^3Y$，
+$S_{(2,1)}X=X\otimes\det X$。
+维数核查为 $16+48-8=56$。
+$\wC^3Y=Y^\vee\otimes\det Y$，
+$\wC^2Y$ 有 Kim--\href{https://doi.org/10.17323/1609-4514-2009-9-1-33-45}{Henniart}
+的全处等压实现。
+对式 \eqref{eq:cube-24} 右边每项用 Rankin--Selberg 函数方程，
+得到 $\wC^3U$ 的算术函数方程。
+这些运算与对偶、单值算子及局部常数相容。
+
+另用 $U$ 的外立方部分函数方程，比较两边。
+按推论 \ref{cor:cube-dress-fe}，$K$ 上 $\gamma$ 商的乘积为一。
+除 $u$ 外，每个有限位至少有 $X,Y$ 中的一侧未分歧，
+所以 $U$ 的半单参数均是至多四维的块之和，
+这些地方的商为一。
+无穷处亦然，故目标位的商为一。
+\end{proof}
+
+\section{本原八维情形的穷尽}\label{app:cube-eight}
+
+\begin{thm}\label{thm:cube-eight}
+设 $k$ 为特征零非阿基米德局部域，$\Pi$ 为 $\GI_8(k)$ 的超尖点表示。
+则
+\[
+          \gamma_{\rm LS}(s,\Pi,\wC^3,\psi)
+             =\gamma(s,\wC^3\langC(\Pi),\psi).
+\]
+因此在定理 \ref{thm:cube-exterior} 的全部范围内，
+任何剩余的未知常数只能来自剩余特征七时的七维本原超尖点块。
+\end{thm}
+
+\subsection{来自野惯性的六维辛空间}
+
+由定理 \ref{thm:cube-real-ai}，只需处理本原参数 $D$。
+先作未分歧扭曲使像有限。
+由 \href{https://arxiv.org/pdf/1809.05666\#page=8}
+{Bushnell--Henniart 第 3.1 节及其中引述的 Koch 定理}，
+剩余特征必为二，$D$ 限制到野惯性不可约，
+而其射影野惯性像 $V$ 为六维 $\kkII_2$ 空间。
+两个射影元素的提升的交换子定义非退化交错型
+$b:V\times V\longrightarrow\kkII_2$，即交换子为 $(-1)^{b(x,y)}$。
+Weil 群对 $V$ 的作用经一个有限驯商 $J$，
+且没有非零 $J$ 不变全迷向子空间。
+于是每个 $J$ 不变空间均非退化，因为其根基是这样的全迷向子空间。
+逐步取正交补可将 $V$ 分解为不可约辛空间的正交和。
+
+\begin{lem}\label{lem:cube-symp6}
+这个 $J$ 作用有以下两种可能之一：
+\begin{enumerate}
+\item 有一个由 $J$ 置换的三个互相正交的非退化二维平面组成的分解；
+\item 有 $J$ 不变的非退化分解 $V=V_2\perp V_4$，
+其中 $V_4$ 不可约，且 $J$ 在 $V_4$ 上的像有一个正规五阶子群。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+只需考察维数 $2r=4,6$ 的不可约项 $W$。
+在其作用像中记 $t$ 为驯惯性生成元，$\varphi$ 为算术 Frobenius 的像。
+$t$ 为奇阶，$\varphi t\varphi^{-1}=t^{2^f}$，
+其中 $2^f$ 是 $k$ 的剩余域大小。
+故每个 $t$ 的 $\kkII_2$ 同型分量都被 $\varphi$ 保持，
+即 $t$ 只出现一个不可约型。
+
+先设作用像为阿贝尔群。
+不可约性使其嵌入 $\kkII_{2^{2r}}^\times$，故为循环群。
+若一个生成元的阶为 $m$，则 $2$ 模 $m$ 的阶为 $2r$。
+因表示自对偶，逆也在同一 Frobenius 轨道中，
+故 $m\mid 2^r+1$。
+这给出 $r=2$ 时 $m=5$，$r=3$ 时 $m=9$。
+若作用像非阿贝尔，则 $t\ne1$。
+同一论证应用于 $t$ 的唯一不可约型：
+它自对偶且维数整除 $2r$，
+所以或者维数为 $2r$，此时 $t$ 的阶仍分别为五或九，
+或者维数为二，此时 $t$ 的阶为三。
+五阶的情形已给出第二种结论。
+
+\paragraph{含正规九阶群的情形。}
+把 $W$ 识别为 $\kkII_{64}$，
+令该群的生成元为乘以一个九阶元 $z$。
+正规化这个群的线性变换都是 $x\mapsto a x^{2^j}$，
+因为 $\kkII_2[z]=\kkII_{64}$。
+$b$ 有形式
+\[
+            b(x,y)=\operatorname{Tr}_{64/2}(cxy^8),
+          \qquad c\in\kkII_8^\times .
+\]
+确实用迹配对表示一般的双线性型，
+九阶元不变性使第二个变量的线性化多项式
+只余满足 $2^j\equiv -1\bmod 9$ 的一项，
+对称性给出 $c=c^8$。
+利用 $\kkII_{64}/\kkII_8$ 的范数满射可调整坐标使 $c=1$。
+现在保持 $b$ 的上述半线性变换必须满足 $a^9=1$。
+考察三个 $\kkII_2$ 平面
+\[
+                 \kkII_4,\qquad z\kkII_4,\qquad z^2\kkII_4 .
+\]
+因 $z^3\in\kkII_4$，三者被这些变换置换；
+$z$ 在 $\kkII_4$ 上次数为三，故为直和。
+又对 $m=\pm1,\pm2$，
+$\operatorname{Tr}_{64/4}(z^m)=0$，
+因 $z,z^4,z^{16}$ 是 $z$ 乘三个三次单位根。
+所以这三个平面互相正交，从而也各自非退化。
+
+\paragraph{驯惯性像三阶且全像非阿贝尔的情形。}
+此时 $\varphi t\varphi^{-1}=t^{-1}$，
+$A=\varphi^2$ 属于作用像的中心。
+不可约性使 $A$ 的极小多项式不可约，设次数为 $d$。
+在代数闭包上，每个 $A$ 特征空间都被 $t,\varphi$ 保持，
+且 $t$ 的两个三阶特征空间被 $\varphi$ 交换，
+所以 $2r/d$ 为偶数，即 $d\mid r$。
+若 $d$ 为奇数，由自对偶性可知 $A=1$。
+这时 $\varphi$ 在特征二下有非零不动向量 $v$，
+而 $\kkII_2[t]v$ 是二维不变空间，矛盾。
+故只能有 $r=d=2$，此时 $A$ 的阶为三。
+于是
+\[
+                 W=\ker(A-t)\ \oplus\ \ker(A-t^{-1}).
+\]
+两项被 $\varphi$ 交换，故均为二维。
+它们正交，因为 $A,t$ 的两组联合特征中没有跨组的互逆配对。
+这就给出了第一种分解，连同剩余的二维项即完成证明。
+\end{proof}
+
+\subsection{从辛平面恢复张量参数}
+
+\begin{lem}\label{lem:cube-factor}
+在引理 \ref{lem:cube-symp6} 的第一种情形，
+$D$ 在特征扭曲后为一个三次 étale 代数上的二维参数的张量诱导。
+在第二种情形，它在特征扭曲后为二维与四维本原参数的张量积，
+且四维参数保持一个交错型至多差标量。
+\end{lem}
+
+\begin{proof}
+记 $S$ 为 $D$ 的八维表示空间。
+对每个 $v\in V$ 选一个射影提升 $P_v\in\GI(S)$。
+共轭 $P_xP_vP_x^{-1}=(-1)^{b(x,v)}P_v$，
+故各 $P_v$ 属于互异的特征线。
+维数计数表明它们是 $\End(S)$ 的一组基。
+对正交分解的每个非退化项 $V_i$，
+以 $P_v$，$v\in V_i$ 张成子代数 $\AAc_i$。
+各代数两两交换，乘法给出
+\[
+                   \bigotimes_i \AAc_i \simeq \End(S).
+\]
+每个 $\AAc_i$ 由有限群代数的商得到，中心由非退化性知只有标量，
+故为矩阵代数 $\End(S_i)$，其中 $\dim S_i=2^{\dim V_i/2}$。
+因而可取 $S=\bigotimes_i S_i$。
+
+Weil 群按其在 $V_i$ 上的置换共轭这些矩阵代数。
+一个 $V_i$ 的稳定子给出 $\End(S_i)$ 的代数自同构，
+故由 Skolem--Noether 给出 $S_i$ 上的有限像射影表示。
+该稳定子是一个有限扩域的 Weil 群。
+射影表示可由 Tate 提升为有限像线性表示：
+具体地，行列式为一的提升给出有限根单位值二上同调障碍；
+而 $H^2(G_L,\Q/\Z)=0$，这里系数取平凡作用，
+由局部对偶和 $L$ 所含根单位群有限可知。
+确实，对 $\Z/m$ 用局部对偶后，
+直极限的对偶为 $\mu_m(L)$ 对幂映射的逆极限，等于零。
+故改变有限根单位标量即可提升。
+每个提升不可约，因为其限制所含的 $P_v$ 的投影已张成整个矩阵代数。
+
+对每个轨道取一个代表和上述提升，作张量诱导后再将各轨道相乘。
+用轨道代表的搬运同构识别各个 $S_i$ 后，
+所得线性表示对每个 $\AAc_i$ 的共轭作用与 $D$ 一致，
+故对整个 $\End(S)$ 也一致，两者只差一个特征。
+三个平面的情形已证。
+若两个项各自不变，则所得参数为普通张量积 $X\otimes Y$。
+二者必本原，否则由诱导的投影公式，$D$ 本身不是本原。
+
+还须证明四维项 $Y$ 的辛相似性。
+在 $V_4$ 上取极化为 $b$ 的二次型，沿正规五阶子群求和。
+因五为奇数，所得二次型 $q$ 仍极化为 $b$。
+五阶元在 $\kkII_2$ 上不可约地作用于 $V_4$，
+所以没有非零不变线性型，$q$ 是唯一的五阶群不变选择，
+因而被整个 $J$ 保持。
+四维非退化二次型的零向量总数为六或十，含零向量本身。
+也可取两个辛平面的正交和，在每个平面上分别数出一个或三个零向量。
+由于非零零向量数必须是五的倍数，故此处总数为六。
+
+对 $v\in V_4$ 在 $\GI(S_4)$ 中取射影提升，
+将其平方规范为 $(-1)^{q(v)}$，每个 $v$ 有两个选择。
+全体这 $32$ 个算子组成一个群 $P$，
+因为乘积的平方正由 $q(v+w)=q(v)+q(w)+b(v,w)$ 给出。
+它被 $Y$ 规范化，且在 $S_4$ 上不可约。
+Frobenius--Schur 指标为
+\[
+    \frac1{32}\sum_{g\in P}\tr_{S_4}(g^2)
+            =\frac{8}{32}(6-10)=-1 .
+\]
+所以 $P$ 保持一条非退化交错型的直线，
+由不可约性这条线唯一，故其规范化群保持该直线。
+这证明 $Y$ 可取值于 $\GSI_4(\C)$。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:cube-eight} 的证明]
+本原情形由引理 \ref{lem:cube-symp6}、\ref{lem:cube-factor}
+分为定理 \ref{thm:cube-triple} 和 \ref{thm:cube-fourspin} 两种。
+非本原超尖点块已由定理 \ref{thm:cube-real-ai} 处理。
+对一般通有表示再按外立方乘法性分解，
+所有交叉项已有精确比较，只有本原七维块尚未由这些论证确定。
+\end{proof}
+
+\section{七剩余特征下的局部系数与外立方稳定性}\label{app:cube-stability}
+
+本节在剩余特征七直接比较 $E_7$ 的局部系数。
+基本计算使用两个相反抛物模型。
+选择足够深的乘性特征后，在第一模型支撑于一个紧开集模抛物群的向量，
+其交织像在第二模型的支撑也被迫落入一个紧开集模相反抛物群。
+两个 Whittaker 积分因而只用一个有限层次。
+下面保留矩阵和群上的同余细节。
+
+\begin{thm}\label{thm:cube-stability}
+设 $k$ 为剩余特征七的特征零非阿基米德局部域。
+给定 $\GI_7(k)$ 上中心特征相同的两个不可约通有表示
+$\pi_1,\pi_2$，有任意高导子的乘性特征 $\eta$ 使
+\[
+   \gamma_{\rm LS}(s,\pi_1\otimes\eta,\wC^3,\psi)
+      =\gamma_{\rm LS}(s,\pi_2\otimes\eta,\wC^3,\psi).
+\]
+在此等式中允许按 $\eta$ 选择同一个非平凡加性特征 $\psi$。
+\end{thm}
+
+\subsection{一般线性群上的两个有限层次计算}
+
+记 $\mathcal O$ 为 $k$ 的整数环，$\varpi$ 为一致化元，
+$\kappa$ 为剩余域，$\psi_0$ 为导子 $\mathcal O$ 的加性特征。
+在这一小节允许一般的 $n$。
+$\GI_n$ 的上三角幺幂群为 $U$，下三角群为 $B^-$，
+写 $J_m$ 表示任一整群 $J$ 的第 $m$ 个主同余子群。
+令 $X$ 为次对角线全一、其余为零的下三角正则幂零矩阵，令
+\[
+    \psi_m(x)=\psi_0(\varpi^{-2m}x),\qquad
+    \psi_m(u)=\psi_m\bigl(\tr X(u-1)\bigr)\quad(u\in U(k)).
+\]
+若 $A$ 为整矩阵，则 $g\mapsto\psi_m(\tr A(g-1))$
+是 $(\GI_n)_m$ 的一个特征。
+
+\begin{lem}\label{lem:cube-rod}
+给定不可约通有表示 $\pi$，中心特征 $\omega_\pi$。
+当 $m$ 充分大时，有一个 $\psi_m$-Whittaker 泛函 $\lambda_m$
+和向量 $v_m$，满足
+\begin{align}
+  \lambda_m(v_m)&=1,\qquad
+  \pi(g)v_m=\psi_m\bigl(\tr X(g-1)\bigr)v_m\quad(g\in(\GI_n)_m), \label{eq:cube-rod1}\\
+  \lambda_m(\pi(c)v_m)&=\omega_\pi(z)
+       \quad\bigl(c\in\GI_n(\mathcal O),\ cX=Xc\bigr), \label{eq:cube-rod2}
+\end{align}
+其中 $z$ 是下三角 Toeplitz 矩阵 $c$ 的公共对角元。
+\end{lem}
+
+\begin{proof}
+取 $\psi_0$-Whittaker 泛函 $\lambda$ 和光滑向量 $v$，
+使 $\lambda(v)=1$。置
+\[
+   d=\operatorname{diag}(\varpi^{-2m(n-1)},\varpi^{-2m(n-2)},\ldots,1),
+       \qquad \lambda_m=\lambda\circ\pi(d),
+\]
+并以概率测度对 $U_m$ 积分，令
+\[
+                  v_m=\int_{U_m}\psi_m(u)^{-1}\pi(u d^{-1})v\,\dd u .
+\]
+则 $\lambda_m(v_m)=1$，且上幺幂同余群上的特征正确。
+取 $b\in (B^-)_m$，将 $b u$ 唯一分解为 $u' b'$，
+其中 $u'\in U_m$，$b'\in(B^-)_m$。
+映射 $u\mapsto u'$ 保持概率测度，
+因为在每个更高的有限同余商上它都是置换，逆映射由 $b^{-1}$ 给出。
+又 $u'\equiv u\bmod\varpi^{2m}$，
+而 $d b'd^{-1}$ 仍在主同余群内，故当 $m$ 充分大时固定 $v$。
+换元后得 $\pi(b)v_m=v_m$。
+同余群的三角分解给出式 \eqref{eq:cube-rod1}。
+
+去掉标量 $z$ 后可设 $c$ 下三角幺幂且整。
+写 $c u c^{-1}=u' b'$，仍有 $u'\in U_m,b'\in (B^-)_m$。
+因 $c$ 中心化 $X$，且 $\tr X(b'-1)=0$，
+\[
+   \tr X(u'-1)\equiv\tr X(cuc^{-1}-1)
+       =\tr X(u-1)\pmod{\varpi^{2m}} .
+\]
+同时 $d b' c d^{-1}$ 趋于单位元，
+因为共轭使每个严格下三角坐标至少乘上 $\varpi^{2m}$。
+所以在 $v_m$ 的积分内逐点有
+\[
+    \lambda_m\bigl(\pi(cu d^{-1})v\bigr)
+       =\lambda\bigl(\pi(d u'd^{-1})v\bigr)
+       =\psi_m(u')=\psi_m(u).
+\]
+这就证明式 \eqref{eq:cube-rod2}。
+\end{proof}
+
+\begin{lem}\label{lem:cube-nil}
+给定不可约光滑表示 $\pi$。
+当 $m$ 充分大时，若一个整矩阵 $A$ 给出的
+$(\GI_n)_m$ 特征 $g\mapsto\psi_m(\tr A(g-1))$ 在 $\pi$ 中出现，
+则 $A\bmod\varpi$ 幂零。
+\end{lem}
+
+\begin{proof}
+选 $r$ 和非零的 $(\GI_n)_r$ 不动向量 $v$。
+对 $m\ge r$，该特征的紧群投影在某个 $\pi(g)v$ 上非零，
+因为这些向量张成 $\pi$。
+因此该特征在
+$(\GI_n)_m\cap g(\GI_n)_r g^{-1}$ 上平凡。
+由 Cartan 分解，整共轭后可设 $g$ 是对角矩阵，
+其对角元赋值依次不减。
+交群此时包含全部上三角主同余矩阵，
+故对角及严格下三角的 $A$ 坐标都在 $\varpi^m\mathcal O$ 内。
+即 $A$ 的整共轭模 $\varpi$ 严格上三角。
+\end{proof}
+
+\subsection{七维 Levi 的整模型}
+
+令 $G$ 为分裂单连通 $E_7$，取 Chevalley 整模型及固定分裂数据。
+按 Bourbaki 编号删去 $\alpha=\alpha_2$，得 $P=MN$，
+相反子群为 $\bar P=M\bar N$。
+$M$ 的单根按 $1,3,4,5,6,7$ 的顺序记为 $\beta_i$。
+考虑固定导群分裂数据的中心等源映射，
+\[
+          \iota:M\longrightarrow\GI_7,\qquad
+    \beta_i^\vee\longmapsto e_i-e_{i+1},\qquad
+    \alpha^\vee\longmapsto -e_1-e_2-e_3 .
+\]
+这里 $e_i$ 为标准对角余特征。
+这是根数据映射，因为 $\alpha$ 接在链的第三个节点，
+且余特征格中像的指数是三。
+故 $\iota$ 在七剩余特征下为 étale，
+在主同余群上为同构，其 Lie 代数映射也为整同构。
+在对偶侧，$N$ 对应的两层按 $\iota$ 复合后分别为
+$(\wC^3)^\vee,(\wC^6)^\vee$。
+第一层最低权为 $-e_1-e_2-e_3$，
+第二层由第一层的括号给出，权为六个互异坐标之和的负数。
+也可由 \href{https://arxiv.org/pdf/1710.04285\#page=20}
+{Shahidi 第 7 节} 的外立方实现核对；
+反转链的取向并取逆转置会同时对偶这两个表示。
+
+取整不变对称型 $\langle\ ,\ \rangle$，
+使正负根向量配对为一，简单余根上的矩阵为 Cartan 矩阵。
+它在 $\mathcal O$ 上完美，因 $E_7$ 的 Cartan 行列式为二。
+在 $\mathfrak m$ 上经 $\iota$ 写为矩阵配对时，有
+\begin{equation}\label{eq:cube-e7form}
+        \langle A,B\rangle
+              =\tr(AB)-\tfrac19\tr(A)\tr(B).
+\end{equation}
+在六个简单余根及 $-e_1-e_2-e_3$ 上直接验证即可。
+特别地，$A\mapsto A-\frac19\tr(A)I$ 在整矩阵上是自同构，
+因为其逆为 $A\mapsto A+\frac12\tr(A)I$。
+若其像模 $\varpi$ 幂零，则取迹得 $\tr(A)\equiv0\bmod\varpi$，
+从而 $A\bmod\varpi$ 也幂零。
+
+
+记 $H$ 为字符 $\det\circ\iota$ 的微分在此配对下的对应元素。
+所以 $\beta_i(H)=0$，$\alpha(H)=-3$。
+它是 $\mathfrak m$ 的整中心元，在 $\mathfrak n$
+的两个根次数上作用为 $-3,-6$，
+在 $\bar{\mathfrak n}$ 上作用为 $3,6$。
+这些都是 $\mathcal O$ 的单位。
+记 $X_M$ 为 $M$ 的负单根向量之和，
+在 $\iota$ 下就是引理 \ref{lem:cube-rod} 的 $X$。
+记 $X_G=X_M+X_{-\alpha}$，置
+\[
+                 S=H+X_G,\qquad Y=H+X_M.
+\]
+取 $K=G(\mathcal O)$，在 $K_m$ 上定义特征
+\[
+           \theta_S(g)=\psi_m(\langle S,[g-1]\rangle).
+\]
+这里 $[g-1]\in\varpi^m\mathfrak g/\varpi^{2m}\mathfrak g$
+由平方零理想上的整群切空间给出，
+无须使用指数映射或 Baker--Campbell--Hausdorff 分母。
+它与 $K$ 的共轭相容。
+在 $G$ 的全部正幺幂根群的主同余子群上，
+$\theta_S$ 就是由 $\psi_m$ 和分裂数据定义的通有特征。
+
+\begin{lem}\label{lem:cube-bigcell}
+有 $g_0\in\bar N(\mathcal O)$ 满足 $\operatorname{Ad}(g_0)S=Y$。
+令 $w$ 为把 $P$ 送至 $\bar P$、
+在 $M$ 上保持分裂数据的长陪集代表的一个整提升。
+则有分解
+\[
+        g_0=m_0 n_1 w n_0,\qquad
+          m_0\in M(\mathcal O),\quad n_0,n_1\in N(\mathcal O).
+\]
+而且 $\iota(m_0^{-1})=u c$，
+其中 $u$ 是上三角整幺幂矩阵，$c\in\GI_7(\mathcal O)$ 中心化 $X$。
+\end{lem}
+
+\begin{proof}
+先按 $\alpha$ 的负次数分两层过滤 $\bar N$。
+在每层上，$\operatorname{ad}(Y)$ 是一个单位标量加一个幂零算子，
+因而是整同构。
+所以依次在第一层和第二层共轭，可把 $Y+X_{-\alpha}$ 送到 $Y$。
+此处群根坐标在对应的逐次商上就是加法群，
+其一次增量由 Lie 括号给出。
+同一论证在剩余域上对 $H$ 加任一 $\mathfrak m$ 中的幂零矩阵也成立。
+
+$E_7$ 的最长 Weyl 元为 $-1$，
+故它与 $M$ 的最长元之积给出所说的自相伴代表。
+可取整提升并保持 $M$ 上的分裂数据：
+若某个单根向量有标量差异，
+可用整环面调整，因为 $T\to\mathbb G_m^6$ 的六个 $\beta_i$
+在余特征格上给出满射。
+事实上 $A_6$ 的 Cartan 矩阵的余核为七阶，
+再加入 $\alpha^\vee$ 的第三个坐标负一便生成余核。
+
+模 $\varpi$ 写 Bruhat 分解 $g_0=p w' b$，
+其中 $p\in P$，$b$ 在正 Borel 子群。
+$\operatorname{Ad}(b)S$ 的所有负单根系数非零，
+并且没有其他负根分量。
+因 $\operatorname{Ad}(g_0)S\in\mathfrak p$，
+$w'$ 将每个单根送至负根或 $M$ 的根。
+在 $W_M w'$ 内取最长元，便把所有单根送至负根，
+故该陪集就是最长元所在的陪集。
+所以 $g_0$ 模 $\varpi$ 属于 $P w N$。
+乘法 $P\times N\to P w N$ 是定义于整模型的开胞腔同构，
+这给出所列的整分解。
+
+最后，
+\[
+       \operatorname{Ad}(w n_0)S
+              =\operatorname{Ad}(n_1^{-1}m_0^{-1})Y .
+\]
+比较两边的 $\mathfrak m$ 分量。
+左边的负 $M$ 根分量恰为 $X_M$：
+正幺幂共轭只能给 $X_G$ 添加 Borel 项，
+而 $w$ 在 $M$ 上保持分裂数据，并把 $M$ 外的根送到 $M$ 外。
+右边的 $\mathfrak m$ 分量为
+$H+\operatorname{Ad}(m_0^{-1})X_M$。
+因此对于 $a=\iota(m_0^{-1})$，
+矩阵 $X'=aXa^{-1}$ 的严格下三角部分恰为 $X$。
+令 $u$ 的七列依次为
+$e_1,X'e_1,\ldots,(X')^6 e_1$，这里 $e_1$ 是第一标准列向量。
+则 $u$ 为上三角整幺幂矩阵，$X'u=uX$，
+因 $(X')^7=0$。
+取 $c=u^{-1}a$ 即得结论。
+\end{proof}
+
+\subsection{相反抛物模型的支撑}
+
+对每个 $m$ 取一个幺正乘性特征 $\eta_m$ 满足
+\[
+                \eta_m(1+x)=\psi_m(x)
+                   \qquad (x\in\varpi^m\mathcal O).
+\]
+右边确为该主单位群的特征，延拓到 $k^\times$ 即可，
+其导子指数为 $2m$。
+对给定 $\GI_7(k)$ 的不可约通有 $\pi$，写
+\[
+          \sigma_m=(\pi\otimes(\eta_m\circ\det))\circ\iota.
+\]
+以下的归一化诱导允许任意共同的未分歧复参数。
+这不会改变主同余群上的作用。
+写 $I_P,I_{\bar P}$ 为从 $\sigma_m$ 和同一个未分歧扭曲分别沿
+$P,\bar P$ 归一化诱导得到的两个模型。
+
+\begin{lem}\label{lem:cube-support}
+当 $m$ 充分大时，$I_{\bar P}$ 内任何右侧按 $\theta_S$ 变换的向量
+均支撑在 $\bar P(k)K_m$ 内。
+\end{lem}
+
+\begin{proof}
+由 Iwasawa 分解，只需考察 $g\in K$。
+设这样的向量在 $g$ 取非零值，令 $S_g=\operatorname{Ad}(g)S$。
+由左侧 $\bar N_m$ 不变性和右侧特征，
+$\psi_m(\langle S_g,[x-1]\rangle)=1$ 对所有 $x\in\bar N_m$ 成立。
+因此
+\[
+                  S_g\in\bar{\mathfrak p}
+                       \pmod{\varpi^m}.
+\]
+令 $Z$ 是 $S_g$ 的 $\mathfrak m$ 分量减去 $H$。
+左侧 $M_m$ 的变换律表明该非零值在 $\pi$ 中按
+$\psi_m(\langle Z,[x-1]\rangle)$ 变换，
+因为 $\eta_m\circ\det\circ\iota$ 的贡献正好是 $H$ 的配对。
+$\iota$ 在主同余群上为同构。
+由式 \eqref{eq:cube-e7form} 和引理 \ref{lem:cube-nil}，
+$Z$ 模 $\varpi$ 是幂零矩阵。
+
+先模 $\varpi$ 工作。
+$S_g$ 的 $\mathfrak m$ 分量为 $H+Z$。
+由引理 \ref{lem:cube-bigcell} 开头的两层论证，
+存在 $\bar n\in\bar N(\kappa)$ 使
+\[
+        \operatorname{Ad}(\bar n g g_0^{-1})(H+X_M)=H+Z .
+\]
+这里 $\operatorname{ad}(Z)$ 确为幂零算子，
+因为在代数闭包上可由 $M$ 共轭到严格上三角部分。
+在伴随表示中比较可交换的半单部分和幂零部分，
+可知 $\bar n g g_0^{-1}$ 中心化 $H$。
+这里 Lie 代数的伴随映射是单射，
+由根空间分解和 Cartan 行列式在 $\kappa$ 中非零可见。
+
+$H$ 在剩余域代数闭包的群中心化子恰为 $M$。
+其 Lie 中心化子为 $\mathfrak m$，故其单位连通分支为 $M$。
+其余分支若存在，乘以 $M$ 中元素后可取为正规化固定极大环面的代表。
+相应的 Weyl 元必须保持 $M$ 的根系，
+所以在特征零的余特征空间中保持垂直于这些根的一条直线，
+在其上只能作用为 $\pm1$。
+作用为负一不能模 $\varpi$ 固定 $H$，
+作用为正一则 Weyl 元属于 $W_M$，因为它固定这一面上的一个相对内部点。
+这证明了群中心化子的断言，因而 $g\bmod\varpi\in\bar P(\kappa)$。
+
+回到整数环，利用开胞腔，将 $g$ 写为 $\bar p y$，
+$\bar p\in\bar P(\mathcal O)$，$y\in N_1$。
+上面的 $\bar{\mathfrak p}$ 同余条件仍给出
+$\operatorname{Ad}(y)S\in\bar{\mathfrak p}\pmod{\varpi^m}$。
+若 $y\in N_j$ 且 $1\le j<m$，
+在模 $\varpi^{j+1}$ 的第一增量上，
+这是 $[y-1,S]$ 的 $\mathfrak n$ 投影为零。
+映射
+\[
+                  L\longmapsto\operatorname{pr}_{\mathfrak n}[L,S]
+\]
+在 $\mathfrak n$ 上整可逆：
+按两层根次数排列即为块三角矩阵，
+对角块为单位标量加幂零算子，
+$X_{-\alpha}$ 的括号只降低次数。
+故 $y\in N_{j+1}$。
+归纳至 $j=m$，即得所需支撑。
+\end{proof}
+
+
+\subsection{两次 Whittaker 积分}
+
+\begin{proof}[定理 \ref{thm:cube-stability} 的证明]
+取引理 \ref{lem:cube-rod} 的 $\lambda_m,v_m$，
+令 $f\in I_P$ 支撑于 $P(k)g_0K_m$，
+在右侧按 $\theta_S$ 变换，并令 $f(g_0)=v_m$。
+这些要求相容：
+在 $g_0$ 处的左稳定条件来自
+$\operatorname{Ad}(g_0)S=H+X_M$，
+这在 $N_m$ 上给平凡特征，在 $M_m$ 上给出
+$\eta_m\circ\det\circ\iota$ 与式 \eqref{eq:cube-rod1} 的乘积。
+特别地，没有假定 $\pi$ 拉回到 $M(k)$ 仍不可约。
+
+先计算两相反抛物模型间的标准交织
+\[
+                  (A f)(g)=\int_{\bar N(k)} f(\bar n g)\,\dd\bar n .
+\]
+先在绝对收敛半平面计算。
+它仍按 $\theta_S$ 右变换。
+由引理 \ref{lem:cube-support}，$A f$ 支撑于 $\bar P(k)K_m$。
+在 $g_0\in\bar N(\mathcal O)$ 处，
+$\bar n g_0\in P(k)g_0 K_m$ 当且仅当 $\bar n\in\bar N_m$，
+因为 $g_0$ 规范化 $K_m$ 且 $\bar N(k)\cap P(k)K_m=\bar N_m$。
+最后一个交等式可在开胞腔 $P\bar N$ 中用其唯一分解验证：
+$K_m$ 的两个分量均在第 $m$ 层。
+因此
+\[
+                  (A f)(1)=(A f)(g_0)
+                     =\operatorname{vol}(\bar N_m)v_m .
+\]
+这里 $\theta_S(g_0^{-1}\bar n g_0)=1$ 对 $\bar n\in\bar N_m$ 成立。
+
+写 $\Psi_m$ 为 $G$ 的正幺幂群上由各单根坐标和定义的 $\psi_m$-特征。
+相反模型的开胞腔 Whittaker 积分为
+\begin{equation}\label{eq:cube-whit-A}
+     \int_{N(k)}\lambda_m((A f)(n))\Psi_m(n)^{-1}\,\dd n
+               =\operatorname{vol}(N_m)\operatorname{vol}(\bar N_m).
+\end{equation}
+事实上 $N(k)\cap\bar P(k)K_m=N_m$，且在此子群上 $\theta_S=\Psi_m$。
+第一模型中，$w n\in P(k)g_0K_m$ 当且仅当 $n\in n_0 N_m$。
+未分歧扭曲及模特征在 $m_0$ 处都是一。
+所以
+\begin{align}
+ &\int_{N(k)}\lambda_m(f(w n))\Psi_m(n)^{-1}\,\dd n \notag\\
+ &\quad=\operatorname{vol}(N_m)\Psi_m(n_0)^{-1}
+                    \lambda_m(\sigma_m(m_0^{-1})v_m) \notag\\
+ &\quad=\operatorname{vol}(N_m)\Psi_m(n_0)^{-1}
+       \eta_m(\det\iota(m_0^{-1}))\,\psi_m(u)\,\omega_\pi(z).
+                                                   \label{eq:cube-whit-f}
+\end{align}
+这里用了引理 \ref{lem:cube-bigcell} 的 $\iota(m_0^{-1})=u c$
+和式 \eqref{eq:cube-rod2}，$z$ 是 $c$ 的公共对角元。
+
+上述比值就是局部系数所用的比值，至多相差与 $\pi$ 的中心特征
+及共同的测度、代表选择有关的非零因子。
+明确地，取局部系数定义中的兼容代表为 $w^{-1}$，
+则从标准诱导模型到标准诱导模型的交织积分
+$\int_N f(w n g)\,\dd n$ 经共轭换元等于 $(A f)(w g)$ 乘以一个测度常数。
+在该目标模型的 Whittaker 积分中令 $g=w n'$，
+便得到 $(A f)(w^2 n')$。
+因 $w$ 在 $M$ 上保持分裂数据且其作用平方为恒等，
+$w^2\in Z_M(\mathcal O)$，
+故这与式 \eqref{eq:cube-whit-A} 只相差一个中心特征值和测度常数。
+兼容代表间的差异同样只在中心。
+$\iota(M(k))$ 含 $\SiI_7(k)$ 且在 $\GI_7(k)$ 中有有限指数；
+限制后的通有部分用的是同一个 $\lambda_m$，
+因两群的正幺幂群相同，Whittaker 泛函空间维数为一。
+也可先将单位化表示限制到有限指数群，投影到相应的通有成分，
+上面两次积分的值不变。
+局部系数以开胞腔泛函定义，交织积分及泛函的右等变性
+使相同比值在整个诱导空间成立。
+以上计算先在交织积分收敛域进行，
+两个 Whittaker 积分均已缩至紧集，所得恒等式再作亚纯延拓。
+
+由式 \eqref{eq:cube-whit-A} 和 \eqref{eq:cube-whit-f}，
+对于 $\pi_1,\pi_2$ 取同时足够大的 $m$，
+两份局部系数完全相同。
+按 Shahidi，\textit{Eisenstein Series and Automorphic $L$-Functions}，
+定理 8.3.2(2)，以及 \shC{}，
+局部系数是上述两层的 $\gamma$ 因子的乘积。
+可参见 \href{https://arxiv.org/pdf/2606.28091\#page=4}
+{Deng--She 第 2.2 节} 中相同的定义及取向；
+本节未使用其中的稳定性定理。
+在取局部系数为
+$\prod_j\gamma(js,\sigma_m^\vee,r_j,\psi_m^{-1})$ 的约定下，
+两层对应于 $\pi\otimes\eta_m$ 的外立方与外六次幂。
+若取相反对偶约定，同时以对偶表示及逆特征作上述计算即可。
+
+第二层 $\wC^6$ 是标准对偶乘行列式，
+其局部因子为已知的标准因子。
+在本实现中也可用具有单一指定超尖点处的全局化，
+将该层的部分函数方程与标准函数方程比较，再由乘法性处理一般通有表示。
+两份七维参数具有相同行列式，
+因而两份外六次参数也具有相同行列式。
+$\eta_m^6$ 的导子指数为 $2m$，
+故 Deligne 高分歧扭曲公式使两份第二层算术因子完全相同。
+加性特征的变化不影响此比较，因两边维数和行列式相同。
+消去第二层即证所述外立方稳定性。
+\end{proof}
+
+\begin{cor}\label{cor:cube-complete}
+对任一特征零非阿基米德局部域 $k$、$n=6,7,8$、
+$\GI_n(k)$ 的任一不可约通有表示 $\pi$，以及任意乘性特征 $\eta$ 和
+非平凡加性特征 $\psi$，均有
+\[
+     \gamma_{\rm LS}(s,\pi\otimes\eta,\wC^3,\psi)
+           =\gamma\bigl(s,(\wC^3\langC(\pi))\otimes\eta^3,\psi\bigr).
+\]
+\end{cor}
+\begin{proof}
+由定理 \ref{thm:cube-eight} 及乘法性，
+只需处理七剩余特征下的本原七维超尖点表示。
+未分歧扭曲后可设其幺正，另取具有相同中心特征的幺正主系列。
+主系列已由一维块的乘法性精确比较。
+应用定理 \ref{thm:cube-stability}，
+$\eta_m^3$ 同样具有导子指数 $2m$，
+而两份外立方参数的行列式都是原行列式的十五次幂。
+算术侧再用同一高分歧公式，
+得到所选高分歧扭曲下的精确比较。
+按定理 \ref{thm:cube-exterior}，
+该比值既不随乘性扭曲变化，也不依赖加性特征，
+故本来就为一。
+\end{proof}
+
+\end{document}
+

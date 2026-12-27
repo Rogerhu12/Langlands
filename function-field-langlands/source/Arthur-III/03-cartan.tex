@@ -1,0 +1,100 @@
+\setcounter{chapter}{2}
+\chapter{伸缩、Cartan 归一与图元的预备比较}\label{S03-c5a763704665}
+
+本章只在相干侧使用特征零代数几何，在物理群一侧使用第二章的三角等价。令 \[
+   \mathfrak l=\mathfrak z\oplus\bigoplus_{j\in J}\mathfrak l_j,\qquad
+   A=(\mathbb G_m)^J\times\mathrm{GL}(\mathfrak z).
+\] 该群在每个简单理想上作独立标量伸缩，并在中心上作线性变换。它同时作用于 \(X,\widetilde Y,Y\) 的 Lie 代数坐标，不动旗。推前给 \(\mathscr C\) 的幺半作用，包含第一章的 \(R\)。目标为以下三个断言。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  所有可逆相干核的几何同构类均被 \(A\) 保持。
+\item
+  \(\operatorname{Ext}^2_{\mathscr C}(\mathbf1,\mathbf1)\) 典范识别为 \(\mathfrak t\)，\(A\) 及有限图自同构按原有线性表示作用。特别 \(R\) 在此乘 \(Q\)。
+\item
+  可后复合第二章的 \(\Phi\) 以 \(A\) 的一个元素，使物理及相干两侧的单位二次自 Ext 完全一致。此时 \(\Phi\) 在每个标准核的同构类上与同时保钉的有限图自同构相容。
+\end{enumerate}
+
+第三个断言中没有声称已取得幺半自然同构。下一章将在纯卷积词上证明自然性并提升。
+
+\section{可逆核沿单参数族的刚性}\label{S03-bdfd2e5c5bb0}
+
+任一可逆核 \(K\) 满足 \[
+           \operatorname{End}^0 K=k,\qquad
+                         \operatorname{Ext}^1(K,K)=0.
+\] 由第二章把它们化至物理侧单位即知。后者的自 Ext 是 \(H^\bullet(BI,k)\)，即 \(H^\bullet(BT_G,k)\)，因为正同余层与剩余正幺根在各有限截断都是幺幂群。它是由 \(X^*(T_G)\otimes k(-1)\) 在次数二生成的对称代数。
+
+取 \(A\) 的一个对角乘法子群或初等加法子群 \(D\)，记群参数 \(u\)，单位 \(u_0\)。在 \(\mathrm{St}_{00}\times D\) 比较 \(K\) 的常族 \(K_0\) 与作用族 \(K_1\)。二者间的 \(L\) 等变 Ext 每次均为 \(k[D]\) 有限模。事实上内部映射复形有下界，各次相干，可在局部取逐次有限的自由解消。支撑真于 \(\mathcal N\times D\)，\(\mathcal N\) 为幂零锥。向其推前各次仍相干。再取约化 \(L\) 不变量，由不变量有限生成与 \(k[\mathcal N]^L=k\) 得到有限性。无需 \(K\) 本身完美。
+
+在 \(\operatorname{RHom}(K_0,K_1)\) 上取 \(u-u_0\) 的乘法锥。由拉推伴随，所得正是 \(\operatorname{RHom}(K,K)\)，因为 \(K_1\) 是常族经底上同构的像，取该锥即给导出单位纤维。原来的一次 Ext 在 \(u_0\) 附近由 Nakayama 消失，故零次同构可以提升。对逆同理。
+
+两族的零次自同态环都是 \(k[D]\)，前者由常族平坦换底，后者由底上同构。故两份提升的复合在一个开邻域仍可逆，得该开邻域保持同构类。稳定子为子群，故含整个不可约 \(D\)。这样的 \(D\) 生成 \(A\)，得第一项。
+
+\section{单位的相对 Hochschild 计算}\label{S03-ff786608fc01}
+
+以下内部 Hom 和微分先在 \(X\) 上计算，再取 \(L\) 不变量。设 \(f:X\to Y\)。由相对对角的拉推伴随和特征零 Hochschild--Kostant--Rosenberg 公式 \[
+     L\Delta^*\Delta_*\mathcal O_X
+                 \simeq\bigoplus_{j\ge0}
+                          \wedge^j\mathbb L_{X/Y}[j].
+\] 此处用的是导出纤维积。可局部把目标仿射环作为基环，取源环的自由单纯多项式解消，逐层用通常 HKR 链到微分形式的映射，除以各阶乘。bar 张量积与几何实现交换，形式侧的实现即余切复形的导出外幂。公式对映射自然，故这些同构可在源的开集上粘合，也保持 \(L\) 和 \(A\) 的作用。
+
+取到 \(\mathcal O_X\) 的对偶和全局截面。\(j=0\) 项无高次贡献，因为 Springer 映射真且双有理到 \(\mathcal N\)，\(X\) 为光滑辛簇，Grauert--Riemenschneider 消失适用。幂零锥正规给 \(k[X]=k[\mathcal N]\)。\(j=1\) 的对偶项为 \([T_X\xrightarrow{df}f^*T_Y][-1]\)，这里方括号内首项在零次。
+
+在稠密正则幂零区上 \(df\) 单射，因 \(T_X\) 局部自由，作为层映射处处单射。故此项始于次数二。\(j=2\) 的对偶项的二次层是 \(\wedge^2 T_X\) 的子层，同样由稠密开集上消失即知为零。更大 \(j\) 的项始于次数 \(j\)。所以 \[
+        \operatorname{Ext}^2_{\mathscr C}(\mathbf1,\mathbf1)
+               =\Gamma(X,\operatorname{coker}df)^L .                \tag{3.1}
+\] 同一计算在次数零、一次加入两份表示标签得到 \[
+ \begin{aligned}
+ \operatorname{Hom}^0_{\mathscr C}(D(V),D(W'))
+     &=(k[\mathcal N]\otimes\operatorname{Hom}_k(V,W'))^L,\\
+ \operatorname{Ext}^1_{\mathscr C}(D(V),D(W'))&=0.
+ \end{aligned}                                                    \tag{3.2}
+\] 第一行有限维，因为一个等变多项式矩阵由正则幂零轨道上任一点的值决定。
+
+用 \(X=L\times^B\mathfrak n\) 计算 (3.1) 的不变截面。在标准旗上，先把垂直切方向模去，剩下 \((\mathfrak l/\mathfrak n)\otimes k[\mathfrak n]\)，再模去旗变化产生的 \([\mathfrak l,N]\) 列空间所生成的子模。后者有严格正的多项式次数，因而所有权均在负根锥的非零部分。整个商的零权恰为常数 Cartan 类，且它们模 \(\mathfrak n\) 为 \(B\) 固定。得到 \[
+                \Gamma(X,\operatorname{coker}df)^L=\mathfrak t.
+\]
+
+该公式对图自同构自然。\(A\) 对 \(f^*T_Y\) 按原线性表示作用，对多项式系数按逆变量代入。故在常数 Cartan 类上正是原表示，特别 \(R\) 乘 \(Q\)。
+
+\section{左、右作用与有限反射}\label{S03-23600d5b056e}
+
+略去一条固定 Tate 线，以 \(X^*(T_G)\otimes k=\mathfrak t\) 辨认两边单位的二次自 Ext。记 \(\Phi\) 在其上给的同构为 \(U\)。下证 \(U\) 与每个有限简单反射 \(s\) 交换。
+
+先说明 (3.1) 在核上的作用。记 \(A_0=\Omega_0 Y\) 为向量空间在零点的导出环路群。其坐标代数为 \(\operatorname{Sym}(Y^*[1])\)，线性生成元写 \(\epsilon_\lambda\)。单位模的半自由解消是在该代数上添 \(u_\lambda\)， \[
+        |\epsilon_\lambda|=-1,\quad |u_\lambda|=-2,\qquad
+                                d u_\lambda=\epsilon_\lambda ,
+\] 二者随 \(\lambda\in Y^*\) 线性。向量 \(v\in Y\) 由 \(u_\lambda\mapsto\lambda(v)\) 给出二次类，含两个 \(\epsilon\) 的项取零。沿 \(X\times A_0\to \mathrm{St}_{00}\) 推前，所得在 (3.1) 中为 \(v\bmod df(T_X)\)，这是余切映射 \(\mathbb L_{X/Y}\to f^*\Omega_Y[1]\) 的对偶。故在一小片旗上，Cartan 元 \(a\) 可以其在该旗 \(gB\) 上的提升 \(\operatorname{Ad}(g)a\) 表示。换局部截面的差在 \(\mathfrak n_{gB}\) 内，故不改该类。
+
+取 \(\mathcal O_{Z_s^0}\) 在点 \[
+                 z=((B,0),(sB,0))
+\] 的局部模型，先忘等变。相对位置为 \(s\) 是 \(Z_s\) 的开旗层，在该层上是两 Borel 交的向量丛，正则半单部分稠密。其右 Cartan 零纤维为两幺根交的向量丛，故在 \(z\) 光滑。写 \(D=\mathcal O_{X\times X,z}\)，该纤维的理想 \(I_z=(f_i)\)，取 \(df_i(z)\) 线性无关。局部的导出 \(\mathrm{St}_{00}\) 代数为 \[
+            D[\epsilon_\lambda],\qquad
+            d\epsilon_\lambda=\lambda(N_1-N_2)
+                               =\sum_i b_{\lambda i} f_i .
+\] 普通模 \(M=D/I_z\) 可在此代数上添下列生成元解消， \[
+         |e_i|=-1,\quad de_i=f_i,\qquad
+         |u_\lambda|=-2,\quad
+         du_\lambda=\epsilon_\lambda-\sum_i b_{\lambda i} e_i .
+\] 将 \(\epsilon_\lambda\) 换成右式的差后出现可缩对，剩下的正则列 Koszul 复形正解消 \(M\)。
+
+左右插入前述 Cartan 类，均由该解消上的 \[
+          u_\lambda\longmapsto\lambda(v),\qquad
+                         e_i e_j\longmapsto0                       \tag{3.3}
+\] 表示，区别只在 \(v\) 从第一旗或第二旗提升。
+
+确 \(\mathrm{St}_{00}\) 的乘法是路径拼接，插入 \(A_0\) 的两端在环路方向都用加法。将 \(M\) 与环路群的单位解消外积并沿加法推前，由于 \(M\) 上原有的 \(\epsilon_\lambda\) 作用为零，新作用就是环路代数上的 \(\epsilon_\lambda\)。从上述解消把 \(e_i\) 送至零，\(u_\lambda\) 送至单位解消的同名项，得到比较，且两端无相反号。
+
+再把靶投影至 \(k_z\)。对 \(\lambda\) 取任意仅在 Cartan 上非零的线性泛函，则 \(b_{\lambda i}(z)=0\)，因为 \(N_1-N_2\) 在 \(z\) 的微分像在 \(\mathfrak n_B+\mathfrak n_{sB}\) 中。于是到 \(k_z\) 的余边界在这些 \(u_\lambda\) 上的值为零。若左 \(a\) 与右 \(a'\) 在该核上作用相同，由 (3.3) 便有 \(a=s a'\)。
+
+物理侧在 \(\nabla_s\) 上，左 \(x\) 等于右 \(s x\)。这由胞腔上左右环面认同和星延拓的全忠实性得到。现在用 (2.1)，便有 \[
+                        U x=s U s x\quad(x\in\mathfrak t).
+\] 这证明所称的交换。
+
+\section{调整等价}\label{S03-8d9c1ddb72fc}
+
+有限 Weyl 群在每个简单因子的 Cartan 上的反射表示既约，不同因子的表示作为全 \(W\) 模彼此不等价，中心为平凡部分。因此 \(U\in A\)。在 \(\Phi\) 后复合 \(U^{-1}\) 对应的推前。此操作保持各可逆核的几何同构类，也保持 \(D(V)\)，并与 \(R\) 交换。第二章关于单值的非零性不变。以后仍写 \(\Phi\)。
+
+有限图自同构作用在两边的单位二次自 Ext 上现已一致。由 (2.1)，其在有限简单反射的余标准核和所有 Wakimoto 核的同构类上也相容。因为 \(Z_s\) 的定义和沿旗簇的线丛标号都随钉扎运输。具体说明这些对象为何给全部标准核。对所有优势 \(\lambda\) 已有 \(\nabla_{t_\lambda}\)。用 \(s t_\lambda=t_{s\lambda}s\) 或反向关系，非平行时两条长度可加式给有限简单反射的共轭，平行时该余标不变。逐次应用得到任意 \(\nabla_{t_\lambda}\)。每个仿射简单反射可写为最高根的反射和相应带符号余根平移的乘积。把该纯平移写为仿射简单反射与有限最高根反射的乘积时长度可加，因为简单反射在有限抛物外，右乘有限元长度相加。长度零元 \(\omega=t_\lambda w\) 则由 \(t_\lambda=\omega w^{-1}\) 的可加关系取得。最后取逆和约化词，即对所有标准核的几何类相容。若无需有限图群的相容，\(\S3.3\) 及本节的调整可以省去，因为 \(R\) 在 Cartan 上已乘统一标量。

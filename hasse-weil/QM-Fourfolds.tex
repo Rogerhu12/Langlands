@@ -1,0 +1,1864 @@
+\documentclass[UTF8,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{mute}{HTML}{4A6272}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={四元数乘法四维簇的潜在自守与各阶上同调的函数方程}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace Hasse--Weil $L$ 函数}
+\fancyhead[R]{\small\color{mute}研究稿 \quad 2026.12.27}
+\fancyfoot[L]{\footnotesize\color{mute}独立研究稿 \quad 待同行复核}
+\fancyfoot[R]{\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.65em}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=3pt},subsection={format=\normalsize\bfseries\color{teal},beforeskip=7pt,afterskip=2pt}}
+\renewcommand\proofname{证明}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\End}{\operatorname{End}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\boxtext}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{#1}}}\par\smallskip}
+\linespread{1.13}\raggedbottom
+\newcommand{\HHs}{\operatorname{HS}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\hs}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pa}{\partial}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\Qtau}{\overline{\Q}}
+\newcommand{\kkII}{\mathbb F}
+\newcommand{\GI}{\mathrm{GL}}
+\newcommand{\SiI}{\mathrm{SL}}
+\newcommand{\GSI}{\mathrm{GSp}}
+\newcommand{\FI}{\operatorname{Frob}}
+\newcommand{\WI}{\operatorname{WD}}
+\newcommand{\InI}{\operatorname{Ind}}
+\newcommand{\adI}{\operatorname{Ad}}
+\newcommand{\bclink}{https://www.math.uchicago.edu/~fcale/papers/surfaces.pdf}
+\newcommand{\bcpage}[2]{\href{\bclink\#page=#1}{[BCGP] #2}}
+
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace 四元数乘法与潜在自守}
+\fancyfoot[L]{\small\color{mute}独立研究稿 \quad 待同行复核}
+{\color{teal}\bfseries 算术几何\quad 独立研究稿}\par
+{\LARGE\bfseries\color{ink} 四元数乘法四维簇的潜在自守\\[2pt]与各阶上同调的函数方程\par}
+\medskip
+{\color{mute}2026 年 12 月 27 日 \qquad 候选证明 \quad 供独立复核}
+
+\section{结论和方法}
+
+设 $F$ 为全实数域，$A/F$ 为几何单的四维阿贝尔簇。
+假设 $D=\End^0_{\overline F}(A)$ 是中心为实二次域 $E$ 的处处不定四元数除代数。
+即 $A$ 为几何 Albert 型 $\mathrm{II}(2)$。
+令 $K/F$ 为全部中心自同态的最小定义域。由于 $E/\Q$ 二次，$K=F$ 或 $[K:F]=2$。
+本文研究后者，特别是 $K$ 有实、复两种无穷位的情形。
+无需假定所有自同态在 $K$ 上定义。
+
+\begin{thm}\label{thm:ii2}
+在上述假设下，若 $[K:F]=2$，则 $H^1(A)$ 潜在自守。
+具体地，存在数域 $M/F$ 有限 Galois 和 $\GI_4(\mathbb A_M)$ 上的等压自守表示
+$\Pi_M$，使得 $H^1(A_M)$ 对应 $\Pi_M\boxplus\Pi_M$。
+对应取权一归一化，包括全部有限处的 Frobenius 半单化
+Weil--Deligne 参数以及无穷处的 Hodge 参数。
+可以取 $M$ 为一个全实 Galois 扩张和一个固定的可解 Galois 扩张的合成。
+\end{thm}
+
+\boxtext{\textbf{原域的结论。}
+定理 \ref{thm:ii2-all} 给出 $F$ 上 $A,A^2$ 全部上同调的全平面亚纯延拓、
+含坏位、导子与根数的标准函数方程，以及右边界的 Tate 极点阶。
+对一般幂 $A^m$ 也给出明确的次数范围。
+允许多类 Artin 扭曲和全实域上的循环扩张塔。
+定理 \ref{thm:qm-example} 另构造具有混合符号中心域的几何单实例。
+这些实例的零迹素位密度为 $3/4$，见推论 \ref{cor:qm-density}。
+未证明一般的全纯性或零点位置。}
+
+\textbf{范围。}
+\href{https://arxiv.org/pdf/2612.06363v1\#page=5}{Mudigonda 的表 1}
+将几何 $\mathrm{II}(2)$、$K$ 既非全实也非 CM 的情形列为未决。
+同文引理 6.8 已处理其余情形。
+前文的自守提升不依赖该文的定理。第 \ref{sec:qm-examples} 节用到其扭曲模空间的描述。
+全文不使用合成算术上同调或广义显式公式。
+本文为候选证明，尚待独立验证。
+所用深结果是
+\href{\bclink}{Boxer--Calegari--Gee--Pilloni 的潜在模性论文}
+（下称 [BCGP]）中的提升、可解下降和相关自守输入。
+还用 Faltings 同态定理、Tate 投影提升、Serre--Tate 变形理论及可解基变换。
+
+\textbf{关键所在。}
+在 $K$ 上去掉四元数乘法的有限像因子，再从 $K$ 诱导，得到一个秩四的辛表示。
+经过一次全实二次扩张可使乘子正确。
+这通常没有给定的整体阿贝尔曲面模型。
+我们只在一个完全分裂的素数 $p$ 上，逐处实现其\emph{带配对的整个 $p$ 可除群}。
+另一素数 $q$ 的局部模型可用两条固定的复乘椭圆曲线。
+如此即可在通常的主极化曲面模空间上完成两次提升。
+最后取一次可解基变换，直接得到原簇的两份相同的秩四参数。
+原域的函数方程另需一个下降步骤。我们同时使用两条独立的全实二次扩张，
+再通过可变的二次塔确定每个局部 Weil 元素上的迹。
+
+全文用 $H^1_{\text{ét}}$，乘子为圆分特征 $\varepsilon_\ell$ 的逆，
+Frobenius 特征多项式按几何 Frobenius 写。
+$\GI_n$ 的参数与自守表示之间统一按幺正归一化，
+即权一参数先将 Frobenius 特征值除以剩余域阶的正平方根。
+$G_B$ 表示数域或局部域 $B$ 的绝对 Galois 群。
+
+\section{去掉有限因子并校正行列式}
+
+\subsection{两个秩二因子}
+
+固定 $F$ 上的极化，记 Rosati 对合为 $\dagger$。
+选一个使 $D$ 分裂且含 $E$ 的有限 Galois 系数域 $C/\Q$，以后可增大。
+对 $E$ 的两个嵌入 $\iota_1,\iota_2$，按指标 $i=1,2$ 编号，有
+\[
+  D\otimes_\Q C=\prod_{i=1,2}\End_C(U_i), \qquad \dim U_i=2 .
+\]
+在 $H^1$ 上使用 $(d^\dagger)^*$ 作为 $d$ 的左作用。
+$G_K$ 在各矩阵代数上的作用经有限商，且保持 $\dagger$。
+后者在两个矩阵块上是非退化对称形式的伴随对合，
+因为实处分裂的四元数代数的正对合是正交型。
+故上述作用来自有限像的
+$G_K\to\operatorname{PGL}(U_i)$，其像落在
+$\operatorname{PGO}_2$。
+在代数闭包上 $\operatorname{PGO}_2$ 是一维环面与二元群的半直积，
+因此这个像可解。
+
+由 \href{https://arxiv.org/abs/1207.6724}{Tate 投影提升定理}
+可取有限像线性提升 $\tau_i:G_K\to\GI(U_i)$。
+具体说，先用代数数矩阵表示有限多个投影元素，
+标量二上循环经有限阶标量修正后可消去
+（也可先取行列式一的代表元，再用 $H^2(G_K,\Q/\Z)=0$）。
+故只需有限增大 $C$。每个 $\tau_i$ 均为正交相似表示，
+其有限阶乘子记 $\nu_i$，像是可解群。
+
+对 $\lambda\mid\ell$ 和 $H_\lambda=H^1(A_{\overline F},\Q_\ell)\otimes C_\lambda$，
+矩阵代数的作用给出
+\begin{equation}\label{eq:ii2-decomp}
+ H_\lambda|_{G_K}
+    \simeq (r_{1,\lambda}\otimes\tau_1)
+        \oplus (r_{2,\lambda}\otimes\tau_2),
+ \qquad \dim r_{i,\lambda}=2,\qquad
+ \det r_{i,\lambda}=\varepsilon_\ell^{-1}\nu_i^{-1}.
+\end{equation}
+确实，$r_{i,\lambda}$ 是 $U_i$ 到该块的矩阵代数线性映射空间，
+作用为 $f\mapsto H_\lambda(h) f\tau_i(h)^{-1}$。
+由半单代数的模分类和 $\dim_\Q H^1=8$ 可得维数，
+并且两个中心块彼此正交。每块上的原交错配对是 $U_i$
+上的上述对称配对与重数空间上交错配对之积，由此得行列式公式。
+
+\begin{lem}\label{lem:ii2-even}
+有限特征 $\nu_i$ 在 $K$ 的每个实位均平凡。
+\end{lem}
+\begin{proof}
+在此实位作 Betti 比较。复共轭 $c$ 保持两个 $E$ 块。
+每块的 Hodge 分解对矩阵代数稳定，故具有形式
+\[
+ (L^{1,0}\otimes U_i)\oplus (L^{0,1}\otimes U_i).
+\]
+两个重数空间均为直线，因 $c$ 作复线性延拓后交换这两个直和项。
+由张量分解，$r_{i,\lambda}(c)$ 在比较后交换两条不同的直线，迹为零。
+它的平方为一，故行列式为 $-1$。用 \eqref{eq:ii2-decomp} 即得结论。
+\end{proof}
+
+\subsection{一次全实校正}
+
+\begin{lem}\label{lem:ii2-root}
+存在全实至多二次扩张 $F_0/F$，与 $K/F$ 线性无交，
+使在 $K_0=KF_0$ 上有有限阶特征 $\chi$ 满足
+$\chi^2=\nu_1|_{G_{K_0}}$。
+\end{lem}
+\begin{proof}
+设 $m$ 为 $\nu_1$ 的阶。对带平凡 Galois 作用的循环群正合列
+$1\to\{\pm1\}\to\mu_{2m}\to\mu_m\to1$ 取连接映射。
+平方根的障碍属于 $H^2(G_K,\{\pm1\})=\operatorname{Br}(K)[2]$，
+由引理 \ref{lem:ii2-even} 在所有无穷位为零。
+只余有限多个有障碍的有限位 $w$。
+对每个其下的 $v$ 选 $F_v$ 的一个二次扩张，
+若 $K_w/F_v$ 二次，就要求不同于该扩张。
+每个非阿基米德局部域都有至少两个二次扩张。
+由弱逼近在 $F$ 上实现这些平方类，同时要求所有实位分裂。
+因此每个有障碍的 $w$ 在 $K_0/K$ 上的局部次数为二，
+局部 Brauer 不变量变零。若没有障碍取 $F_0=F$，
+否则上述局部次数也保证线性无交。由 Brauer 局部整体定理即得所需平方根。
+\end{proof}
+
+以后写
+\begin{equation}\label{eq:ii2-r}
+ r_\lambda=r_{1,\lambda}|_{G_{K_0}}\otimes\chi,\qquad
+ V_\lambda=\InI_{G_{K_0}}^{G_{F_0}}r_\lambda.
+\end{equation}
+因 $\det r_\lambda=\varepsilon_\ell^{-1}$，诱导表示有乘子
+$\varepsilon_\ell^{-1}$ 的辛配对。
+在两个陪集之和上使不同块正交，
+第二块的配对从第一块按乘子搬运即可。
+
+令 $L/F$ 为包含 $K_0$、两 $\tau_i$ 及 $\chi$ 的核不动域的有限 Galois 扩张。
+可令它可解，因为这些有限像可解，取有限个共轭合成仍可解。
+现在固定这样的 $L$，再让系数域 $C$ 包含 $L$ 的所有共轭。
+所有几何自同态在 $L$ 上定义。
+由于 $G_{F_0}$ 中交换 $K_0/F_0$ 的元素也交换两个中心块，
+有
+\begin{equation}\label{eq:ii2-double}
+   V_\lambda|_{G_L}\simeq s_{1,\lambda}\oplus s_{2,\lambda},
+   \quad s_{i,\lambda}=r_{i,\lambda}|_{G_L},
+   \qquad H_\lambda|_{G_L}\simeq 2V_\lambda|_{G_L}.
+\end{equation}
+这个等式还有两个直接后果。
+其一，$V_\lambda$ 在所有有限位纯，
+因为 [BCGP] 命题 2.8.1 对阿贝尔簇成立，且纯性可由有限扩张检测。
+其二，$V_\lambda$ 的全部有限处 Frobenius 半单化参数
+在 $L$ 上的限制已经确定。
+
+
+\section{选择能在全部局部使用的素数}
+
+\subsection{连通单值群}
+
+不妨在代数闭系数上讨论。对任意有限扩张 $L'/L$，
+Faltings 同态定理给
+\[
+ \End_{G_{L'}}(H_\lambda)\simeq
+         M_2(\overline{\Q}_\ell)\times M_2(\overline{\Q}_\ell).
+\]
+结合半单性及 \eqref{eq:ii2-double}，
+这表明两个 $s_i$ 在每个这样的扩张上均绝对不可约且相互不同构。
+特别在单值群的单位分支上如此。故该分支的导群在每一因子上满射到
+$\SiI_2$。这里使用连通约化群在二维空间不可约时其导群必为
+$\SiI_2$。若这两个投影之间存在对角关系，
+由 $\mathfrak{sl}_2$ 的自同构均为内自同构，两因子在导群上同构。
+它们在连通中心上只差一个平方为一的特征，因为行列式相同，
+所以在整个单位分支上同构，矛盾。由此导群为 $\SiI_2^2$。
+共同的行列式又有 Zariski 稠密的像，故整个群恰为连通群
+\begin{equation}\label{eq:ii2-mon}
+ G=\{(g_1,g_2)\in\GI_2^2:\det g_1=\det g_2\}.
+\end{equation}
+
+对 $L$ 的好位 $w$，令 $q_w$ 为剩余域的阶。
+存在 $a_w\in\mathcal O_E$ 使得两个 $s_i$ 的特征多项式为
+\[
+      T^2-\iota_i(a_w)T+q_w .
+\]
+说明系数相容性。取 $d\in E$ 为非有理的整自同态。
+把 Frobenius 及其与 $d$ 的乘积在特殊纤维上取迹，
+都得到与 $\ell$ 无关的有理整数。两迹分别为
+$2(x+y)$ 和 $2(\iota_1(d)x+\iota_2(d)y)$，其中 $x,y$ 是两个秩二迹，
+这里 $\iota_1(d),\iota_2(d)$ 指两个嵌入的取值。
+解此方程得两迹在 $E$ 中共轭，与 $\ell$ 无关，
+且因是 Weil 数之和而为代数整数。
+对于剩余特征等于 $\ell$ 的位也可用晶体 Frobenius，
+因为代数自同态的这些迹在晶体上同样给出其特征多项式的一次系数。
+这也可由同一阿贝尔簇上自同态的次数多项式读出。
+因此每个 $s_i$ 是正则的强不可约秩二弱相容系。
+在 $\ell$ 上的位，其 Hodge--Tate 权是 $0,1$，
+因为它是阿贝尔簇 $H^1$ 的直和项且行列式为 $\varepsilon_\ell^{-1}$。
+
+\begin{lem}\label{lem:ii2-good}
+可选任意大的有理素数 $p\ge11$，在 $L,C$ 完全分裂，
+对每个 $w\mid p$ 有好约化，而且写
+\[
+ x=\iota_1(a_w),\quad y=\iota_2(a_w),\qquad
+ P_w(T)=(T^2-xT+p)(T^2-yT+p)
+       = T^4-aT^3+bT^2-paT+p^2
+\]
+时，同时有
+\begin{gather}
+ P_w\in\Z[T],\qquad b\not\equiv0\pmod p,\qquad
+           a^2-4b\not\equiv0\pmod p,\qquad a^2-b\ne p.
+ \label{eq:ii2-good}
+\end{gather}
+并且对任一 $\lambda\mid p$，$V_\lambda$ 具有定义在 $\Q_p$ 上的整辛格，
+其剩余表示绝对不可约，满足 [BCGP] 的 vast 和 tidy 条件，
+且在所有 $p$ 上的位均为 $p$-distinguished weight 2 ordinary。
+\end{lem}
+\begin{proof}
+先排除有限多个素数，使所取极化的次数、所用矩阵代数的整模型、
+有限像表示及几何自同态阶的分母和判别式均与 $p$ 互素。
+取在 $L,C$ 的正规闭包完全分裂的 $p$，这是正密度集合。
+此时 $q_w=p$，$x,y$ 是共轭的代数整数，
+$|x|,|y|\le2\sqrt p$，且 $a=x+y$，$b=xy+2p$。
+若 \eqref{eq:ii2-good} 的三个附加条件任一不成立，
+则下列三个量之一属于一个与 $p$ 无关的有限整数集，由此可逐项排除。
+\[
+ \frac{xy}{p},\qquad
+ \frac{(x-y)^2}{p},\qquad
+ \frac{x^2+xy+y^2}{p}.
+\]
+最后一种只须排除整数 $3$。在固定的辅助 $\ell$ 处，
+用 $\tr g_1,\tr g_2,\det g_1$ 代替 $x,y,p$。
+由 \eqref{eq:ii2-mon} 这三个正则函数无一为常数。
+故由代数 Chebotarev 密度定理，例外位在 $L$ 中密度零。
+因所选有理素数在 $L$ 完全分裂，其下有坏位的有理素数亦为零密度。
+这里实二次中心非常关键，$xy$ 恰是一个量级至多 $4p$ 的有理整数。
+
+在整模型上，$D\otimes\Z_p$ 意指所取几何自同态阶的 $p$ 进完备化，
+此时为 $M_2(\Z_p)^2$。
+用矩阵单位取重数格，$\tau_i$ 保持所选重数分解中的标准格，
+故 \eqref{eq:ii2-r} 也可在整格上进行。
+在秩二格上取行列式交错式，以乘子搬运即得自对偶辛格。
+由 \bcpage{252}{引理 9.1.10(3)} 对 $s_1$ 的应用，
+再去掉零密度素数，$\bar s_1$ 的像包含 $\SiI_2(\kkII_p)$。
+这里所有系数素位的剩余域就是 $\kkII_p$。
+也对 $s_2$ 同时排除相应的零密度集合。
+特别地，\eqref{eq:ii2-double} 中共轭而来的第二个秩二格与矩阵单位取出的
+$s_2$ 格在 $G_L$ 上整同构。事实上其有理同构乘适当的 $p$ 幂后是整的且模 $p$ 非零，
+由两格模 $p$ 不可约，约化为同构，原映射也为同构。
+这个整比较用于下节的整个普通扩张类。
+因此 $\bar r$ 在 $G_{K_0(\zeta_p)}$ 上的像为 $\SiI_2(\kkII_p)$，
+因为行列式为 $\bar\varepsilon_p^{-1}$。
+由 \eqref{eq:ii2-mon} 和 Chebotarev，可预先固定一个好位 $w_0$，
+使两个秩二迹的平方不同。于是对所有充分大的 $p$，
+$\bar r$ 与其 $K_0/F_0$ 共轭的投影表示不同构，
+因为它们在 $G_L$ 上的 $\tr^2/\det$ 已在 $w_0$ 处分开。
+由 \bcpage{205}{引理 7.5.22} 得 vast 和 tidy，
+并由二次诱导的不可约判据得绝对不可约。
+
+最后，$F_0$ 的每个 $v\mid p$ 在 $K_0$ 也完全分裂，
+局部 $V_\lambda$ 正是 $s_1\oplus s_2$。
+各二次因子分别有一枚单位根，且两枚单位根模 $p$ 不同，
+因为 $xy\ne0$、$x-y\ne0$ 在 $\kkII_p$ 中同时成立。
+普通 $p$ 可除群的连通与平展正合列，在对偶 Tate 模上给出
+一条未分歧线及其按 $\varepsilon_p^{-1}$ 配对的商。
+两份相加正是 \bcpage{175}{定义 7.3.1} 的矩阵形式，
+包括剩余特征值互异的要求。
+\end{proof}
+
+\section{在每个指定局部实现原有的扩张类}
+
+\begin{lem}\label{lem:ii2-local}
+对引理 \ref{lem:ii2-good} 所选的 $p,\lambda$ 及每个 $v\mid p$，
+存在 $\Z_p$ 上好普通的主极化阿贝尔曲面 $B_v$，使
+\[
+ H^1_{\text{ét}}((B_v)_{\overline\Q_p},\Z_p)
+     \simeq V_{\lambda,\Z_p}|_{G_{F_{0,v}}}
+\]
+为带辛配对的整格同构。
+特别在这里得到完整的剩余表示，包含普通表示的扩张类。
+\end{lem}
+\begin{proof}
+取 $w\mid v$ 为 $L$ 的位。各局部域同为 $\Q_p$。
+在 $A_{\Z_p}[p^\infty]$ 上，几何自同态作用延拓，
+两个矩阵代数的中心幂等元给出互相正交的两块。
+每个 $M_2(\Z_p)$ 中可选一个 $\dagger$ 自伴的秩一幂等元，理由是
+此处对合由整的幺模对称式给出，$p$ 为奇数，
+取一个范数为单位的向量并正交投影到它生成的直线上即可。
+幺模性可由所选对合的矩阵仅有有限多个坏素数保证。
+两个幂等元的像为高度各二的普通 $p$ 可除群 $\mathcal G_1,\mathcal G_2$，
+从原极化继承完美交错配对。
+矩阵单位给出它们的对偶 Tate 模与两个秩二重数格的同构，
+因为任意两个这样的原始幂等元在 $\GI_2(\Z_p)$ 下共轭。
+这两个同构未必保配对。在秩二上完美交错式只差一个 $\Z_p^\times$ 倍数，
+所以分别以单位倍调整两条主准极化。
+令 $\mathcal G=\mathcal G_1\oplus\mathcal G_2$，它现按给定的整辛格配对。
+
+\eqref{eq:ii2-good} 保证 $P_w$ 是普通的 $p$-Weil 多项式。
+由 \href{https://math.mit.edu/~poonen/papers/allorders.pdf\#page=5}{Honda--Tate 分类的普通情形}
+它定义 $\kkII_p$ 上的阿贝尔曲面同源类。
+由 \href{https://arxiv.org/abs/math/0602650}{Howe--Maisner--Nart--Ritzenthaler 的主极化判据}，
+$a^2-b\ne p$ 已足以保证其中有主极化曲面 $B_{v,0}$。
+
+说明 $\mathcal G_{\kkII_p}$ 与 $B_{v,0}[p^\infty]$ 连同主准极化同构。
+在完美域上，普通 $p$ 可除群是平展部分与乘法型部分的直和，
+主准极化将后者识别为前者的 Cartier 对偶。
+故只须比较平展部分。二者的算术 Frobenius 在平展 Tate 模上的特征多项式
+都是 $P_w$ 的单位根因子。这是因为特殊纤维的 Frobenius 自同态
+在平展部分的 Tate 模上给出算术 Frobenius，而提取两个原始幂等项
+恰把 $P_w^2$ 中每个根的重数减半。
+由 \eqref{eq:ii2-good}，该单位根因子模 $p$ 无重根。
+由这个多项式定义的 $\Z_p$ 代数是有限平展代数，
+两个格在各离散赋值环因子上都为秩一自由模，
+所以它们作为整 Frobenius 模同构。
+在乘法型部分取逆对偶便得到保配对的同构。
+
+由 \href{https://web.math.princeton.edu/~nmk/old/serretatelocmod.pdf}{Serre--Tate 变形等价}，
+依次在 $\Z_p/p^m$ 上把 $\mathcal G$ 及上述同构转成
+$B_{v,0}$ 连同极化的相容变形。
+这里极化的提升用变形等价对同态的全忠实性及其同对偶的相容性。
+提升仍为主极化，因为在特殊纤维上如此。
+最后由带极化形式阿贝尔概形的代数化得到 $B_v/\Z_p$。
+\end{proof}
+
+
+\section{辅助素数及预先固定行列式的有限表示}
+
+本节给出所需的有限表示构造。
+与 \bcpage{256}{引理 9.2.7} 的适用对象不同，
+我们的目标没有预先给定的整体阿贝尔曲面。
+在 $q$ 上直接选两条复乘曲线，并在构造有限表示之初固定行列式，
+从而不需对另一个好素数处的单位根作分裂假设。
+
+\subsection{带局部条件的有限表示}
+
+\begin{lem}\label{lem:ii2-torsor}
+令 $P/B$ 为全实域的二次扩张，$q\ge11$ 为有理素数。
+给定 $P$ 上的特征 $\delta=\bar\varepsilon_q^{-1}$。
+在 $B$ 的一个有限位集及所有实位之上的每个 $P$ 位 $u$，
+给定行列式为 $\delta|_{G_{P_u}}$ 的局部表示
+$h_u:G_{P_u}\to\GI_2(\kkII_q)$。
+还可给定一个含 $P$ 的有限 Galois 扩张 $B_{\rm av}/B$。
+则有全实 Galois 扩张 $B'/B$，在所给各位完全分裂，与 $B_{\rm av}$ 线性无交，
+及表示
+\[
+ h:G_{PB'}\longrightarrow\GI_2(\kkII_q),\qquad
+ \det h=\delta|_{G_{PB'}},
+\]
+在每个所给 $u$ 的上方有指定的局部同构类。
+\end{lem}
+\begin{proof}
+写 $J=\GI_2(\kkII_q)$，$N=\SiI_2(\kkII_q)$，$D_0=J/N$。
+取 $J$ 的右正则线性表示中作用自由的非空开子集 $X$。
+则 $X\to X/J$ 是右 $J$-挠子，
+$X/N\to X/J$ 是右 $D_0$-挠子。
+以特征 $\delta$ 的右 $D_0$-挠子为 $T$，考虑 $P$ 上的簇
+\[
+ Y=\underline{\mathrm{Isom}}_{D_0}
+       (T\times_P(X/J),X/N)
+          \longrightarrow X/J .
+\]
+在代数闭包上它是 $X/N$，所以光滑且几何整。
+在 $Y$ 的点上拉回 $X$，得到一个 $J$-挠子，其行列式挠子已与 $T$ 识别。
+
+在 $P_u$ 上取对应 $h_u$ 的 $J$-挠子 $T_u$。
+它到 $X$ 的等变映射组成一个向量空间的非空开子集。为此
+先用 $T_u$ 扭曲整个正则线性表示，线性下降仍得向量空间，
+再去掉作用非自由的闭集。
+局部域无限，故有这样的映射，产生 $Y(P_u)$ 的点。
+有限 étale 挠子的局部同构类在局部点上局部常值，
+所以所要求的同构类给出非空开条件。
+
+现在对 $\Res_{P/B}Y$ 应用
+\href{https://arxiv.org/abs/1010.2561}{Moret--Bailly 定理（BLGGT 命题 3.1.1）}，
+取上述开条件、全实条件及指定的无交条件，得 $B'$。
+因为 $P$ 与 $B'$ 线性无交，所得点给出 $Y(PB')$ 的点。
+取相应挠子的表示即得结论。
+\end{proof}
+
+\subsection{安排两个互不依赖的局部模型}
+
+取固定两条主极化椭圆曲线
+\[
+ C_1:y^2=x^3-x,\qquad C_2:y^2=x^3+1 .
+\]
+令 $C_*=C_1\times C_2$ 配积极化。
+取充分大的有理素数 $q>p$，同时满足以下条件。
+\begin{enumerate}
+\item $q$ 在 $F_0$、两个复乘域、$\bar V_\lambda$
+的核不动域和 $C_*[p]$ 的定义域中完全分裂。
+\item 对各个 $v\mid p$，$P_w$ 的四个根模 $q$ 均在 $\kkII_q$
+中且非零、两两不同。
+\end{enumerate}
+这些条件可由 Chebotarev 同时满足，
+因为所有 $P_w$ 在特征零无重根，且只涉及有限多个分裂域。
+在 $\Q_q$ 上 $C_1,C_2$ 均好普通，两个复乘代数在 $q$ 分裂，
+因而各自的 $q$ 可除群分成平展及乘法型两条直和项。
+两条单位根模 $q$ 不同，因为
+它们分别同余于两条曲线的 Frobenius 迹，
+这两个整数不同，因为 Frobenius 生成不同的虚二次域，
+且迹的差的绝对值至多 $4\sqrt q<q$。
+另外 $C_*[p]$ 与 $\bar V_\lambda^\vee$ 在各 $q$ 位均平凡。
+
+选择全实二次域 $P/F_0$，使 $p,q$ 完全分裂，
+且 $P$ 与所需规避的有限扩张线性无交。
+这是弱逼近再指定一个新分歧位的直接应用。
+再取两个有限位 $b,c$，均不在 $pq$ 上，在 $P$ 及圆分扩张
+$F_0(\zeta_q)$ 完全分裂。对引理 \ref{lem:ii2-torsor}
+用 $B=F_0$，在以下各位指定局部表示。
+\begin{enumerate}
+\item 每个 $v\mid p$ 的两个分支，分别取 $H^1(B_v,\kkII_q)$
+的两个互相正交的非退化二维未分歧块。
+这里及下文省略几何纤维记号。
+这样的分解存在，因为四个 Frobenius 根均在 $\kkII_q$ 中且互异，
+配对按乘子配成两对。
+\item 每个 $v\mid q$ 的两个分支，分别取 $H^1(C_1,\kkII_q)$
+及 $H^1(C_2,\kkII_q)$。
+它们各自是未分歧特征 $\alpha$ 与 $\bar\varepsilon_q^{-1}\alpha^{-1}$ 之和，
+符合 \bcpage{252}{命题 9.1.11} 的要求。
+\item 在 $b$ 上一支取未分歧且 Frobenius 为一个非平凡幺幂矩阵，
+另一支取平凡表示。在 $c$ 上一支取未分歧且 Frobenius
+为 $\SiI_2(\kkII_q)$ 中一个特征多项式不可约的元素，另一支取平凡表示。
+\item 在各实位取复共轭为 $\operatorname{diag}(1,-1)$。
+\end{enumerate}
+所得域记作 $B_1/F_0$，所得表示记作 $h$。
+在无交条件中加入 $P$、$\bar V_\lambda$ 的核不动域和
+任何事先给定的有限扩张，并取正规闭包。
+
+$h$ 的像含 $\SiI_2(\kkII_q)$。
+事实上，一个非平凡幺幂矩阵生成一整条根子群，因为 $q$ 是素数。
+以不保持其唯一特征线的矩阵共轭，得另一条根子群，
+两者生成 $\SiI_2(\kkII_q)$。
+不可约特征多项式的元素提供所需共轭。
+在 $b$ 上两分支的投影局部像不同，
+故 $h$ 与其二次共轭在投影上不同构。
+因 $q$ 完全分裂，$h$ 在 $G_{PB_1(\zeta_q)}$ 上的像恰为
+$\SiI_2(\kkII_q)$。
+由 \bcpage{205}{引理 7.5.22}，
+\[
+  R_q=\InI_{G_{PB_1}}^{G_{B_1}}h
+\]
+具有乘子 $\bar\varepsilon_q^{-1}$，满足 vast 和 tidy 条件。
+而且在 $p$ 上它与相应 $H^1(B_v,\kkII_q)$ 辛同构，
+在 $q$ 上与 $H^1(C_*,\kkII_q)$ 辛同构。
+为说明后一个配对断言，注意每个二维块均为两个不同特征之和，
+配对只在两条特征线上交叉非零。
+作线性同构后，调整其中一条线的标量即可匹配配对。
+在 $p$ 处同理。
+
+
+\section{两次提升和可解基变换}
+
+\begin{thm}\label{thm:ii2-ind}
+取 \eqref{eq:ii2-r} 的 $V_\lambda$ 和引理 \ref{lem:ii2-good} 所选 $p$。
+存在全实 Galois 扩张 $B_*/F_0$，$p$ 在其中完全分裂，
+使 $V_\lambda|_{G_{B_*}}$ 对应一份平行权二的
+$\GSI_4$ 自守表示，在 $p$ 普通，有 [BCGP] 定理 8.4.1
+的全有限位局部相容性。
+$B_*$ 可以与 $F_0$ 上任一预先指定的有限扩张线性无交。
+对每个中间域 $T$ 满足 $B_*/T$ 可解，
+在 $T$ 上也有对应的自守表示和全有限位局部相容性。
+\end{thm}
+\begin{proof}
+沿用上一节的 $p,q,P,B_1,h,R_q$，在所有无交清单上纳入待规避的扩张。
+在 $B_1$ 上取主极化阿贝尔曲面连同两份辛同构
+\[
+ B[p]\simeq\bar V_\lambda^\vee,\qquad
+ B[q]\simeq R_q^\vee
+\]
+的模空间 $Y$。这里右边取相应的带 Weil 配对的有限 étale 群概形。
+这是光滑、几何连通的簇。
+在代数闭包上它是固定辛配对的主极化曲面全 $pq$ 级模空间，
+如 \bcpage{257}{定理 9.2.8 的证明}。
+每个实位都有点，因为奇素数下乘子为 $-1$ 的对合的两个特征空间
+都是互为对偶的拉格朗日子空间。
+每个 $p$ 位有上一节的 $B_v$ 点，
+每个 $q$ 位有 $C_*$ 点，均有好普通约化。
+好普通约化给出开条件，亦可在每个这样的点附近先忘掉本剩余特征的级，
+再固定另一素数级模空间上的好普通特殊纤维。
+
+对 $\Res_{B_1/F_0}Y$ 用 Moret--Bailly，
+得到全实 Galois 扩张 $B_2/F_0$，在 $pq$ 完全分裂，
+要求该扩张与由 $B_1P$、$\bar V_\lambda$ 和 $R_q$ 的核不动域、
+事先指定的规避域及先前无交清单中的域合成的正规闭包线性无交。
+从而在 $B_1B_2$ 上得到具有上述两份级结构的 $B$，
+在 $p,q$ 上均好普通。
+
+再用 \bcpage{252}{命题 9.1.11}，
+其中该命题的底域取 $F_0$，上层全实域取 $PB_1B_2$，
+表示取 $h|_{G_{PB_1B_2}}$。
+可得全实 Galois 扩张 $B_3/F_0$，在 $p,q$ 完全分裂，
+与前面所有域和剩余表示的核不动域的合成正规闭包线性无交。
+置 $B_*=B_1B_2B_3$。此时有 $PB_*$ 上平行权二、
+中心特征平凡的 Hilbert 尖点表示，在 $pq$ 不分歧，
+在 $q$ 普通，其模 $q$ 表示为 $h|_{G_{PB_*}}$。
+由于每次都对\emph{合成域}施加无交条件，
+$p$ 和 $q$ 的两个剩余像均未缩小，且 $B_*/F_0$ 为 Galois。
+这一点也保证原来的 $h$ 与其二次共轭仍投影不同构。
+
+重复 \bcpage{257}{定理 9.2.8} 的最后一步，详细核对归一化。
+记 $\pi_h$ 为刚得到的 Hilbert 表示。
+它在辅助二次扩张的非平凡自同构下不变的情形不可能，
+否则由好位特征多项式和 Chebotarev，两个剩余表示将同构，
+与投影共轭不同构矛盾。其中心特征平凡，全处缓增，
+后者由全实域上平行权二的局部整体相容性和纯性给出
+（\href{https://arxiv.org/pdf/1010.2561\#page=33}{BLGGT 定理 2.1.1}，
+每个有限位可选不同剩余特征的系数素位）。
+因此可在全实二次扩张 $PB_*/B_*$ 应用
+\href{https://ems.press/content/serial-article-files/25884?nt=1\#page=63}{Roberts 定理 8.6}
+及 [BCGP] 定理 9.2.8 的提升，先作中心特征平凡的幺正提升，
+再乘 $|\nu|$，其中 $\nu$ 为辛相似乘子。
+因为 $\nu(zI)=z^2$，这样所得 $\GSI_4$ 表示的中心特征为 $|\cdot|^2$，
+向 $\GI_4$ 的转移为 $\pi_h\otimes|\det|$ 的自守诱导。
+由 \bcpage{32}{引理 2.6.1}，它为平行权二。
+在 $q$ 上辅助二次域分裂，两条分支给两个普通单位根。
+它们在剩余域互异，故如下一段的 Iwahori 算子计算，提升在 $q$ 普通。
+按 \bcpage{221}{推论 7.9.6(1)} 和好位比较，所附 $q$ 进半单表示
+为 $\pi_h$ 所附表示的诱导，模 $q$ 即 $R_q|_{G_{B_*}}$。
+其特征零 Galois 表示在所有有限位纯，含 $q$ 进位，
+如 \bcpage{258}{定理 9.2.8 的证明} 末段所用。
+另一方面，$H^1(B)$ 的 $q$ 进表示纯，且是 distinguished ordinary。
+确实，普通性来自特殊纤维，两个单位特征值模 $q$ 的互异性
+来自 $C_1,C_2$ 及 $q$ 级同构。
+由 \bcpage{248}{定理 8.4.1} 得 $H^1(B)$ 的 $q$ 进模性
+及每个有限位的完整参数相容性。
+
+由第一次提升在 $p$ 处的完整相容性及 [BCGP] 命题 2.8.1，
+该自守表示在 $p$ 处的 Satake 参数可排为
+$\alpha,\beta,p/\beta,p/\alpha$，前两项为不同的单位根，这由
+$B$ 的好普通约化、$p$ 级同构及引理 \ref{lem:ii2-good} 保证。
+由于四根复绝对值皆为 $\sqrt p$，
+根之比不会为 $p$，相应未分歧主系列不可约。
+其正则半单参数的中心化子为环面，此未分歧包只有该主系列。
+由 [BCGP] 命题 2.4.6、\bcpage{22}{命题 2.4.12} 和第 2.4.23 节的归一化，
+存在两个普通算子的特征值分别为 $\alpha,\alpha\beta$
+的 Iwahori 固定向量，故该自守表示亦在 $p$ 普通。
+现在用 \bcpage{221}{推论 7.9.6(1)} 得到该平行权二表示所对应的
+$p$ 进半单表示。由其在几乎所有位的相容性及 Chebotarev，
+它正是 $H^1(B)$ 的 $p$ 进表示。
+因之它也满足该推论的其余条件，具有所需的辛结构。
+两个绝对不可约剩余表示间的线性同构可按标量调整以保配对，
+因为同一乘子的非退化配对由 Schur 引理只差一个标量。
+这里没有引用只适用于较高权的定理 2.7.1。
+
+现在 $V_\lambda|_{G_{B_*}}$ 与 $H^1(B)$ 的 $p$ 进表示
+模 $p$ 同构，二者在全部有限位均纯。
+所需的乘子、vast、tidy 及 $p$ 处 distinguished ordinary
+均已由引理 \ref{lem:ii2-good} 及无交与分裂条件保证。
+再用一次 [BCGP] 定理 8.4.1 即得所需结论。
+由于顶层剩余表示已绝对不可约，特征零表示也不可约。
+对每个 $B_*/T$ 可解的中间域，剩余像没有改变，
+$p$ 仍完全分裂。故 [BCGP] 引理 8.3.2 适用，并给出含全部有限位参数的下降。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:ii2} 的证明]
+在定理 \ref{thm:ii2-ind} 的构造中可使 $B_*$ 在 $F$ 上也是 Galois。
+具体地，若 $F_0\ne F$，每次用 Moret--Bailly 选择域时都再向 $F$ 作限制纯量，
+取 $F$ 上的全实 Galois 扩张，与此前域及预定规避域的合成正规闭包线性无交，
+然后同 $F_0$ 作合成。所有局部条件在 $F_0$ 的有关位同时指定。
+对于第一次用引理 \ref{lem:ii2-torsor} 的两个辅助位 $b,c$，
+可事先选它们在 $F$ 下方的位于有关正规闭包完全分裂，
+并在其余上方的位也附加无害的局部条件。
+最后用 [BCGP] 命题 9.1.11 时，其底域直接取 $F$。
+这保证了所说的 Galois 性，无需对已经得到的自守表示作非可解基变换。
+
+由绝对不可约性及 \bcpage{247}{引理 8.3.2 证明开头}，
+顶层 $\GSI_4$ 表示为一般型，
+其向 $\GI_4$ 的转移为尖点表示，给出 $V_\lambda$ 的全部局部参数。
+令 $M=B_*L$。由 $L/F$ 可解，
+$M/B_*$ 可解，故可沿此扩张用 Arthur--Clozel 的可解基变换。
+取所得的幺正归一化等压表示为 $\Pi_M$。
+基变换逐处给出原 Weil--Deligne 参数向当地子群的限制。
+由 \eqref{eq:ii2-double}，
+$H^1(A_M)$ 的 $p$ 进有限位参数正是这些限制的两份直和。
+由 [BCGP] 命题 2.8.1 对任意素数都有同样的相容性。
+无穷处平行权二转移的参数是两份权一标准参数，
+经限制到实或复位再取两份，正是四维阿贝尔簇的 $H^1$ 参数。
+这就证明了定理。
+\end{proof}
+
+\textbf{论断边界。}
+至此已得潜在自守和 $M$ 上的标准函数方程。
+单凭这里的可解基变换步骤尚未在 $F$ 上恢复每个局部因子及函数方程。
+对一般几何 $\mathrm{II}(1)$ 的偶型四维辛因子，
+或几何 $\mathrm{I}(2)$ 中从非全实域诱导的秩四因子，
+上面的秩二分解及范数估计并不适用。
+
+
+\section{两次独立的二次校正}
+
+现在进一步讨论原域上的函数方程。
+保留 $[K:F]=2$ 的假设。这一部分既允许 $K$ 为全实或 CM，
+也允许它为混合符号。用 $r^0_\lambda$ 表示
+\eqref{eq:ii2-decomp} 中的 $r_{1,\lambda}$，写
+\[
+   \det r^0_\lambda=\varepsilon_\ell^{-1}\psi,\qquad
+   \psi=\nu_1^{-1},\qquad
+   H_\lambda\simeq\InI_{G_K}^{G_F}(r^0_\lambda\otimes\tau_1).
+\]
+最后一个等式来自两个中心块的置换。
+对 $\psi$ 等有限阶 Galois 特征，也用同一字母表示相应的 Hecke 特征，
+约定其在保留素数的值取几何 Frobenius 对应值。
+
+\begin{thm}\label{thm:ii2-base}
+存在全实 Galois 扩张 $R/F$，可与任何预先给定的有限扩张线性无交，
+满足如下性质。对每个中间域 $T$ 使 $R/T$ 可解，
+$r^0_\lambda|_{G_{KT}}$ 在 $KT$ 上对应
+$\GI_2$ 的幺正权零尖点表示 $\pi_T$，中心特征为 $\psi|_{G_{KT}}$。
+特别是对任意有限位 $w$，任取剩余特征不同于 $\ell$ 的 $\lambda\mid\ell$，
+有
+\[
+  \WI_w(r^0_\lambda|_{G_{KT}})^{\mathrm{F\text{-}ss}}
+     \simeq \operatorname{rec}_w(\pi_{T,w}|\det|_w^{-1/2}),
+\]
+按固定的系数域嵌入比较。
+\end{thm}
+
+这一结论不直接引用有限中心特征下的混合符号域 Galois 表示定理。
+所用的 \bcpage{35}{定理 2.7.3} 要求中心特征平凡。
+为满足这个前提，我们先同时使用两条独立二次扩张，
+再在已得到的自守表示上作可以随局部条件改变的二次塔基变换。
+
+\subsection{弱相容性及不可约性}
+
+$\{r^0_\lambda\}$ 在 $K$ 上是弱相容系。
+先给出所需的系数独立性细节。
+避开坏约化、几何自同态定义域和有限表示的分歧处，
+对一个地方 $w$ 及 $d\in D$，
+$\tr(d H_\lambda(\FI_w))$ 不依赖 $\ell\ne\operatorname{char}(w)$。
+事实上，乘去分母后，几何自同态在有限扩域上延拓至好模型。
+在几何特殊纤维上把其特殊化同 $q_w$ 次 Frobenius 自同态复合，
+在 $H^1$ 上给出所需算子的迹。
+这里即使 $d$ 只在扩域定义，复合仍是几何特殊纤维上的自同态，
+故迹是有理整数。
+现在允许 $d\in D\otimes C$，迹由线性延拓取 $C$ 中的值。
+在第一矩阵块上选 $d=\tau_1(\FI_w)^{-1}/2$，
+第二块取零，由 \eqref{eq:ii2-decomp} 读出 $\tr r^0_\lambda(\FI_w)$。
+行列式早已确定。de Rham 及好位晶体性由阿贝尔簇和有限像因子给出，
+权为 $0,1$。纯性也可在有限扩张后检查。
+此外，\eqref{eq:ii2-mon} 说明 $r^0_\lambda$ 在任意有限扩张后仍绝对不可约，
+与其二次共轭的导群仍为 $\SiI_2^2$。
+特别是它在任何有限扩张后没有非平凡的二次自扭。
+
+\subsection{同时在两条扩张上提升}
+
+选两条全实二次扩张 $F_1,F_2/F$，
+使 $K,F_1,F_2$ 共同线性无交，且在 $K_j=KF_j$ 上有
+$\chi_j^2=\psi^{-1}|_{G_{K_j}}$，$j=1,2$。
+应用引理 \ref{lem:ii2-root} 的弱逼近两次即可，
+即使原障碍为零也可在两个新的、此前不分歧的素数上
+分别要求其中一条扩张分歧而另一条分裂，以保证所需无交性。
+令
+\[
+  r_{j,\lambda}'=r^0_\lambda|_{G_{K_j}}\otimes\chi_j,\qquad
+  V_{j,\lambda}=\InI_{G_{K_j}}^{G_{F_j}}r_{j,\lambda}'.
+\]
+
+\begin{lem}\label{lem:ii2-sim}
+存在全实 Galois 扩张 $R/F$，与指定的有限扩张及 $KF_1F_2$ 的合成线性无交，
+以及一个完全分裂的 $p$，满足对于每个 $R/T$ 可解的中间域，
+$V_{j,\lambda}|_{G_{F_jT}}$，$\lambda\mid p$，$j=1,2$，
+同时具备定理 \ref{thm:ii2-ind} 的自守及全有限位相容性结论。
+\end{lem}
+\begin{proof}
+说明如何确保两个提升在\emph{同一个} $R$ 上发生。
+把第 2 节的 $L$ 扩大至含 $F_1F_2$、两 $\chi_j$ 的核不动域及全部共轭。
+引理 \ref{lem:ii2-good} 可选同一个 $p$，
+在所有上述域及系数域完全分裂。
+对 $F$ 固定的 $v\mid p$，引理 \ref{lem:ii2-local} 所给的局部曲面，
+无论对应哪一 $j$ 或 $F_j$ 的哪一上方地方，其四次多项式都相同。
+原因是它的平方为 $A$ 在 $v$ 的八次多项式，首一平方根唯一。
+各曲面带配对整格可以不同，但在按第 5 节选好的 $q$ 上，
+它们的 $q$ 级由同一个具有四个互异根的多项式决定。
+令 $q$ 另在 $F_1F_2$ 及两个 $p$ 级的核不动域完全分裂。
+因此引理 \ref{lem:ii2-torsor} 只需在底域 $F$ 使用一次，
+选一个共同的全实二次辅助域 $P/F$ 和一份 $h,R_q$。
+
+记得到的第一层为 $B_1/F$。
+在 $B_1F_j$ 上建立两份曲面模空间 $Y_j$，
+用各自的 $\bar V_{j,\lambda}$ 以及同一个 $R_q$ 的限制。
+对
+\[
+      \prod_{j=1}^2\Res_{B_1F_j/F}Y_j
+\]
+用一次 Moret--Bailly，取得共同的第二层 $B_2/F$。
+由于所有相关模空间都光滑且几何整，
+乘积满足同一假设，局部点由前面已核对的模型同时给出。
+最后对 $PB_1B_2/F$ 的 $h$ 使用一次 [BCGP] 命题 9.1.11，
+取得 $B_3/F$ 及 $P R$ 上的 Hilbert 尖点表示，其中 $R=B_1B_2B_3$。
+全程按第 6 节要求各层与以前的合成域无交，
+并在第一层同时避开 $PF_1F_2K$ 及两份 $p$ 级和预定规避域的合成。
+在此还能保证 $h$ 限到 $PRF_j$ 仍满及投影共轭不等，办法是把
+用于非平凡幺幂元及不可约特征多项式的两个辅助位取在 $F_1F_2$ 完全分裂，后两层与 $h$ 的核不动域及 $PF_1F_2$ 的合成无交。
+故上述 Hilbert 尖点表示在 $PRF_j$ 的循环基变换仍为尖点表示，
+否则二次自扭给出的诱导会使所附剩余表示在该域上可约。
+$P$ 的两条分支上仍投影不同构，且在 $pq$ 处局部域未改变。
+于是可以分别在 $RF_1$ 及 $RF_2$ 上使用 Roberts 提升和两次模性提升。
+对 $R/T$ 可解，$RF_j/TF_j$ 亦可解，按定理 \ref{thm:ii2-ind} 下降。
+\end{proof}
+
+
+\section{恢复二次扩张上的秩二表示}
+
+以下固定引理 \ref{lem:ii2-sim} 的 $T$。
+为避免与前面辅助域混淆，本节另记
+\[
+ T_j=TF_j,\qquad B=KT,\qquad D_j=KTF_j,\qquad D_{12}=D_1D_2 .
+\]
+$D_1,D_2$ 是 $B$ 上不同的二次扩张。
+$D_j/T_j$ 的非平凡自同构记为 $\sigma$。
+
+\subsection{从自扭确定两条分支}
+
+\begin{lem}\label{lem:ii2-gl2}
+每个 $D_j$ 上有一份幺正权零 $\GI_2$ 尖点表示 $\pi_j$，
+其中心特征为 $\psi|_{G_{D_j}}$，
+在几乎所有有限位与 $r^0_\lambda|_{G_{D_j}}$ 相符。
+这种相符在同一系数嵌入下对所有 $\lambda$ 成立。
+\end{lem}
+\begin{proof}
+以下沿用 \bcpage{259}{定理 9.3.4} 的二次下降，
+补充说明去掉有限因子后所需的检验。
+由引理 \ref{lem:ii2-sim}，一般型转移给出
+$T_j$ 上与 $V_{j,\lambda}$ 相符的幺正归一化 $\GI_4$ 尖点表示 $\Gamma_j$。
+因该 Galois 表示由 $D_j$ 诱导，
+由强重数一 $\Gamma_j$ 有相应的二次自扭。
+由 Arthur--Clozel 的循环基变换与自守诱导定理，
+$\Gamma_j$ 是 $D_j$ 上一份幺正 $\GI_2$ 尖点表示 $\pi'_j$ 的自守诱导，
+在 $D_j$ 的基变换为 $\pi'_j\boxplus(\pi'_j)^\sigma$。
+
+先证明 $\pi'_j$ 的中心特征 $\omega$ 平凡。
+由 [BCGP] 引理 2.6.1，其无穷处在每个实位为标准权零参数。
+复位为两条 $z/|z|$ 及其逆的组合，允许重复。
+因此 $\omega$ 是代数 Hecke 特征，若它平凡则复位两条必不同。
+取 $\omega$ 的 $p$ 进实现 $\omega_p$。
+若其非平凡，则有正密度的保留位 $u$ 满足
+$\omega_p(\FI_u)\ne1$，因为可以在某个有限商上检测非平凡性。
+
+在这样的 $u$，令 $d=q_u$，并将
+$r'_{j,\lambda}$ 与其共轭在 $\FI_u$ 的特征值写成
+$\alpha,d/\alpha$ 与 $\beta,d/\beta$。
+这些根除以 $\sqrt d$ 后，共同给出 $\pi'_j,(\pi'_j)^\sigma$
+的 Satake 多重集。$\pi'_j$ 的两根之积为 $\omega(\FI_u)\ne1$，
+故它们不可能来自同一个原始二次因子。
+于是
+\[
+ \big(r'_{j,\lambda}\otimes(r'_{j,\lambda})^\sigma\otimes
+             \varepsilon_p\omega_p^{-1}\big)(\FI_u)
+          \quad\text{有特征值 }1 .
+\]
+该条件在相应代数单值群的每个分支上都是严格闭条件。
+确实，按 \eqref{eq:ii2-mon}，两个秩二因子的联合单值群的连通导群为
+$\SiI_2^2$，并入一维特征后导群仍投满这个群。
+在每一分支内可独立改变两个矩阵而保持它们的行列式和附加特征不变，
+足以让四个乘积都避开一。
+这与正密度和代数 Chebotarev 矛盾。
+故 $\omega=1$，并得到 $\pi'_j$ 的权零性。
+
+现在由 \bcpage{35}{定理 2.7.3} 给 $\pi'_j$ 附上 $p$ 进表示。
+比较 $D_j$ 上两项直和在几乎所有位的特征多项式，再用 Chebotarev，
+可在 $\pi'_j$ 和其共轭中选择一项，
+使其 $p$ 进表示就是 $r'_{j,\lambda}|_{G_{D_j}}$。
+这里两个原始秩二因子绝对不可约且互不同构，故选择有效。
+令 $\pi_j=\pi'_j\otimes\chi_j^{-1}$，中心特征为
+$\chi_j^{-2}=\psi|_{G_{D_j}}$，有限阶扭曲不改变权零性。
+上节的弱相容性把几乎所有位的特征多项式比较传到每一个 $\lambda$。
+\end{proof}
+
+\subsection{共同下降}
+
+\begin{lem}\label{lem:ii2-match}
+有 $B$ 上的一份幺正权零 $\GI_2$ 尖点表示 $\pi$，
+在 $D_j$ 的基变换同时为 $\pi_j$，并且中心特征为 $\psi|_{G_B}$。
+\end{lem}
+\begin{proof}
+$\pi_j$ 在 $\Gal(D_j/B)$ 下不变，
+因为它在几乎所有位的参数来自 $B$ 上的 Galois 表示。
+由循环下降，先取一份 $B$ 上的 $\pi$ 使其在 $D_1$ 为 $\pi_1$。
+$\pi_1,\pi_2$ 在 $D_{12}$ 的基变换相等，
+因为二者在保留位都来自 $r^0_\lambda|_{G_{D_{12}}}$。
+它们仍为尖点表示。若有一份基变换失去尖点性，
+循环基变换判据将产生非平凡二次自扭。
+由好位的相容性及 Chebotarev，这也会给 $r^0_\lambda|_{G_{D_j}}$
+非平凡二次自扭，已被排除。
+
+所以 $\pi$ 到 $D_2$ 的基变换也是尖点表示，
+且与 $\pi_2$ 之间至多差 $D_{12}/D_2$ 的二次扭曲。
+必要时以 $D_1/B$ 的二次特征扭曲 $\pi$，
+即可使两条限制同时相符。
+于是其中心特征与 $\psi|_{G_B}$ 的商在 $D_1,D_2$ 上均平凡，
+因这两个二次扩张不同，该商平凡。
+$T_j/T$ 全实，$B$ 的每个无穷位在 $D_j$ 上都分裂，
+所以 $\pi$ 亦为权零。
+\end{proof}
+
+\subsection{可变的二次塔与局部符号}
+
+\begin{lem}\label{lem:ii2-local-tower}
+给定 $B$ 的一个有限位 $u$ 和 $s\in W_{B_u}$。
+存在两次全实二次扩张 $T'/U/T$，使得
+\begin{enumerate}
+\item $T'$ 与 $D_{12}$ 在 $T$ 上线性无交。
+\item 在 $B'=KT'$ 上 $\psi^{-1}$ 有有限阶平方根。
+\item 有 $B'$ 的一个 $u'\mid u$，使得选取相应嵌入后 $s$ 固定 $B'_{u'}$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+令 $v$ 为 $u$ 下方的 $T$ 位。
+局部二次特征的 $\kkII_2$ 向量空间维数至少为二，
+在 $s$ 处取值只给一个线性条件，
+故可取 $B_u$ 的非平凡二次扩张 $J$ 被 $s$ 固定。
+
+对 $\psi^{-1}|_{G_B}$ 的平方根障碍，按引理 \ref{lem:ii2-root}
+只需在有限多个局部保证扩张次数为偶数。
+在除 $v$ 外的这些底位，令 $U/T$ 在当地为一个不同于 $B/T$
+相应局部二次扩张的二次域，若 $B$ 当地分裂，任意二次域即可。
+在 $v$，若 $B_u/T_v$ 为域二次扩张，就指定
+$U\otimes_T T_v=B_u$。若 $B$ 在 $v$ 分裂，就指定 $U$ 在 $v$ 分裂。
+这样 $BU/U$ 在 $v$ 上方各位都分裂。
+
+在 $U$ 的 $v$ 上方选与 $B_u$ 相同的一个完成，
+以所需的嵌入识别。
+要求 $T'/U$ 在此处恰实现 $J/B_u$，在 $v$ 的其余上方地方也取域二次扩张。
+于是每个 $u$ 上方分量相对原来的 $B$ 局部域次数均为偶数，
+且其中一个分量恰为 $J$。
+两次全实二次扩张都可由平方类弱逼近实现。
+第一层另在 $D_{12}$ 未分歧的新素数要求分歧，
+第二层再在 $D_{12}U$ 未分歧的另一新素数要求分歧，
+因而保证两次无交。由 Brauer 局部整体定理得第二项，第三项由 $J$ 保证。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:ii2-base} 的证明]
+取引理 \ref{lem:ii2-match} 的 $\pi$。
+对任意引理 \ref{lem:ii2-local-tower} 的 $T'$，
+令 $\pi_{B'}$ 为沿两次循环扩张的基变换。
+它仍为尖点表示，因其在 $D_1B'$ 的基变换等于 $\pi_1$ 的基变换，
+后者沿两层二次塔保持尖点性，因为
+每一步否则都会由好位比较产生限制后的 $r^0_\lambda$ 的二次自扭。
+用 $\theta^2=\psi^{-1}|_{G_{B'}}$ 将其扭成中心平凡的
+$\pi_{B'}\otimes\theta$。
+它是全实 $T'$ 的二次扩张 $B'$ 上的权零尖点表示，
+故满足 [BCGP] 定理 2.7.3 的全部条件。
+
+对任意 $\lambda\mid\ell$，取所附 $\ell$ 进表示再撤销 $\theta$，
+记为 $S_\lambda$。它和 $r^0_\lambda|_{G_{B'}}$
+在 $G_{D_jB'}$ 上同构，$j=1,2$，
+因为各自的 Frobenius 特征多项式由 $\pi_j$ 的基变换给出。
+这里可直接用 Chebotarev 与半单性，限制到有限指数子群仍半单。
+单凭第一条限制，两者至多相差 $D_1B'/B'$ 的二次特征，
+这是因为公共限制绝对不可约，两个表示间的交织线携带商群特征。
+第二条限制把这一可能消掉，因为
+该二次特征在 $D_2B'$ 上仍非平凡，而 $r^0_\lambda|_{G_{D_2B'}}$
+没有非平凡二次自扭。
+故
+\[
+          S_\lambda\simeq r^0_\lambda|_{G_{B'}}.
+\]
+
+在剩余特征不同于 $\ell$ 的位上，
+[BCGP] 定理 2.7.3 给出此表示与 $\pi_{B'}$ 的局部相容性。
+其中 Steinberg 扭曲的情形，定理直接给出半单化参数，
+而纯性迫使单值算子非零，因为
+若为零，半单化中的两条 Weil 线的权不同，违反纯性。
+这就给出完整的 Frobenius 半单化参数。
+
+固定 $u\nmid\ell$。对每个 $s\in W_{B_u}$ 用引理
+\ref{lem:ii2-local-tower}，则 $s\in W_{B'_{u'}}$。
+局部循环基变换与参数限制相容，
+所以 $\pi_u|\det|_u^{-1/2}$ 与 $r^0_\lambda$ 的半单 Weil 参数在 $s$ 上迹相等。
+对全部 $s$ 得半单 Weil 参数同构。
+单值算子的秩在任一有限扩张后不变，故亦相同。
+在秩二中，给定半单 Weil 参数及单值算子的秩就确定了
+Frobenius 半单化的 Weil--Deligne 参数，因为
+秩一时两条 Weil 线的比为范数特征，非零的单值映射只差基变换。
+于是原域的逐处比较成立。
+\end{proof}
+
+
+\section{原域上的标准函数方程}
+
+\begin{cor}\label{cor:ii2-fe}
+在定理 \ref{thm:ii2} 的假设下，令 $H=H^1(A)$。
+则 $H$、$H^{\otimes2}$ 及它们的任意有限阶 Hecke 扭曲，
+在 $F$ 上有标准的全平面亚纯延拓和函数方程，
+包括所有坏处、无穷处、导子及局部根数。
+精确地，令 $Y$ 为其中之一，$w$ 为权，$d=\dim Y$，并记
+\[
+ \Lambda(Y,s)=
+      \bigl(|D_F|^d\operatorname{Norm}_{F/\Q}\mathfrak f(Y)\bigr)^{s/2}
+      L_\infty(Y,s)L(Y/F,s).
+\]
+则 $\Lambda$ 为有限阶整函数的商，且
+\[
+     \Lambda(Y,s)=
+        \epsilon(Y)\overline{\Lambda(Y,w+1-\bar s)},\qquad
+        |\epsilon(Y)|=1.
+\]
+对原簇任意全实基扩张同样成立。
+另若椭圆曲线 $C/F$ 在定理 \ref{thm:ii2-base} 所有 $R/T$ 可解的中间域上均为模的，
+则 $H\otimes H^1(C)$ 及其有限阶 Hecke 扭曲也有上述结论。
+\end{cor}
+\begin{proof}
+固定 $R/T$ 可解，仍记 $B=KT$，令 $W=r^0|_{G_B}\otimes\tau_1|_{G_B}$，
+此处略去系数素位。以 $\sigma$ 表示 $B/T$ 的非平凡自同构。
+有
+\[
+ H|_{G_T}=\InI_{G_B}^{G_T} W,\qquad
+ H^{\otimes2}|_{G_T}
+  =\InI_{G_B}^{G_T}\big((W\otimes W)\oplus(W\otimes W^\sigma)\big).
+\]
+$W$ 的有限像因子 $\tau_1$ 在复数上取值于 $\operatorname{GO}_2$，
+因此置换对称式的两条各向同性直线。
+若两条线分别保持，它就是两个特征之和。
+否则它是从一条二次扩张诱导的一个有限阶特征。
+$\tau_1^\sigma$ 同理。
+这两个有限因子的任意两项张量由 Mackey 公式分解为
+从至多双二次扩张诱导的有限阶特征之和。
+
+由定理 \ref{thm:ii2-base}，$r^0|_{G_B}$ 和其共轭已有自守表示，
+并由局部参数相容性可在上述至多两层二次扩张上使用循环基变换。
+对单个因子用标准函数方程，对两个因子用
+$\GI_2\times\GI_2$ 的 Rankin--Selberg 函数方程。
+有限阶 Hecke 特征置于一项上即可。
+对含 $C$ 的结论，先把 $C$ 在 $T$ 上的模表示基变换到 $B$，
+再用同样的论证。所需的局部 $L$ 和 $\epsilon$ 因子同
+Weil--Deligne 张量积相容，参见
+\href{https://arxiv.org/pdf/math/0304324\#page=3}{Harris 第 1 节}
+及其中引述的局部对应与配对因子定理。
+每个有限位都可取不同于其剩余特征的系数素位作比较，
+原簇的一阶参数与系数素位无关。
+在无穷处，$r^0$ 的 Hodge 权为 $0,1$，有限因子权为零。
+实位的复共轭交换两条线。
+因此诱导、张量及有限扭曲给出相应的完整无穷处参数。
+用诱导的局部因子公式及导子判别式公式回到 $T$。
+
+最后对 $\Gal(R/F)$ 的平凡特征用 Brauer 诱导。
+所用初等子群均可解，其不动域属于上面允许的 $T$。
+各项只再带一个有限阶 Hecke 特征，已经处理。
+由投影公式及诱导的完整函数方程，取各项的整数次幂之积即得所需结论。
+负指数只允许在这里推出亚纯性。
+若原先全实基扩张后 $K$ 仍为二次扩张，重复证明即可。
+若中心已经定义在新基域，对 $H$ 可直接用
+\eqref{eq:ii2-decomp} 的两个秩二因子。
+它们是正则、强不可约、全奇的弱相容系。
+它们都有行列式交错配对，乘子为全奇特征，
+故可由 \href{https://arxiv.org/pdf/1010.2561\#page=74}{BLGGT 定理 5.4.1}
+同时取全实潜在自守扩张，并按
+\href{https://arxiv.org/pdf/1010.2561\#page=35}{同文引理 2.2.2}
+作可解下降，
+再对有限像因子作上面的二次诱导处理。
+此时两条非 Artin 因子也可取同一全实域上的 Hilbert 模表示，
+故同样可作配对比较。
+\end{proof}
+
+\textbf{可直接用于混合张量的部分。}
+特别对混合符号的 $K/F$，
+任何全实基变换后中心仍为二次域，故无须使用最后一段中中心已分裂的情况。
+对有限个事先给定的全实测试域，上述自守扩张和可解中间域的总数有限。
+按 \href{https://arxiv.org/pdf/1310.7088\#page=15}{Freitas--Le Hung--Siksek 定理 5}，
+可在任何预定素数集上取一条同时对这份清单为模且分裂乘法约化的
+$\Q$ 上椭圆曲线。于是原域上的三个测试
+$H,H^{\otimes2},H\otimes H^1(C)$ 均满足所需的标准函数方程。
+若另行接受关于共同正测度及角群的条件输入，
+可将这些四维簇作为混合张量论证的基础因子。
+本稿的定理 \ref{thm:ii2}、\ref{thm:ii2-base} 及推论 \ref{cor:ii2-fe}
+不依赖这些条件输入。
+
+
+\section{全阶上同调与可允许的基变换}\label{sec:qm-all}
+\newcommand{\AsQ}{\operatorname{As}^{+}}
+\newcommand{\SyQ}{\operatorname{Sym}}
+\newcommand{\AIQ}{\operatorname{AI}}
+\newcommand{\BCQ}{\operatorname{BC}}
+\newcommand{\HomQ}{\operatorname{Hom}}
+
+以下补充一项独立于一般 Hasse--Weil 计划的应用。
+在单个四维簇上，中间次数的九维项可以写成双线性 Rankin--Selberg 项的整数差。
+对自乘及更高幂，改用一般的 Asai 积分，关键是由两个秩二因子的独立性排除其留数。
+
+\begin{thm}\label{thm:ii2-all}
+保留 $A/F$、$D$、$E$ 的假设，允许 $K=F$。
+设 $P$ 是一个含 $F$ 的全实域 $P_0$ 经有限次循环扩张得到的数域，
+允许零次。令 $H=H^1(A_P)$。取
+\[
+    X=\bigotimes_{i=1}^{m}\bigwedge\nolimits^{k_i}H,\qquad
+    0\le k_i\le8,\qquad k=\sum_i k_i.
+\]
+只需满足以下三个条件之一。
+\begin{enumerate}
+\item $m\le2$。
+\item $\sum_i\min(k_i,8-k_i)\le7$。
+\item $K$ 为全实域或 CM 域。
+\end{enumerate}
+特别地，可取 $X=H^k(A_P^m)$，其中 $m=1,2$ 时所有 $k$ 均可。
+一般 $m$ 可取 $\min(k,8m-k)\le7$。第三种情形下 $m,k$ 不受此限。
+
+设 $\rho$ 是 $G_P$ 的有限像表示，允许下列各类的张量积与直和。
+\begin{enumerate}
+\item 像为幂零群或换位子群为阿贝尔群的表示。
+\item 由某个全实或 CM 的有限 Galois 扩张 $L/F$ 在 $P$ 上切出的表示，
+即经 $\Gal(PL/P)$ 分解的任意表示。
+\item 从 $P$ 上的有限循环扩张塔顶域诱导的有限阶特征。
+\end{enumerate}
+则 $Y=X\otimes\rho$ 在 $P$ 上满足推论 \ref{cor:ii2-fe} 的完整亚纯延拓与函数方程，
+其中 $F$ 换为 $P$，$w=k$。有限阶特征之外，还可再扭一个幺正 Hecke 特征。
+对于没有额外无限阶扭曲的 $Y$，有
+\begin{equation}\label{eq:qm-pole}
+   -\operatorname{ord}_{s=1+k/2} L(Y/P,s)=
+   \begin{cases}
+   \dim (X_\ell(k/2)\otimes\rho_\ell)^{G_P},& k\text{ 为偶数},\\
+   0,& k\text{ 为奇数}.
+   \end{cases}
+\end{equation}
+等式右边在代数闭系数上计算。右边界 $\re s=1+k/2$ 的其余点既无零点也无极点。
+\end{thm}
+
+这里与下文的全实、CM 都指绝对意义。
+第二类可将 $L$ 换为有限多个这样的域的合成，它仍然全实或 CM。
+第一类包括 $S_3$ 和 $A_4$。结论不要求 $P/F$ 是 Galois 扩张。
+对一般可解群，子群未必次正规，不能直接用循环基变换处理 Brauer 展开中的每一项。
+
+\subsection{有限像因子的诱导与基域整理}
+
+\begin{lem}\label{lem:qm-reduce}
+定理 \ref{thm:ii2-all} 只须证明 $\rho$ 为一维的情形，可同时改变 $P_0$ 和循环塔。
+\end{lem}
+\begin{proof}
+先对第二类表示在 $\Gal(PL/P)$ 上用 Brauer 诱导。任一子群 $J$ 的不动域
+为 $P L^J$，其中将 $J$ 经限制看成 $\Gal(L/F)$ 的子群。
+$L^J$ 全实或 CM，这是因为 CM Galois 扩张的复共轭在中心。
+于是从 $P_0$ 与 $L^J$ 的最大全实子域的合成开始，先至多作一次二次扩张，
+再合成原循环塔，即得到 $P L^J$。其他因子随之限制。
+
+第三类由投影公式直接处理，限制时用 Mackey 公式，各共轭塔与新基域合成后仍是循环塔。
+幂零群上的表示可用 Brauer 诱导，因为其所有子群都次正规，
+次正规列可细分至循环商。为处理换位子群阿贝尔的有限群 $G$，令 $N=G'$。
+在一个不可约表示中取 $N$ 的特征 $\theta$，设 $I$ 为其稳定子。
+表示由相应的 $\theta$-等型空间从 $I$ 诱导而来。该空间上 $N$ 以标量作用，
+$I/N$ 阿贝尔，其交换子定义了一个交错双特征
+\[
+        (xN,yN)\longmapsto \theta([x,y]).
+\]
+取 $I/N$ 的极大各向同性子群，令 $J$ 为其原像。$J$ 的算子两两交换，
+故存在一条 $J$ 特征线，特征记为 $\xi$。它在 $I$ 中的稳定子恰是 $J$，
+因为极大各向同性子群等于自己的正交补。于是 $\InI_J^I\xi$ 不可约，
+由互反律这就是原等型空间。因 $N\subseteq J$，$G/J$ 阿贝尔，所需扩张亦由循环塔给出。
+这些群性质传给子群。多个因子可逐一消去，最后只剩 Hecke 特征。
+这里同时使用诱导的 $L$ 因子等式和不变量的 Frobenius 互反律，
+因此虚表示差不会改变要证等式的形式。
+\end{proof}
+
+选定 $P_0$ 和 $P$ 后，将定理 \ref{thm:ii2-base} 用于 $A/P_0$，
+取其中的全实域 $R/P_0$ 与 $P$ 和 $KP_0$ 的正规闭包的合成线性无交。
+若中心已定义在 $P_0$ 上，则按推论 \ref{cor:ii2-fe} 证明末段对两个秩二系同时作
+全实潜在自守和可解下降，取具有同样无交条件的 $R$。
+在这种情形，所需全处比较来自平行权二 Hilbert 模形式的局部整体相容性，
+亦可用 \href{https://arxiv.org/pdf/1010.2561\#page=33}{BLGGT 定理 2.1.1(2)}，
+对每个系数素位用好位相容性和 Chebotarev 确认是同一个系。
+
+在 $\Gal(RP/P)=\Gal(R/P_0)$ 上用 Brauer 诱导展开平凡特征。
+每项成为 $T=PT_0$ 上的 Hecke 扭曲，其中 $T_0\subset R$ 且 $R/T_0$ 可解。
+从 $T_0$ 到 $T$ 是循环塔。从 $KT_0$ 到 $KT$ 也是如此。
+下文写 $B=KT$，需要区分两种情形。
+\begin{itemize}
+\item $[B:T]=2$ 时，令 $\sigma$ 为非平凡自同构，$\eta$ 为对应的二次特征。
+写 $r=r^0|_{G_B}$，$\tau=\tau_1|_{G_B}$，$W=r\otimes\tau$。
+此时 $H^1|_{G_T}=\InI_{B/T}W$。
+\item $B=T$ 时，直接取 $H^1|_{G_T}=W_1\oplus W_2$，
+两个 $W_i$ 均为 $r_i\otimes\tau_i$。这也包括中心在循环塔中途才分裂的情形。
+\end{itemize}
+所有出现的秩二系在所在域都有强相容的幺正尖点表示。
+事实上，沿每一级素度循环基变换可取逐处参数限制，
+见 \href{https://www.numdam.org/article/BSMF_2012__140_1_1_0.pdf\#page=7}{Henniart 定理 4}。
+尖点性保持，因为若有相应的非平凡有限自扭，借好位相容和 Chebotarev 即得
+Galois 表示的有限自扭，与 \eqref{eq:ii2-mon} 给出的强不可约性矛盾。
+这些性质在下文进一步出现的每条循环塔上仍成立。
+
+
+\subsection{两个逐处相容的转移}\label{sec:qm-strong}
+
+从这里起，参数恒取幺正归一化。记 $\delta=\det r$，因而 $\delta=\psi|_{G_B}$
+表示有限阶特征。在 Galois 侧使用对应的未归一化对象时，行列式另含
+$\varepsilon_\ell^{-1}$。没有选取任何半次圆分特征。
+对 $B/T$ 二次，$\AsQ_{B/T}$ 表示无符号的张量诱导。
+若 $s$ 是非平凡陪集的任一代表，其在张量积上交换两因子，并在一边作用 $s^2$。
+下标从略。这个定义也用于 Weil 参数。分裂的地方直接作两份参数的张量积。
+在有限位使用 Weil 群乘同一个 $\SiI_2$ 的形式，后一因子对角作用，
+因而以下恒等式保留单值算子。
+
+\begin{lem}\label{lem:qm-strong}
+上面的 $r$ 所给出的 $S=\SyQ^2 r$ 有逐处相容的幺正 $\GI_3$ 尖点表示。
+若 $B/T$ 二次，则 $Z=\AsQ r$ 有逐处相容的幺正 $\GI_4$ 尖点表示。
+两结论在进一步沿循环塔限制后仍成立，后一结论也包括二次域在该塔上分裂的情况。
+\end{lem}
+
+\begin{proof}
+我们给出只依赖对称平方、Asai 的几乎处处转移及秩四外平方的证明，以说明为何坏处足够。
+秩四所用的输入为
+\href{https://doi.org/10.17323/1609-4514-2009-9-1-33-45}{Kim 的外平方定理和 Henniart 的补全}，
+参见 \href{https://ems.press/content/serial-article-files/46152?nt=1\#page=44}{Henniart 的定理陈述}。
+它对幺正 $\GI_4$ 尖点表示给出幺正等压 $\GI_6$ 表示，其每个局部参数
+都是原参数的外平方，亦包括剩余特征 $2,3$。
+
+先记录这里所需的二次自守诱导的局部性质。
+有限位直接用 \href{https://www.numdam.org/article/BSMF_2012__140_1_1_0.pdf\#page=7}{Henniart 定理 4--5}
+及局部 Langlands 对应的诱导相容性。
+无穷位用基变换公式。分裂时为直和。对 $\C/\R$，
+秩二源参数限制在 $\C^\times$ 的两个角权为 $1,-1$。
+它们不被共轭固定，故限制已唯一确定诱导参数。有限阶一维源参数在
+$\C^\times$ 上平凡，目标的限制是两个平凡特征。
+其行列式是对应有限诱导的行列式，这是由几乎处处相等及类域论确定的。
+复共轭在两条线上的交换使行列式为 $-1$，故两条实特征各一次。
+若有限阶一维源特征不变，也可直接延拓为两个相差二次特征的有限阶特征，只需
+给陪集代表选择其平方的特征值的一个平方根。
+
+\textbf{对称平方。}
+几乎处处的转移及尖点性来自
+\href{https://www.numdam.org/article/ASENS_1978_4_11_4_471_0.pdf}{Gelbart--Jacquet，定理 9.3}
+并扭回行列式。强不可约性排除了二面体情形。
+为核实所有局部参数，在 $B$ 上任取一个二次扩张 $B_1/B$，
+并取 $B_1$ 上与共轭不同的二次特征 $\theta$，例如在某个分裂的奇剩余特征位上
+令一边分歧、另一边平凡，弱逼近即可实现。
+令 $U=\InI_{B_1/B}\theta$。考虑 $r|_{B_1}\otimes\theta$ 对应表示的自守诱导 $J_1$。
+源尖点表示与共轭不同，否则 $r|_{B_1}$ 有非平凡有限自扭，
+故 $J_1$ 为幺正尖点表示，其全部局部参数为 $r\otimes U$。由
+\[
+       \bigwedge\nolimits^2(r\otimes U)
+       =(S\otimes\det U)\oplus(\delta\otimes\SyQ^2 U)
+\]
+以及 $\SyQ^2 U=\InI_{B_1/B}\theta^2\oplus\AsQ_{B_1/B}\theta$，
+等式右边的第二项有完整的单项式自守实现。外平方转移与右边两个转移的等压和在几乎处处相同，
+由强重数一定理在每处相同。在局部半单 Weil--$\SiI_2$ 参数或实、复 Weil 参数中消掉
+已知的第二项，再扭回 $\det U$ 的逆，就得 $S$ 的逐处对应。
+
+\textbf{Asai。}
+令 $J$ 为 $r$ 对应表示 $\pi$ 从 $B$ 到 $T$ 的自守诱导。
+$\pi$ 与 $\pi^\sigma$ 甚至不相差一个 Hecke 扭曲。否则两者的伴随参数在几乎处处相同，
+由 Chebotarev 得两个 Galois 伴随表示同构，违反 \eqref{eq:ii2-mon}。
+故 $J$ 为幺正尖点表示。
+\href{https://www.its.caltech.edu/~dinakar/papers/go1.pdf\#page=4}{Ramakrishnan 定理 D}
+或 \href{https://academic.oup.com/imrn/article-abstract/2003/41/2221/660780}{Krishnamurthy 的 Asai 转移}
+给出 $Z$ 在几乎处处的等压转移（如取相反符号则扭 $\eta$）。
+其基变换是 $\pi\boxtimes\pi^\sigma$，
+由 \href{https://arxiv.org/pdf/math/0007203\#page=10}{Ramakrishnan 定理 M}
+及刚才的非扭曲性，这是尖点表示，故该 Asai 转移也尖点，且中心特征有限阶。
+现在用
+\begin{equation}\label{eq:qm-kim}
+       \bigwedge\nolimits^2\InI_{B/T}r
+          =\InI_{B/T}\delta\ \oplus\ (\eta\otimes Z).
+\end{equation}
+负号来自两条一次外幂的交换。右边第一项的所有地方已知。
+与上段相同，用外平方转移、等压和强重数一及局部直和消去律，
+得到 $Z$ 的所有局部参数。最后，$S$ 和 $Z$ 对应的 Galois 表示在
+\eqref{eq:ii2-mon} 的导群上分别是单因子的对称平方和两因子的外张量积，
+均强不可约，故沿循环塔基变换仍尖点。
+\end{proof}
+
+
+\subsection{所需的高次对称幂}
+
+记 $S_j(r)=\SyQ^j r$，特别是 $S_0(r)=1$。
+
+\begin{lem}\label{lem:qm-sym}
+对上述两种基域安排，两个秩二因子的 $S_j$ 在 $B$ 上都有逐处相容的幺正尖点表示，
+其中 $1\le j\le4$。若 $K$ 全实或 CM，则对任意预先给定的有限上界，
+可以选择 $R$ 使结论同时对上界以内的一切 $j$ 成立。
+\end{lem}
+
+\begin{proof}
+三次对称幂用 \href{https://arxiv.org/pdf/math/0409607\#page=2}{Kim--Shahidi 定理 B}，
+包括剩余特征二的地方。四次对称幂用 Kim 的转移及
+\[
+      \bigwedge\nolimits^2 S_3(r)
+           =\big(S_4(r)\otimes\delta\big)\oplus\delta^3.
+\]
+这里三次和四次均为尖点。事实上
+\href{https://www.math.purdue.edu/~fshahidi/articles/Kim\%20\%26\%20Shahidi\%20\%5B2002\%2C\%2021pp\%5D---Cuspidality\%20of\%20symmetric\%20powers\%20with\%20applications.pdf\#page=4}{Kim--Shahidi 的尖点性判据}
+将例外归于二面体、四面体或八面体型。
+第一种给 $r$ 有限自扭，后两种分别在原域或二次扩张后给伴随表示非平凡有限自扭。
+两者均不可能，因为对应 Galois 对象在每个有限扩张上不可约。
+现在用引理 \ref{lem:qm-strong} 的秩四外平方论证即得四次幂的逐处相容性。
+
+若 $K$ 全实，在 $KT_0$ 上两个秩二表示均来自平行权二的 Hilbert 模形式，
+直接用 \href{https://arxiv.org/pdf/2212.03595\#page=1}{Newton--Thorne 定理 A}
+再沿循环塔作基变换即可。
+
+若 $K$ 为 CM 域，令 $B_0=KP_0$。在此情形可以重新选取 $R$。
+对 $G_{B_0}$ 上的两条秩二系及所需的全部正整数 $j$ 同时应用
+\href{https://arxiv.org/pdf/1812.09999\#page=200}{Allen 等 [ACC+] 定理 7.1.11}。
+该定理中的 $F=F_0=B_0$，$L_0=\varnothing$，
+需无交的域取含 $B_0P$ 的适当正规闭包。
+这里的强不可约性由 \eqref{eq:ii2-mon} 给出，所有 Hodge--Tate 数均为 $\{0,1\}$。
+取定理给出的 CM 域 $R_1=F^{\mathrm{suffices}}$ 本身。
+写 $R=R_1^+$，则 $R_1=RB_0$，且 $R/P_0$ 为 Galois，因为
+$R$ 的每个 $P_0$-嵌入都唯一延拓成 $R_1$ 的 $B_0$-嵌入，
+它必保持最大全实子域。无交性也随之成立。
+对 $R/T_0$ 可解的中间域，
+$R_1/KT_0$ 是可解 CM 域扩张。
+由 \href{https://arxiv.org/pdf/1812.09999\#page=175}{[ACC+] 命题 6.5.13(2)}
+对各 $S_j$ 同时下降到 $KT_0$。限制到 $R_1$ 的不可约性仍由 \eqref{eq:ii2-mon} 保证。
+
+以下核对这一步给出的完整参数。按
+\href{https://arxiv.org/pdf/1812.09999\#page=198}{[ACC+] 第 198 页}
+对系数嵌入的说明，选取与本文相同的复嵌入。
+在好位使用 Chebotarev 与半单性，对应的每个 $\ell$ 进表示正是几何秩二系的
+$j$ 次对称幂。在不整除 $\ell$ 的地方，先用
+\href{https://arxiv.org/abs/1411.2520}{Varma 的定理} 比较忘掉单值算子的 Weil 半单化。
+几何侧纯，因为它是阿贝尔簇一阶纯 Weil--Deligne 参数的直和项的对称幂。
+幺正化后它是缓增参数，故其局部 Langlands 表示通有。
+自守侧亦通有。底层 Weil 半单化已确定超尖点支撑。
+同一超尖点支撑中恰有一个通有不可约表示
+（超尖点的抛物诱导的 Whittaker 函子一维且该函子正合），
+故完整参数相同。
+
+为核实无穷处，\href{https://arxiv.org/pdf/1812.09999\#page=193}{[ACC+] 引理 7.1.3}
+对强不可约的秩二系及其在正规闭包上的限制给出密度一的大剩余像。
+于是对预定的所有 $j$，由同文引理 7.1.6(5) 及
+$\SyQ^j\kkII_\ell^2$ 在 $\ell>j$ 时的绝对不可约性，得到引理 7.1.9 的 (DGI)。
+借该引理得到 Hodge--Tate 数 $0,1,\dots,j$ 与自守权的对应。
+由纯性和 [ACC+] 定理 7.1.11 前的无穷处比较，
+幺正参数的角权正是 $j,j-2,\dots,-j$。
+最后沿 $KT_0$ 至 $B$ 的循环塔作基变换。
+任意有限扩张后每个 $S_j$ 均不可约，故如前保持尖点性。
+\end{proof}
+
+\subsection{二次张量诱导的解析性质}
+
+\begin{lem}\label{lem:qm-as}
+设 $B/T$ 二次，$j>0$，$S_j(r)$ 有引理 \ref{lem:qm-sym} 的自守实现 $\Pi$。
+对 $T$ 上任一幺正 Hecke 特征 $\xi$，参数
+$\AsQ S_j(r)\otimes\xi$ 的完整 $L$ 函数满足标准函数方程，
+在幺正变量 $z$ 下是有限阶整函数，在 $\re z=1$ 无零点。
+上述结论沿任意循环塔限制后仍成立。
+\end{lem}
+
+\begin{proof}
+记数域 $J$ 的 idèle 类群为 $C_J$。自然映射 $C_T\to C_B$ 是闭嵌入。
+确实，$B^\times\cap\mathbb A_T^\times=T^\times$，范数一部分紧，
+而在正实商上是平方映射。由局部紧阿贝尔群的特征延拓定理，
+$\xi$ 可延拓成 $C_B$ 的幺正特征 $\widetilde\xi$。
+由类域论的转移公式，$\AsQ(\Pi\otimes\widetilde\xi)=\AsQ(\Pi)\otimes\xi$
+作为逐处参数成立。这里即使 $\xi$ 有限阶，亦不要求延拓有限阶。
+
+令 $\Pi'=\Pi\otimes\widetilde\xi$，$n=j+1$。
+采用 \href{https://arxiv.org/pdf/1812.00053\#page=4}{Beuzart-Plessis 定理 1}
+和 \href{https://arxiv.org/pdf/1812.00053\#page=36}{同文定理 3.7.1} 的
+Asai 积分及局部整体函数方程。分裂位为普通的 Rankin--Selberg 积分。
+局部定理的 $L$、$\epsilon$ 是张量诱导参数的 Artin 因子。
+选取整体的迹零元及加性特征，公式中附加的中心特征和绝对值项由乘积公式消去，
+$\lambda_{B/T}$ 项的全局乘积亦为一，所以得到所需的完整根数。
+也可参看 \href{https://arxiv.org/pdf/1810.11852\#page=3}{Shankman 定理 1}
+对 Langlands--Shahidi 局部因子的比较。
+
+接下来说明极点。取 $T$ 的一个在 $B$ 中分裂成 $w,w'$ 的好位，
+使 $\Pi_w$ 与 $\Pi_{w'}^\vee$ 不相差任何特征。
+这样的位存在。对两个 $S_j$ 的自同态空间取迹，得到两个中心标量不变的正则函数。
+限制到 \eqref{eq:ii2-mon} 的导群，它们各在一个 $\SiI_2$ 因子上非恒定，
+在另一个因子上恒定，故不恒等。此不等条件在交换两个因子下稳定，
+由 Chebotarev 可在 $G_B$ 所对应的分裂 Frobenius 中实现，并可避开任意有限集。
+对 $\Pi'$，以及再扭任何绝对值虚幂，仍有同样的不等性。
+
+先用绝对值虚幂归一化正实中心。在
+\href{https://arxiv.org/pdf/1603.05475\#page=28}{Finis--Lapid 引理 5.2(4) 及其证明}
+中，亚纯延拓的两个可能极点来自 Poisson 求和的常数项，
+留数含有尖点形式在 $\GI_n(\mathbb A_T)$ 上的周期。
+该周期若非零，在所选分裂位固定其余张量后将给出
+$\Pi'_w\otimes\Pi'_{w'}$ 对对角群的不变泛函，至多差中心归一化的共同扭曲。
+这与选位矛盾。对偶亦然。因而该证明给出部分 $L$ 函数整且有限阶。
+补回有限多个局部因子后，因所有参数均缓增，在 $\re z>0$ 保持整性。
+函数方程处理另一半平面。补回的因子均为有限阶亚纯函数，完整函数因而为有限阶整函数。
+
+最后由局部恒等式，
+\[
+ L_T(z,\AsQ\Pi\otimes\xi)\,
+ L_T(z,\AsQ\Pi\otimes\xi\eta)
+     =L_B\big(z,\Pi\times(\Pi^\sigma\otimes\xi\circ N_{B/T})\big).
+\]
+两边此处含无穷位，暂不放入导子。右边由分裂位的选取没有极点，
+且由 Rankin--Selberg 非消失定理在 $\re z=1$ 不为零。
+左边两项均已证整，故分别不为零。循环塔上若二次扩张保持非分裂，重复证明。
+若分裂则直接用右侧同型的 Rankin--Selberg 论证。
+\end{proof}
+
+
+
+\section{外幂的分解和极点阶}\label{sec:qm-tate}
+
+\subsection{交换的符号和重数空间}
+
+对 $W=r\otimes\tau$ 写 $V_a=\bigwedge^a W$，$0\le a\le4$。
+在幺正参数中有
+\begin{align*}
+ V_0&=1,\qquad V_4=\delta^2(\det\tau)^2,\\
+ V_1&=r\otimes\tau,\qquad
+ V_3=r\otimes\big(\delta\,\tau^\vee(\det\tau)^2\big),\\
+ V_2&=\big(S_2(r)\otimes\det\tau\big)
+            \oplus\big(\delta\otimes\SyQ^2\tau\big).
+\end{align*}
+因此每项是 $S_j(r)$ 乘一个有限像系数，$j\le2$ 且 $j\equiv a\bmod2$。
+对未归一化的 $V_a$，该项还需张量 $\overline\Q_\ell(-(a-j)/2)$。
+这是把 $\det r$ 中的 Tate 幂还原，亦适用于后续所有分解。
+
+若 $B/T$ 二次，按 $W\oplus W^\sigma$ 的双次数分解给
+\begin{equation}\label{eq:qm-wedge}
+ \bigwedge\nolimits^k\InI_{B/T}W
+ \ \simeq\
+ \bigoplus_{\substack{a<b\\ a+b=k}}
+       \InI_{B/T}(V_a\otimes V_b^\sigma)
+ \ \oplus\
+ \begin{cases}
+    \eta^{k/2}\otimes\AsQ V_{k/2},& k\text{ 偶},\\
+    0,& k\text{ 奇}.
+ \end{cases}
+\end{equation}
+确实，非对角的两项由非平凡陪集交换，合起来是诱导表示。
+对角项交换两个 $a$ 次外幂块，出现 $(-1)^{a^2}=(-1)^a$。
+陪集代表的平方仍按张量诱导的定义作用，并未假定代表是对合。
+例如 $k=2$ 的对角项为 $\eta\otimes\AsQ W$，而 $k=4$ 时没有这个负号。
+维数依次为
+\[
+  1,\quad 8,\quad 12+16,\quad 8+48,\quad 2+32+36,\quad
+  8+48,\quad 12+16,\quad 8,\quad 1.
+\]
+
+张量诱导保张量积。对直和则有
+\begin{equation}\label{eq:qm-as-sum}
+  \AsQ(X_1\oplus X_2)=\AsQ X_1\oplus\AsQ X_2
+              \oplus\InI_{B/T}(X_1\otimes X_2^\sigma).
+\end{equation}
+从而只考虑一个 $A$ 时，除 $Z$ 外的新非有限对角项是九维的 $\AsQ S_2(r)$。
+也可完全不用高秩 Asai 积分来处理它。利用 $r\otimes r=S_2(r)\oplus\delta$ 得
+\begin{equation}\label{eq:qm-nine}
+ Z^{\otimes2}=\AsQ S_2(r)\oplus\AsQ\delta
+          \oplus\InI_{B/T}\big(S_2(r)\otimes\delta^\sigma\big).
+\end{equation}
+因此九维项由一个 $\GI_4\times\GI_4$ 配对除去一个一维和一个六维诱导项给出。
+这是 $16=9+1+6$ 的实际直和分解，不需要对任何 $L$ 函数取平方根。
+
+\begin{lem}\label{lem:qm-coeff}
+定理 \ref{thm:ii2-all} 中限制到 $T$ 的张量式，在幺正归一化下可以拆成以下两类。
+\begin{enumerate}
+\item 在 $B$ 上的 $S_a(r_1)\otimes S_b(r_2)$，乘有限像系数。
+当 $B/T$ 二次时还需从 $B$ 诱导到 $T$，此时 $(r_1,r_2)=(r,r^\sigma)$。
+\item 当 $B/T$ 二次时，在 $T$ 上的 $\AsQ S_j(r)$ 乘有限像系数。
+\end{enumerate}
+各系数都能写成从二次扩张塔诱导的有限阶特征的直和。
+在第一类有 $a,b\le 2m$ 且 $a+b\le\sum_i\min(k_i,8-k_i)$，
+在第二类有 $j\le2m$ 且 $2j\le\sum_i\min(k_i,8-k_i)$。
+\end{lem}
+\begin{proof}
+由极化，$\bigwedge^{8-k_i}H$ 与 $\bigwedge^{k_i}H$ 只差 Tate 幂，
+可先将 $k_i$ 都取到 $0$ 至 $4$。若 $B=T$，直接用外幂和公式。
+否则逐项用 \eqref{eq:qm-wedge}。若所取项中有诱导项，
+用投影公式把其余各项限制到 $B$ 再张量。
+每个 $i$ 在两侧各至多贡献二次对称幂，总贡献至多为 $k_i$。
+同一侧的张量按
+\[
+   S_u(r)\otimes S_v(r)=
+         \bigoplus_{h=0}^{\min(u,v)} S_{u+v-2h}(r)\otimes\delta^h
+\]
+拆开即得第一类。若全是对角项，利用张量诱导保张量积，
+先在 $B$ 上拆 $\bigotimes_i V_{k_i/2}$，再用 \eqref{eq:qm-as-sum}。
+由此得到宣称的两类及全部界。
+
+每个 $\tau_i$ 有一组由两条各向同性直线给出的单项式基。
+张量、对偶、对称平方都可在对应的单项式基上计算，行列式或额外的标量特征不置换基线。
+在 $B$ 上，所有有限系数的基线置换只依赖于两对直线各自是否交换。
+在 $T$ 上作张量诱导时，额外允许两对直线连同张量位置互换。
+相应置换群是 $(C_2\times C_2)\rtimes C_2$ 的子群的商，仍为 $2$ 群。
+这里各同构拷贝都按原位置编号，在分拆张量诱导的直和时使用
+\eqref{eq:qm-as-sum}，不会任意置换重数。
+每一基线轨道给出从其稳定子的一维作用诱导的表示。
+由于 $2$ 群的每一子群均有逐次指数二的次正规列，所需域都是二次扩张塔。
+\end{proof}
+
+
+\subsection{非对角项的最高次数}
+
+\begin{lem}\label{lem:qm-nondiag}
+在引理 \ref{lem:qm-coeff} 的第一类中，移走有限系数后，
+只要 $a+b>0$，每个
+$S_a(r_1)\otimes S_b(r_2)$ 的幺正 Hecke 扭曲都具有完整的亚纯函数方程，
+且在 $\re z=1$ 无零点、无极点。
+\end{lem}
+\begin{proof}
+可先沿任意二次塔限制。
+若 $a,b$ 均在引理 \ref{lem:qm-sym} 的范围内，取两尖点表示的
+Rankin--Selberg 函数。当一个指标为零时即为标准函数。
+若 $a,b>0$，两表示即使扭 Hecke 特征也不互为对偶。
+确实，次数相同才可能，继而可比较 $\End$ 参数消去扭曲，
+这同引理 \ref{lem:qm-as} 的两个独立因子论证矛盾。
+故由 Rankin--Selberg 极点定理及
+\href{https://arxiv.org/pdf/1812.09999\#page=203}{Shahidi 的非消失定理及其在 [ACC+] 中的应用} 得结论。
+
+只剩 $K$ 混合符号、$a+b\le7$ 而一侧大于 $4$。
+对调两边后设 $a>4$。为此还需三种幺正尖点表示
+\[
+   S_1(r_1)\otimes S_1(r_2),\qquad
+   S_1(r_1)\otimes S_2(r_2),\qquad S_2(r_1)\otimes S_1(r_2).
+\]
+第一种从 $KT_0/T_0$ 上引理 \ref{lem:qm-strong} 的 $Z$ 基变换得到，
+因 $K$ 有混合符号，在全实域 $T_0$ 上必仍为二次。
+后两种是 \href{https://arxiv.org/pdf/math/0409607\#page=2}{Kim--Shahidi 定理 A}
+的逐处张量积，由 \href{https://arxiv.org/pdf/math/0310163}{Ramakrishnan--Wang 尖点性判据}
+为尖点。这里 $\GI_2$ 表示非二面体，$\GI_3$ 表示不可能是另一因子的伴随表示的特征扭曲，
+因为比较两者的 $\End$ 即同 \eqref{eq:ii2-mon} 矛盾。
+沿循环塔仍由强不可约性保持尖点。
+
+现在取 $S_4(r_1)$ 同 $S_{a-4}(r_1)\otimes S_b(r_2)$ 作配对。
+若 $b=0$，第二项的指标至多为三。若 $b>0$，第二项恰属以上三种。
+两边维数不同，故配对在右边界正则非零。用 Clebsch--Gordan 公式除去
+\[
+  \big(S_{a-2h}(r_1)\otimes S_b(r_2)\big)\otimes\delta_1^h,\qquad
+       1\le h\le a-4,\quad \delta_1=\det r_1.
+\]
+除去的每项指标总和较小且仍为正，由归纳得到结论。
+\end{proof}
+
+\subsection{回到原域}
+
+\begin{proof}[定理 \ref{thm:ii2-all} 的证明]
+引理 \ref{lem:qm-reduce} 及随后对 $R$ 的 Brauer 诱导将问题化到 $T$。
+对引理 \ref{lem:qm-coeff} 的每个单项式系数再用投影公式。
+若为第一类且 $a+b>0$，用引理 \ref{lem:qm-nondiag}。
+若为第二类且 $j>0$，在所需的域上用引理 \ref{lem:qm-as}。
+其余项均为 Hecke 特征。对 $H^k(A^m)$ 则另用 Künneth 分解。
+若 $\min(k,8m-k)\le7$，任一分拆的 $\sum_i\min(k_i,8-k_i)$
+都不超过该最小值。
+
+具体地，在每一级 $J/I$ 的诱导下，原始局部 $L$ 因子按其上各位相乘。
+若 $U$ 维数为 $d_U$，则导子满足
+\[
+   \mathfrak f_I(\InI_{J/I} U)
+       =\mathfrak d_{J/I}^{\,d_U}\,
+                   N_{J/I}(\mathfrak f_J(U)),
+\]
+这里 $\mathfrak d_{J/I}$ 为相对判别式理想。
+取标准加性特征并以迹拉回，局部诱导的 $\epsilon$ 因子还含
+$\lambda_{J_w/I_v}^{d_U}$，在所有位上其乘积为一。
+这就是维零虚表示的诱导公式应用于 $U-d_U\one$ 后，
+再对平凡表示使用 Artin 根数乘积公式。
+无穷位上的 $L$、$\epsilon$ 使用同一 Weil 诱导约定。
+所有张量、外幂、直和及诱导中的局部恒等式均在参数上成立，
+因而这些比较包含坏约化处的单值作用。
+在算术变量中令 $z=s-k/2$，导子和绝对判别式的 $z/2$ 次幂换成 $s/2$ 次幂仅乘正常数。
+逐项函数方程以整数指数相乘，恰得推论 \ref{cor:ii2-fe} 的公式。
+由有限阶在乘除下的封闭性得相应增长结论。
+
+现设扭曲为有限像。在 $\re z=1$，所有非有限部分正则非零。
+它们的 Galois 参数在任意有限扩张后，限制到 $\SiI_2^2$ 的相应非平凡不可约型，
+故即使加任意 Tate 扭曲也无不变量。
+其余各项在未归一化时是 $\overline\Q_\ell(-k/2)$ 乘有限像系数，
+只可能在 $k$ 偶数时出现。诱导展开中的有限阶 Hecke 特征，
+仅平凡特征在 $z=1$ 给一个简单极点，重数即其不变量维数。
+用 Frobenius 互反律逐层返回，包括 Brauer 展开中的负指数，
+便得 \eqref{eq:qm-pole}。在这条边界上无穷因子正则非零，故去掉它们也不改变结论。
+\end{proof}
+
+
+
+\section{代数循环与可核算的推论}
+
+\begin{cor}\label{cor:qm-tate}
+$A$ 的一切幂的 Tate 类在任意有限定义域上均由代数循环给出。
+在定理 \ref{thm:ii2-all} 覆盖的 $H^{2i}(A_P^m)$ 上，
+$L(H^{2i}(A_P^m)/P,s)$ 在 $1+i$ 的极点阶等于 $P$ 上余维 $i$
+循环模数值等价的秩。特别地，若 $P$ 含全部几何自同态的定义域，则此秩为
+\begin{equation}\label{eq:qm-rank}
+ [t^i]\left(\sum_{a=0}^{2m}\frac{1}{a+1}
+       \binom{2m}{a}\binom{2m+1}{a}t^a\right)^2 .
+\end{equation}
+\end{cor}
+\begin{proof}
+先过到含全部几何自同态的域。此时按 \eqref{eq:ii2-mon}，
+幂簇的 $H^1$ 在导群上为两个标准表示，各 $2m$ 份。
+偶次张量作相应的 Tate 扭曲后，连通中心平凡作用。
+$\SiI_2$ 的张量不变量由两两的行列式收缩生成，
+故两个因子的张量不变量由各自内部的配对生成。
+交错投影给出外代数的不变量，因而它们由二次部分相乘生成。
+二次 Tate 类由除子给出，这由 Faltings 同态定理与极化下的 Rosati 对称自同态描述即得。
+对较小的定义域，在有限 Galois 扩张上取这些循环并平均下降。
+此处用有理系数，允许张量 $\overline\Q_\ell$。
+
+互补次数的 Poincaré 配对限制在 Tate 不变量上仍完美，
+因为相关表示半单。由于配对两侧都由循环给出，数值为零的循环上同调类只能为零。
+为直接在有理数上比较维数，取两侧循环的交数矩阵，
+其秩不因由 $\Q$ 扩张系数而变化。联合 \eqref{eq:qm-pole} 得极点阶断言。
+
+最后，单个 $\SiI_2$ 在 $2m$ 份标准表示的 $2a$ 次外幂上的不变量维数为
+零权重数减二权重数，即
+\[
+    \binom{2m}{a}^2-\binom{2m}{a-1}\binom{2m}{a+1}
+       =\frac{1}{a+1}\binom{2m}{a}\binom{2m+1}{a}.
+\]
+越界二项式系数取零。奇次外幂无不变量，两侧作卷积即得 \eqref{eq:qm-rank}。
+\end{proof}
+
+全部几何自同态的最小定义域本身满足循环塔条件。
+确实，在 $K$ 以上的作用经两个 $\operatorname{GO}_2$ 有限像的投影作用分解，
+其群可解，再加入至多二次的中心置换也可解。
+所以在这一域上，下列数字同时给出几何秩和解析极点阶。
+\[
+\begin{array}{c|rrrrrrrrr}
+ \toprule
+ i&0&1&2&3&4&5&6&7&8\\ \midrule
+ A&1&6&11&6&1&&&&\\
+ A^2&1&20&140&420&602&420&140&20&1\\ \bottomrule
+\end{array}
+\]
+在较小的定义域上须先取剩余有限群的不变量，不能直接照抄此表。
+
+\subsection{素数平均}
+
+在含全部几何自同态的上述 $P$ 上，设 $x_v,y_v$ 是两个标准秩二因子在好位的
+Frobenius 迹各除以 $\sqrt{q_v}$，以 $E$ 的两个嵌入固定次序。
+定义 $U_0=1,U_1(x)=x,U_{j+1}(x)=xU_j(x)-U_{j-1}(x)$。
+这是标准迹为 $x$ 的 $\mathrm{SU}(2)$ 的第 $j$ 次对称幂特征。
+
+\begin{cor}\label{cor:qm-mom}
+若 $a,b\ge0$，且 $a+b\le7$ 或 $\max(a,b)\le4$，则
+\[
+  \lim_{X\to\infty}\frac{1}{\#\{v:q_v\le X,\ v\text{ 好}\}}
+       \sum_{\substack{q_v\le X\\v\text{ 好}}} U_a(x_v)U_b(y_v)
+        =\begin{cases}1,&a=b=0,\\0,&a+b>0.\end{cases}
+\]
+若 $K$ 全实或 CM，则无需次数限制，故联合分布为两个独立的
+$\frac1{2\pi}\sqrt{4-x^2}\,\dd x$（$-2\le x\le2$）。
+一般混合符号时这里只给出指定的矩，不由此推出全分布。
+\end{cor}
+\begin{proof}
+在 $P$ 上中心已分裂。上面所用 Brauer 扩张与 $P$ 无交，
+直接对两个已编号的秩二因子用引理 \ref{lem:qm-nondiag} 的论证。
+此时去掉有限表示只需有限阶特征，因为每个几何自同态都已定义，
+$\tau_i|_{G_P}$ 为标量。
+于是对应的非平凡乘积在 $\re z=1$ 正则非零。
+取负对数导数，去掉有限个坏位，二次及更高素幂在 $\re z>1/2$ 内绝对收敛。
+素数项的实系数在绝对值上至多为 $(a+1)(b+1)\log q_v$。
+加上 $(a+1)(b+1)$ 倍 Dedekind zeta 函数的负对数导数后，
+可应用 Wiener--Ikehara 定理，再减去所加的主项并分部求和。
+对次数无上界的情形，用紧区间上的多项式稠密性即得联合分布。
+\end{proof}
+
+例如 $A$ 的幺正迹为 $2(x_v+y_v)$，一至七次矩依次为
+\[
+                 0,\quad8,\quad0,\quad160,\quad0,\quad4480,\quad0.
+\]
+这是因为单个标准迹的偶次矩是 Catalan 数，奇次矩为零。
+
+
+
+\section{混合符号情形确实出现}\label{sec:qm-examples}
+
+以下给出一个存在性构造。它只用经典的 PEL 模空间、强逼近、Hilbert 不可约性和
+Moret--Bailly 定理，不依赖前文的自守提升。
+为了与此前的符号一致，最终得到的全实域仍记为 $F$。
+不主张构造出的点已在预先指定的小域上有定义。
+
+\begin{thm}\label{thm:qm-example}
+设 $F_*$ 为全实域，$K_*/F_*$ 是具有实位和复位的二次扩张。
+给定正整数 $N$ 和有限扩张 $F_{\rm av}/F_*$，存在与 $F_{\rm av}K_*F_*(\sqrt{-3})$
+线性无交的全实 Galois 扩张 $F/F_*$，以及 $F$ 上 $N$ 个两两几何不同源的几何单四维阿贝尔簇，
+各满足
+\[
+ \begin{split}
+ E&=\Q(\sqrt5),\qquad
+ \End^0_{\overline F}(A)=D=(-1,209)_{\Q}\otimes_\Q E,\\
+ K&=FK_*,\qquad
+ F_{\rm end}=K(\sqrt{-3}),\qquad
+ \End^0_F(A)=\Q(\sqrt{209}).
+ \end{split}
+\]
+这里 $K$ 是几何自同态代数的中心的最小定义域，$F_{\rm end}$ 是所有几何自同态的最小定义域。
+例如可从 $F_*=\Q(\sqrt2)$、$K_*=\Q(\sqrt[4]{2})$ 开始。
+\end{thm}
+
+\subsection{保留有限单值群的全实点}
+
+\begin{lem}\label{lem:qm-hilbert}
+令 $Y/F_*$ 为光滑几何连通拟射影簇，且在每个实位有实点。
+给定其算术基本群的有限商 $J$，可取与预定有限扩张无交的全实 Galois 扩张 $F/F_*$，
+及 $y\in Y(F)$，使该商在点 $y$ 的特殊化仍满射到 $J$。
+\end{lem}
+\begin{proof}
+相应的连通有限平展 $J$-挠子记为 $\widetilde Y$。
+取 $Y$ 的稠密开集到仿射空间开集的有限平展映射
+（Noether 正规化后缩小开集）。复合的覆盖仍不可约。
+用 \href{https://math.uchicago.edu/~drinfeld/Deligne\%27s_conjecture_Manin_conf/Drinfeld\%27s_article.pdf\#page=14}{Hilbert 不可约定理}
+取一个 $F_*$ 点，使复合覆盖的纤维连通。于是 $Y$ 上得到闭点 $y_0$，
+其剩余域记作 $H_0$，在该点的挠子对应一个群为 $J$ 的 Galois 扩张。
+
+对 $J$ 每个共轭类，取 $H_0$ 的一个未分歧有限位使 Frobenius 属于此类，
+且在 $F_*$ 上局部次数为一，各底位互异。
+这由 Chebotarev 保证，因为排去相对剩余次数大于一的素位只去掉密度零的集合。
+由 $y_0$ 在各底位得到局部点。有限平展挠子的局部同构类局部常值，
+故可在非空开邻域中保留各指定共轭类。
+用 \href{https://arxiv.org/pdf/1010.2561\#page=41}{BLGGT 命题 3.1.1}，
+令所有这些有限位完全分裂，并施加全实和无交条件。
+所得特殊化像遇到 $J$ 的每个共轭类，因而为 $J$。
+若一个真子群遇到所有共轭类，$J$ 在它的陪集上的每个元素都至少有一个不动点，
+恒等元有多于一个，这同传递作用的不动点数平均为一矛盾。
+\end{proof}
+
+\subsection{四元数格、实结构与三级结构}
+
+记 $D_*=\Q\langle i,j\rangle$，其中 $i^2=-1,\ j^2=209=11\cdot19,\ ij=-ji$。
+它在 $11,19$ 分歧，在其他地方分裂。
+确实，$\Q(i)$ 在这两个奇素数处惰性，$209$ 的赋值为一，
+在其他奇素数处为局部范数，在实处为正，二进处由互反律。
+$11,19$ 在 $E$ 中均分裂，故 $D$ 仍是处处实分裂的除代数。
+取含 $\Z[i,j]$ 的极大阶 $\mathcal O_*\subset D_*$，置
+$\mathcal O=\mathcal O_*\otimes_{\Z}\mathcal O_E$。
+它仍极大，因为在原分歧处基变换是分裂的，在其余处是矩阵阶。
+共轭 $x\mapsto jxj^{-1}$ 保持此阶，在 $11,19$ 处用除代数极大阶的唯一性，
+在别处 $j$ 是单位。
+
+在左正则模 $\Lambda=\mathcal O\subset D$ 上取
+\[
+     \Psi(x,y)=\operatorname{Tr}_{E/\Q}\operatorname{trd}_{D/E}(i\,x\bar y),
+       \qquad d^\dagger=i^{-1}\bar d\,i,
+\]
+横线是四元数标准对合。$\Psi$ 整、非退化且交错，
+$\Psi(dx,y)=\Psi(x,d^\dagger y)$。在两个实分量分别取
+$i=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$，
+并以右乘 $i$ 为复结构。此时 $\dagger$ 为转置，
+$\Psi(x,xi)$ 是两个分量的矩阵各项平方之和。
+因此得到一个极化复环面，维数四。在 $3$ 处 $\Psi$ 完美，
+因为 $E$ 在 $3$ 处未分歧，$\mathcal O$ 在 $3$ 处是矩阵阶，且 $i$ 是单位。
+
+记 $c(x)=jxj^{-1}$，$b(x)$ 为只对系数域 $E$ 作非平凡共轭的作用。
+它们是可交换的对合，均保持 $\dagger$，对 $\Psi$ 的乘子分别为 $-1,+1$。
+用 $F_*(\sqrt{-3})/F_*$ 与 $K_*/F_*$ 的两个二次特征的加法记号 $e,f$，
+规定
+\begin{equation}\label{eq:qm-datum}
+    \gamma \longmapsto c^{e(\gamma)} b^{f(\gamma)}
+       \quad\text{同时作用在 }D,\ \Lambda,\ \Lambda/3\Lambda .
+\end{equation}
+它是半线性的，模 $3$ 的相似乘子为模 $3$ 圆分特征。
+特别在所有坏素数上都有整的相似提升。
+两个实嵌入上的 Hodge 重数相同，故反射域为 $\Q$。
+可用带 $\mathcal O$ 作用、此极化格及完整三级结构的光滑 PEL 模空间，
+依 \eqref{eq:qm-datum} 扭曲。
+其几何描述见
+\href{https://www.jmilne.org/math/xnotes/svi.pdf\#page=88}{Milne，第 8 节}，
+扭曲的模问题与 \href{https://arxiv.org/pdf/2612.06363v1\#page=25}{Mudigonda 定理 5.1}
+一致。这里也可直接在 $K_*(\sqrt{-3})$ 上的通常细模空间作有限 Galois 下降，
+在每个共轭上按 \eqref{eq:qm-datum} 重标自同态与级结构。
+半线性保证二者的相容性，相似乘子保证 Weil 配对相容。
+Lie 上每个矩阵块都是一次标准模，行列式条件在重标后不变。
+完整三级结构消去自同构，故泛阿贝尔簇也下降。
+
+在每一实位上，\eqref{eq:qm-datum} 给出的实结构为 $c$ 或 $cb$，
+二者都与右乘 $i$ 反交换，都平方为一并反转 $\Psi$。
+以上复环面由此给出实点，模 $3$ 的标记由格的恒等映射给出。
+注意这个特殊点本身允许有额外自同态，后面的特殊化会排除它们。
+
+
+\subsection{几何连通分支和特殊化}
+
+极化相似群是右乘的四元数群中约化范数属于标量的部分，
+即 $G(\Q)=\{x\in D^\times:\operatorname{nrd}(x)\in\Q^\times\}$，
+取反群不影响以下结论。记相似乘子为 $\nu$，$U$ 为稳定格且在 $3$ 处模 $3$ 平凡的紧开子群。
+由 \href{https://jvoight.github.io/quat-book.pdf\#page=246}{Hasse--Schilling 范数定理}
+和 \href{https://jvoight.github.io/quat-book.pdf\#page=493}{四元数范数一群的强逼近}，
+几何连通分支集合是
+\[
+ G(\Q)_+\backslash G(\mathbb A_f)/U
+       \ \simeq\ \Q_{>0}^\times\backslash\mathbb A_f^\times/\nu(U).
+\]
+具体地，实对称域中正定分支是两个上半平面的乘积，
+其稳定子由正乘子给出。任一正有理数均为约化范数，
+故右边两个同类代表可先通过有理元与 $U$ 使乘子一致。
+对剩下的范数一群在有限处用强逼近即得单射。
+各处极大阶单位的约化范数满射到当地的单位群，
+包括除代数处（取未分歧二次子域的单位范数）。
+在 $3$ 处取 $\operatorname{diag}(u,1)$ 可实现任意 $u\equiv1\bmod3$。
+故 $\nu(U)=\{u\in\widehat{\Z}^{\times}:u_3\equiv1\bmod3\}$，
+一共恰有两个几何分支。
+
+两个分支恰按级结构的配对同构 $\nu_3:(\Z/3)(1)\to\mu_3$ 区分。
+确实该离散数据局部常值，两个值均出现，
+因为格模 $3$ 上右乘 $1+j$ 的乘子 $1-209\equiv-1\bmod3$，
+并且此右乘与 $c,b$ 均交换。它还可在 $3$ 进格上提升成乘子恰为 $-1$ 的相似，只须
+以一个同余于 $1$ 的 $3$ 进标量修正，平方根由 Hensel 引理给出。
+因此两个值在每个实位都可实现。
+两种 $\nu_3$ 都定义在 $F_*$ 上，因为两端均带同一个圆分作用。
+固定其中一个，记所得光滑几何连通分支为 $Y$。
+
+选取 $\ell=29$。它在 $E$ 分裂，且不同于 $2,3,5,11,19$。
+由上述上半平面一致化，泛簇的 $\ell$ 挠点在几何基本群下的像包含
+\[
+     J_0=\SiI_2(\kkII_\ell)\times\SiI_2(\kkII_\ell).
+\]
+具体而言，标准分支的范数一整单位中模 $3$ 为一的子群给出回路，
+在格上按右乘作用。强逼近令其模 $\ell$ 约化满到上述乘积。
+另一分支可由右乘改标识别，或直接选取标准分支。
+在 $\mathcal O/\ell\mathcal O\simeq M_2(\kkII_\ell)^2$ 上，
+每份标准模各出现两次，两种标准模互不同构，
+所以 $J_0$ 的交换代数恰为左乘的 $\mathcal O/\ell\mathcal O$，维数八。
+
+\begin{proof}[定理 \ref{thm:qm-example} 的证明]
+对 $Y^N$ 取由各泛簇 $\ell$ 挠点以及常数扩张 $K_*(\sqrt{-3})$ 联合切出的有限商。
+它包含独立作用的 $J_0^N$，且该子群在常数扩张上作用平凡。
+用引理 \ref{lem:qm-hilbert} 并指定所需的无交条件，得到 $F$ 上的 $N$ 个点，
+其联合像仍包含这个子群，甚至限制到 $F'=FK_*(\sqrt{-3})$ 后仍然如此。
+
+所有这些簇的三级结构在 $F'$ 上平凡，故它们之间的全部几何同态也在 $F'$ 上定义。
+为说明这一点，几何同态群无挠且有限生成，其 Galois 作用经有限商。
+同态模 $3$ 注入三级挠点间的同态，因为杀掉三级挠点的同态经 $[3]$ 分解。
+故 $G_{F'}$ 在几何同态群上的作用落入无挠的主同余群
+$1+3M_d(\Z_3)$，只能平凡。
+现在同样将这些同态模 $\ell$ 注入 $\ell$ 挠点的交织空间。
+由上面的交换代数计算，每个簇的几何自同态秩至多八，
+已知的 $\mathcal O$ 提供八维。故几何自同态代数恰为 $D$，
+是除代数，因而簇几何单。不同因子间的交织空间为零，
+因为各自的 $J_0$ 可独立作用且其标准模没有不变量。
+因此这些簇两两几何不同源。
+
+最后 \eqref{eq:qm-datum} 在 $D$ 上给出忠实的四元 Klein 群作用，
+其中 $b$ 恰在 $E$ 上非平凡。其不动代数为 $D_*^{c}=\Q(j)$，
+这证明所有定义域和不动代数的断言。
+$K_*/F_*$ 的实分裂位和复化位在全实基变换后均仍存在。
+\end{proof}
+
+\subsection{原域上可区分的数值预言}
+
+\begin{cor}\label{cor:qm-density}
+对定理 \ref{thm:qm-example} 中任一个例子，在所得的 $F$ 上
+Frobenius 迹为零的好位具有自然密度 $3/4$。
+此外原域上的偶次循环秩如下，若接受前文的自守论证，即为相应的极点阶。
+\[
+\begin{array}{c|rrrrrrrrr}
+ \toprule
+ i&0&1&2&3&4&5&6&7&8\\ \midrule
+ A&1&2&5&2&1&&&&\\
+ A^2&1&6&43&110&167&110&43&6&1\\ \bottomrule
+\end{array}
+\]
+\end{cor}
+\begin{proof}
+在两个中心块上，将 $D_*$ 的分裂表示取成相同的矩阵表示。
+$b$ 由交换两块实现，$c$ 由两个重数空间上相同的
+$J=j/\sqrt{209}$ 实现。$j^\dagger=j$ 且 $j^2=209$，故 $J$ 为正交对合，
+特征值为 $1,-1$。这两个实现均可取为辛变换，只需
+用两份相同的对称式刻画 $\dagger$，并在两个秩二空间上各取标准交错式。
+每个实际 Galois 算子除去该实现后同 $D$ 交换，故为
+\eqref{eq:ii2-mon} 的一个元素。交换两块时迹为零，
+单独出现 $c$ 时也因 $\tr J=0$ 而迹为零。
+剩下的恒等分支上迹多项式不是恒零函数，由连通性及代数 Chebotarev，
+其零集贡献密度零。有限商四个元素等密度，给出 $3/4$。
+
+令 $f_m(t)$ 表示 \eqref{eq:qm-rank} 括号内的多项式，
+$g_m(t)=([u^0]-[u^2])(1-u^2t)^m(1-u^{-2}t)^m$。
+在消去 Tate 幂后的导群不变量上，整个连通群都平凡作用。
+在每个因子上，$J$ 将 $2m$ 条重数线分成各 $m$ 条正负线，
+故 $\SiI_2$ 的零权减二权计算给出 $c$ 的迹多项式 $g_m$。
+交换两块只在相同次数上给迹，各块的不变量均为偶次，所以没有外幂交换的负号。
+交换后再施加两个 $J$ 也给同样的迹，这是由于 $J^2=1$。
+于是原域的循环秩生成函数为
+\[
+                \frac{f_m(t)^2+g_m(t)^2+2 f_m(t^2)}4.
+\]
+代入 $m=1,2$ 即得所列表格。
+\end{proof}
+
+零迹密度与两个秩表中的几何计算均不依赖函数方程。
+在前文的解析结论下，原域上的幺正迹一至七次矩还依次为
+$0,2,0,40,0,1120,0$。这可直接把分裂到 $F_{\rm end}$ 的素位提升到该域求平均，
+非一次的素位贡献密度零，其他三个分支的迹恒为零。
+
+
+\section{范围与复核重点}
+
+本文的主张是候选证明，没有经过独立同行评审。
+原域指明了具体的域和允许的扭曲。
+对混合符号的中心域，本文没有无条件得到任意高次张量，
+例如一般的 $S_7(r_1)\otimes S_1(r_2)$ 未由这里列出的两因子配对覆盖。
+也未由 Brauer 诱导证明带负指数的商在临界带内无极点。
+一般阿贝尔簇的 Hasse--Weil 解析延拓仍不在这些结论之内。
+
+复核时可分三步。先检查两条辅助二次扩张中极化格、完整普通局部模型、
+两次提升的剩余像和权的归一化。再检查定理 \ref{thm:ii2-base}
+中同时下降的二次特征歧义以及每个 Weil 元素的局部比较。
+最后可将定理 \ref{thm:ii2-base} 独立作为假设，核对
+第 \ref{sec:qm-all}--\ref{sec:qm-tate} 节及其推论。
+单个 $A$ 的全阶函数方程还可用 \eqref{eq:qm-nine}
+跳过高秩 Asai 积分和三、四次对称幂。
+
+\end{document}
+

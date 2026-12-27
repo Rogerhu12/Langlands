@@ -1,0 +1,102 @@
+# P · Small characteristic / 小特征
+
+[Arthur volumes](../) · [All series](../notes/) · 93 numbered research notes
+
+## P001 – P050
+
+- [P001](P001-moving-iwahori.md) · 用一个移动的 Iwahori 点作全域化，底特征任意
+- [P002](P002-building-trace.md) · 任意剩余特征下的局部迹估计，紧模中心的部分
+- [P003](P003-dual-frequency.md) · 用余切高频给出正则区局部常值层，并在紧模中心区证明可积性
+- [P004](P004-character-integrability.md) · 不要求半单元的 Jacquet 下降与任意特征的普通特征标
+- [P005](P005-general-center.md) · 移动 Iwahori 的一般中心版本与中央字的选择
+- [P006](P006-coxeter-test.md) · Coxeter 处所需的局部唯一性，底特征任意
+- [P007](P007-full-image.md) · 任意特征和外型的满导像全域化及严格来源
+- [P008](P008-pseudocoefficients.md) · 任意局部群与固定中央字的离散伪系数
+- [P009](P009-jacquet-projective.md) · 用 Jacquet 模的投射类直接证明几何尖性
+- [P010](P010-elliptic-pairing.md) · 固定中央字的椭圆正交与分析 $R$ 群公式
+- [P011](P011-second-place.md) · 第二个全分解群地方及消除严格歧义的主系标记
+- [P012](P012-adjoint-average.md) · 一般中心的 Coxeter 处伴随平均使普通几何项稳定
+- [P013](P013-positive-stable-row.md) · 任意特征、任意中心的局部非负稳定分布
+- [P014](P014-all-positive.md) · 固定半单参数的一般正稳定分布及其计数限制
+- [P015](P015-outer-minors.md) · 把商线小式限制到拆域的 Weil 群，并在原内型上校准
+- [P016](P016-temperedness.md) · 算术椭圆尖点表示的处处温性，任意外图与内型
+- [P017](P017-tempered-positive.md) · 任意特征完整温标记上的非负稳定分布与离散坐标
+- [P018](P018-uniform-whittaker.md) · 任意特征的准分裂群上同时估计所有表示的 Whittaker 投影
+- [P019](P019-tame-cyclic-whittaker.md) · 次数素于底特征的逐轨 Whittaker 转移
+- [P020](P020-wild-coprime-weyl.md) · 分裂群上撤去 R178 的全部附加特征界
+- [P021](P021-elliptic-neutral-trace.md) · 椭圆半单标记的真纤维与外型中性迹
+- [P022](P022-finite-elliptic-blocks.md) · 无总有限性假设的椭圆稳定块
+- [P023](P023-finite-whittaker-all-q.md) · 有限域泛向量的抛物支撑障碍在所有剩余域成立
+- [P024](P024-finite-bessel-support.md) · 有限 Steinberg 的 Whittaker 矩阵系数在生成 Weyl 群的一组胞腔上非零
+- [P025](P025-unramified-compact-generic.md) · 坏特征也可排除紧诱导泛超尖的未歧半单标记
+- [P026](P026-single-series-degree.md) · 有限约化群上单系列普通诱导的次数障碍
+- [P027](P027-tame-compact-generic.md) · 剩余域足大时坏特征紧诱导模型的驯惯性
+- [P028](P028-principal-character-test.md) · 任意特征分裂群上环面主单位字的紧开检验
+- [P029](P029-split-very-regular-trace.md) · 紧分裂极正则元的有限层迹等于 Jacquet 迹
+- [P030](P030-polynomial-coinvariants.md) · 多项式格余不变的分裂迹消失，不经紧诱导
+- [P031](P031-two-point-obstruction.md) · 分裂驯半单标签对两点泛周期的约束
+- [P032](P032-closed-depth-euler.md) · 闭深度楼复形提取幺元，撤销 N032 的好素数条件
+- [P033](P033-two-point-euler.md) · 任意超尖在 $\mathbf P^1$ 两端的精确 Euler 迹
+- [P034](P034-elliptic-two-point-trace.md) · 两点谱在未歧椭圆环面上的精确值
+- [P035](P035-regular-trace-divisibility.md) · 极正则迹不为零时的深度和形式度整除
+- [P036](P036-elliptic-mass.md) · 两点公式只读有限椭圆环面的 Fourier 次数
+- [P037](P037-regular-inertia-depth-zero.md) · 所有正则驯惯性的深度零反向，且底特征任意
+- [P038](P038-affine-height-divisibility.md) · 仿射高度与形式度的强整除
+- [P039](P039-palindromic-degrees.md) · 例外群只需排除存在正则特征向量的环面
+- [P040](P040-Tate-exact-vanishing.md) · 由模函子性得到有限常值元的特征零迹消失
+- [P041](P041-tame-high-constant-degree.md) · 大素次数常数扩域上所有驯半单标记的超尖均深度零
+- [P042](P042-depth-zero-descent.md) · 循环模基变将上方的深度零反向无损下传
+- [P043](P043-split-tame-depth-zero.md) · 任意底特征、任意剩余域的分裂群深度零判据
+- [P044](P044-outer-two-point-traces.md) · 未歧外型两点谱的 Euler 迹与常值迹
+- [P045](P045-twisted-affine-mass.md) · 外图作用下的椭圆环面质量公式
+- [P046](P046-outer-inertia-estimates.md) · 未歧外图的正深度反证所需的两项局部估计
+- [P047](P047-unramified-outer-depth-zero.md) · 未歧准分裂外型的深度零反向，含图阶等于底特征
+- [P048](P048-tame-elliptic-count.md) · 驯椭圆纯 Weil 包的逐头精确计数
+- [P049](P049-tame-generic-label.md) · 每个驯椭圆 Weil 包中的泛件，任意 $q$
+- [P050](P050-generic-tame-implies-elliptic.md) · 驯标记的泛超尖必须是正则驯椭圆型
+
+## P051 – P093
+
+- [P051](P051-tame-generic-all-centres.md) · 任意中心下的驯泛超尖定理
+- [P052](P052-inner-tame-capacity.md) · 驯椭圆 Weil 标记在每个实际内型上的容量
+- [P053](P053-regular-stable-line.md) · 驯椭圆包在各内型的常值迹和稳定线
+- [P054](P054-integral-tame-support.md) · 驯椭圆整分支上的投射模与 Hecke 支撑
+- [P055](P055-Hecke-Smith.md) · 循环 Smith 比较检出单个 Hecke 直和项
+- [P056](P056-tame-stable-all-q.md) · 任意剩余域的驯椭圆稳定线与谱上的自由传递作用
+- [P057](P057-stable-central-descent.md) · 沿正则嵌入下降椭圆稳定线
+- [P058](P058-central-squares.md) · 任意中心的平方和、准分裂尖点标号与基本层
+- [P059](P059-Smith-audit.md) · 核查整作用与循环 Hecke 比较的适用条件
+- [P060](P060-wild-quadratic-transfer.md) · 野二次扩张的正规基二次项与深泛字
+- [P061](P061-twisted-Whittaker-trace.md) · 超尖的扭 Whittaker 迹由可积矩阵系数读出
+- [P062](P062-Cartan-bound.md) · 循环扭矩阵系数的 Cartan 尾界
+- [P063](P063-twisted-supercuspidal-leading-term.md) · 任意底特征下普通与循环扭超尖特征标的主项
+- [P064](P064-square-integrable-estimates.md) · 平方可积矩阵系数的幺根积分与偏移估计
+- [P065](P065-square-integrable-Whittaker.md) · 平方可积表示的 Whittaker 矩阵正交
+- [P066](P066-induction-frequency-averages.md) · 归诱开胞腔的幺根平均与交织算子
+- [P067](P067-tempered-leading-term.md) · 分裂群任意温表示的普通 Whittaker 主项
+- [P068](P068-regular-congruence-module.md) · 正则余切同余字的等型空间最终为正则模
+- [P069](P069-twisted-congruence-calibration.md) · 野循环扭的深同余字精确校准
+- [P070](P070-truncated-twisted-character.md) · 有限长扭特征标的楼截断与主室换元
+- [P071](P071-truncation-polynomials.md) · 远端求和的拟多项式与截断独立性
+- [P072](P072-twisted-character-leading-term.md) · 任意有限长表示的循环扭主项公式
+- [P073](P073-restriction-leading-term.md) · 非光滑中心下整份限制的扭主项
+- [P074](P074-split-regular-generic-test.md) · 分裂正则环面管上的归一泛测试
+- [P075](P075-wild-cyclic-generic-test.md) · 任意野循环扩张的分裂正则泛测试匹配
+- [P076](P076-solvable-inertia-tower.md) · 非交换野惯性的保像循环塔
+- [P077](P077-variable-branch-average.md) · 可变主单位层的普通补全和分支公式
+- [P078](P078-uniform-wild-lift-cutoff.md) · 中央扭字无界时的精确截取及一致谱极限
+- [P079](P079-wild-cyclic-generic-inequality.md) · 任意野循环一步的泛超额比较
+- [P080](P080-Brauer-horizontal-killing.md) · 保持剩余参数的幂换元消去混合特征 Brauer 障碍
+- [P081](P081-tame-module-lifting.md) · 驯作用的初等 $p$ 模及任意 Frobenius 阶
+- [P082](P082-nonabelian-marked-lifting.md) · 非交换有限野像的带标记提升
+- [P083](P083-classical-generic-lower-bound.md) · 分裂经典群任意特征的逐严格全泛下界
+- [P084](P084-individual-line-Smith.md) · 用额外的惯性腿逐条检出谱线
+- [P085](P085-localized-adjunction-index.md) · 光滑对应的局部自交与不可消失判据
+- [P086](P086-quasiminuscule-detector.md) · 任意特征的余伴随检测与准极小修改
+- [P087](P087-Hecke-lisse-nilpotent-any-p.md) · 任意底特征下由 Hecke 腿的零微分推出余伴随幂零支撑
+- [P088](P088-relative-Hecke-any-p.md) · 混合特征的相对检测及标准自交数
+- [P089](P089-very-good-unramified-bound.md) · 非常好素数下的全未歧球上界，允许 $p\mid|W|$
+- [P090](P090-coprime-cyclic-monotonicity.md) · 循环次数与 Weyl 阶互素时的泛重数不等式
+- [P091](P091-unipotent-generic-count.md) · 任意底特征的纯幺惯性端点
+- [P092](P092-split-classical-wild-generic.md) · 分裂经典型一般野标记的逐严格泛一
+- [P093](P093-split-good-prime-generic.md) · 例外型良素数下的泛下界及完整分裂泛行

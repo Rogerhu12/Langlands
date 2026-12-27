@@ -1,0 +1,69 @@
+\renewcommand{\thechapter}{J1}\renewcommand{\TagNumber}{J1}
+\chapter{建筑 Euler 测试与真 Levi 上的直接消失}\label{TJ1-7f323a1bf55f}
+
+以下给旧稿 C3090、C547 和 C3540 中普通椭圆配对一个不经近域的证明。关键是 Jacquet 函子在有限型投射表示上的轨积分恒等式和一个格子的 Koszul 分辨。它们直接证明 Euler 测试的全部非椭圆正则轨积分为零，不必先得温迹密度或任何正特征的椭圆正交公式。
+
+设 \(Y/k\) 为任一连通约化群，\(k\) 为非阿基米德局部域。以下用同一个字母表示地方点群。令 \(D\) 是 \(Y\) 的极大分裂中央环面，\(\eta\) 是 \(D\) 的幺正光滑字。测试属于 \(\mathcal H(Y,\eta)\)，即沿 \(D\) 反变、模 \(D\) 紧支的复值光滑函数，卷积在 \(Y/D\) 上取。这里的 \(Y\) 可为实际内型，准裂性无关。本节不取剩余特征界。J3 的 Weyl 积分步骤使用 G 篇的 \(p>2h\)。
+
+\section{投射紧诱导的迹}\label{TJ1-8a270f5cf6b0}
+
+若 \(U\) 为含 \(D\) 的开子群，\(U/D\) 紧，\(W\) 为有限维 \(\eta\) 中心字的光滑 \(U\) 模，则 \[
+   P(U,W)={\rm cInd}_U^Y W,\qquad
+   e(U,W)(g)=\frac{\mathbf 1_U(g)}{{\rm vol}(U/D)}
+                                      {\rm tr}(g^{-1};W)
+\] 分别为该固定中心字范畴中的有限型投射模，及其在余中心中的 Hattori--Stallings 迹代表。确 \(U\) 对固定字的模可按 \(U/D\) 平均，故投射性来自 Frobenius 互反。取 \(W\) 不可约，维数 \(d\)。
+
+按紧群 Schur 正交，\(\mathcal H(U,\eta)\) 中 \(W\) 的每个秩一矩阵单位在 \(Y\) 中给一个 \(P(U,W)\)。取 \(d\) 个对角矩阵单位的平均值便是上面写出的 \(e(U,W)\)。它们在余中心中相同。加法即给一般 \(W\)。更一般地，任一有限型投射模可由带公共局部单位的有限幂等矩阵表示，对角条目之和模交换子定义其迹；同构的投射模所给两矩阵分别写成 \(ab,ba\) 时迹相同。因此此迹在 \(K_0\) 上定义。对任一强正则 \(x\)，轨积分 \(O_x\) 在该余中心上定义，因为它共轭不变，故对卷积交换子为零。这里的卷积和轨积分可以按固定紧支代表作有限开片计算。
+
+\section{Jacquet 函子对轨积分的作用}\label{TJ1-92c04d99dcaf}
+
+取有理抛物 \(P=MN\) 和 \(x\in M\) 强 \(Y\)-正则，令 \(T=C_Y(x)\subset M\)， \[
+       d_P(x)=\left|\det(1-{\rm Ad}(x^{-1})
+                                       |_{\mathfrak n})\right| .
+\] 同一 \(T\) Haar 用于两群，\(P/D\) 以 \(p=mn\) 写左 Haar 为 \(d\bar m\,dn\)，其中 \(d\bar m\) 是 \(M/D\) 的 Haar。对 \(a\in P\backslash Y/U\) 的各个代表，取 \[
+       L_a=P\cap{}^aU,\qquad N_a=L_a\cap N,\qquad
+       U_a={\rm pr}_M L_a,\qquad W_a=({}^aW)_{N_a}.
+\] 双陪集有限，因 \(P\backslash Y\) 紧而 \(U\) 开。\(N_a\) 紧开，\(U_a/D\) 紧开。归一 Jacquet 为 \[
+       r_P P(U,W)=\bigoplus_{a}{\rm cInd}_{U_a}^M W_a .          \tag{J1.1}
+\] 先按 Mackey 公式限制到 \(P\)，再取 \(N\) 余不变。更直接地，各项映到任一 \(M\) 模的 Hom 按互反即取到 \(L_a\) 的 Hom，右端目标上 \(N_a\) 平凡，且模字符在 \(U_a\) 平凡，故给出上式。对 \(P\) 非幺模，紧诱导互反这里只对开子群使用。
+
+\textbf{轨积分恒等式。} \[
+          d_P(x)\, O_x^Y(e(U,W))=
+                            \sum_a O_x^M(e(U_a,W_a)).           \tag{J1.2}
+\] 为证之，令 \(y\mapsto e(U,W)(y^{-1}xy)\)。右 \(U\) 不变，左 \(T\) 不变。按 \(PaU\) 分解积分。对任一右 \(U\) 不变的紧支模中心函数，\(Y/D\) 在该片内每个右 \(U/D\) 陪集贡献 \({\rm vol}(U/D)\)，而 \(P/D\) 中对应的右 \(L_a/D\) 陪集贡献 \({\rm vol}(L_a/D)\)。二者之比就是积分转换系数。再沿左 \(T/D\) 作商，系数仍同；也可对轨上的紧开片取一份左 \(T/D\) 积分为一的截断并作右 \(U/D\) 平均。于是 \(O_x^Y(e(U,W))\) 的该项等于 \[
+     \frac1{{\rm vol}(L_a/D)}
+       \int_{T\backslash M}\int_N
+          \mathbf1_{L_a}(n^{-1}u n)\,
+                 {\rm tr}((n^{-1}u n)^{-1};{}^aW)\,dn\,d\dot m,
+                 \qquad u=m^{-1}xm .
+\]
+
+换元 \(n\mapsto u^{-1}n^{-1}un\)，这是 \(N\) 上的解析双射，Jacobian 恒为 \(d_P(x)\)。确用定义 \(P\) 的有理余权按正权过滤 \(N\)，分次是向量群，此映射逐层为 \(1-{\rm Ad}(u^{-1})\) 加上由低权决定的平移，线性部分可逆。乘以 \(d_P(x)\) 后，内积分若 \(u\notin U_a\) 则为零，否则是在 \(L_a\) 的一份升乘 \(N_a\) 上积分。平均投影给 \({\rm vol}(N_a){\rm tr}(u^{-1};W_a)\)。 又 \({\rm vol}(L_a/D)={\rm vol}(U_a/D){\rm vol}(N_a)\)。 这就给出 (J1.2)。此式不需要先用归一常数项上的迹密度。
+
+\section{更大的分裂中心使 Euler 类为零}\label{TJ1-7858678e8122}
+
+设 \(M\) 为真有理 Levi。令 \(D_M\) 为其极大分裂中心。则 \(\dim D_M-\dim D>0\)。沿有理代数字取赋值，得到 \(M\to\mathbb Z^a\)，其在 \(D_M\) 的核紧，像在 \(M\) 的整个赋值像中有限指数。确 \(D_M\to M_{\rm ab}\) 在最大分裂方向给有理格同构。再除去 \(D\) 的像和挠元，得到 \[
+                       \nu:M\to\Lambda\simeq\mathbb Z^r,
+             \qquad r=\dim D_M-\dim D>0 .
+\] 取含 \(D_M\) 的任意开子群 \(J\)，假设 \(J/D_M\) 紧。令 \(J^0=J\cap\ker\nu\)，则 \(J^0/D\) 紧，\(\Lambda_J=\nu(J)\) 为秩 \(r\) 的自由格。
+
+给定 \(J\) 的有限维光滑 \(D\)-字为 \(\eta\) 的模 \(W\)，取 \(\mathbb C[\Lambda_J]\) 的增广点 Koszul 分辨，张以 \(W\)，用对角 \(J\) 作用。右乘各格基元减一给出等变微分，因 \(\Lambda_J\) 交换。它是 \(W\) 的有限分辨，第 \(j\) 项为 \[
+ \left(\mathbb C[\Lambda_J]\otimes W\right)^{\oplus {r\choose j}}
+       \simeq
+ \left({\rm cInd}_{J^0}^J W|_{J^0}\right)^{\oplus {r\choose j}} .
+\] 同构即把支撑在一个 \(J^0\) 陪集上的向量按相应 \(J\) 元搬运。向 \(M\) 作紧诱导得到有限型投射分辨。因 \((1-1)^r=0\)，\({\rm cInd}_J^M W\) 在固定 \(D\)-字的 \(K_0\) 中 Euler 类为零。这里对 \(W\) 在较大中心上是否半单没有要求。
+
+对 \(M\) 上任一固定 \(D\)-字的有限长容许表示 \(V'\)，用 \href{https://arxiv.org/pdf/0902.4856}{Meyer--Solleveld，定理 2.4、引理 2.6 及相应群系数构造} 的约化建筑分辨。取足深的等变系数，使顶点空间之和为 \(V'\)，各面系数因可容许而有限维。各链项是有限个上段 \({\rm cInd}_J^M W\) 的和，\(J\) 为整面稳定子，含 \(D_M\)，模 \(D_M\) 紧；定向字算入 \(W\)。故 \(V'\) 是完美的，且 \[
+                          {\rm Eul}_{M,\eta}(V')=0.            \tag{J1.3}
+\]
+
+\section{结论}\label{TJ1-e9b1bcabe71e}
+
+在 \(Y\) 上对有限长容许 \(V\) 取足深的同一类建筑分辨。记面系数为 \(V_c\)，整面稳定子 \(U_c\)，定向字 \(\epsilon_c\)，定义 \[
+              f_V=\sum_{[c]}(-1)^{\dim c}\,
+                         e(U_c,\epsilon_c\otimes V_c).        \tag{J1.4}
+\] 它代表投射分辨的 Hattori--Stallings 迹。每个非椭圆强正则 \(x\) 都在真有理 Levi 中，取中央化环面的最大分裂部分的中央化群即可。归一 Jacquet 正合，保有限长容许性；按 (J1.1) 它把 (J1.4) 的分辨送成 \(r_PV\) 的有限型投射分辨。因此 \[
+ d_P(x)\,O_x^Y(f_V)=
+       O_x^M\left({\rm HS}\big({\rm Eul}_{M,\eta}(r_PV)\big)\right)
+           =0
+\] 由 (J1.2)、(J1.3)。所以 \(f_V\) 为几何尖测试。此推论同时适用于任意实际内型和任意中心的普通表示。

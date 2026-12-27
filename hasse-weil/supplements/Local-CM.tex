@@ -1,0 +1,4078 @@
+\documentclass[UTF8,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{mute}{HTML}{4A6272}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={无穷处和局部比较、CM 模型与除子}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace Hasse--Weil $L$ 函数}
+\fancyhead[R]{\small\color{mute}研究稿 \quad 2026.12.27}
+\fancyfoot[L]{\footnotesize\color{mute}条件性研究稿 \quad 引用的预印本与本稿论证均待独立审查}
+\fancyfoot[R]{\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.65em}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=3pt},subsection={format=\normalsize\bfseries\color{teal},beforeskip=7pt,afterskip=2pt}}
+\renewcommand\proofname{证明}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\End}{\operatorname{End}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\boxtext}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{#1}}}\par\smallskip}
+\newcommand{\base}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/}
+\newcommand{\saci}{\base Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex}
+\newcommand{\saciv}{\base Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex}
+\newcommand{\bsd}{\base The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex}
+\newcommand{\eqbsd}{\base Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex}
+\newcommand{\V}{\base The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex}
+\linespread{1.13}\raggedbottom
+\newcommand{\ChenE}{https://hexagonmath.org/pdf/2612.09168v1}
+\newcommand{\ChenT}{https://hexagonmath.org/pdf/2612.09165v1}
+\newcommand{\ChenJ}{https://hexagonmath.org/pdf/2612.09214v1}
+\newcommand{\oldrh}{\base The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex}
+\newcommand{\oldrk}{\base On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex}
+\newcommand{\HHs}{\operatorname{HS}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\hs}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pa}{\partial}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\begin{document}
+
+\section{无穷处接触核的连续距离和切范数}
+
+采用前稿《HW-Beyond》源文件第 1572–1585、2580–2623、2668–2807 行的条件结论。以下命题只使用单个样本，不再引入新几何公理。固定 \(c>0\) 的样本，\(H\subset\mathbf R\times K\)、\(\sigma=\Xi/c\)、\(\lambda=dt\,d\lambda_t\) 如该稿，\(h=\dim H=1+\dim H_0\)。记 \(t(x)\) 为时间。给 \(H\) 选一双不变黎曼距离 \(d\)，不连通时在各紧带补以相容的分支距离。下文近单位元时才要求它为黎曼距离。采用 Haar 正规化 \(\lambda_t(H_t)=1\)。
+
+明确列出本节所需的输入。\(H\) 是向时间满射的闭子群，
+\(H_t=g_t H_0\) 是其时间切片，\(\lambda_t\) 是该陪集的 Haar 概率。
+\(\sigma\) 是 \(H\setminus\{1\}\) 上的正 Radon 测度，
+反演为 \(d\sigma(x^{-1})=e^{-t(x)}d\sigma(x)\)，
+在正时间的边缘为 \(dt/(1-e^{-2t})\)，且对 \(\lambda\) 有密度 \(f\)，满足
+\[
+ (1+e^{-t/h})^{-h}\le f\le(1-e^{-t/h})^{-h}.
+\]
+当 \(\{1\},I,IJ\) 两两不交时，任意非空紧集 \(I,J\) 满足
+\[
+      \sigma(IJ)\ge\min\{\sigma(I),(\inf_{x\in I}e^{t(x)})\sigma(J)\}.
+\]
+此式与正时间密度界分别取自所引前稿的乘积集合比较及无穷处密度推论。
+
+\textbf{定理。} 存在唯一连续函数 \(q:H\to[0,\infty)\) 满足
+\[
+ d\sigma(x)=q(x)^{-h}d\lambda(x)\quad (x\ne1),\qquad
+ q(x)=0\ \Longleftrightarrow\ x=1 .
+\]
+它满足
+\[
+ \begin{aligned}
+ q(x^{-1})&=e^{t(x)/h}q(x),\\
+ q(xy)&\le q(x)+e^{-t(x)/h}q(y),\\
+ |1-e^{-t(x)/h}|&\le q(x)\le 1+e^{-t(x)/h}.
+ \end{aligned}                                                   \tag{M1}
+\]
+且在单位元附近 \(q(x)\asymp d(x,1)\)。因此
+\(D(x,y)=e^{-t(x)/h}q(x^{-1}y)\)
+为局部双 Lipschitz 等价于黎曼距离的距离，左平移 \(L_g\) 对它以 \(e^{-t(g)/h}\) 为相似比。特别有
+\[
+ |q(xy)-q(x)|\le C e^{-t(x)/h}d(y,1) \quad (y\text{ 充分接近 }1). \tag{M2}
+\]
+其切范数 \(N(X)=\lim_{u\downarrow0}q(\exp(uX))/u\) 存在，在李代数紧集上一致收敛。沿单参数群有
+\[
+ q(\exp X)\le N(X)\frac{1-e^{-dt(X)/h}}{dt(X)/h},               \tag{M3}
+\]
+其中 \(dt\) 是时间同态的微分，商在零处取极限。下文常数允许依赖样本。
+
+\subsection{从测度比较到几乎处处的三角不等式}
+
+时间零且角不为单位的部分没有质量。事实上若在该平面内某个离开单位元的紧集 \(I\) 有正质量，取 \(J\) 为 \(\delta\le t\le\epsilon\) 及单位元充分小闭角球的乘积。固定 \(\epsilon>0\)，令 \(\delta\downarrow0\)，则 \(\sigma(J)\to\infty\)，这由时间边缘在零处的对数发散及单位元外局部有限性得到。但 \(IJ\) 始终落在离开单位元的角集和 \(0<t\le\epsilon\) 内，该集合的质量随 \(\epsilon\downarrow0\) 趋零，与前稿的乘积集合不等式矛盾。
+
+由前稿双侧密度界和反演，非零时间的密度 \(f\) 正且有限。先在它的 Lebesgue 点令 \(q=f^{-1/h}\)。上下界和反演成立。若 \(x,y,xy\) 均是此类点且时间非零，取两个半径 \(a\epsilon,b\epsilon\) 的小球，用双不变性和乘积集合比较，令 \(\epsilon\downarrow0\) 得
+\[
+ (a+b)^h f(xy)\ge\min\{a^h f(x),e^{t(x)}b^h f(y)\}.
+\]
+取 \(a=q(x)\), \(b=e^{-t(x)/h}q(y)\) 即得 (M1)。只有在 \(x,y,xy\) 同时为好点时才逐点使用这一步。特别它对几乎所有点对成立。
+
+\subsection{单位元外的下界与线性下界}
+
+在任一避开单位元的紧集内，所有好点的 \(q\) 有正下界。否则有好点 \(x_j\to x\ne1\) 且 \(q(x_j)\to0\)。由 (M1) 的上下界，\(t(x)=0\)。对每个 \(j\)，有
+\[
+             q(x_j y)\le q(x_j)+e^{-t(x_j)/h}q(y)
+\]
+对几乎所有 \(y\) 成立。\(q\) 局部有界，左平移在局部 \(L^1\) 意义连续。取极限得 \(q(xy)\le q(y)\) 几乎处处。对 \(x_j^{-1}\) 重复得反向，故 \(\sigma\) 在非零时间上对 \(L_x\) 不变。这会把单位元附近的无穷质量移至 \(x\) 的某个远离单位元的紧邻域，矛盾。
+
+在小指数球内取 \(x=\exp X\)。固定小 \(r>0\)，\(\|X\|<r\)，选 \(n\) 使 \(r\le n\|X\|\le2r\)。对几乎所有 \(X\)，所需的 \(x^j\) 全是好点，因为 \(X\mapsto\exp(jX)\) 在这些区域内局部微分同胚。迭代 (M1)，
+\[
+           c_r\le q(x^n)\le C n q(x).
+\]
+故 \(q(x)\ge c\,d(x,1)\) 几乎处处。特别得到近单位元的上界 \(f(x)\le C d(x,1)^{-h}\)。
+
+\subsection{从正比例的好方向到一致线性上界}
+
+对充分小的 \(a>0\)，时间壳 \(a<t<2a\) 的 \(\sigma\) 质量趋于 \((\log2)/2\)。壳外角方向上距单位元超过 \(La\) 的部分，质量至多 \(O(1/L)+o(1)\)。事实上，远离单位元的紧集内密度有界。在坐标 \(x=(t,g_t\exp Y)\) 中，\(Y\) 在 \(h-1\) 维空间，单位元附近的距离与 \(|t|+\|Y\|\) 可比。于是对 \(L\) 充分大，余下角积分由
+\[
+                   C a\int_{cLa}^{r_0}r^{-2}\,dr
+\]
+控制。\(h=1\) 时局部无角变量，此项可直接略去。
+
+固定这样一个 \(L\)，则壳与 \(B_{La}(1)\) 的交内有正量 \(\sigma\) 质量。该球的 Haar 体积至多 \(C_L a^h\)。取 \(M\) 足够大，\(q>Ma\) 的点在球内的总 \(\sigma\) 质量至多 \(C_L M^{-h}\)。壳上的 \(f\) 又由 \(C a^{-h}\) 控制。因此得到好点集
+\[
+ A\subset B_{La}(1),\qquad \lambda(A)\ge c a^h,\qquad
+                         q|_A\le Ma .                          \tag{M4}
+\]
+
+下面所用的覆盖界不要求这个集合有一致的内部球。令 \(B=\{z:\lambda(A\cap zA)>0\}\)，这是含单位元的对称开集。对几乎所有 \(z\in B\)，用 \(z=u v^{-1}\) 且 \(u,v\in A\) 的正测度表示和 (M1) 得 \(q(z)\le C a\)。由同一 Fubini 论证，对任一固定 \(k\)，在 \(B^k\) 内几乎处处 \(q(z)\le C_k a\)。这一步也可用两个开集指标的卷积在乘积集内严格为正来逐次验证。
+
+存在与 \(a\) 无关的 \(k\) 使 \(B_a(1)\subset B^k\)。确实从单位元到球内任一点取留在此球内的连续路径，以足够细的有限网格使相邻增量在 \(B\)。在网格上，按 \(B\) 计算的最短步数每次变化至多一。若末点需 \(k\) 步，则路径中可选最短步数为 \(0,2,\ldots,2\lfloor k/2\rfloor\) 的点 \(y_i\)。各 \(y_iA\) 两两几乎不交，否则某两个 \(y_i\) 的差落入 \(B\)。它们均在 \(B_{(1+L)a}(1)\) 内，用 (M4) 即知个数有一致上界。
+
+由此在半径 \(a\) 的球内几乎处处 \(q\le C a\)。对一列二进半径取共同满测集，得 \(q(x)\le C d(x,1)\) 于单位元附近几乎处处。反向界已证。
+
+\subsection{取连续代表与切范数}
+
+由三角不等式与反演，对好点 \(x,y\) 且 \(x^{-1}y\) 为好点，
+\[
+         |q(x)-q(y)|\le e^{-t(x)/h}q(x^{-1}y).
+\]
+因此在任一紧坐标块内对几乎所有近邻点对有统一 Lipschitz 界。取稠密的共同好点序列，两两满足该界，且每一项与几乎所有点满足该界。沿稠密序列连续延拓，得到唯一连续代表。所有 (M1) 的等式和不等式均由几乎处处延至处处，(M2) 及距离断言随之成立。
+
+对固定 \(X\)，写 \(b(u)=q(\exp uX)\)，\(\alpha=dt(X)/h\)。若 \(u>0\) 固定，取 \(v\downarrow0\) 使 \(b(v)/v\) 趋其下极限。把 \(u\) 分成 \(\lfloor u/v\rfloor\) 个长 \(v\) 的段和一个余段。由局部线性上界和 (M1)，
+\[
+ b(u)\le \liminf_{v\downarrow0}\frac{b(v)}{v}
+                       \int_0^u e^{-\alpha s}ds .
+\]
+再令 \(u\downarrow0\) 可知极限存在，且 \(u=1\) 给 (M3)。近单位元双侧线性界给正定性，反演给偶性。用 \(\exp(uX)\exp(uY)=\exp(u(X+Y)+O(u^2))\)、(M2) 和三角不等式得 \(N(X+Y)\le N(X)+N(Y)\)。齐次性显然。在紧集上一致收敛由 (M2) 给等度连续性。
+
+这个证明不把 \(D\) 假定为内在长度距离。(M3) 给沿指定路径的上界。断言 \(D\) 等于对所有路径取下确界会额外使用尚未证明的条件。
+
+
+\section{无穷处小时间极限、Gamma 因子和零点计数}
+
+采用前节的切范数定理和前稿《HW-Frontier》“广义完成函数”的归一化。为免混淆，\(A_V\) 在本文含 \(e^{-t/2}\) 因子，即
+\[
+ A_V(t)=e^{-t/2}\int_{H_0}\chi_V(g_t k)\,q(t,g_t k)^{-h}dk,\qquad
+ A_1(t)=\frac{e^{-t/2}}{1-e^{-2t}}.
+\]
+\(dk\) 是 \(H_0\) 上的 Haar 概率。对特征标这个表达式由无穷处逐样本确定性给出。令 \(d=\dim V\)，
+\[
+ B(t)=dA_1(t)-A_V(t)=u(t)+i b(t),\qquad t>0 .
+\]
+以下结果只须一个满足前述条件的样本，适用于一切固定光滑特征标，无须假定其为实值。
+
+\textbf{定理。} \(B\) 有连续延拓到 \(t=0\)，且在每个紧区间绝对连续。令 \(\beta=B(0)\)。当 \(a\downarrow0\)，
+\[
+ \int_0^a |u'(t)|dt=O_V(a\log(2/a)),\qquad
+ \int_0^a |b'(t)|dt=O_V(\sqrt a).                                \tag{A1}
+\]
+特别，在无穷处有
+\[
+ \Re\beta=\int_{H_0}\frac{d-\Re\chi_V(k)}{q(0,k)^h}\,dk .          \tag{A2}
+\]
+该积分对 \(h>1\) 略去单位元，对 \(h=1\) 把单位元的被积函数规定为零。取李代数中投至时间 \(1\)、与 \(H_0\) 交换的 \(Z\)，取 \(g_t\) 使 \((t,g_t)=\exp(tZ)\)。设 \(N\) 为切范数，\(dY\) 为 \(\mathfrak h_0\) 上由 Haar 概率在单位元的密度给出的 Lebesgue 测度。则
+\[
+ \int_{\mathfrak h_0}N(Z+Y)^{-h}dY=\tfrac12,\qquad
+ \Im\beta=-\underset{L\to\infty}{\lim}
+ \int_{\|Y\|\le L}\frac{\Im\operatorname{tr}(dV(Z+Y))}{N(Z+Y)^h}\,dY.   \tag{A3}
+\]
+第二个极限取对称截断。这里 \(V\) 沿 \(H\to K\) 拉回。若 \(\det V\) 在 \(H^\circ\) 上平凡，则 \(\Im\beta=0\)。
+
+\textbf{准备。} 可取 \(Z\) 为任一提升在紧群 \(H_0\) 的伴随作用下的平均，故 \(\exp(tZ)\) 中心化 \(H_0\)。改变提升不改变时间切片的积分。在 \(H_0\) 单位元附近写 \(k=\exp y\)，Haar 概率为 \(J(y)dy\)，其中 \(J(y)=1+O(\|y\|^2)\)，且 \(J\) 光滑偶。写 \(r=\|y\|\)、\(f(t,y)=q(\exp(tZ)\exp y)^{-h}\)。由距离定理，
+\[
+ f(t,y)\asymp(t+r)^{-h},\qquad
+        |\partial_t f(t,y)|\le C(t+r)^{-h-1}\quad\text{几乎处处}.     \tag{A4}
+\]
+反演还给出 \(f(0,y)=f(0,-y)\)。离开这个邻域的部分在 \(0\le t\le1\) 一致有界且 Lipschitz。远端 \(t\ge1\) 的 \(f\) 一致有界，时间导数 \(O(e^{-t/h})\)，由距离的相似性即得。因此 \(B,B'\) 在无穷远处均为 \(O_V(e^{-t/2})\)。
+
+因 \(d-\Re\chi_V\) 二阶消失，它与其时间导数在上述坐标中分别为 \(O((t+r)^2)\)、\(O(t+r)\)。代入 (A4) 后 \(u'\) 的绝对值至多
+\[
+ C\left(1+\int_0^{r_0}(t+r)^{1-h}r^{h-2}dr\right)
+       =O(\log(2/t)).
+\]
+支配收敛给 (A2)。\(h=1\) 时近单位元只有时间变量，该点的实部贡献 \(O(t)\)，其导数有界，其余点无奇性。
+
+\textbf{切范数逼近的平均误差。} 取 \(X=Z+Y\)，
+\[
+ n_t(Y)=q(\exp(tX))/t,\quad F_t(Y)=n_t(Y)^{-h},\quad
+ l_t(Y)=N(X)\frac{h(1-e^{-t/h})}{t}.
+\]
+在 \(0<t\ll1,\ \|Y\|\le r_0/t\) 内，
+\[
+ c(1+\|Y\|)\le n_t(Y)\le l_t(Y)\le C(1+\|Y\|).
+\]
+中间的不等式是距离定理的 (M3)。由时间边缘
+\[
+ t\int_{H_0} f(t,k)\,dk=\frac{t}{1-e^{-2t}}=\tfrac12+O(t)
+\]
+且固定角球外的贡献为 \(O(t)\)。作 \(y=tY\) 的换元，\(J(tY)-1\) 带来的误差为 \(O(t)\)，这是因为
+\[
+  t^2\int_{\|Y\|\le r_0/t}\|Y\|^2(1+\|Y\|)^{-h}dY=O(t).
+\]
+由支配收敛得 (A3) 第一式。又 \(N^{-h}\) 在球外的积分为 \(O(t)\)，于是
+\[
+ 0\le\int_{\|Y\|\le r_0/t}\big(F_t(Y)-l_t(Y)^{-h}\big)dY\le C t.   \tag{A5}
+\]
+这一步用切范数给出的单侧界把已知的时间边缘变为非负误差的积分界，未假设切范数收敛有任何先验速率。
+
+\textbf{虚部的变差。} 对 \(a\le t\le2a\)，取 \(L=a^{-1/2}\)，把角积分依 \(r\le Lt\) 或 \(r>Lt\) 分成两部分。先看内侧，换元后忽略整体负号和 \(e^{-t/2}\)，得到
+\[
+ \int_{\|Y\|\le L} M_t(Y)J(tY)F_t(Y)dY,\qquad
+ M_t(Y)=\frac{\Im \chi_V(\exp(tX))}{t}.
+\]
+有 \(|M_t|\le C(1+\|Y\|)\)，且
+\[
+ |\partial_t(M_t(Y)J(tY))|\le Ct(1+\|Y\|)^3.
+\]
+这是酉矩阵指数的虚部仅含奇次项及 \(J\) 偶性的结果。故该因子变化带来的总变差为 \(O(a^2(1+L^2))=O(a)\)。
+
+把 \(l_t-n_t\) 记为 \(D_t\ge0\)。则 \(tD_t\) 不减。事实上对 \(t_2>t_1>0\)，由三角不等式和沿单参数群的上界，
+\[
+ q(\exp(t_2 X))-q(\exp(t_1 X))
+     \le N(X)\int_{t_1}^{t_2}e^{-s/h}\,ds .
+\]
+故在 \([a,2a]\) 上 \(D_t\) 的变差至多 \(4D_{2a}\)。由 (A4) 的双侧比较、
+\(l_t\) 的变化范围和均值定理，
+\[
+ \operatorname{Var}_{[a,2a]} F_t(Y)
+ \le C(1+\|Y\|)^{-h-1}\big(a(1+\|Y\|)+D_{2a}(Y)\big).
+\]
+用 (A5) 及
+\(D_{2a}(1+\|Y\|)^{-h-1}\ll F_{2a}-l_{2a}^{-h}\)，
+乘上 \(|M_tJ|\) 再积分，得 \(O(a\log(2+L)+aL)=O(\sqrt a)\)。
+因积分在内侧的绝对值至多 \(O(\log(2+L))\)，恢复因子 \(e^{-t/2}\) 的变差也在此范围内。
+
+外侧先把移动边界以外的时间导数积分。由 (A4) 及虚部的一阶消失，奇异处只需控制
+\[
+               C a\int_{aL}^{r_0}r^{-2}\,dr=O(1/L).
+\]
+在移动边界上必须先把 \(y,-y\) 的贡献相加。记 \(\Phi(t,y)=\Im \chi_V(\exp(tZ)\exp y)\)，则 \(\Phi(0,-y)=-\Phi(0,y)\)，由 (A4)
+\[
+      |\Phi(t,y)f(t,y)+\Phi(t,-y)f(t,-y)|\le C t r^{-h},
+                     \qquad r\ge t .
+\]
+边界以速率 \(L\) 移动，故它的总变差至多 \(C aL\cdot a\cdot (aL)^{-2}=O(1/L)\)。这里 \(h\ge2\) 时角球边界的面积因子为 \(O(r^{h-2})\)。\(h=1\) 时无该边界，内侧计算只保留 \(Y=0\)，且所有外侧项一致 Lipschitz，(A5) 中以局部 Haar 常数加权 \(Y=0\) 即可。
+
+由此虚部在每个二进区间的总变差为 \(O(\sqrt a)\)。把区间求和得 (A1) 及零端点连续延拓。对固定 \(L\ge1\) 先令 \(t\downarrow0\)，外侧配对后积分至多 \(O(1/L)+O(t)\)。内侧支配收敛给 (A3) 第二式。若 \(dV\) 的迹为零则其极限为零。上述计算也表明对每个固定 \(\delta>0\)，\(B\) 在 \([\delta,1]\) 上 Lipschitz。因此变差估计确能给出绝对连续性。
+
+\subsection{Gamma 渐近}
+
+用《HW-Frontier》的广义完成公式，无穷处因子为
+\[
+ G_\infty(z)=\Gamma_{\mathbf R}(\tfrac12+z)^d
+ \exp\left(\int_0^\infty
+       \frac{(1-e^{-zt})B(t)-i zt\,b(t)}t\,dt\right).
+\]
+记 \(\ell=\int_0^\infty b(t)dt\in\mathbf R\)。对任意固定 \(0<\epsilon<1/2\)，在半平面 \(\Re z\ge-1/2+\epsilon\) 内，当 \(|z|\to\infty\) 时有
+\[
+ \begin{aligned}
+ e^{i\ell z}\frac{G_\infty(z)}{\Gamma_{\mathbf R}(1/2+z)^d}
+     &=C_V(1+z)^\beta(1+o(1)),\\
+ \frac{G_\infty'}{G_\infty}(z)
+      -d\frac{\Gamma_{\mathbf R}'}{\Gamma_{\mathbf R}}(1/2+z)+i\ell
+     &=\frac{\beta}{z}+o(1/|z|),\\
+ C_V&=\exp\int_0^\infty (B(t)-\beta e^{-t})\,\frac{dt}{t}\ne0.
+ \end{aligned}                                                      \tag{A6}
+\]
+幂取右半平面的主值。第一式将积分分出 \(\beta\log(1+z)\)，对剩余项用 (A1) 和 Riemann–Lebesgue。第二式对 \(\int_0^\infty e^{-zt}B(t)dt\) 分部积分后用同一引理。两个结论均对给定半平面一致，因为 \(L^1\) 函数乘 \(e^{-xt}\) 在 \(x\) 有下界且给定指数权可积时为相对紧族，\(x\to+\infty\) 时其范数趋零。
+
+若想越过 \(\Re z=-1/2\)，令 \(w=1/2+z\)。在 \(B\) 中先减去
+\[
+       e^{-t/2}\left(d-\sum_{\lambda\in\Lambda_\infty(V)}
+                                                     e^{i\lambda t}\right).
+\]
+该余项及其几乎处处导数在无穷远均为 \(O(e^{-(1/2+1/h)t})\)，由 (M1)、(M2) 的距离界以及中心提升给出。故在闭子半平面 \(\Re w\ge-1/h+\epsilon\) 内，在扣除相应显式线性因子后上述两个证明不变。选择辅助指数 \(e^{-ct}\) 时只需 \(c>1/2+1/h\)。显式线性因子由
+\[
+ \int_0^\infty (1-e^{-zt})e^{-(1/2-i\lambda)t}\frac{dt}{t}
+                =\log\frac{w-i\lambda}{1/2-i\lambda}
+\]
+确定。恢复后，在这个更大的半平面远离有限个极点且 \(|z|\) 充分大时，(A6) 仍成立，若 \(1+z\) 可能到达非正实轴则取大模处从右侧延拓的支。
+
+\subsection{零点计数}
+
+在《HW-Frontier》的计数式中，连续项满足
+\[
+   \frac{2}{\pi}\int_0^\infty u(t)\frac{\sin(Tt)}{t}\,dt
+               \longrightarrow \Re\beta .
+\]
+事实上减去 \(u(0)e^{-t}\) 后，被积函数中除正弦外的因子可积。余下积分为 \(u(0)\arctan T\)。特别得到
+\[
+ N_V(T)=\frac{dT}{\pi}\log\frac{T}{2\pi e}
+             +\frac{D_V T}{\pi}
+             +O_V\left(\frac{\log T}{\log\log T}\right).
+\]
+常数 \(\Re\beta\) 在这里被更大的计数误差吸收，不能将其表述为未平均计数的可辨识第三项。
+
+\subsection{平滑计数的可辨识常数}
+
+取实 Schwartz 函数 \(\phi\)，其 Fourier 变换
+\(\widehat\phi(t)=\int_{\mathbf R}\phi(v)e^{-ivt}\,dv\)
+紧支撑。假设 \(V\) 无平凡分量。由《HW-Frontier》的素数分布公式及广义完成公式，当 \(T\) 充分大时有
+\[
+\begin{aligned}
+  \sum_\gamma m_\gamma\phi(\gamma/T)
+ &=\frac{dT}{2\pi}\int_{\mathbf R}\phi(v)
+                    \log\frac{T|v|}{2\pi}\,dv
+      +\frac{D_V T}{2\pi}\int_{\mathbf R}\phi(v)\,dv\\
+ &\quad +(\Re\beta-d/4)\phi(0)
+      +\frac{\Im\beta}{\pi}\operatorname{pv}\int_{\mathbf R}
+                          \frac{\phi(v)}v\,dv
+      +O_{\phi,V}(T^{-1/2}).
+\end{aligned}                                                       \tag{A7}
+\]
+若 \(\phi\) 为偶函数，误差改善为 \(O_{\phi,V}(\log T/T)\)。这里使用的是 \(V\) 的临界线零点，计重数。
+
+证明中 \(\phi(\gamma/T)\) 的逆 Fourier 测试支撑在零的 \(O(1/T)\) 邻域，不遇任何非零素数幂。因此 \(\int\phi(v/T)dZ_V(v)=0\)，所有有限删点在 \(\Re(\mathcal G'/\mathcal G)(iv)\) 中的项也无贡献。由 \(-\pi g_V=\Re(\mathcal G'/\mathcal G)\)，右端由导子项、实 Gamma 项、以及
+\[
+        \frac1\pi\Re\int_0^\infty \widehat\phi(x) B(x/T)\,dx
+\]
+组成。用 (A1) 代入 \(\beta\)，误差如题。恒等式
+\[
+       \int_0^\infty\widehat\phi(x)\,dx
+              =\pi\phi(0)-i\operatorname{pv}\int_{\mathbf R}\frac{\phi(v)}v\,dv
+\]
+可先乘 \(e^{-\epsilon x}\) 再令 \(\epsilon\downarrow0\)。
+
+最后置
+\[
+ H(v)=\Re\frac{\Gamma_{\mathbf R}'}{\Gamma_{\mathbf R}}(1/2+iv)
+                   -\tfrac12\log(|v|/(2\pi)).
+\]
+它是偶函数，在无穷远为 \(O(v^{-2})\)，在零处至多对数奇性。Stirling 公式在 \(\Re s>0\) 取从正实轴连续延拓的对数，得
+\[
+ \int_{-R}^R H(v)\,dv
+    =2\Im\log\Gamma_{\mathbf R}(1/2+iR)-R\log(R/(2\pi e))
+    =-\pi/4+O(1/R).
+\]
+故 \(\int_{\mathbf R}\phi(v/T)H(v)dv=-\pi\phi(0)/4+O_\phi(1/T)\)，这是把 \(\phi\) 换为偶部后在原点用二阶展开得到。各项相加即 (A7)。因此两个实系数都可从临界线零点的平滑计数中分别恢复，常数无须从未平均计数中猜测。
+
+\section{用一个临界线平滑统计检验无穷处因子}\label{sec:ag-hodge}
+
+在共同角群中加入一个有理 CM 椭圆曲线的归一化二维表示 \(U\)，
+记 \(u=\chi_U\)，同时加入其虚二次域的二次标签 \(\epsilon\)。
+以下只需明确列出的四个校准条件。
+取 \(U(K)\subset {\rm SU}(2)\)，在 \(\epsilon=-1\) 上 \(u=0\)。
+置 \(r=e^{-t/2}\)，时间 \(t\) 的测度为
+\[
+  d\alpha_t(k)=q(t,g_t k)^{-h}\,dk\qquad (k\in H_0).
+\]
+积分中的函数均作用于角坐标 \(g_t k\)。
+所需的四个矩为
+\begin{equation}\label{eq:ag-cal}
+ \int 1\,d\alpha_t=\frac1{1-r^4},\quad
+ \int_{\epsilon=1}1\,d\alpha_t=\frac1{2(1-r^2)},\quad
+ \int u\,d\alpha_t=\frac{r}{1-r^2},\quad
+ \int u^2\,d\alpha_t=\frac{1+r^2}{1-r^2}.
+\end{equation}
+前两式为标量和奇二次标签的公式。
+后两式可用 CM 椭圆曲线和其 Hecke 特征平方的标准函数方程校准。
+确实，对应的非平凡二维特征标为 \(u\) 和 \(u^2-1-\epsilon\)，
+无穷处因子分别为 \(\Gamma_{\mathbf C}(w+1/2)\)、\(\Gamma_{\mathbf C}(w+1)\)，
+其中 \(w=1/2+z\)。由《HW-Frontier》全实基变换部分的连续密度比较，
+其非原子正时间项除以 \(e^{-t/2}\) 后分别为
+\(r/(1-r^2)\)、\(r^2/(1-r^2)\)。
+也可直接把 \eqref{eq:ag-cal} 和所述角表示条件作为本节的假设。
+连续性使得几乎处处的矩恒等式自动逐点成立。
+
+取目标酉表示 \(V\)，维数 \(d\)。定义实的虚特征标
+\begin{equation}\label{eq:ag-F}
+ \begin{aligned}
+ F(k)&=\|V(k)^2-u(k)V(k)+I\|_{\rm HS}^2\\
+     &=2d+d u(k)^2+\chi_V(k^2)+\overline{\chi_V(k^2)}
+                       -2u(k)(\chi_V(k)+\overline{\chi_V(k)}).
+ \end{aligned}
+\end{equation}
+这里 \(\chi_V(k^2)\) 是对称平方与外平方之差。故 \(F\) 是实际表示特征标的整数线性组合，
+逐点非负，且 \(F(1)=0\)。令 \(a\) 为其中平凡表示的重数。
+按同一线性组合记临界线的纯点谱为 \(\sum_\gamma m_\gamma(F)\delta_\gamma\)，
+其中平凡块也按其非平凡零点计算。
+取实偶 Schwartz 函数 \(\phi\)，要求 \(\widehat\phi\) 非负、非零且支撑在
+\(1\le|x|\le2\)。它由 Fourier 反演延拓为整函数，\(\phi(0)>0\)，\(\phi''(0)<0\)。
+置
+\begin{equation}\label{eq:ag-J}
+ J(T)=a\{\phi(i/(2T))+\phi(-i/(2T))\}
+                  -\sum_\gamma m_\gamma(F)\phi(\gamma/T).
+\end{equation}
+
+\begin{thm}\label{thm:ag-hodge}
+对充分大 \(T\)，有 \(J(T)\ge0\)。下列条件等价。
+\begin{enumerate}[label=(\roman*)]
+\item 有一列 \(T\to\infty\) 使 \(J(T)=o(T^{-2})\)。
+\item 在某个充分大 \(T\) 有 \(J(T)=0\)。
+\item 对所有充分大 \(T\) 有 \(J(T)=0\)。
+\item 在无穷处的支撑群 \(H\) 上，
+\(V\) 是 \(d/2\) 份 \(U\) 的直和。
+\end{enumerate}
+这里 (iv) 的表示均沿 \(H\to K\) 拉回。
+特别是在这些条件下，\(V\) 的无穷处因子为标准的权一因子，
+允许通常的非零归一化常数。对在同一标架中加入的每个有限像表示 \(\rho\)，
+\(V\otimes\rho\) 的正时间非原子项等于 \(\dim\rho\) 倍 \(V\) 的相应项。
+若校准条件对于所有所用的角多项式都按标准 Hodge 圆成立，则 (i)--(iv) 也必成立。
+\end{thm}
+
+\begin{proof}
+\textbf{统计的正性。}
+用《HW-Frontier》的素数分布恒等式，按 \eqref{eq:ag-F} 作整数线性组合。
+当 \(T>2/\log2\)，测试 \(\widehat\phi(Tt)\) 避开所有非零素数幂及时间零。
+故平凡块只有 \(2\cosh(t/2)\,dt\) 留下主项，
+其余只须减去非原子连续密度。由
+\(\widehat\phi(t)=\int_{\mathbf R}\phi(v)e^{-ivt}dv\)，
+\[
+ J(T)=\frac1\pi\int_0^\infty
+       \widehat\phi(x)e^{-x/(2T)}
+           \int_{H_0} F(g_{x/T} k)\,d\alpha_{x/T}(k)\,dx .
+                                                               \tag{H1}
+\]
+特别 \(J(T)\ge0\)，且不依赖零时间的导子项。
+由于 \(F\) 在单位元二阶消失，由 (A2) 及线性性有
+\[
+     \lim_{T\to\infty}J(T)
+       =\phi(0)\int_{H_0} F(k)\,q(0,k)^{-h}\,dk .              \tag{H2}
+\]
+因此 (i) 蕴含 \(F|_{H_0}=0\)。若 (ii) 成立，(H1) 中的被积函数连续非负，
+且每个 \(\alpha_t\) 满支撑，故 \(F(g_t k)=0\) 对所有 \(k\in H_0\)
+和某个开时间区间上的 \(t\) 成立。这个函数对固定 \(k\) 是实解析的，
+遂对所有实 \(t\) 成立，直接推出 (iii)。
+
+\textbf{零时刻的表示。}
+令 \(H_0^\pm\) 为 \(\epsilon=\pm1\) 的部分。取 \(j\in H_0^-\)，它存在由
+\eqref{eq:ag-cal} 的前两式可知。提升 \(g_t\) 中心化 \(H_0\)，所以
+\(U(g_t)\) 与 \(U(j)\) 交换。后者行列式为一且迹为零，特征值为 \(i,-i\)。
+在这个基下，\(U(g_t)\) 为 \(\operatorname{diag}(e^{ict},e^{-ict})\)，
+由 \(u(g_tj)=0\) 知 \(c=0\)。
+特别 \(U(g_t)=1\)。
+
+设 \(F|_{H_0}=0\)。若 \(U(k)=1\)，(H2) 中的零条件给
+\((V(k)-1)^2=0\)，由酉性有 \(V(k)=1\)。
+故 \(V|_{H_0}\) 经 \(U(H_0)\) 分解。
+置 \(C=U(H_0^+)\) 和 \(J=U(j)\)。
+由 \(\tr(Jx)=0\) 对 \(x\in C\) 成立，\((Jx)^2=J^2=-1\)，
+于是 \(JxJ^{-1}=x^{-1}\)，从而 \(C\) 交换。
+由 \eqref{eq:ag-cal} 有
+\[
+            \int_{\epsilon=1}(4-u^2)d\alpha_t=1,
+\]
+故 \(C\) 含非中心元，因而可视为 \({\rm SU}(2)\) 的对角圆内的闭子群。
+取稠密生成元 \(x\)（有限时取生成元）。
+零条件要求 \(V(x)\) 的特征值只能是 \(U\) 在此生成元的两个不同特征值。
+在此延用 \(V\) 表示经 \(U(H_0)\) 分解后的表示。
+由连续性，\(V|_C\) 分为两个互逆特征的子空间，
+\(V(J)\) 交换它们，且 \(V(J)^2=-1\)，最后一点由 \(J^2=-1\in C\) 得到。
+取一个特征空间的正交基并配上它在 \(V(J)\) 下的像，
+即得 \(V|_{H_0}\simeq U|_{H_0}^{\oplus d/2}\)。
+
+\textbf{时间方向的剩余作用。}
+写 \(V(g_t)=e^{itB}\)，其中 \(B=B^*\) 与 \(V(H_0)\) 交换。
+用 \(V(k)\) 和 \(B\) 的共同特征基，记 \(V(k)\) 的一个特征值为 \(e^{i\theta}\)，
+相应 \(B\) 的特征值为 \(b\)。由零条件，\(2\cos\theta=u(k)\)。
+它对 \(F(g_tk)\) 的贡献为
+\[
+    (2\cos(\theta+tb)-2\cos\theta)^2
+       =(4-u(k)^2)b^2t^2+O_V(t^3|\sin\theta|+t^4).
+\]
+余项须对总量随 \(1/t\) 增长的测度积分。
+由 \eqref{eq:ag-cal}，
+\[
+ \int(4-u^2)d\alpha_t=\frac{3+r^2}{1+r^2}\longrightarrow2 .
+\]
+故 Cauchy--Schwarz 给出
+\(\int|\sin\theta|\,d\alpha_t=O(t^{-1/2})\)。
+求和可得
+\[
+    \int F(g_tk)d\alpha_t(k)
+        =2\,\tr(B^2)t^2+O_V(t^{5/2}).
+\]
+代回 (H1)，得到比 (H2) 更细的判别
+\begin{equation}\label{eq:ag-drift}
+           J(T)=-2\phi''(0)\tr(B^2)T^{-2}+O_{\phi,V}(T^{-5/2}).
+\end{equation}
+由 (i) 与 \(\phi''(0)<0\) 可知 \(B=0\)，这给出 (iv)。
+由 (iv) 和 Cayley--Hamilton 定理，\(F|_H=0\)，显然给 (iii)。
+其余蕴含已证或显然。
+
+最后，在偶标签上任意有限伽罗瓦标签均为单位元，
+由前稿有限标签的正时间支撑和 \(\epsilon\) 为虚二次标签可知。
+在奇标签上 \(u=0\)。因此
+\(A_{V\otimes\rho}=(\dim\rho)(d/2)A_U\)。
+由 \eqref{eq:ag-cal}，
+\(A_U=e^{-t}/(1-e^{-t})\)，这恰给出
+\(\Gamma_{\mathbf C}(1+z)\) 的非原子正时间项。
+本论证不涉及独立的有限处因子和零时刻导子。
+反过来，若所用角多项式均有标准 Hodge 圆校准，
+则 \(F\) 在该圆及其奇分支恒为零，故 (H1) 给 (iii)。
+\end{proof}
+
+这个判别需要 \(F\) 的虚谱，因而会用到 \(V\) 的二次幂作用和与 CM 曲线的交叉项。
+它没有从 \(V\) 的单一未扭曲 \(L\) 函数推断这些附加谱。
+也不能把单个 \(V\) 的一次迹符合标准值自动提升为全部二次测试符合标准值。
+
+\section{一次严格不等式与全平面的无穷处因子}\label{sec:ag-gap}
+
+继续取上一节的同一个测试 \(F,\phi,J(T)\)。独立于漂移频率的先验上界，
+可以先用一个固定的 \(T\) 判别无穷处因子是否为移位复 Gamma 因子的乘积。
+置 \(D=\dim K\)，它包括同时校准的 CM 因子，所有有限标签均不增加 \(D\)。
+对 \(T>2/\log2\) 定义正阈值
+\begin{equation}\label{eq:ag-threshold}
+       \delta_{D,\phi}(T)=2^{-D-1}e^{-1/(2T^2)}\phi(0).
+\end{equation}
+
+\begin{thm}\label{thm:ag-gap}
+下列条件等价。
+\begin{enumerate}[label=(\roman*)]
+\item 在某一个 \(T>2/\log2\) 处，\(J(T)<\delta_{D,\phi}(T)\)。
+\item \(\liminf_{T\to\infty}J(T)<2^{-D-1}\phi(0)\)。
+\item \(V|_{H_0}\) 是 \(d/2\) 份 \(U|_{H_0}\) 的直和。
+\end{enumerate}
+这些条件下，存在 \(d/2\) 个实数 \(b_j\) 且有
+\begin{equation}\label{eq:ag-shifted}
+ \begin{aligned}
+ A_V(t)&=\frac{e^{-t}}{1-e^{-t}}\sum_{j=1}^{d/2}e^{ib_jt},\\
+ G_\infty(z)&=C e^{i\ell_0 z}\prod_{j=1}^{d/2}
+                           \Gamma_{\mathbf C}(1+z-ib_j)
+       \qquad(C\ne0,\ \ell_0\in\mathbf R).
+ \end{aligned}
+\end{equation}
+特别地，全部无穷处项在全平面的极点重数为正整数。
+当 \(V\) 的特征标为实值时，漂移多重集关于零对称，且可取 \(\ell_0=0\)。
+\end{thm}
+
+\begin{proof}
+先用 \eqref{eq:ag-cal} 得到的 \(U(g_t)=1\)
+和 \(U(H_0^+)\) 含非中心元的结论。
+这两条均独立于 \(F\) 的消失。
+后者与奇元素交换两个不同的特征空间一起说明
+\(U|_{H_0}\) 不可约，故 \(\int_{H_0} u(k)^2\,dk=1\)。
+
+在 \(V\) 上先把 \(V(g_t)\) 分成单参数群的特征空间，
+再在各自空间里按 \(H_0\) 作不可约分解。一个不可约块记为 \(W\)，
+维数为 \(m\)，时间作用为 \(e^{ibt}\)。记 \(P_W(t)\) 为
+该块对 \(F(g_tk)\) 的贡献在 \(H_0\) 上的 Haar 平均。
+由 (H1) 前的特征标展开和 Schur 正交性，
+\[
+   P_W(t)=3m+2\cos(2bt)\,\varepsilon_W
+                         -4\cos(bt)\,1_{\{W\simeq U|_{H_0}\}},
+ \quad
+   \varepsilon_W=\int_{H_0}\chi_W(k^2)\,dk\in\{-1,0,1\}.
+\]
+最后的积分是对称平方与外平方中不变向量维数之差。
+这两个维数之和至多为一，故不需另用实型与四元数型的分类。
+如果 \(W\) 不是 \(U|_{H_0}\)，则每个 \(t\) 都有
+\[
+                      P_W(t)\ge 3m-2\ge1.
+\]
+其余各块非负，且
+\[
+   e^{-t/2}\,q(t,g_t k)^{-h}
+        \ge(2\cosh(t/(2h)))^{-h}
+        \ge 2^{-h}e^{-t^2/(8h)} .
+\]
+在 (H1) 中 \(0<t=x/T\le2/T\)，且 \(h\le D+1\)。
+若有一个这样的块，遂有 \(J(T)\ge\delta_{D,\phi}(T)\)
+对所有允许的 \(T\) 成立，(i) 和 (ii) 均不可能。
+反之，若 (iii) 成立，则 (H2) 给出 \(J(T)\to0\)，故 (i) 和 (ii) 成立。
+
+此时每一块在 \(H\) 上是 \(U\) 乘时间特征 \(e^{ib_jt}\)，
+所以由 \eqref{eq:ag-cal} 得到 \eqref{eq:ag-shifted} 第一式。
+比较《HW-Frontier》所定义的 \(G_\infty\)
+和该式复 Gamma 乘积的对数导数。
+再求一次导数，两者均为 \(\int_0^\infty t e^{-zt}A_V(t)dt\)，
+后者可由 Gamma 的二阶对数导数级数逐项得到。
+因此两对数导数之差是常数。沿正实轴趋于无穷，
+用 (A6) 与 Stirling 公式，因
+\(\Gamma_{\mathbf C}(s)=\Gamma_{\mathbf R}(s)\Gamma_{\mathbf R}(s+1)\)，
+其差的实部趋于零。这就给出实数 \(\ell_0\)。
+实特征标时对第一式取共轭，有限指数和的唯一性给出漂移成对，
+两边对数导数在正实轴都是实的，所以 \(\ell_0=0\)。
+\end{proof}
+
+\begin{cor}\label{cor:ag-wild}
+设定理 \ref{thm:ag-gap} 中一次严格不等式成立。
+取与这些数据有共同角标架的有限像表示 \(\rho\)，
+若每个原删点 \(p\) 上 \(\chi_{V\otimes\rho}\) 的每个正次幂局部均值都是零，
+且 \(V\otimes\rho\) 不含平凡分量，则
+\(L^S(V\otimes\rho,z)\) 有全平面单值全纯延拓。
+在该标架中标准归一化的临界线为 \(\Re z=0\)。
+除临界线零点外，零点为
+\[
+         z=-1-n+ib_j\qquad(n=0,1,\ldots),
+\]
+重数为 \(b_j\) 重数乘 \(\dim\rho\)。
+若真实局部因子也在原删点全部为一，
+这就是完整有限 \(L\) 函数的陈述。
+\end{cor}
+\begin{proof}
+有限标签在偶角上为一，在奇角上已由 \(u=0\) 消去。
+故 \(A_{V\otimes\rho}=(\dim\rho)A_V\)。
+由假设有限处修正为一，广义完成的其余指数项无零极点。
+由《HW-Frontier》的整完成结论，
+除掉显式 Gamma 因子即得延拓和零点阶。
+\end{proof}
+
+应用此推论时，可用绝对惯性分层所得的深分歧消失供给局部假设。
+追加有限标签时若需改变标架，只要 \eqref{eq:ag-F} 涉及的各次幂在公共保留素数上一致，
+则 \(J(T)\) 不变。事实上有限增删只改变时间轴上的非零离散素数幂项，
+在频率侧为连续密度，公共的纯点谱不变。
+对给定扭曲重新应用定理时可取相同维数上界，
+因为在原紧群乘有限群内取闭子群不增加维数。
+此处的严格不等式本身仍待证明，不能由零点计数的两个主项推出。
+
+\section{每个坏处只需有限多个临界线统计}\label{sec:lt}
+
+这里给出有限处的平方测试。只使用临界线上固定的快速收敛加权和，
+每个原删点最多取 \(d=\dim V\) 个数值。它们的非负性来自局部联合测度。
+其消失是一个充分条件，以下没有预设这些等式成立。
+
+取已通过限制纯量降至 \(\Q\) 的一阶上同调表示 \(V\)，
+也允许通常带有限扭曲的自同态投影。
+假设标准的局部 Weil--Deligne 描述以及《HW-Frontier》《HW-Beyond》
+的联合角群、显式公式、正时间陪集支撑和逐样本中心矩结论。
+所有有限标签在算术 Frobenius 上取值。若局部因子原按几何 Frobenius 记，
+则对有限像表示改取对偶，下文一律用这种转换后的表示。
+固定旧删点 \(p\)，记 \(I\) 为绝对惯性群，\(F\) 为算术 Frobenius 的一个提升。
+
+\subsection{把一阶上同调的局部数据写成酉表示}
+
+取 Frobenius 半单化。用 \(W\) 记权一部分除掉模长后的酉 Weil 表示，
+用 \(R\) 记长度为二的单值块的有限像重数表示。
+对阿贝尔簇，二者来自半稳定约化的阿贝尔部分和环面部分，
+允许下降数据。写 \(w=\dim W,\ r=\dim R\)，则 \(w+2r=d\)。
+本节只用到这种描述的以下性质。
+对于任一有限像扭曲 \(\rho\)，真实局部逆根除以 \(\sqrt p\) 后的
+\(n\) 次幂和为
+\begin{equation}\label{eq:lt-real}
+   c_{p,n}(\rho)=
+    \int_I\left(\chi_W(F^ni)+p^{-n/2}\chi_R(F^ni)\right)
+                    \chi_\rho(F^ni)\,di .
+\end{equation}
+这里 \(di\) 为 Haar 概率。特别是环面部分在 \(\ker N\) 中只取一次。
+导子的幺幂修正项另计。
+
+对每个 \(p\) 加入一个有理椭圆曲线
+\[
+             E_p:\quad y^2+xy=x^3+p .
+\]
+其判别式是 \(-p(1+432p)\)，\(c_4=1\)，
+模 \(p\) 的节点有两条不同的有理切线 \(y=0,\ y+x=0\)，
+所以在 \(p=2\) 亦为分裂乘法约化。
+用 \(U_p\) 记它在公共角群上的二维表示，\(u_p=\chi_{U_p}\)。
+由《HW-Frontier》关于有理椭圆曲线的任意有限像扭曲的校准，
+它的每个正次幂的局部联合均值满足
+\begin{equation}\label{eq:lt-E}
+   b_{p,n}(U_p\otimes\tau)
+            =p^{-n/2}\int_I \chi_\tau(F^ni)\,di .
+\end{equation}
+除这条式子外，正时间部分不需要 \(E_p\) 任何高次对称幂的函数方程。
+
+可写 \(W=\bigoplus_j \zeta_j\otimes W_j\)，
+其中 \(\zeta_j\) 为未分歧酉特征，\(W_j\) 有有限像。
+事实上不可约分量上某个 Frobenius 幂中心化有限惯性像，
+故为标量，除以这个标量的适当根即可。
+\(W_j\) 通过当地绝对伽罗瓦群的有限商。
+由《HW-Frontier》同时匹配分解群的引理，以有限个全局整数虚表示
+\(\widetilde W_j,\widetilde R\) 在当地分别实现 \(W_j,R\)。
+也可直接在当地将表示作 Brauer 诱导，对次数 \(e\) 的局部域
+用一个次数 \(e\) 且该处只有这一个完成的数域实现，
+然后用允许阶数加倍的 Grunwald--Wang 定理在此完成实现一维特征。
+投影公式和局部诱导即给所需虚表示。
+
+把这些虚表示所经的域及每个当地有限商同时并入标签。
+后一要求可由 Krasner 引理取有理系数逼近后再取正规闭包实现。
+设
+\[
+     w_n=\sum_j\zeta_j(F)^n\chi_{\widetilde W_j},\qquad
+     r_0=\chi_{\widetilde R}.
+\]
+在 \(F^nI\) 上，它们分别为 \(\chi_W,\chi_R\)。
+此外取一个素数 \(\ell\nmid p(p^{2d!}-1)\)，加入模 \(\ell\) 的圆分标签。
+令 \(a_n\) 是该标签取值 \(p^n\) 的指示函数，
+对 \(1\le n\le d\) 它在 \(F^nI\) 上为一，
+在单位标签和复共轭标签上均为零。
+这里仅需 \(p^{2n}\not\equiv1\bmod\ell\) 对这些 \(n\) 成立。
+
+\subsection{在临界线上取固定光滑窗}
+
+对 \(1\le n\le d\) 取逐点非负的角测试
+\begin{equation}\label{eq:lt-Z}
+       Y_n=a_n\left|\chi_V-w_n-u_p r_0\right|^2 .
+\end{equation}
+它是有限多个实际特征标的复线性组合。
+令 \(a(Y_n)\) 为平凡分量的系数，\(m_\gamma(Y_n)\) 为按同一线性组合
+取得的临界线纯点谱系数，包含平凡块的非平凡零点。
+令 \(b_n\in C_c^\infty((0,\infty))\) 为实函数，
+在 \(n\log p\) 取值一，支撑不含其他有理素数幂的对数。定义
+\begin{equation}\label{eq:lt-J}
+ \begin{aligned}
+   J_{p,n}=\frac{p^{n/2}}{\log p}\bigg\{&
+       a(Y_n)\int 2\cosh(t/2)b_n(t)\,dt\\[-2pt]
+     &-\sum_\gamma m_\gamma(Y_n)\int e^{i\gamma t}b_n(t)\,dt\bigg\}.
+ \end{aligned}
+\end{equation}
+此和绝对收敛。因时间窗只在正时间，允许频率侧权重取复数。
+
+\begin{thm}\label{thm:lt}
+有 \(J_{p,n}\ge0\)，且数值不依赖满足上述条件的窗、虚表示提升和圆分标签。
+若 \(J_{p,n}=0\) 对 \(1\le n\le d\) 均成立，
+则对每个有限像表示 \(\rho\) 和所有 \(n\ge1\)，
+\[
+                   b_{p,n}(V\otimes\rho)=c_{p,n}(\rho).
+\]
+因此广义局部因子和真实局部因子一致。
+此外，在任一含有所用标签及分解群见证的公共标架中，
+上述消失等价于以下更强的表示同构。
+取 \(p\) 事件上支撑为 \(g^n H_p\) 的一个典型样本，
+用共轭将其地方调到固定的地方，令 \(\sigma\) 表示有限标签。
+在 \(\Z\ltimes H_p\) 上有
+\begin{equation}\label{eq:lt-iso}
+    V(g^nh)\ \simeq\
+         W(n,\sigma(g^nh))\ \oplus\
+               \big(U_p(g^nh)\otimes R(\sigma(g^nh))\big).
+\end{equation}
+此处的同构同时适用于全部 \(n\in\Z,\ h\in H_p\)，
+\(W(n,\sigma)\) 在各 \(W_j\) 上附以标量 \(\zeta_j(F)^n\)。
+半直积按 \(g^nh\) 的乘法取，保留整数坐标。
+\end{thm}
+
+\begin{proof}
+显式公式与 \(b_n\) 配对后，保留素数项全为零。
+由无穷处的有限标签支撑，正时间非原子项亦为零。
+旧删点除了 \(n\log p\) 外全不在窗内。
+因此由《HW-Beyond》逐样本中心矩及有限标签陪集律，
+对几乎每个所述样本都有
+\begin{equation}\label{eq:lt-J-int}
+ J_{p,n}=\int_{g^nH_p}
+        \left|\chi_V(k)-\chi_W(n,\sigma(k))-u_p(k)\chi_R(\sigma(k))\right|^2
+                         \,d\eta_n(k).
+\end{equation}
+这是非负实数。任两种提升可在同一标架中比较，
+因在相应陪集上的值相同，结果相同。
+额外有限删点的改变只在非零素数幂处改变时间项，
+在频率侧为连续密度，纯点谱不变。
+这也允许在验证消失后再加入任意目标表示 \(\rho\)。
+
+局部标签在 \(H_p\) 上投到惯性像，\(\sigma(g)\) 可选为 \(F\) 的像。
+这是正时间陪集律在 \(n=1\) 的支撑结论。
+于是 \eqref{eq:lt-iso} 的两边的确给出同一群的酉表示。
+记其在 \((1,1)\) 的矩阵为 \(A,B\)，
+在 \((0,h)\) 的矩阵为 \(C_h,D_h\)。
+此处 \((1,1)\) 指时间为一、\(H_p\) 坐标为单位元的元素。
+由 \eqref{eq:lt-J-int} 和满支撑，消失给出
+\[
+          \tr(A^nC_h)=\tr(B^nD_h)
+                \qquad(1\le n\le d,\ h\in H_p).
+\]
+取 \(h=1\)，由 Newton 恒等式知 \(A,B\) 的特征多项式一致。
+再取任意 \(h\)，两边之差为 \(s\le d\) 个互异非零特征值的
+\(n\) 次幂的线性组合。前 \(s\) 项给出可逆的 Vandermonde 系统，
+故所有系数为零。这就给出所有整数 \(n\) 的特征标相等。
+取两个酉像合并后的紧闭包并应用紧群特征标唯一性，
+所得同构即 \eqref{eq:lt-iso}。反向由 \eqref{eq:lt-J-int} 直接得到。
+
+最后将这个等式乘 \(\chi_\rho\) 再对 \(\eta_n\) 积分。
+\(W\) 项只需陪集 Haar 标签边缘。
+\(U_p\otimes R\) 项由 \eqref{eq:lt-E} 对
+\(\widetilde R\otimes\rho\) 的线性延拓给出。
+两项之和正是 \eqref{eq:lt-real}。
+\end{proof}
+
+这里用到 \(V\otimes\bar V\) 和 \(V\) 与 \(U_p\) 的交叉谱。
+单独假设 \(V\) 及其全部有限像扭曲的真实局部一次迹正确，
+并不能直接当作这些平方测试消失的证明。
+
+\section{局部平方测试的间隙与未分歧相位}\label{sec:lt-gap}
+
+在 \eqref{eq:lt-Z}、\eqref{eq:lt-J} 中允许 \(n\ge1\) 为任意整数。
+此时可为各个 \(n\) 分别选择 \(\ell\nmid p(p^{2n}-1)\)。
+预测局部数据 \(W,R\) 继续固定。可用同一个标架在全部时间上计算
+\eqref{eq:lt-J-int}。事实上先固定包含全部有限像提升的标架，
+只在 \eqref{eq:lt-Z} 中去掉圆分指标。
+由逐样本中心矩，对对应特征标在 \(n\log p\) 的系数作配对得到原积分，
+因为增添圆分标签不改变其余角多项式在公共保留素数上的幂迹，
+且在该时间的整条支撑上圆分指标为一。
+故无需在同一个有限层同时含有所有辅助圆分标签。
+
+\begin{thm}\label{thm:lt-integer}
+极限
+\[
+       M_p=\lim_{L\to\infty}\frac1L\sum_{n=1}^L J_{p,n}
+\]
+存在，且 \(M_p\in\{0,2,3,\ldots\}\)。
+下列条件等价。
+\begin{enumerate}[label=(\roman*)]
+\item \(M_p<2\)。
+\item \(J_{p,n}=0\) 对 \(1\le n\le d\) 成立。
+\item \(J_{p,n}=0\) 对一切 \(n\ge1\) 成立。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+按定理 \ref{thm:lt} 的记号，将半直积的两个表示合并，
+取像的紧闭包 \(L_p\)，分别记这两个表示为 \(P,Q\)。
+写 \(H\) 为 \(H_p\) 的像，\(a\) 为时间一生成元的像，
+则 \(H\) 在 \(L_p\) 中正规，\(aH\) 在 \(L_p/H\) 中生成稠密子群。
+令 \(Y=|\chi_P-\chi_Q|^2\)。
+由《HW-Beyond》中的陪集 Haar 逼近，
+\[
+        J_{p,n}=\int_H Y(a^nh)\,dh+o(1).
+\]
+这里 Haar 逼近只用于固定有限多个角特征标，
+各个系数是有限个单位模相位的幂的固定线性组合，故一致有界。
+在紧交换群 \(L_p/H\) 上，生成元的连续正整数幂按 Haar 分布。
+可先对特征用有限几何级数验证，再作一致逼近。于是
+\[
+               M_p=\int_{L_p}|\chi_P-\chi_Q|^2\,dk.
+\]
+右端是不可约重数之差的平方和。
+因为两表示维数相同，若有任一重数不等，则有正差也有负差，
+平方和至少为二。平方和为零当且仅当两表示同构，
+其余结论由定理 \ref{thm:lt} 给出。
+\end{proof}
+
+若只要求广义局部因子为有限多个线性因子的倒数，
+可用固定有限个严格不等式。设 \(D\ge1\) 是同时观察 \(V,U_p\)
+及有限标签后的紧群实维数的上界，始终可取 \(D=d^2+3\)。
+对正整数 \(N\)，置
+\[
+          \delta_{p,N}=2^{\,2-2d}(1+p^{-N/D})^{-D}.
+\]
+
+\begin{thm}\label{thm:lt-stable}
+下列条件等价。
+\begin{enumerate}[label=(\roman*)]
+\item 某个正整数 \(N\) 满足
+\(\max_{1\le j\le d}J_{p,jN}<\delta_{p,N}\)。
+\item \(\liminf_{N\to\infty}\max_{1\le j\le d}J_{p,jN}<2^{\,2-2d}\)。
+\item 对定理 \ref{thm:lt} 的典型样本，在 \(H_p\) 上有
+\[
+        V|_{H_p}\simeq W|_I\ \oplus\
+                  (U_p|_{H_p}\otimes R|_I),
+\]
+其中惯性作用沿有限标签拉回。
+\end{enumerate}
+若成立，则在 \eqref{eq:lt-real} 中，将 \(W,R\) 分别改为
+\(W',R'\) 即得到 \(b_{p,n}(V\otimes\rho)\) 的精确公式。
+其中 \(W',R'\) 可分别由 \(W,R\) 的不可约 Weil 分量逐份扭未分歧酉特征得到，
+且同一对 \(W',R'\) 可用于所有 \(\rho\)。
+特别是每个扭曲的广义局部因子均为有限个一次因子的倒数。
+\end{thm}
+
+\begin{proof}
+使用上一定理中的紧群 \(L_p\) 和表示 \(P,Q\)。
+在 \(a^nH\) 上记
+\[
+           I_n=\int_H|\chi_P(a^nh)-\chi_Q(a^nh)|^2\,dh .
+\]
+把正时间概率推到 \(V,U_p\) 及有限标签后应用陪集密度下界，
+对 \(n\ge N\) 有
+\[
+            J_{p,n}\ge (1+p^{-N/D})^{-D} I_n .
+\]
+推前后的维数至多为 \(D\)。维数为零时概率就是 Haar。
+正维数时用到 \((1+p^{-n/m})^{-m}\) 随 \(m>0\) 递减。
+若 (i) 成立，则对某个 \(N\)，\(I_{jN}<2^{2-2d}\) 对 \(1\le j\le d\) 成立。
+(ii) 也给出这一断言，因为 \(\delta_{p,N}\to2^{2-2d}\)。
+
+若某个不可约 \(H\)-型 \(S\) 在 \(P,Q\) 内的重数分别为 \(s,t\)，且 \(s>t\)，
+令 \(m\) 为 \(a^N\) 共轭作用下 \(S\) 的周期。
+所有轨道上的重数都相同，故 \(ms\le d\)。
+在 \(S\) 的等型部分，\(a^{Nm}\) 的作用可写为
+\[
+           T\otimes X,\qquad T\otimes Z,
+       \qquad X\in U(s),\quad Z\in U(t).
+\]
+这里 \(T\) 为 \(S\) 与其共轭之间的同一个酉交织矩阵，
+由 Schur 引理可把剩余作用放在重数空间上。
+当 \(t=0\) 时视第二项为空。
+于是对每个 \(1\le k\le s\)，在 \(h\) 的矩阵系数展开中，
+\(\chi_P(a^{Nmk}h)-\chi_Q(a^{Nmk}h)\) 的 \(S\)-部分为
+\[
+            \tr(T^k S(h))\,(\tr X^k-\tr Z^k).
+\]
+不被 \(a^{Nmk}\) 固定的等型部分在迹中为零。
+由矩阵系数正交，\(\|\tr(T^k S(\cdot))\|_2=1\)，
+故 \(|\tr X^k-\tr Z^k|<2^{1-d}\)。
+
+置 \(\varepsilon=\max_{1\le k\le s}|\tr X^k-\tr Z^k|<2^{1-d}\)。
+由
+\[
+  \frac{\det(1-zX)}{\det(1-zZ)}
+      =\exp\left(-\sum_{k\ge1}
+              (\tr X^k-\tr Z^k)\frac{z^k}{k}\right),
+\]
+其 \(1\) 到 \(s\) 次系数的绝对值由
+\((1-z)^{-\varepsilon}\) 的对应系数控制，均至多为 \(\varepsilon\)。
+乘回 \(\det(1-zZ)\)，因 \(s>t\)，
+\(\det(1-zX)\) 的最高次系数绝对值至多为
+\(2^t\varepsilon<1\)，与酉性矛盾。
+交换 \(P,Q\) 即知所有重数相同，故 (iii) 成立。
+反过来，若 (iii) 成立，在紧群中取 \(N\to\infty\) 使 \(a^N\to1\)，
+则对每个 \(1\le j\le d\)，
+\(Y(a^{jN}h)\to0\) 关于 \(h\) 一致，故 \(J_{p,jN}\to0\)。
+这给出 (i) 和 (ii)。
+
+为得最后的因子式，先证明
+\[
+                       U_p(H_p^\circ)={\rm SU}(2).
+\]
+若不然，其维数至多一，因为 \(\mathfrak{su}(2)\) 没有二维子代数。
+只推到 \(U_p\) 使用陪集 Haar 逼近，误差为 \(O(p^{-n})\)，于是
+\[
+       p^{-n/2}=\tr\big(U_p(g)^n\mid U_p^{H_p}\big)+O(p^{-n})
+\]
+由 \eqref{eq:lt-E} 得到。主项为固定有限个单位模复数的幂和，
+若趋零只能为空，可取同时回归到一的子列看出。
+这又与左端的下降速度矛盾。
+
+因此在 (iii) 中 \(H_p^\circ\) 恰好分开两类等型部分，
+分别为平凡型与 \({\rm SU}(2)\) 标准型，时间一生成元保持这两部分。
+取一个实现 (iii) 的酉同构，比较 \(V(g)\) 与
+\(W(F)\oplus(U_p(g)\otimes R(F))\)。
+二者实现 \(H_p\) 的同一个自同构，故后者的逆乘前者与 \(H_p\) 交换。
+先和 \(H_p^\circ\) 交换，得差矩阵为 \(X\oplus(1\otimes Z)\)，
+再与整个 \(H_p\) 交换得
+\(X\in U(w)^{W(I)}\)，\(Z\in U(r)^{R(I)}\)。
+将 \(W(F),R(F)\) 分别换成 \(W(F)X,R(F)Z\)，
+其余惯性作用不动，便得酉 Weil 表示 \(W',R'\)。
+它们仍有有限惯性像，并在整个半直积上实现 \eqref{eq:lt-iso} 的相应版本。
+
+为说明只是未分歧相位改变，按 Frobenius 在惯性不可约型上的轨道分解。
+在一个长度 \(m\) 的轨道上，先固定一个惯性型，
+\(F^m\) 在其等型部分是一个固定交织矩阵乘重数空间的酉矩阵。
+将后者对角化，沿轨道用 \(F\) 依次搬运，即得每个本征方向对应一个不可约分量。
+新旧矩阵的本征值可任意配对，每一对比值的 \(m\) 次根给出所需未分歧扭曲。
+由此 \(W',R'\) 仍是未分歧相位乘当地有限像表示的直和。
+原来已经加入的有限像表示及其不可约直和因子可直接使用。
+
+后增任意有限标签时，为保证同一对 \(W',R'\) 仍可使用，
+固定一组这样的 \(W',R'\)，并对相位修改后的测试 \eqref{eq:lt-Z}
+再用 \eqref{eq:lt-J-int}。
+由已有同构，修改后全部 \(J_{p,n}\) 为零，这些数值不依赖增添的标签。
+在新标架重复定理 \ref{thm:lt} 的证明，允许 \(R'\) 各分量带未分歧相位，
+在固定 \(n\) 处先把相位的 \(n\) 次幂提到积分外即可。
+这给出最后的精确公式。
+\end{proof}
+
+因此固定有限个严格不等式已足以排除一切非整数局部留数。
+它们仍可留下真实局部因子和广义局部因子的相位差。
+在实际有限乘积中，这一差异允许极点，不能据此直接宣称整性。
+
+\section{同一判别下的导子与全平面结论}\label{sec:lt-conductor}
+
+本节再假设《HW-Wild》的绝对惯性模型和导子分割。
+记 \(S\) 为 \(V\) 的旧删点集，\(N(V\otimes\rho)\) 为真正的
+Weil--Deligne 导子，已通过限制纯量计入判别式。
+以 \(B_V\ge0\) 表示《HW-Wild》中时间零支撑在角单位元上的剩余项。
+下面的导子比较不要求辨认未分歧的相位。
+
+\begin{thm}\label{thm:lt-conductor}
+若每个 \(p\in S\) 都满足定理 \ref{thm:lt-stable} 的严格不等式，
+则对每个有限像表示 \(\rho\) 都有
+\[
+       D_{V\otimes\rho}=\log N(V\otimes\rho)+(\dim\rho)B_V.
+\]
+特别是只须对任意一个正维有限扭曲识别导子，
+就能对全部有限扭曲同时识别导子。
+\end{thm}
+
+\begin{proof}
+固定 \(p\)，让 \(V,U_p\) 同时进入绝对惯性模型，角群取
+\(U(V)\times{\rm SU}(2)\)。分割证明对这两个矩阵的分块直和原样适用，
+同时取两种迹测试及有限标签。特别，按《HW-Wild》的记号，
+时间零测度 \(\nu_p\) 在 \(I\setminus\{1\}\) 上的推前为
+\[
+                  \ell_I=di+\int_0^\infty d\lambda_{I^b}\,db.
+\]
+其中 \(\lambda_{I^b}\) 为 Haar 概率。在第一项的积分中 \(di\)
+表示 \(I\) 的 Haar 概率。角单位元以外没有落在 \(i=1\) 的额外质量。
+
+先证明对所有有限像当地表示 \(\tau\) 有
+\begin{equation}\label{eq:lt-E-zero}
+       \Re\int (2-u_p(k))\chi_\tau(i)\,d\nu_p(k,i)
+                         =\dim \tau^I.
+\end{equation}
+由《HW-Frontier》任意有限像扭曲的校准，
+\(D_{U_p\otimes\theta}=\log N(U_p\otimes\theta)\)。
+取一个在 \(U_p\) 的所有旧删点都充分分歧的 Dirichlet 特征 \(\theta\)，
+使《HW-Wild》的深分歧公式适用，也在各处压过真实惯性作用。
+此时真实导子对数为 \(2\log N(\theta)\)，因为扭后全无惯性不变量，
+在深度尚能看见原惯性作用的每层也没有不变量，
+更深各层的作用只来自 \(\theta\)。
+故 \(B_{U_p}=0\)。
+将 \(\tau\) 提为全局整数虚表示，
+再扭在 \(p\) 未分歧、在其余旧删点都充分分歧的 Dirichlet 特征。
+对每个实际分量比较《HW-Wild》的导子分割和真实导子公式，
+并从两边减去该有限表示的两倍 Artin 导子对数。
+其余旧删点项消失，\(p\) 处由于分裂乘法约化，
+剩余真实项恰为惯性不变量维数乘 \(\log p\)。
+作整数线性组合即得 \eqref{eq:lt-E-zero}。
+
+在 \(\nu_p\) 的支撑上，定理 \ref{thm:lt-stable} 给出
+\begin{equation}\label{eq:lt-zero-iso}
+              \chi_V(k)=\chi_W(i)+u_p(k)\chi_R(i).
+\end{equation}
+确实，在形成绝对模型的每个充分大有限层，
+时间零的支撑在 \(H_p\) 上，正时间的固定测试又不随新增标签改变。
+故 (iii) 给出这条等式，未分歧相位在时间零全部为一。
+该等式是既定有限标签和两个矩阵坐标的闭条件，
+所以在绝对模型的模糊极限中依旧成立。
+
+令 \(m=\dim\rho\)。用《HW-Wild》的分割，
+除 \(m B_V\) 以外 \(p\) 处的贡献除以 \(\log p\) 为
+\[
+      d\,a_p(\rho)+
+            \Re\int(d-\chi_V(k))\chi_\rho(i)\,d\nu_p(k,i),
+\]
+其中 \(a_p\) 为 Artin 导子指数。
+代入 \eqref{eq:lt-zero-iso}，将括号写成
+\[
+    (w-\chi_W(i))+2(r-\chi_R(i))+(2-u_p(k))\chi_R(i).
+\]
+前两项只需推到 \(\ell_I\)，最后一项由
+\eqref{eq:lt-E-zero} 对 \(\tau=R\otimes\rho\) 给出。
+故贡献为
+\[
+        a_p(W\otimes\rho)+2a_p(R\otimes\rho)
+                              +\dim(R\otimes\rho)^I.
+\]
+第一项只取有限惯性作用。
+最后一项正是长度二单值块的导子修正。
+这就是实际导子指数。在 \(S\) 外则为 \(d\,a_p(\rho)\)。
+求和完成证明。
+\end{proof}
+
+\begin{cor}\label{cor:lt-all}
+继续假设前文公共标架的输入和 \eqref{eq:ag-cal}，
+并假设 \(V\) 任一所用有限扭曲均无平凡分量。
+固定一个 \(T>2/\log 2\)，以及每个 \(p\in S\) 的正整数 \(N_p\)。
+\begin{enumerate}[label=(\roman*)]
+\item 若 \(J(T)<\delta_{D,\phi}(T)\) 且对每个 \(p\in S\) 有
+\(\max_{1\le j\le d}J_{p,jN_p}<\delta_{p,N_p}\)，
+则每个完整有限 \(L(V\otimes\rho,s)\) 都有全平面单值亚纯延拓。
+删去 \(S\) 后则全平面全纯。
+完整有限乘积的极点只可能来自真实局部因子，
+位于 \(\Re s=1/2\) 或 \(\Re s=0\)。
+\item 若 \(J(T)=0\)，且 \(J_{p,n}=0\) 对所有 \(p\in S,\ 1\le n\le d\) 成立，
+则每个完整有限 \(L(V\otimes\rho,s)\) 都是整函数。更具体地，
+令 \(m=\dim\rho\)，则
+\[
+       \exp\left(\frac{\log N(V\otimes\rho)+mB_V}{2}z\right)
+          \Gamma_{\C}(1+z)^{dm/2}\,L(V\otimes\rho,1+z)
+\]
+延拓成阶至多一的整函数，零点全在 \(\Re z=0\)，
+并满足标准的共轭反射，允许模为一的常数。
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+由定理 \ref{thm:ag-gap}，第一组假设使无穷处因子为移位复 Gamma 因子之积，
+在任一有限扭曲中重数乘 \(m\)。其倒数整，指数归一项无零极点。
+定理 \ref{thm:lt-stable} 给出广义局部因子的倒数是
+\(p^{-z}\) 的多项式。新增的好素数处照常恢复真实因子。
+由《HW-Frontier》的整完成，除去这些广义因子便得第一项结论。
+第二组假设由定理 \ref{thm:ag-hodge} 与定理 \ref{thm:lt}
+同时去掉无穷处和各有限处的未定相位，
+再用定理 \ref{thm:lt-conductor}。
+此时正时间无穷处核为实值，广义 Gamma 与标准 Gamma 仅差非零常数。
+若 \(d\) 为奇数，第一组无穷处不等式本身不可能成立。
+\end{proof}
+
+这些判别用有限多个数值，每个数值仍是一个无穷谱的快速收敛加权和。
+没有把它们视为已由有限多个素数或有限多个零点严格检验的等式。
+在第二组假设下，若再知 \(D_V=\log N(V)\)，
+便有 \(B_V=0\) 及全部扭曲的标准导子。
+本节没有推断根数的局部分解。
+
+\section{复乘角投影在单个样本上的精确密度}\label{sec:ag-cm-exact}
+
+本节不再假定单个样本有共轭不变性。
+仅由密度与反射后的平均值，并利用乘法给出的距离结构，
+可以恢复整个偶角密度。
+
+\begin{lem}\label{lem:ag-planar}
+设 \(D\) 是 \(\C^\times\) 上的距离，对每个 \(a\ne0\) 满足
+\[
+             D(az,aw)=|a|D(z,w).
+\]
+设它局部双 Lipschitz 等价于通常距离，且在 \(1\) 处存在切范数
+\(\mathcal N(v)=\lim_{\delta\downarrow0}D(1,1+\delta v)/\delta\)。
+若对所有不同的 \(z,w\in\C^\times\) 都有
+\begin{equation}\label{eq:ag-reflect-distance}
+       D(z,w)^{-2}+D(\bar z,\bar w)^{-2}=2|z-w|^{-2},
+\end{equation}
+则 \(D(z,w)=|z-w|\)。
+\end{lem}
+
+\begin{proof}
+写 \(N(\alpha)=\mathcal N(e^{i\alpha})\)，
+\(\widetilde N(\alpha)=N(-\alpha)\)。两者均为正 Lipschitz 函数，周期为 \(\pi\)，且
+\[
+                N^{-2}+\widetilde N^{-2}=2.
+\]
+由范数凸性，\(N''+N\) 和 \(\widetilde N''+\widetilde N\)
+都是非负测度。具体地，将方向 \(\alpha\) 两侧相差 \(u\) 的两个单位向量相加，
+得到 \(N(\alpha-u)+N(\alpha+u)\ge2\cos u\,N(\alpha)\)，
+按分布取极限即得。故一阶导数局部有界变差。
+对逆平方和作两次分布微分，得
+\[
+ \begin{aligned}
+  &N^{-3}(N''+N)+\widetilde N^{-3}(\widetilde N''+\widetilde N)\\
+  &\hspace{1cm}=2+3N^{-4}(N')^2+
+                               3\widetilde N^{-4}(\widetilde N')^2 .
+ \end{aligned}
+\]
+左边两个非负测度之和有有界密度，所以两者各有有界密度。
+故 \(N,\widetilde N\in C^{1,1}\)。
+
+对每条不经过零的光滑路径 \(x\)，由相似性，端点的 \(D\) 距离不超过
+\[
+        \mathcal L_N(x)=
+          \int |x'(s)|N(\arg x'(s)-\arg x(s))\,ds .
+\]
+只需对路径分段使用三角不等式。
+切范数极限对紧方向集是一致的，由局部 Lipschitz 性即知。
+反射距离的相同上界用 \(\widetilde N\) 给出。
+
+取一个 \(N',\widetilde N'\) 均可微的角 \(\alpha\)。
+写 \(v=e^{i\alpha}\)，\(v_\perp=iv\)。对 \(0\le s\le l\) 取直线
+\(x_0(s)=1+sv\)，令
+\[
+ A(s)=N(\alpha-\arg x_0(s)),\qquad
+ \widetilde A(s)=\widetilde N(\alpha-\arg x_0(s)),
+\]
+横线表示在这个区间上的平均。
+对 \(u\mapsto u^{-2}\) 在范数取值的紧区间使用 Taylor 公式，
+并用 \(A^{-2}+\widetilde A^{-2}=2\)，得
+\begin{equation}\label{eq:ag-jensen}
+ 0\le 2-\overline A^{-2}-\overline{\widetilde A}^{-2}
+     \le C l^2\sin^2\alpha\,|N'(\alpha)|^2+o_\alpha(l^2).
+\end{equation}
+这里 \(\arg(1+sv)=s\sin\alpha+O(s^2)\)，
+且由逆平方和的一阶导数知
+\(|\widetilde N'(\alpha)|\le C|N'(\alpha)|\)。
+故右端就是两个平均平方偏差的上界。
+
+在同一对端点间改走
+\(x_c(s)=x_0(s)+c\,s(l-s)v_\perp\)，其中 \(c\) 为固定实数。
+设 \(F(x,y)=|y|N(\arg y-\arg x)\)。
+在所用区域 \(F\) 的一阶导数一致 Lipschitz，故
+\[
+ \begin{aligned}
+  \mathcal L_N(x_c)-\mathcal L_N(x_0)
+  &= c\int_0^l s(l-s)\,\partial_x F(x_0(s),v)\cdot v_\perp\,ds\\
+  &\quad+c\int_0^l(l-2s)\,\partial_y F(x_0(s),v)\cdot v_\perp\,ds
+      +O(c^2l^3).
+ \end{aligned}
+\]
+第一偏导的投影是 \(-N'(\alpha)\cos\alpha+O(s)\)。
+第二偏导的投影是
+\(N'(\alpha)-s\sin\alpha\,N''(\alpha)+o_\alpha(s)\)。
+故上式成为
+\[
+     \frac{c l^3}{6}
+             \big(\sin\alpha\,N''(\alpha)-\cos\alpha\,N'(\alpha)\big)
+                          +O(c^2l^3)+o_{\alpha,c}(l^3).
+\]
+记括号为 \(E(\alpha)\)，取 \(c=-\epsilon E(\alpha)\)，
+其中 \(\epsilon>0\) 为固定的充分小常数。
+于是有与角无关的 \(c_0>0\) 使
+\[
+      \frac{D(1,1+lv)}{l}
+        \le\overline A-c_0 l^2 E(\alpha)^2+o_\alpha(l^2).
+\]
+反射距离除以 \(l\) 仍用直线给出的 \(\overline{\widetilde A}\) 作上界。
+结合 \eqref{eq:ag-reflect-distance}、\eqref{eq:ag-jensen}，得
+\[
+       |\sin\alpha\,N''(\alpha)-\cos\alpha\,N'(\alpha)|
+                                  \le C|\sin\alpha\,N'(\alpha)|
+                 \qquad\text{几乎处处}.
+\]
+在 \(0<\alpha<\pi\) 内，\(G=N'/\sin\alpha\) 局部绝对连续，
+满足 \(|G'|\le C|G|\)。由 \(N(0)=N(\pi)=1\) 和中值定理，
+它在区间内至少有一个零点，故 Gronwall 不等式给 \(G=0\)。
+于是 \(\mathcal N\) 是欧氏范数。
+用直线段，遇到零则绕任意小的半圆，可得 \(D(z,w)\le|z-w|\)。
+反射距离同样满足此界，由 \eqref{eq:ag-reflect-distance} 两者都取等。
+\end{proof}
+
+\begin{cor}\label{cor:ag-cm-exact}
+在 \eqref{eq:ag-cal} 之外，设所有复乘 Hecke 特征的正次幂
+均有标准校准。则 \(\epsilon=1\) 的角投影满射到 \(U\) 的对角圆。
+对单个满足各结论的样本，在该分支写
+\(U(k)=\operatorname{diag}(e^{i\theta},e^{-i\theta})\)，
+则正时间测度 \(\sigma\) 在 \((t,\theta)\) 上的推前为
+\[
+     \frac12\,\frac{dt\,d\theta/(2\pi)}
+               {|1-e^{-t/2+i\theta}|^2}.
+\]
+不需要先把样本与 \(\theta\mapsto-\theta\) 的像作平均。
+\end{cor}
+
+\begin{proof}
+已知 \(U(g_t)=1\)，且 \(U(H_0^+)\) 是对角圆中的闭子群。
+对每个 \(j\ge1\)，偶分支上的 \(2\cos(j\theta)\) 延为奇分支上的零，
+给出复乘特征第 \(j\) 次幂的诱导特征标。
+其标准 Gamma 因子为 \(\Gamma_{\C}(w+j/2)\)，\(w=1/2+z\)。
+故在该分支的条件概率下 \(\cos(j\theta)\) 的均值为 \(e^{-jt/2}\)。
+这些矩表明与反射平均后的测度为题述密度，
+这可由圆上的 Poisson 核展开及余弦多项式的稠密性验证。
+特别其支撑为整个圆，故偶投影群是整个圆。
+
+将 \(\sigma\) 限于偶分支并推至 \(\R\times S^1\)，
+相对 \(dt\,d\theta/(2\pi)\) 的密度记为 \(f/2\)。
+乘积集合比较可直接拉回到偶分支上应用，反演律也保持。
+引入 \(z=e^{-t/2+i\theta}\)，则
+\[
+               f(z)+f(\bar z)=2|1-z|^{-2}.
+\]
+此处先在几乎处处意义下理解等式。投影后密度在正时间紧带有正下界，
+上界由反射平均式得到。两侧密度界也可直接用《HW-Beyond》的
+密度比较对这一二维投影作出。
+前文的距离证明适用于这个投影。具体地，反射平均式给
+\(f(z)\le 2|1-z|^{-2}\)，故 \(q=f^{-1/2}\) 有所需线性下界。
+时间壳质量有固定正下界，按 (M4) 后的覆盖论证可得线性上界。
+任一远离单位元的紧集，原样本的连续密度在其原像有正的上下界，
+因而投影密度亦如此。小球乘积比较、连续代表及切范数的证明完全相同。
+于是 \(D(z,w)=|z|q(w/z)\) 是引理 \ref{lem:ag-planar} 中的距离，
+反射平均式给 \eqref{eq:ag-reflect-distance}。
+应用引理便得结论。
+\end{proof}
+
+\section{无穷处的连通性与任意整数权}\label{sec:ag-cm-connected}
+
+\begin{thm}\label{thm:ag-connected}
+只添加奇二次标签 \(\epsilon\)，就有 \(H_0^+=H_0^\circ\)，
+\(H_0/H_0^\circ\) 阶为二。
+若再采用推论 \ref{cor:ag-cm-exact} 的复乘校准，则
+\[
+           J=\ker\big(U:H_0\longrightarrow {\rm SU}(2)\big)
+\]
+是连通紧 Lie 群，且 \(H_0/J\) 是对角圆和一个交换两条坐标线的
+行列式一矩阵生成的群。特别，若 \(\dim H_0=1\)，则 \(J=1\)。
+\end{thm}
+
+\begin{proof}
+先证不使用复乘的断言。
+把 \(H\) 除以 \(H_0^\circ\) 后，正分支的时间纤维由 \(m\) 个点组成。
+逐点取时间密度，即对每个点的原纤维积分，记密度为 \(f_j(t)\)。
+恒等分支编号为 \(1\)。由正分支时间边缘，
+\[
+         \sum_{j=1}^m f_j(t)=\frac1{2(1-e^{-t})}.
+\]
+非恒等分支由距离定理在 \(t=0\) 附近有界。
+故 \(q_1(t)=1/f_1(t)\) 满足 \(q_1(t)/t\to2\)。
+直接拉回两个时间小区间及其分支，用乘积集合比较，
+如距离证明的第一步，有
+\[
+              q_1(t+s)\le q_1(t)+e^{-t}q_1(s)
+                            \qquad(t,s>0).
+\]
+以 \(t/n\) 迭代，得 \(q_1(t)\le2(1-e^{-t})\)。
+故恒等分支已充满正分支的总密度。
+其余分支若存在各有正密度，矛盾。
+奇分支由其时间边缘非空，给出第一个断言。
+
+接着除以 \(J^\circ\)。这是正规子群，因为 \(J\) 在 \(H_0\)
+正规，而中心提升 \(g_t\) 中心化 \(H_0\)。
+在正分支上，映射
+\[
+             (t,g_tk)\longmapsto e^{-t/2+i\theta},
+       \qquad U(k)=\operatorname{diag}(e^{i\theta},e^{-i\theta})
+\]
+给出到 \(\C^\times\) 的有限覆叠同态，核为有限群 \(J/J^\circ\)。
+这里使用 \(U(g_t)=1\)，复乘表示在奇标签上的迹为零，
+所以 \(J\subset H_0^+\)。在靠近 \(1\) 的一个小圆盘上枚举各张覆叠，
+把 \(\sigma\) 推到该商群，在每张上相对于
+\(dt\,d\theta/(4\pi)\) 记密度为 \(f_j(z)\)，其中 \(j=1\) 经过单位元。
+推论 \ref{cor:ag-cm-exact} 和反演给
+\[
+                 \sum_j f_j(z)=|1-z|^{-2}\qquad(z\ne1).
+\]
+远离单位元的每张覆叠上的密度由原距离定理及紧纤维积分连续、正且有界。
+因此 \(q_1=f_1^{-1/2}\) 满足
+\(q_1(z)=|1-z|(1+O(|1-z|^2))\)。
+在恒等覆叠中取足够小的 \(z,w\) 邻域，
+使 \(z,w,zw\) 都留在同一局部乘法图中。
+由对数坐标中两个小球的乘积比较，
+\[
+              q_1(zw)\le q_1(z)+|z|q_1(w).
+\]
+最初可取 \(z,w,zw\ne1\)，在 \(1\) 令 \(q_1(1)=0\) 后由连续性仍成立。
+固定充分接近 \(1\) 的 \(z\)，沿直线段取等分点 \(z_j=1+j(z-1)/n\)。
+由上式
+\[
+ q_1(z)\le\sum_{j=1}^n|z_{j-1}|q_1(z_j/z_{j-1})
+                       \longrightarrow |z-1|.
+\]
+故这张覆叠已用尽全部密度，其他张不能存在。于是 \(J=J^\circ\)。
+商群的说明来自前文对 \(U(H_0)\) 的描述。
+\end{proof}
+
+\subsection{只检测复乘投影的核}
+
+采用上一定理的复乘条件。与 \eqref{eq:ag-F} 检测权一的测试不同，
+下述测试允许任意整数权。
+对 \(M\ge1\) 置
+\[
+           K_M(\theta)=\frac1M\left|\sum_{j=0}^{M-1}e^{ij\theta}\right|^2,
+    \qquad Y_M=1_{\{\epsilon=1\}}K_M(\theta)(d-\Re\chi_V)^2 .
+\]
+它在奇分支规定为零。
+因 \(K_M\) 是余弦多项式，在偶分支为 \(u\) 的多项式，
+故 \(Y_M\) 是全角群的有限特征标线性组合。
+取 \eqref{eq:ag-J} 同一个 \(\phi\)，令 \(J_M(T)\) 为
+用 \(Y_M\) 替换 \(F\) 的对应数值。沿用 \(D=\dim K\)。
+
+\begin{thm}\label{thm:ag-weights}
+存在 \(M\ge1,\ T>2/\log2\) 使得
+\begin{equation}\label{eq:ag-pi-criterion}
+       J_M(T)< 2^{-D-2} e^{-1/(2T^2)}\phi(0)
+\end{equation}
+当且仅当 \(V\) 在 \(J\) 上平凡。
+若不等式成立，则 \(V\) 的广义无穷处因子在常数及纯虚指数因子外为
+\begin{equation}\label{eq:ag-weights}
+   \prod_{j}\Gamma_{\C}\big(1/2+n_j/2+z-i b_j\big)
+           \prod_{k}\Gamma_{\R}\big(1/2+\delta_k+z-i c_k\big),
+ \quad n_j\in\Z_{\ge1},\quad \delta_k\in\{0,1\},
+ \quad b_j,c_k\in\R .
+\end{equation}
+各因子按重数列出。
+所有有限像扭曲亦有同样的形状。
+\end{thm}
+\begin{proof}
+由 (H1)，\(J_M(T)\) 是同样的非负积分。
+设 \(V^J\) 的余维为 \(a>0\)。
+在投影角 \(\theta\) 固定时，条件 Haar 沿 \(J\) 平均 \(V\)
+就是投到 \(V^J\) 后的酉作用，迹的实部至多为 \(d-a\)。
+由 Jensen 不等式，\((d-\Re\chi_V)^2\) 在每条这样的纤维上的 Haar 平均至少为 \(a^2\)。
+而 \(K_M\) 的圆平均为一，偶支 Haar 质量为 \(1/2\)。
+用定理 \ref{thm:ag-gap} 的同一密度下界，遂有
+\[
+                  J_M(T)\ge a^2 2^{-D-2}e^{-1/(2T^2)}\phi(0).
+\]
+反之，若 \(V\) 在 \(J\) 平凡，则在偶角分支它只依赖于
+\(t,\theta\)。在单位元附近
+\(d-\Re\chi_V=O_V(t^2+\theta^2)\)。
+由推论 \ref{cor:ag-cm-exact} 的确切密度，
+\[
+ e^{-t/2}\int_{H_0}Y_M(g_t k)\,d\alpha_t(k)
+       \ll_V \int_{-\pi}^{\pi}K_M(\theta)(t^2+\theta^2)\,d\theta
+       \ll_V t^2+M^{-1}
+                  \qquad(0<t<1).
+\]
+最后一步用 \(K_M(\theta)\ll1/(M\theta^2)\)。
+因此 \(J_M(T)=O_{\phi,V}(T^{-2}+M^{-1})\)，给出存在性。
+
+在 \(V\) 上把时间分解成特征空间。每一空间中，对角圆的非零权
+\(n,-n\) 成对，由一个奇元交换，奇元在该对中的迹为零。
+在零权部分奇元的平方为一，故可分解成符号 \((-1)^{\delta}\)。
+结合复乘各次幂的校准及两个符号的标量边缘，
+每对非零权给出 \(\Gamma_{\C}\) 项，每一零权给出 \(\Gamma_{\R}\) 项。
+时间频率把参数作相应平移。
+如 \eqref{eq:ag-shifted}，比较对数导数的一阶导数
+及正实轴上的 Stirling 渐近，得到 \eqref{eq:ag-weights}。
+扭有限像表示时，偶角上全部标签平凡，奇角上标签为复共轭。
+因此非零权对按扭曲维数重复，零权按扭曲的复共轭符号分别调整即可。
+\end{proof}
+
+这里的阈值可在只看 \(U,V\) 和所需有限标签的投影群上计算。
+特别地它不要求先知道 \(n_j,b_j,c_k\) 的上界。
+无穷处逆因子的整性已由 \eqref{eq:ag-weights} 保证，
+权一和无漂移仍是更强的命题。
+
+\section{复乘权增加时对数项的系数}\label{sec:ag-cm-log}
+
+沿用前节的复乘投影 \(U\) 及其连通核 \(J\)。
+保留 Fejér 核和偶分支指标，将平方测试换成一次消失的
+\[
+     X_M(k)=1_{\{\epsilon=1\}}K_M(\theta)
+                         \big(d-\Re\chi_V(k)\big),\qquad M\ge2 .
+\]
+令 \(P_M(T)\) 为用 \(X_M\) 代替 \(F\) 的 \eqref{eq:ag-J}。
+记 \(m=\dim J\)，于是 \(h=m+2\)。
+若 \(m>0\)，在李代数 \(\mathfrak j\) 上任取欧氏范数，
+令 \(r^{m-1}dr\,d\varsigma(\omega)\) 为对应的极坐标分解，
+总体 Lebesgue 密度取 \(J\) 的 Haar 概率在单位元的密度。
+置
+\begin{equation}\label{eq:ag-tangent-coeff}
+   c_V=\frac14\int_{\|\omega\|=1}
+          \frac{\|dV(\omega)\|_{\rm HS}^2}{N(\omega)^{m+2}}
+                       \,d\varsigma(\omega).
+\end{equation}
+若 \(m=0\) 定义 \(c_V=0\)。
+此处 \(N\) 为整个 \(H\) 的切范数，不是二维投影的切范数。
+
+\begin{thm}\label{thm:ag-log}
+在 \(M,T\) 同时趋于无穷时，不要求二者有任何相对速度，有
+\[
+      P_M(T)=\phi(0)c_V\log\min(M,T)+o(\log\min(M,T)).
+\]
+而且 \(c_V=0\) 当且仅当 \(V|_J\) 平凡。
+此时 \(P_M(T)\) 对所有 \(M\ge2,\ T>2/\log2\) 一致有界。
+固定 \(M\) 再先令 \(T\to\infty\)，亦有
+\[
+           \lim_{M\to\infty}\frac{1}{\log M}
+                \lim_{T\to\infty}P_M(T)=\phi(0)c_V .
+\]
+\end{thm}
+
+\begin{proof}
+取 \(L\in\operatorname{Lie}(H_0^+)\) 提升圆的角坐标，
+用 \(k=\exp(\theta L)y,\ y\in J\) 在 \(\theta=0\) 附近分解。
+余下的角度任取可测提升，积分与提升无关。
+设
+\[
+ U_V(t,\theta)=\frac{e^{-t/2}}{2}
+        \int_J\frac{d-\Re\chi_V(g_t\exp(\theta L)y)}
+                   {q(t,g_t\exp(\theta L)y)^h}\,dy .
+\]
+这里 \(dy\) 为 Haar 概率，\(1/2\) 来自偶分支的 Haar 质量。
+我们先证当 \(a=t+|\theta|\downarrow0\) 时
+\begin{equation}\label{eq:ag-log-conditional}
+       U_V(t,\theta)=c_V\log(1/a)+o(\log(1/a))
+\end{equation}
+且误差关于方向一致。
+\(m=0\) 时用二阶消失和距离的线性下界即得有界性。
+设 \(m>0\)，在 \(y=\exp(r\omega)\) 附近，
+分子为 \(O((a+r)^2)\)，分母与 \((a+r)^{m+2}\) 可比。
+固定 \(B>1\) 和小数 \(\delta>0\)，
+\(r<Ba\) 及 \(r>\delta\) 的两段合计为 \(O_{B,\delta}(1)\)。
+在 \(Ba\le r\le\delta\)，由切范数的一致近似及局部 Lipschitz 性，
+\[
+  \frac{q(t,g_t\exp(\theta L)\exp(r\omega))}{r}
+                =N(\omega)+O(1/B)+o_{\delta\downarrow0}(1).
+\]
+由 \(d-\Re\tr v=\|v-1\|_{\rm HS}^2/2\)，相应的分子除以 \(r^2\)
+为 \(\|dV(\omega)\|_{\rm HS}^2/2+O(1/B)+O(\delta)\)。
+Haar 密度相对其切密度为 \(1+O(\delta)\)。
+于是中间段的主项正是 \eqref{eq:ag-tangent-coeff} 乘
+\(\int_{Ba}^\delta dr/r\)，误差系数随 \(B\to\infty,\ \delta\downarrow0\) 趋零。
+先令 \(a\downarrow0\)，再取这两个极限，即得 \eqref{eq:ag-log-conditional}。
+切系数也由此不依赖辅助欧氏范数。
+
+由 \(K_M(\theta)\ll M/(1+M^2\theta^2)\) 及其质量为一，
+对 \(0<t<1/2\) 一致有
+\[
+ \int_{-\pi}^\pi K_M(\theta)\log^+\frac1{t+|\theta|}
+                                     \,\frac{d\theta}{2\pi}
+                      =\log\min(M,t^{-1})+O(1).
+\]
+事实上以 \(u=M|\theta|\) 换元，两对数之差的绝对值
+由 \(C+|\log u|+\log(1+u)\) 控制，对 \(du/(1+u^2)\) 可积。
+\(t=0\) 同样成立，此时主项为 \(\log M\)。
+将 \eqref{eq:ag-log-conditional} 的误差用任意小常数乘上述正对数
+再加一个固定常数控制，代入 (H1)，因 \(t=x/T,\ 1\le x\le2\)，
+即得第一个渐近。固定 \(M\) 时先令 \(T\to\infty\)，
+可用同一个对数界支配收敛，故最后的极限式也成立。
+
+切范数正定，故 \(c_V=0\) 等价于 \(dV|_{\mathfrak j}=0\)。
+定理 \ref{thm:ag-connected} 已证 \(J\) 连通，
+所以这正是 \(V|_J=1\)。此时分子由 \(O(t^2+\theta^2)\) 控制，
+将推论 \ref{cor:ag-cm-exact} 的密度直接乘入即有 \(U_V\) 一致有界，
+证明所需的强化。
+\end{proof}
+
+因此只要沿某一条 \(M,T\to\infty\) 证得
+\(P_M(T)=o(\log\min(M,T))\)，
+就得到定理 \ref{thm:ag-weights} 的全部 Gamma 因子结论。
+该渐近把尚待排除的非平凡作用精确定位到一个各向非负的二次型。
+它与《HW-Wild》在时间零的导子余项 \(B_V\) 来自不同的测度，
+目前没有将这两个系数认作相同。
+
+\section{单个复乘幂的精确尾项}\label{sec:ag-cm-tail}
+
+上一节关于 Fejér 平均的对数主项还可去掉平均。
+对整数 \(n\ge0\) 置
+\[
+   X^{(n)}=1_{\{\epsilon=1\}}\cos(n\theta)(d-\Re\chi_V),\qquad
+   B_n=\int_{H_0}X^{(n)}(k)\,q(0,k)^{-h}\,dk ,
+\]
+并用 \(X^{(n)}\) 代替 \eqref{eq:ag-J} 中的 \(F\)，将所得数值记作 \(P^{(n)}(T)\)。
+保留 \eqref{eq:ag-tangent-coeff} 定义的 \(c_V\)。
+
+\begin{thm}\label{thm:ag-cm-tail}
+有不取平均的极限
+\[
+           \lim_{n\to\infty} nB_n
+           =\lim_{n\to\infty}\frac{nP^{(n)}(n^2)}{\phi(0)}
+           =\frac{c_V}{2}.
+\]
+从而只有以下两种情况。
+\begin{enumerate}[label=(\roman*)]
+\item \(V|_J=1\)。此时在角圆上的权为 \(w_1,\ldots,w_d\in\Z\)，含重数，
+且对每个 \(n\ge0\) 有
+\begin{equation}\label{eq:ag-cm-triangle}
+                     B_n=\frac14\sum_{j=1}^d (|w_j|-n)_+ .
+\end{equation}
+特别地，\(B_n\) 只有有限项非零。
+\item \(V|_J\ne1\)。此时 \(c_V>0\)，\(B_n\) 与 \(P^{(n)}(n^2)\)
+均从某项起严格为正，各自有正的 \(1/n\) 主项。
+\end{enumerate}
+因此若有任一无穷子列满足 \(B_n\le0\)，
+或在该子列上 \(B_n\) 落在一个固定离散格内，
+则得到 \eqref{eq:ag-weights} 的全部无穷处结论。
+用 \(P^{(n)}(n^2)=o(1/n)\) 沿某一无穷子列也足够。
+\end{thm}
+
+\begin{proof}
+令 \(U_V(0,\theta)\) 为 \eqref{eq:ag-log-conditional} 中的函数。
+它关于 \(\theta\) 为偶函数，因为反演保持时间零密度和特征标的实部。
+我们证明
+\begin{equation}\label{eq:ag-cm-W11}
+         U_V(0,\theta)-c_V\log\frac1{|2\sin(\theta/2)|}
+                            \ \in W^{1,1}(\R/2\pi\Z).
+\end{equation}
+在离开零的角区间，两项均局部 Lipschitz。
+当 \(m=0\) 时由 \eqref{eq:ag-cm-triangle} 下方的直接计算即可，
+以下设 \(m>0\)。取圆方向 \(L\) 为一个提升在 \(H_0^+\) 下的伴随平均，
+从而 \(L\) 中心化 \(\mathfrak j\)。
+对 \(0<r=\theta\ll1\)，在 \(J\) 的小指数坐标中记
+\(X=rL+Y\)，\(R=r+\|Y\|\)，
+\[
+       D(X)=q(\exp X)^{-h}-N(X)^{-h}\ge0,\qquad
+       Q(X)=\tfrac14\|dV(X)\|_{\rm HS}^2 .
+\]
+非负性来自 (M3)，因为此处时间为零。
+相对于切密度的 Haar 因子为 \(1+O(\|Y\|^2)\)。
+故在 \(U_V(0,r)\) 中抛去离开 \(Y=0\) 的部分，
+再把分子和 Haar 因子的乘积换成 \(Q(X)\)，
+总误差属于 \(W^{1,1}\)。确实，分子中已含偶分支的 \(1/2\)，
+二次 Taylor 项就是 \(Q\)，余项为 \(O(R^4)\)，对 \(r\) 的导数为 \(O(R^3)\)。
+密度及其导数分别由 \(O(R^{-h})\)、\(O(R^{-h-1})\) 控制，
+而 \(R^{3-h}\) 在 \(m=h-2\) 维的固定小球上积分有一致上界。
+
+取固定充分小的 \(\delta>0\)，在 \(\|Y\|\le\delta\) 上先看切范数项。
+换元 \(Y=rW\) 得
+\[
+ \int_{\|Y\|\le\delta} Q(X) N(X)^{-h}\,dY
+                  =\int_{\|W\|\le\delta/r}
+                             Q(L+W)N(L+W)^{-h}\,dW .
+\]
+后者被积函数在 \(\|W\|=s\to\infty\) 的球面上连同径向体积因子积分为
+\(c_V/s+O(1/s^2)\)，只用到 \(N\) 为 Lipschitz 范数。
+因此这个积分与 \(c_V\log(1/r)\) 的差有有界导数。
+
+剩余项是
+\[
+          E(r)=\int_{\|Y\|\le\delta} Q(rL+Y)D(rL+Y)\,dY .
+\]
+为证其导数可积，首先注意到未乘二次型的差满足
+\begin{equation}\label{eq:ag-cm-budget}
+         0\le\int_{\|Y\|\le\delta}D(rL+Y)\,dY
+                          \le C\log(2/r).
+\end{equation}
+事实上，由 \(\theta\) 处的复乘投影公式，
+\(q^{-h}\) 关于整个 \(J\) 的 Haar 积分为
+\(|1-e^{ir}|^{-2}=r^{-2}+O(1)\)。
+删去球外仅有有界损失。把 Haar 密度换成切密度，误差为
+\(O(\int_{\|Y\|\le\delta} R^{2-h}dY)=O(\log(2/r))\)。
+两边乘 \(r^2\)，以 \(Y=rW\) 换元再用支配收敛，
+知 \(\int_{\mathfrak j}N(L+W)^{-h}dW=1\)。
+后者半径 \(\delta/r\) 以外的质量为 \(O(r^2)\)。
+相减即得 \eqref{eq:ag-cm-budget}。
+
+固定 \(a\le r\le2a\)，取 \(0<a\ll1\)，置 \(b=\sqrt a\)。
+用光滑截断 \(\psi(Y/b)\) 将 \(E\) 分为两部分，
+其中 \(\psi\) 在单位球为一，在二倍球外为零，介于零与一之间。
+外部的变差上界为
+\[
+      C a\int_b^\delta s^{1-h}s^{m-1}ds\ll a/b .
+\]
+内部用 \(Y=rW\) 换元，并置
+\[
+      n_r(W)=q\big(\exp(r(L+W))\big)/r,\qquad
+      d_r(W)=n_r(W)^{-h}-N(L+W)^{-h}\ge0.
+\]
+内部积分变成
+\(\int\psi(rW/b)Q(L+W)d_r(W)\,dW\)。
+对每个 \(\|W\|\le 2b/a\)，
+\(r\{N(L+W)-n_r(W)\}\) 非负且不减。
+这是沿单参数群的三角不等式和 (M3)。
+故 \(N(L+W)-n_r(W)\) 的上界和在 \([a,2a]\) 上的变差
+均至多为其在 \(2a\) 值的四倍。
+又 \(n_r(W)\asymp N(L+W)\)，所以 \(d_r(W)\) 的上界和变差
+均由 \(C d_{2a}(W)\) 控制。
+截断因子的变差一致有界，故内部变差至多为
+\[
+    C (b/a)^2\int_{\|W\|\le2b/a}d_{2a}(W)\,dW
+                   \ll b^2\log(2/a),
+\]
+最后用 \eqref{eq:ag-cm-budget} 在 \(2a\) 的估计并换回原坐标。
+合并两段，所得 \(O(\sqrt a+a\log(2/a))\) 在二进区间上可求和。
+这就证明了 \eqref{eq:ag-cm-W11}，
+因为原函数在每个正紧区间局部 Lipschitz，
+而两侧端点的极限由偶性相等。
+
+现在 \(B_n\) 正是 \(U_V(0,\cdot)\) 的第 \(n\) 个余弦系数，
+积分用 \(d\theta/(2\pi)\)。
+对数项的相应系数为 \(1/(2n)\)，可用
+\(-\log|1-\rho e^{i\theta}|\) 展开后令 \(\rho\uparrow1\) 验证。
+其余项由分部积分及 Riemann--Lebesgue 引理为 \(o(1/n)\)。
+在 (A1) 的实部证明中乘入 \(1_{\{\epsilon=1\}}\cos(n\theta)\)，
+它与时间无关且绝对值不超过一，因为 \(U(g_t)=1\)。
+故所有 \(n\) 一致有
+\[
+            P^{(n)}(T)=\phi(0)B_n+O_{\phi,V}(T^{-1}\log(2T)).
+\]
+这给出两个极限。
+
+最后，若 \(V|_J=1\)，则
+\[
+ U_V(0,\theta)=\frac12\sum_{j=1}^d
+           \frac{1-\cos(w_j\theta)}{|1-e^{i\theta}|^2}.
+\]
+每项比值等于
+\(\tfrac12|\sum_{a=0}^{|w_j|-1}e^{ia\theta}|^2\)，
+零权取空和。故 \eqref{eq:ag-cm-triangle} 成立，
+也处理了 \(m=0\) 的情形。
+另一种情况用 \(c_V>0\) 即可。
+\end{proof}
+
+\section{只用稀疏的复乘幂反射恢复全部无穷处因子}\label{sec:ag-sparse}
+
+令 \(U_n\) 为辅助有理复乘曲线的 Hecke 特征第 \(n\) 次幂的二次诱导，
+\(n\ge1\)，采用酉归一化。于是偶分支上
+\(\chi_{U_n}=2\cos(n\theta)\)，奇分支上为零，
+其无穷处因子为 \(\Gamma_{\C}(1/2+n/2+z)\)。
+记
+\[
+         \Delta_n=\Re\beta_{V\otimes U_n}-\frac{d(n+1)}2,
+\]
+其中 \(\beta\) 如 (A2)。由复 Gamma 与两个实 Gamma 的关系及 (A6)，
+\(\beta_{U_n}=(n+1)/2\)。直接用 (A2) 可得
+\begin{equation}\label{eq:ag-sparse-delta}
+          \Delta_n=2 B_n,\qquad
+                          \lim_{n\to\infty}n\Delta_n=c_V .
+\end{equation}
+
+\begin{thm}\label{thm:ag-sparse}
+取任意无界正整数集 \(\mathcal I\)。
+对每个 \(n\in\mathcal I\)，允许选择一个正维有限像扭曲
+\(\rho_n\)，记 \(m_n=\dim\rho_n\)。以下断言无需对这些扭曲的导子作一致估计。
+\begin{enumerate}[label=(\roman*)]
+\item 若有一列 \(n\to\infty\) 满足
+\[
+     \frac1{m_n}\Re\beta_{V\otimes U_n\otimes\rho_n}
+                            \le\frac{d(n+1)}2+o(1/n),
+\]
+则 \(V|_J=1\)。若上述左端减去 \(d(n+1)/2\)
+沿无穷子列落在固定离散格中，也有同一结论。
+\item 若在 \(\mathcal I\) 上，各个 \(V\otimes U_n\otimes\rho_n\)
+有标准权一张量复乘幂的无穷处校准，即除以 \(m_n\) 后
+其正时间非原子核正好为
+\begin{equation}\label{eq:ag-sparse-kernel}
+       \frac d2\,\frac{e^{-t/2}}{1-e^{-t}}
+           \left(e^{-(n-1)t/2}+e^{-(n+1)t/2}\right),
+\end{equation}
+则 \(V|_H\simeq U^{\oplus d/2}\)，没有任何时间漂移。
+特别地，\(V\) 和所有有限像扭曲的无穷处因子均为标准者。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+所有正时间的非原子部分中，偶分支的有限标签在单位元，
+奇分支则被 \(\chi_{U_n}\) 消去。因此
+\[
+        A_{V\otimes U_n\otimes\rho_n}
+                                =m_n A_{V\otimes U_n}.
+\]
+亦可直接在 (A2) 中代入对应特征标。
+因而 \eqref{eq:ag-sparse-delta} 和定理 \ref{thm:ag-cm-tail} 给出第一项。
+若满足第二项的校准条件，则由 \(t\downarrow0\) 展开
+\eqref{eq:ag-sparse-kernel} 及 \(2d A_1(t)\)，
+可得 \(m_n^{-1}\Re\beta_{V\otimes U_n\otimes\rho_n}=d(n+1)/2\)。
+故 \(V|_J=1\)。
+
+此时在偶分支上取时间和圆的共同特征基，
+写 \(V\) 的特征值为 \(e^{i b_j t+i w_j\theta}\)
+（\(1\le j\le d,\ b_j\in\R,\ w_j\in\Z\)）。
+选 \(\mathcal I\) 中一个大于全部 \(|w_j|\) 的 \(n\)。
+用精确复乘投影计算左端，再与 \eqref{eq:ag-sparse-kernel} 比较。
+消掉公因子，得到
+\[
+                \sum_{j=1}^d e^{ib_jt}\cosh(w_jt/2)
+                                      =d\cosh(t/2)\qquad(t>0).
+\]
+有限个不同复指数在线性意义下独立。
+左端展开后每个指数的系数为正，故只可能有指数 \(1/2,-1/2\)。
+于是每个 \(b_j=0,\ |w_j|=1\)。
+奇元交换这两个权空间，平方在其上为 \(-1\)，
+故得到所述表示同构。
+\end{proof}
+
+在完整标架输入下，一种足以供给第二项假设的解析条件为：
+对每个所选的 \(n,\rho_n\)，对相应联合表示有单值亚纯延拓与标准形反射，
+无穷处取
+\[
+    \left\{
+       \Gamma_{\C}(1/2+(n-1)/2+z)
+       \Gamma_{\C}(1/2+(n+1)/2+z)
+    \right\}^{dm_n/2}.
+\]
+这里只需 \(d\) 偶数，不必先识别反射中的正实导子和模一常数。
+允许在各自的有限删点补入任意在中心线近旁无零极点、
+对数导数在那里为绝对收敛素数幂级数的局部因子。
+理由是《HW-Frontier》中中心线正则弧的连续密度比较。
+反射恒等式确定边界对数导数的实部，导子项只在时间零有贡献，
+所补局部因子只在非零素数幂的对数处有贡献，
+故非原子部分就是 \eqref{eq:ag-sparse-kernel}。
+若有平凡分量，按其已知的标量完成单独分开即可。
+
+若已知更一般的实 Gamma 乘积校准，所有参数的实部属于固定的有理离散格，
+且 \(m_n\) 在所选子列上有界，则由 Stirling 公式落入第一项的离散格情形。
+这里要求实 Gamma 的归一化为 \(\Gamma_{\R}(1/2+z+\mu)\)，
+要求 \(\Re\mu>-1/2\)，参数重数总和为 \(2dm_n\)，
+对数导数的比较取正实轴上的 \(1/z\) 系数。
+若只知任意的正实留数，或者扭曲维数无界且没有除法后的格约束，
+这一步不能直接使用。
+
+\section{时间漂移无法只由局部合成和复乘投影排除}\label{sec:ag-drift-model}
+
+在不增加全局输入时，单纯改变时间方向的表示可以保留全部已校准的
+辅助角坐标、反演、乘积集合比较以及相应的有限标签律。
+以下说明这个自由度，即使目标表示为辛表示也存在。
+
+设 \((H,\sigma)\) 是已满足前述局部测度条件和复乘校准的一组数据。
+允许在原紧群中已加入任意多个其他辅助表示，以下不改变它们。
+令 \(m\ge2\)，在 \(\C^m\) 上取一个非平凡分解
+\(\C^2\oplus\C^{m-2}\)。置
+\[
+     T_b(t)=\operatorname{diag}(e^{ibt},e^{-ibt},1,\ldots,1)
+\]
+并用对称型
+\(\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)\oplus 1_{m-2}\)。
+它是连续的正交酉单参数群。给出新的目标角坐标
+\begin{equation}\label{eq:ag-drift-model}
+                V_b(t,k)=U(k)\otimes T_b(t).
+\end{equation}
+它保持 \(U\) 的交替型与上述对称型的张量积，
+在合适的酉基下属于 \({\rm USp}(2m)\)。
+令环境角群为原来的紧群乘 \({\rm USp}(2m)\)，
+\(V_b\) 是新支撑群到第二因子的投影。
+因此在环境群中目标标准表示仍可取为不可约的辛表示。
+
+映射 \((t,k)\mapsto(t,k,V_b(t,k))\) 是到闭像的保时间群同构。
+用它推出 \(\sigma\)，则原有每个辅助坐标的全部联合分布保持不变，
+合成不等式也保持。对不在新支撑群内的紧集，
+先与支撑群相交再取原像，乘积只会缩小，故仍是所需方向。
+时间零支撑群、切范数和紧群维数均按同构搬运，
+且 \(V_b|_{H_0}\simeq U^{\oplus m}\)，行列式恒为一。
+然而新角坐标的无穷处核为
+\[
+        A_{V_b}(t)=(m-2+2\cos(bt))\,\frac{e^{-t}}{1-e^{-t}} .
+\]
+它给出的 Gamma 因子按常数归一化为
+\[
+  \Gamma_{\C}(1+z)^{m-2}
+       \Gamma_{\C}(1+z-ib)\Gamma_{\C}(1+z+ib).
+\]
+其全部极点重数都是正整数，且按共轭对称。若 \(b\ne0\)，
+它仍与标准权一因子不同。
+对任何仅用 \(U,V_b\) 及有限标签构成的实际张量表示，
+也可按 \eqref{eq:ag-weights} 分解成整重数的 Gamma 因子。
+因此即使再要求所有这些局部因子的留数整性，
+上述局部输入仍无法推出 \(b=0\)。
+
+这是一种保持已有无穷处模型的扩张，只有目标表示是新指定的。
+它没有提供对应的保留素数、临界线整数谱或阿贝尔簇，
+不能用作 Hasse--Weil 猜想的反例。
+
+\section{隐藏圆商需要在切范数上出现奇异性}\label{sec:ag-torus}
+
+本节给出对复乘投影的一个正则性障碍。
+假设 \(J\) 有一个连通的一维环面商。
+只在偶分支工作，把商映射的核记为 \(B\)。
+它正规于 \(H_0^+\)。事实上 \(H_0^+\) 连通，
+其共轭作用在 \(J\) 的连续特征格上平凡，因为后者离散。
+时间方向可取中心提升。于是可把 \(B\) 商掉。
+商后的偶角群是二维环面，因为是连通二维紧 Lie 群。
+
+仍记 \(q\) 为该商上相对于
+\(dt\,d\theta/(4\pi)\,dy/(2\pi)\) 的推前密度的负三分之一次幂。
+\(\theta\) 为复乘角度，\(y\) 为纤维圆的角度，在零角处采用固定群坐标。
+沿中心提升写时间方向为 \(Z\)，
+令 \(Y\) 为纤维方向的生成元，周期 \(2\pi\)。
+写 \(N\) 为商上切范数。这些对象存在的理由与前文相同，
+也可直接在紧纤维上积分。
+具体地，原密度在单位元附近与距离的负 \(h\) 次幂可比，
+在 \(h-3\) 维紧纤维上积分后与商距离的负三次幂可比。
+商上密度在单位元外连续且严格为正。
+作小球乘积比较和切范数极限即可。
+
+\begin{thm}\label{thm:ag-torus}
+单变量凸函数
+\[
+                         b(s)=N(Y+sZ)
+\]
+在任一 \(0<s<\delta\) 上都不能有一致 Lipschitz 的一阶导数。
+特别是若这个三维商上的切范数在非零点为 \(C^2\)，
+则这样的隐藏圆商不存在。
+\end{thm}
+
+\begin{proof}
+假设在某个上述区间 \(b'\) 一致 Lipschitz。
+记
+\[
+          Q(t,y)=e^{t/6}q(\exp(tZ+yY)),\qquad
+          L(t)=\frac{\sinh(t/6)}{t/6}.
+\]
+由 (M3) 有 \(Q(t,y)\le L(t)N(tZ+yY)\)。
+由复乘投影在 \(\theta=0\) 的正时间密度，得
+\begin{equation}\label{eq:ag-torus-mass}
+     \int_{-\pi}^{\pi}Q(t,y)^{-3}\frac{dy}{2\pi}
+        =\frac1{4\sinh^2(t/4)}
+        =\frac4{t^2}+O(1)\qquad(t\downarrow0).
+\end{equation}
+在 \(y=tu\) 的坐标用局部线性下界及支配收敛，
+先把 \eqref{eq:ag-torus-mass} 乘 \(t^2\)，
+就得
+\[
+              \int_\R N(Z+uY)^{-3}\frac{du}{2\pi}=4 .
+\]
+同一积分在 \(|u|>\pi/t\) 的尾部为 \(O(t^2)\)。
+因此
+\begin{equation}\label{eq:ag-torus-budget}
+ 0\le\int_{-\pi}^{\pi}
+  \big\{Q(t,y)^{-3}-L(t)^{-3}N(tZ+yY)^{-3}\big\}\frac{dy}{2\pi}
+                         =O(1).
+\end{equation}
+
+以下构造一族短路径，导出与该上界矛盾的对数项。
+选充分大的固定 \(A\) 和充分小的固定 \(\epsilon>0\)，
+设 \(At\le y\le\sqrt t\)，取
+\[
+    x(s)=\exp\{(st+\epsilon y^2 s(1-s))Z+syY\},
+                      \qquad 0\le s\le1 .
+\]
+各方向交换，故分段用距离三角不等式并取极限，得
+\begin{equation}\label{eq:ag-torus-bend}
+ Q(t,y)\le y\int_0^1
+  e^{(1/2-s)t/3-\epsilon y^2s(1-s)/3}
+           b\!\left(t/y+\epsilon y(1-2s)\right)ds.
+\end{equation}
+不作弯曲时右端正是 \(L(t)N(tZ+yY)\)。
+令 \(u=t/y\)，则 \(0<u\le1/A\)，且 \(\epsilon y\le\epsilon u\)。
+故所有参数都落在所假设的一侧区间，不需要 \(b\) 在零点可微。
+
+用一阶 Taylor 公式及 Lipschitz 导数，把 \eqref{eq:ag-torus-bend}
+右端减去直线路径长度再除以 \(y\)，差至多为
+\[
+                  -c_0\epsilon y^2+C_1\epsilon^2y^2
+                                       +C_2\epsilon y t .
+\]
+第一项来自额外指数因子，使用 \(b\) 在此区间有正下界和
+\(\int_0^1s(1-s)ds=1/6\)。第二项为 Taylor 余项。
+最后一项是线性项的积分，因 \(1-2s\) 反对称，
+与对称因子 \(e^{-\epsilon y^2 s(1-s)/3}\) 的积分为零，
+再乘 \(e^{(1/2-s)t/3}\) 只留下 \(O(t)\)。
+这些常数可在固定的小区间内一致选取。
+先取 \(\epsilon\) 足够小，再取 \(A\) 足够大，得
+\[
+              Q(t,y)\le L(t)N(tZ+yY)-c y^3 .
+\]
+在所取区间 \(L(t)N(tZ+yY)\asymp y\)，
+于是 \eqref{eq:ag-torus-budget} 的被积函数至少为 \(c'/y\)。
+从 \(At\) 到 \(\sqrt t\) 积分趋于无穷，矛盾。
+\end{proof}
+
+这个障碍也适用于一侧分段光滑且二阶导数一致有界的候选。
+例如三维欧氏切范数以及在纯纤维方向只有线性折角的常见范数均不能实现。
+一般凸性本身不保证这条正则性。
+非交换纤维上指数坐标的 Haar 密度带有二阶曲率修正，
+在 \eqref{eq:ag-torus-budget} 处可能产生同阶对数，
+故本节不能直接排除半单核。
+
+\subsection{只看凸函数二阶导数的绝对连续部分}
+
+还可将上面的必要条件加强。将 \(b\) 的二阶分布导数写作
+\[
+                 b''=\kappa(u)\,du+\mu_{\rm s}
+\]
+的 Lebesgue 分解。
+\begin{cor}\label{cor:ag-torus-kappa}
+若上述隐藏圆商存在，则对某个 \(\delta>0\) 有
+\[
+                 \int_0^\delta \frac{du}{u(1+\kappa(u))}<\infty .
+\]
+因此纯粹奇异的二阶导数不能实现这一商。
+即使二阶导数还含有任意奇异部分，
+其绝对连续密度也不能为 \(O(\log(2/u))\)。
+\end{cor}
+\begin{proof}
+仍用 \eqref{eq:ag-torus-budget}，记其中非负的密度差为 \(D(t,y)\)。
+对几乎所有固定 \(0<u<\delta\)，单调的一侧导数在 \(u\) 可微，
+且导数为 \(\kappa(u)\)，故 \(b\) 在该点有二阶 Peano 展开。
+令 \(y=t/u\)，仍取 \eqref{eq:ag-torus-bend} 的弯曲路径。
+与原直线的长度差除以 \(y^3\) 后，取 \(t\downarrow0\) 的上极限，
+可得
+\[
+        \limsup_{t\downarrow0}
+        \frac{Q(t,t/u)-L(t)N(tZ+(t/u)Y)}{(t/u)^3}
+          \le -c_0\epsilon+C\epsilon u+C\kappa(u)\epsilon^2 .
+\]
+这里逐点固定 \(u\) 后再取极限，
+所以二阶 Peano 余项不必关于 \(u\) 一致。
+\(c_0,C\) 只用到 \(b\) 的正下界及 Lipschitz 上界。
+取 \(\delta\) 充分小，再对各 \(u\) 分别取
+\(\epsilon=\epsilon_0/(1+\kappa(u))\)。
+故存在 \(c>0\) 使
+\[
+             \liminf_{t\downarrow0}(t/u) D(t,t/u)
+                   \ge \frac{c}{1+\kappa(u)}
+                         \qquad\text{几乎处处}.
+\]
+在 \eqref{eq:ag-torus-budget} 的正 \(y\) 半轴以 \(y=t/u\) 换元，
+再用非负性和 Fatou 引理，即得所需结论。
+\end{proof}
+
+\section{非交换核上的曲率限制与闭子群平均}\label{sec:ag-curvature}
+
+保留复乘投影、中心时间提升 \(Z\)、隐藏核 \(J\)、\(h=2+\dim J\)。
+本节的第一个结论取 \(C=\{1\}\) 时，无须共轭不变性。
+一般地，设 \(C\) 是 \(J\) 的任意闭子群。
+若使用非平凡的 \(C\)，额外假定 \(f=q^{-h}\) 在偶分支内是类函数。
+令 \(d=h-\dim C\)，将 \(C\) 上 Haar 概率记作 \(dc\)，定义
+\[
+      f_C(x)=\int_C f(xc)\,dc,\qquad q_C=f_C^{-1/d}.
+\]
+在 \(C\) 上令 \(q_C=0\)。对 \(\mathfrak j\) 选伴随不变内积，
+写 \(\mathfrak c=\operatorname{Lie}(C)\)，
+\(\mathfrak p=\mathfrak c^\perp\subset\mathfrak j\)，
+\(P:\mathfrak j\to\mathfrak p\) 为正交投影。
+取 \(dY\) 为 \(J/C\) 的 Haar 概率在原点的切密度，
+\(d\varsigma\) 为它在 \(\mathfrak p\) 上的球坐标角测度。
+以下只讨论 \(\dim\mathfrak p>0\)。
+
+\begin{lem}\label{lem:ag-submersion}
+即使 \(C\) 在 \(J\) 中不正规，\(q_C\) 仍左右 \(C\) 不变，且
+\[
+  q_C(yx)\le q_C(x)+e^{-t(x)/d}q_C(y),\qquad
+  q_C(x^{-1})=e^{t(x)/d}q_C(x).
+\]
+若 \(C=\{1\}\) 且不假定类函数性，前一式左边用 \(q_C(xy)\)。
+其切范数在商向量空间上由下式给出
+\begin{equation}\label{eq:ag-submersion}
+    N_C(X)^{-d}=\int_{\mathfrak c}N(X+U)^{-h}\,dU ,
+\end{equation}
+其中 \(dU\) 为 \(dc\) 的切密度。投至复乘底面的密度不变。
+\end{lem}
+
+\begin{proof}
+类函数条件给出左右不变性。考虑 \(xC,Cy\) 的
+\(a\delta,b\delta\) 管状邻域，乘积包含于 \(xCy\)
+的 \((a+b)\delta\) 管状邻域。
+取原来双不变的黎曼距离。三条中心子流形等距，
+管状体积具有相同的余维 \(d\) 和相同的首项系数。
+对 \(t(x),t(y),t(x)+t(y)\ne0\) 直接以集合合成下界比较，
+用 \(\int_C f(xcy)\,dc=f_C(yx)\)，即得第一式。
+反演式也由类函数及 Haar 不变性给出。
+去掉对时间的限制可用连续性。事实上远离 \(C\) 时由紧性，
+在 \(C\) 附近由 \(q(x)\) 与单位元距离局部可比和积分，
+得 \(q_C(x)\) 与到 \(C\) 的距离可比。
+若 \(C=\{1\}\)，上述证明直接使用原 \(q\) 的三角不等式，
+但此时若不假定类函数性，第一式左端应写作 \(q_C(xy)\)，
+这不影响下文交换方向的使用。
+
+对 \(X\notin\mathfrak c\)，计算
+\(\delta^d f_C(\exp(\delta X))\)，在 \(C\) 的小指数图内
+用 \(c=\exp(\delta U)\) 换元，紧集外用
+\(O_X((1+\|U\|)^{-h})\) 作上界。
+其极限给出 \eqref{eq:ag-submersion}。
+在 \(\mathfrak c\) 上的切值为零。
+与原切范数的证明相同，三角不等式、局部线性上界和反演给出
+局部一致的切极限及范数性；也可在相反群中直接应用同一证明。
+连续投影的密度则由 Fubini 定理给出。
+\end{proof}
+
+为把非交换部分显式写出，对 \(\omega\in\mathfrak p\) 定义
+\[
+ \mathcal R_C(\omega)=
+      \|P\operatorname{ad}(\omega)|_{\mathfrak p}\|_{\rm HS}^2+
+     4\|(1-P)\operatorname{ad}(\omega)|_{\mathfrak p}\|_{\rm HS}^2 .
+\]
+令 \(L_d(t)=\sinh(t/(2d))/(t/(2d))\)，
+\(Q_C(t,Y)=e^{t/(2d)}q_C(\exp(tZ+Y))\)。
+由于 \(Z\) 中心化 \(J\)，沿此单参数群迭代便有
+\[
+ D_C(t,Y)=Q_C(t,Y)^{-d}
+             -L_d(t)^{-d}N_C(tZ+Y)^{-d}\ge0 .
+\]
+
+\begin{thm}\label{thm:ag-curvature}
+对充分小的固定 \(\delta>0\) 和 \(J/C\) 的指数坐标
+\(Y\mapsto\exp(Y)C\)，令 \(j_C(Y)\,dY\) 为其概率密度。
+则 \(t\downarrow0\) 时
+\begin{equation}\label{eq:ag-curvature-budget}
+  \int_{\|Y\|<\delta} D_C(t,Y)j_C(Y)\,dY
+    =\frac{\log(1/t)}{24}
+      \int_{\|\omega\|=1}\mathcal R_C(\omega)N_C(\omega)^{-d}d\varsigma
+       +O(1).
+\end{equation}
+若几乎每个单位 \(\omega\) 对应的实函数
+\(b_\omega(u)=N_C(\omega+uZ)\) 在 \(u=0\) 附近为 \(C^2\)，
+则还必须有
+\begin{equation}\label{eq:ag-curvature-bound}
+ \int_{\|\omega\|=1}
+   \frac{N_C(\omega)^{1-d}}{d\, b_\omega''(0)}\,d\varsigma
+       \ \le\
+   \int_{\|\omega\|=1}\mathcal R_C(\omega)N_C(\omega)^{-d}d\varsigma .
+\end{equation}
+左边的分母为零时按无穷计。若只在正半轴一侧有 \(C^2\) 延拓，
+则以 \(b_\omega''(0+)\) 代入、将左边再乘以 \(1/2\)，不等式仍成立。
+\end{thm}
+
+\begin{proof}
+左移回原点后，指数图的微分在商切空间上为
+\[
+     I-\tfrac12 P\operatorname{ad}(Y)|_{\mathfrak p}
+        +\tfrac16 P\operatorname{ad}(Y)^2|_{\mathfrak p}
+        +O(\|Y\|^3).
+\]
+这由群指数的微分式
+\(\int_0^1 e^{-s\operatorname{ad}(Y)}\,ds\) 投影得到。
+由于 \(\operatorname{ad}(Y)\) 反对称，行列式的二阶展开给
+\[
+             j_C(Y)=1-\mathcal R_C(Y)/24+O(\|Y\|^3).
+\]
+在 \(\theta=0\) 处，复乘投影精确给出
+\(
+  \int_{J/C} Q_C(t,\cdot)^{-d}=1/(4\sinh^2(t/4)).
+\)
+球外部分有界，乘 \(t^2\) 并换元 \(Y=tW\)，
+由支配收敛得
+\(\int_{\mathfrak p}N_C(Z+W)^{-d}dW=4\)。
+因此若把 \(j_C\) 暂换成常数一，
+\(L_d^{-d}N_C(tZ+Y)^{-d}\) 在球内的积分是 \(4/t^2+O(1)\)。
+三次余项可积且一致有界。二次项在 \(\|Y\|<t\) 亦一致有界，
+在 \(t\le r=\|Y\|\le\delta\) 上用
+\[
+             N_C(tZ+r\omega)^{-d}
+                       =r^{-d}\big(N_C(\omega)^{-d}+O(t/r)\big)
+\]
+给出 \eqref{eq:ag-curvature-budget} 的对数项。
+
+令 \(r=t^a\)，其中 \(0<a<1\) 固定。对固定的实数 \(\epsilon\) 取路径
+\[
+       s\longmapsto\exp\!\big((st+\epsilon r^2 s(1-s))Z+sr\omega\big),
+                     \qquad 0\le s\le1 .
+\]
+所有方向交换。按三角不等式分段，该路径给上界
+\[
+ Q_C(t,r\omega)\le
+ r\int_0^1 e^{(1/2-s)t/d-\epsilon r^2s(1-s)/d}
+               b_\omega(t/r+\epsilon r(1-2s))\,ds.
+\]
+\(\epsilon=0\) 时右边正是 \(L_d(t)N_C(tZ+r\omega)\)。
+对 \(b_\omega\) 在 \(t/r\) 作二阶展开。一次项因反对称只剩
+\(O_{\epsilon,\omega}(r^2 t)=o(r^3)\)，由 \(t/r\to0\)；
+其余两项分别用
+\(\int_0^1s(1-s)ds=1/6,\ \int_0^1(1-2s)^2ds=1/3\)。
+故
+\[
+ \limsup_{t\downarrow0}
+ \frac{Q_C(t,r\omega)-L_d(t)N_C(tZ+r\omega)}{r^3}
+ \le
+    -\frac{\epsilon N_C(\omega)}{6d}
+          +\frac{\epsilon^2 b_\omega''(0)}6.
+\]
+逐点优化 \(\epsilon\) 得到
+\[
+        \liminf_{t\downarrow0}r^{d-2}D_C(t,r\omega)
+          \ge
+          \frac{N_C(\omega)^{1-d}}{24d\,b_\omega''(0)} .
+\]
+分母为零时可先用任意大的固定 \(\epsilon>0\)。
+把 \eqref{eq:ag-curvature-budget} 除以 \(\log(1/t)\)，
+用 \(r=t^a\) 换径向变量，
+在 \(0<a<1\) 用 Fatou 引理和 \(j_C\to1\) 即得
+\eqref{eq:ag-curvature-bound}。单侧的情形只取 \(1/2<a<1\)，
+因为此时 \(r=o(t/r)\)，从而所有 Taylor 点均位于正半轴。
+\end{proof}
+
+取 \(C=\{1\}\) 时，右边只含 \(\|\operatorname{ad}(\omega)\|^2_{\rm HS}\)。
+可见对一般紧 Lie 核，阻止上节对数矛盾的项恰由指数图的体积变化给出。
+进一步若 \(N_C\) 在每个纯纤维非零方向附近为 \(C^2\)，
+可把 \eqref{eq:ag-curvature-bound} 的 \(b_\omega''(0)\) 换成
+\[
+        \inf\{N_C''(\omega)[W,W]\ :\
+                      dt(W)=1,\ [W,\omega]=0\}.
+\]
+这里 \(W\) 属于偶支李代数，范数在商空间上取值。
+在路径中将弯曲项 \(\epsilon r^2s(1-s)Z\) 改以 \(W\) 为方向即可，
+\(Z\) 取偶支中心的时间提升。优化是逐个 \(\omega\) 作的。
+该下确界是可测函数，可按线性约束矩阵及二次型的秩分层，
+在每层用正交投影及最小二乘公式求出。
+这些限制尚不排除所有半单核。
+
+\section{一维紧纤维上所有子集的合成律}\label{sec:ag-fiber}
+
+这一节把带权集合不等式化成可直接检验的密度条件。
+设 \(G\to L\) 是紧核为圆的 Lie 群商，在恒等元附近及其平移采用光滑截面，
+且时间同态 \(t\) 下降到 \(L\)。令 \(k=\dim L\)。
+设 \(G,L\) 有双不变黎曼度量，Haar 测度按圆上概率分解。
+给定 \(G\setminus\{1\}\) 上的严格正连续密度 \(f\)。
+记 \(f_x\) 为它在 \(x\in L\) 上方的限制，
+\[
+                  F_x(A)=\int_A f_x(u)\,du .
+\]
+此处 \(A\) 是该圆纤维内的紧集， \(du\) 是平移后的 Haar 概率。
+将 \(F_x\) 不带参数时理解为 \(F_x\) 在整条纤维的值。
+以下只取 \(x,y,xy\ne1\)，所以这些积分有限。
+
+\begin{thm}\label{thm:ag-fiber}
+对固定的 \(x,y\)，下列两组条件等价。
+\begin{enumerate}[label=(\roman*)]
+\item 对所有圆纤维上的紧集 \(A,B\)，有
+\begin{equation}\label{eq:ag-fiber}
+       F_{xy}(AB)^{-1/k}
+        \le F_x(A)^{-1/k}+e^{-t(x)/k}F_y(B)^{-1/k}.
+\end{equation}
+\item 在两条整纤维 \(A,B\) 上有 \eqref{eq:ag-fiber}，
+且所有 \(u\) 在 \(x\) 上方、\(v\) 在 \(y\) 上方的点满足
+\[
+    f(uv)^{-1/(k+1)}
+       \le f(u)^{-1/(k+1)}
+               +e^{-t(x)/(k+1)}f(v)^{-1/(k+1)} .
+\]
+\end{enumerate}
+零积分的负幂约定为正无穷。
+若 \(G\) 上密度 \(f\) 满足前文的集合合成下界，
+则上述条件对每对这样的 \(x,y\) 都成立。
+\end{thm}
+
+\begin{proof}
+先说明由合成下界得到第一项。
+在 \(x,y\) 附近的底空间分别取半径 \(a\delta,b\delta\) 的小球，
+用截面把 \(A,B\) 平移到各点上空。
+乘积在底空间落于 \(xy\) 的 \((a+b)\delta\) 球内，
+在纤维则落于 \(AB\) 的一致 \(o(1)\) 邻域。
+由紧性、密度连续和底空间小球体积渐近，除以共同的小球因子后
+\[
+    (a+b)^k F_{xy}(AB)
+       \ge\min\{a^k F_x(A),e^{t(x)}b^kF_y(B)\}.
+\]
+取右边两项均为一，即得 \eqref{eq:ag-fiber}。
+同理 \eqref{eq:ag-fiber} 用两条趋小的圆弧，
+长度比取
+\(f(u)^{-1/(k+1)}:(e^{t(x)}f(v))^{-1/(k+1)}\)，
+便推出第二项的点态不等式。
+
+现设第二项成立。当 \(AB\) 是整纤维，结论由整纤维不等式及单调性给出。
+否则在任意圆坐标中，乘法在纤维上为平移后的和
+（允许把其中一个坐标反射）。
+令
+\[
+       p=f_x1_A,\qquad r=e^{t(x)}f_y1_B,\qquad
+       h=f_{xy}1_{AB},\qquad \ell=k+1.
+\]
+圆上加法满足 \(|C+D|\ge\min(1,|C|+|D|)\)。
+可由素数阶等距网格的 Cauchy--Davenport 不等式直接得到：
+取与紧集相交的网格区间的编号，
+编号和对应的网格区间并包含于和集的 \(O(1/p_0)\) 邻域，
+其中 \(p_0\) 为网格的素数阶。令 \(p_0\to\infty\)，再由内正则性扩充。
+因 \(AB\) 是真紧子集，\(|A|+|B|\le1\)。
+所以 \(p,r\) 的任意两个正超水平集均可用未截断的长度和下界。
+由点态不等式，对 \(a,b>0\) 及非空超水平集有
+\[
+ \big|\{h>(a^{-1/\ell}+b^{-1/\ell})^{-\ell}\}\big|
+              \ge |\{p>a\}|+|\{r>b\}| .
+\]
+取正半轴上的递减重排 \(p^*,r^*,h^*\)，即得
+\[
+          h^*(u+v)\ge
+         \big(p^*(u)^{-1/\ell}+r^*(v)^{-1/\ell}\big)^{-\ell}
+\]
+当 \(p^*(u),r^*(v)>0\) 时成立。
+
+为说明最后一次积分，设 \(P=\int p,\ R=\int r\) 非零。
+对 \(0<s<1\)，依次取 \(p^*/P,r^*/R\) 的质量分位点 \(u(s),v(s)\)。
+密度在其重排支持内有正下界和有限上界，
+故分位点局部绝对连续，几乎处处满足
+\(u'=P/p^*(u),\ v'=R/r^*(v)\)。
+换元后用 Hölder 不等式，得到
+\[
+ \begin{aligned}
+    \int h&\ge
+       \int_0^1
+       \frac{P/p^*(u)+R/r^*(v)}
+          {(p^*(u)^{-1/\ell}+r^*(v)^{-1/\ell})^\ell}\,ds\\
+       &\ge (P^{-1/k}+R^{-1/k})^{-k}.
+ \end{aligned}
+\]
+这正是第一项。
+\end{proof}
+
+故在复乘圆本身之上再添加一个隐藏圆时，
+\eqref{eq:ag-fiber} 对纵向任意紧集的要求
+与点态 \(q\) 三角不等式及已知复乘投影完全等价。
+这个结论只在每个固定的底点对上作比较。
+若在下一次切片中把复乘角也消去，
+两个角支持的和可能已是全圆，但各条纵向纤维仍只有一部分。
+此时不能以全圆为由，把这些部分积分换成全纤维质量。
+
+\begin{cor}\label{cor:ag-fiber-strip}
+设偶分支是 \(\R\times\mathbb T^2\)，
+选择一个圆商，记该商上的角为 \(\theta\)，其核为另一圆。
+假设点态三角不等式、投至 \((t,\theta)\) 后的相应点态三角不等式、
+以及正分支的给定时间边缘都成立。
+设紧集 \(I,J'\) 在任意时间 \(t,s\) 的角支持分别为 \(A_t,B_s\subset\mathbb T^2\)。
+若每一对非空切片都满足
+\[
+      |\operatorname{pr}_\theta A_t|+
+                |\operatorname{pr}_\theta B_s|\le1
+                 \qquad\text{或}\qquad A_t B_s=\mathbb T^2 ,
+\]
+则 \(I,J'\) 满足原集合合成下界。
+允许对每对 \(t,s\) 分别选择满足投影假设的圆商。
+\end{cor}
+
+\begin{proof}
+只需考虑 \(t,s,t+s\ne0\)。对第一种情况，
+先按定理 \ref{thm:ag-fiber} 在纵向积分，再对复乘角使用该证明中
+未截断的超水平集论证（这一次只须两个输入支持的长度和至多一）。
+对于非零的时间，所有切片密度均有界。
+部分纤维的积分可能趋于零，故重排分位点只需在 \(0<s'<1\)
+的紧子区间局部绝对连续，这已足够，最后用单调收敛。
+第二种情况直接用时间边缘
+\(F_t=1/(2|1-e^{-t}|)\)
+及 \(|1-e^{-t-s}|\le|1-e^{-t}|+e^{-t}|1-e^{-s}|\)。
+两种情形均给
+\[
+ \left(\int_{(IJ')_{t+s}} f_{t+s}\right)^{-1}
+    \le \left(\int_{A_t} f_t\right)^{-1}
+          +e^{-t}\left(\int_{B_s} f_s\right)^{-1},
+\]
+这里按偶分支的 Haar 正规化计。
+最终在时间轴上，用通常一维和集的长度和下界，
+依上面的超水平集和分位点论证，指数 \(\ell\) 取一，
+\(R\) 取 \((\inf_I e^t)\sigma(J')\)，
+最后一步改为
+\((P/p+R/r)/(1/p+1/r)\ge\min(P,R)\)，即得结论。
+若切片密度无界，先截断输入并以单调收敛取极限。
+单个时间零以及和时间零不影响这些超水平集长度。
+\end{proof}
+
+\section{独立卷积在小时间所需的刚性}\label{sec:ag-independent}
+
+记 \(A=H_0^+\)，\(\mathfrak a=\operatorname{Lie}(A)\)，
+\(n=\dim A=h-1\)。仍用中心时间提升 \(g_t\)，其无穷小生成元记为 \(Z\)。
+取 \(dk\) 为 \(A\) 上的 Haar 概率。正时间在偶支上的归一化概率为
+\[
+       dP_t(k)=(1-e^{-t})q(t,g_t k)^{-h}\,dk .
+\]
+共线三点所给的乘积耦合本身没有独立性。
+这里研究一个更弱于要求所有时间为卷积半群的条件
+\begin{equation}\label{eq:ag-ind}
+  \liminf_{t\downarrow0}
+     \big\|P_t-P_{\lambda t}*P_{(1-\lambda)t}\big\|_{\rm TV}=0
+                    \qquad\text{对某个 }0<\lambda<1 .
+\end{equation}
+
+\begin{thm}\label{thm:ag-ind}
+条件 \eqref{eq:ag-ind} 等价于切范数为椭球范数。
+具体地，此时存在 \(a>0\)，\(\mathfrak a\) 上正定内积 \(G\)
+及 \(v\in\mathfrak j\)，使
+\[
+          N(sZ+X)=a\big(s^2+G(X-sv,X-sv)\big)^{1/2}.
+\]
+对复乘角的微分 \(\ell=d\theta\)，有 \(G^*(\ell,\ell)=1/4\)。
+而且 \eqref{eq:ag-ind} 对每个固定 \(0<\lambda<1\) 均有极限零。
+因此若 \eqref{eq:ag-ind} 成立，连通核 \(J\) 必为半单群或平凡群。
+若 \(J\) 有非平凡的环面商，对每个这样的 \(\lambda\)，
+\eqref{eq:ag-ind} 左边均严格为正。
+\end{thm}
+
+\begin{proof}
+先把 \(P_t\) 在单位元小指数坐标中写成 \(k=\exp(tX)\)。
+以 \(dk\) 在原点的切密度 \(dX\) 为基准，所得密度在紧集上一致趋于
+\[
+                       p(X)=N(Z+X)^{-h}.
+\]
+在整个缩放后的图中有主函数 \(C(1+\|X\|)^{-n-1}\)，
+原图之外的质量为 \(O(t)\)，所以有全变差收敛且 \(\int p=1\)。
+独立的两项相乘并同样缩放，在全变差意义下趋于
+\(\lambda X_1+(1-\lambda)X_2\) 的分布，其中 \(X_1,X_2\) 独立同密度 \(p\)。
+事实上先将两密度换成极限，再以紧支撑光滑密度作 \(L^1\) 逼近。
+对每个固定的第二变量，缩放后的乘法作为第一变量的函数，
+在紧集上连同一阶导数一致趋于仿射映射，
+其导数 \(\lambda I\) 可逆，故由换元即得断言。
+于是 \eqref{eq:ag-ind} 等价于
+\begin{equation}\label{eq:ag-fixed}
+                 X_1\ \stackrel{\rm law}{=}\ 
+                       \lambda X_1+(1-\lambda)X_2 .
+\end{equation}
+
+写特征函数为 \(F(\xi)=\int e^{i\langle\xi,X\rangle}p(X)\,dX\)。
+对每个固定的对偶向量 \(\xi\)，有
+\[
+   F(s\xi)=1-s\Lambda(\xi)+is\langle v,\xi\rangle+o_\xi(s),
+                      \qquad s\downarrow0 ,
+\]
+其中
+\[
+ \begin{split}
+   \Lambda(\xi)&=\int_{\mathfrak a}(1-\cos\langle\xi,X\rangle)
+                                                   N(X)^{-h}\,dX,\\
+   v&=\tfrac12\int_{\mathfrak a} X\big(p(X)-p(-X)\big)\,dX .
+ \end{split}
+\]
+第一式由缩放后支配收敛得到，\(\Lambda\) 正齐一次、偶、在非零处为正。
+第二式的绝对收敛来自
+\(p(X)-p(-X)=O((1+\|X\|)^{-h-1})\)，
+由范数的三角不等式即可得到。
+因 \eqref{eq:ag-fixed}，有 \(F(\xi)=F(\lambda\xi)F((1-\lambda)\xi)\)。
+迭代 \(j\) 次，各项参数均为 \(u\xi\)，所有 \(u\) 的和为一且
+\(\max u\le\max(\lambda,1-\lambda)^j\)。
+对靠近一的因子取小对数相加，在极限得到
+\[
+                     F(\xi)=e^{-\Lambda(\xi)+i\langle v,\xi\rangle}.
+\]
+
+以下是使用切范数凸性的关键一步。
+令 \(Z'=Z+v\)，则 \(p(X+v)=N(Z'+X)^{-h}\) 为偶函数。
+故对固定 \(X\)，\(s\mapsto N(sZ'+X)\) 凸且为偶函数，
+其最小值在 \(s=0\)。设 \(p_s(X)=sN(sZ'+X)^{-h}\)。
+由缩放，\(p_s\) 的特征函数为 \(e^{-s\Lambda}\)，并有
+\[
+                   p_s(X)/s\le N(X)^{-h}\qquad(X\ne0).
+\]
+在去原点的空间上以分布意义取极限，
+\[
+ \frac{p_s(X)/s-N(X)^{-h}}s
+                       \ \longrightarrow\ \tfrac12\mathcal F^{-1}(\Lambda^2).
+\]
+确实，\((p_s-\delta_0)/s\) 的分布极限为 \(\mathcal F^{-1}(-\Lambda)\)，
+在去原点处这正是 \(N(X)^{-h}\)。
+再用二阶 Taylor 余项及 \(\Lambda(\xi)\ll\|\xi\|\) 即得上式。
+因此 \(\mathcal F^{-1}(\Lambda^2)\) 在去原点处是非正测度。
+取任一欧氏结构并对旋转群平均。齐次性说明 \(\Lambda^2\) 的平均为
+常数乘 \(\|\xi\|^2\)，它的逆变换支撑在零点。
+所以该非正测度在去原点处对每个径向非负紧支撑测试均取零，
+从而处处为零。由点支撑分布的结构定理，\(\Lambda^2\) 是多项式，
+故为正定二次型，记为 \(G^*(\xi,\xi)\)。
+
+欧氏 Poisson 核公式给出
+\(
+ p(X+v)=c(1+G(X,X))^{-h/2}
+\)
+且 \(c>0\)。这也可用
+\(
+ e^{-r}=(2\sqrt{\pi})^{-1}
+    \int_0^\infty b^{-3/2}e^{-1/(4b)-br^2}\,db
+\)
+逐项作高斯逆变换得到。再用齐次性得到所述椭球公式。
+反过来，对任意椭球范数，配平方可写成这个形式；
+同一 Poisson 公式给 \eqref{eq:ag-fixed} 对每个 \(\lambda\) 成立。
+由前述全变差收敛即可得到卷积差的极限为零。
+
+最后，由精确复乘投影，\(P_t\) 在角圆上是参数 \(e^{-t/2}\) 的
+Poisson 概率。角除以 \(t\) 后趋于特征函数为 \(e^{-|\xi|/2}\) 的
+一维 Cauchy 律。与 \(\ell(X)\) 的特征函数比较得到
+\(\ell(v)=0\) 和 \(G^*(\ell,\ell)=1/4\)。
+若 \(J\) 有圆商，按定理 \ref{thm:ag-torus} 中的正规子群把偶支投成三维商，
+切范数由在核的李代数上积分密度得到，仍为椭球；
+配平方后作欧氏积分即可验证。这与该定理矛盾。
+紧连通 Lie 群的交换化为环面，故余下的核为半单群或平凡群。
+\end{proof}
+
+\subsection{椭球情形对半单因子的定量下界}
+
+\begin{cor}\label{cor:ag-ind-index}
+若 \eqref{eq:ag-ind} 成立，且偶支密度为类函数，
+则 \(v=0\)，\(G\) 伴随不变。将
+\(\mathfrak j=\bigoplus_i\mathfrak j_i\) 分为紧单李代数，
+记 \(m_i=\dim\mathfrak j_i\)，\(B_i\) 为其 Killing 型，则
+\begin{equation}\label{eq:ag-killing}
+                   G|_{\mathfrak j_i}\ \le\ (m_i+2)(-B_i).
+\end{equation}
+对 \(\dim V=d_V\) 和 \(\mathfrak j\) 的任一 \(G\) 标准正交基 \(Y_i\)，有
+\begin{equation}\label{eq:ag-index}
+ c_V=\sum_i\|dV(Y_i)\|_{\rm HS}^2,\qquad
+             c_V=0\quad\text{或}\quad c_V\ge\frac3{10d_V}.
+\end{equation}
+\end{cor}
+
+\begin{proof}
+中心性给出切范数的伴随不变性，故 \(G\) 伴随不变，
+\(v\) 由伴随作用固定。因 \(v\in\mathfrak j\)，而 \(\mathfrak j\) 半单，
+必有 \(v=0\)。
+固定一个 \(\mathfrak j_i\)，取闭正规子群 \(C\) 为其余各单因子的乘积像。
+这些子群可用 \(J\) 的紧单连通覆盖分解后构造；
+\(A\) 连通，所以共轭作用不置换不同的单理想。
+不同单理想在 \(G\) 下正交。
+在 \eqref{eq:ag-submersion} 中作径向积分，得
+\(N_C(sZ+X)=a_C\sqrt{s^2+G(X,X)}\)，
+其中 \(X\perp\mathfrak c\)。
+在 \(G\) 单位球面上有 \(N_C(\omega)=b_\omega''(0)=a_C\)，
+\(\mathcal R_C(\omega)=-B_i(\omega,\omega)\) 为常数，
+因为紧单因子上的不变内积相差正标量。
+代入 \eqref{eq:ag-curvature-bound}，得
+\(1/(m_i+2)\le-B_i(\omega,\omega)\)，即 \eqref{eq:ag-killing}。
+
+设 \(m=\dim J>0\)，选 \(G\) 正交于 \(\mathfrak j\) 的角提升 \(L\)，
+则 \(G(L,L)=4\)。由精确复乘投影在 \(\theta\to0\) 处的切极限，
+\[
+ 1=\int_{\mathfrak j}N(L+Y)^{-h}\,dY
+   =a^{-h}\varsigma(S^{m-1})
+      \int_0^\infty\frac{r^{m-1}\,dr}{(4+r^2)^{(m+2)/2}}
+   =\frac{a^{-h}\varsigma(S^{m-1})}{4m}.
+\]
+在 \eqref{eq:ag-tangent-coeff} 中对正交基取球平均，
+就得 \eqref{eq:ag-index} 的首式。若 \(m=0\)，该式亦显然。
+若某单因子的微分作用非零，则在该单因子上单射。
+对其任一 \(G\) 单位向量 \(Y\)，
+\(\operatorname{ad}(Y)\) 等价于
+\(\operatorname{ad}(dV(Y))\) 在 \(\mathfrak u(d_V)\) 的相应不变子空间上的限制。
+两者为反对称算子，故 Hilbert--Schmidt 范数的平方由负平方迹给出。
+\(dV(Y)\) 无迹，对角化后得到
+\[
+   \frac1{m_i+2}\le -B_i(Y,Y)
+     \le \|\operatorname{ad}(dV(Y))|_{\mathfrak u(d_V)}\|_{\rm HS}^2
+      =2d_V\|dV(Y)\|_{\rm HS}^2 .
+\]
+对此因子的 \(m_i\) 个基向量求和并用 \(m_i\ge3\)，即得第二式。
+\end{proof}
+
+以上等价判据只涉及小时间下的独立卷积差。
+它没有从任意概率耦合推断独立性，也没有假定整个 \(P_t\) 为卷积半群。
+
+\section{由有限个左边线零点阶读出整个无穷处表示判据}
+\label{sec:ag-boundary}
+
+本节只用《HW-Beyond》的左边线延拓、有限处主项和无穷处主项，
+以及本稿前文的复乘投影。
+在整节统一采用酉变量 \(w\)，Euler 矩阵中出现 \(p^{-w}\)，
+中心线为 \(\Re w=1/2\)。对普通权一 \(V\)，算术变量是 \(s=w+1/2\)；
+对两个权一因子的张量积，则是 \(s=w+1\)。
+以下 \(L_W^S(w)\) 在 \(S\) 处删去 Euler 因子。
+取共同有限标架，允许 \(W\) 为确定 Frobenius 迹的任意固定张量表示，
+要求其有限标签扭曲亦有确定的所有幂迹，并可用《HW-Beyond》的上述结论。
+把 \(K\) 的表示按角投影看作 \(H\) 的表示。记
+\[
+     \mathfrak m_W(u)=\dim\operatorname{Hom}_H(e^{iu t},W),
+                    \qquad u\in\R .
+\]
+这就是《HW-Beyond》的 \(r_\infty(u)\)，因为先取 \(H_0\) 不变量，
+再在中心提升 \(g_t\) 上取频率 \(u\) 即可。
+
+\begin{thm}\label{thm:ag-boundary}
+令 \(D=\dim W\)，\(M=1+D|S|\)。
+取一个保留的奇素数 \(q\)，使 \(q-1>2M\)
+且所有 \(p\in S\) 均有 \(\operatorname{ord}_q(p^2)>M\)。
+取模 \(q\) 的任意忠实乘法特征 \(\chi_q\)。
+则对每一个 \(u\in\R\) 有
+\begin{equation}\label{eq:ag-boundary}
+    \mathfrak m_W(u)=
+       \min_{1\le j\le M}
+       \operatorname{ord}_{w=iu}
+                   L_{W\otimes\chi_q^{\,2j}}^{S\cup\{q\}}(w).
+\end{equation}
+右边每个函数在该点全纯。条件中的 \(q\) 只须避开有限个素数。
+而且固定 \(u\) 后，对所有充分大的 \(q\)，
+只用 \(j=1\) 这一项即可，
+允许 \(q\) 的阈值取决于 \(W,S,u\)。
+
+也可完全不加扭曲。
+置
+\[
+        b_W(u)=\operatorname{ord}_{w=iu}L_W^S(w)
+                            +1_{\{u=0\}}\dim W^K .
+\]
+则有另一有限公式
+\begin{equation}\label{eq:ag-boundary-shift}
+ \mathfrak m_W(u)= b_W(u)-
+      \sum_{p\in S}\min_{1\le j\le M}
+                      b_W\big(u+2\pi j/\log p\big).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+各个偶特征 \(\chi_q^{2j}\) 均非平凡且只在 \(q\) 分歧。
+无穷处只看到偶奇标签，所以 \(\mathfrak m_W\) 不变。
+在 \(q\) 处，保留素数加标签后的方差比较表明正时间幂矩全部为零。
+具体地，\(W\) 的迹在第 \(n\) 个样本上几乎处处等于
+原来的确定幂迹，由
+\(\big|\chi_W-\chi_W(k_q^n)\big|^2\) 的零积分得出。
+有限标签在 \(F_q^n I_q\) 上为 Haar，故乘上分歧特征后其积分为零。
+因此 \(q\) 处的主项多重集为空。
+这同时说明新表示没有全局平凡分量：
+若有，则它在 \(q\) 的局部支撑群上仍为平凡分量，
+会给主项多重集贡献至少一个 \(1\)。
+此处用到主项是某不变子空间上的实际酉矩阵的谱。
+
+每个 \(p\in S\) 处扭曲未分歧，故各个正时间幂矩乘上
+\(\chi_q(p)^{2jn}\)。于是该处主项多重集正好为
+\(\chi_q(p)^{2j}\Lambda_p(W)\)，采用算术 Frobenius 的特征约定。
+记一件元素的多重性为 \(\operatorname{mult}\)。
+由左边线零点阶公式可得
+\[
+   \operatorname{ord}_{w=iu}L_{W\otimes\chi_q^{2j}}^{S\cup\{q\}}(w)
+   =\mathfrak m_W(u)+
+     \sum_{p\in S}\operatorname{mult}_{\Lambda_p(W)}
+                       \big(p^{iu}\chi_q(p)^{-2j}\big).
+\]
+对每个 \(p\) 的每个特征值，右边可能贡献的 \(j\) 至多一个。
+后面的多重集总长至多 \(D|S|<M\)，故取最小值得
+\eqref{eq:ag-boundary}。
+对任意固定上界 \(B\)，只须让 \(q\) 避开
+\(\prod_{p\in S}\prod_{a=1}^B(p^{2a}-1)\)
+的素因子，就有所有 \(\operatorname{ord}_q(p^2)>B\)。
+对固定 \(u\)，只需再取 \(B\) 大于有限集合
+\(\{p^{iu}/\alpha:p\in S,\ \alpha\in\Lambda_p(W)\}\)
+中一切单位根的阶，便可只用 \(j=1\)。
+
+不用扭曲时，分出平凡块。
+每份平凡块的删点函数是
+\(\zeta(w)\prod_{p\in S}(1-p^{-w})\)，
+\(\zeta\) 在 \(w=0\) 的阶为零，而无穷处主项在此处给一。
+在其余纯虚点 \(\zeta\) 的阶为零，由函数方程和实部一的无零点性即得。
+故 \(b_W(u)=\mathfrak m_W(u)+
+                 \sum_{p\in S}\operatorname{mult}_{\Lambda_p(W)}(p^{iu})\)。
+沿 \(p\) 的等差数列，自己的项恒定。
+其他每个素数的每个特征值只能相交一次，因为不同素数的对数比无理。
+无穷处最多 \(D\) 个频率各至多相交一次。
+因此例外位置至多 \(D(|S|-1)+D<M\)，
+由此得 \eqref{eq:ag-boundary-shift}。
+\end{proof}
+
+\begin{cor}\label{cor:ag-boundary-hodge}
+设 \(V\) 为偶数维 \(d\) 的权一表示，\(U\) 为辅助有理复乘椭圆曲线，
+取 \(W=V\otimes U^\vee\)，则
+\[
+             0\le\mathfrak m_W(0)\le d/2 .
+\]
+在上界取等，当且仅当 \(V|_H\simeq U^{\oplus d/2}\)，
+包括时间漂移为零。因而对所有充分大的保留素数 \(q\)，
+仅有下面一条零点阶下界就等价于这个表示结论
+\[
+       \operatorname{ord}_{w=0}
+             L_{V\otimes U^\vee\otimes\chi_q^2}^{S\cup\{q\}}(w)
+                                   \ \ge\ d/2 .
+\]
+这里用的是 \(U\) 的酉对偶，等价于 \(U\)。
+若希望门槛可直接按删点和维数选择，
+在定理 \ref{thm:ag-boundary} 的任一个 \(q\) 上
+同时对前 \(1+2d|S|\) 个偶幂验证这条下界即可。
+\end{cor}
+
+\begin{proof}
+\(\mathfrak m_W(0)=\dim\operatorname{Hom}_H(U,V)\)。
+\(U\) 的偶支有两个相反的非零圆权，奇元交换二者，
+故 \(U|_H\) 不可约。有限维酉表示完全可约，结论随即成立。
+\end{proof}
+
+\subsection{恢复 \(J\) 不变量部分的全部角权和时间频率}
+记 \(U_0=1\oplus\epsilon\)，\(U_n\ (n\ge1)\) 为复乘幂的二次诱导。
+在偶支上其特征标为 \(2\cos(n\theta)\)，奇支上均为零。
+令
+\[
+       m_n(u)=\mathfrak m_{V\otimes U_n^\vee}(u),\qquad
+       m_\pm(u)=\mathfrak m_{V\otimes\epsilon_\pm}(u),
+                    \quad \epsilon_+=1,\quad\epsilon_-=\epsilon .
+\]
+则
+\begin{equation}\label{eq:ag-boundary-all}
+ \dim V^J=
+ \sum_{u\in\R}\left(m_+(u)+m_-(u)+2\sum_{n\ge1}m_n(u)\right).
+\end{equation}
+只有有限项非零。这是因为 \(H/J\) 为实时间群和复乘圆正规化群的直积。
+在圆权零处奇元给出正负分解，在每一对非零权 \(\pm n\)
+上奇元交换两权空间，平方作用为 \((-1)^n\)。
+故每个不可约块恰为所列某个表示乘上时间频率。
+于是 \eqref{eq:ag-boundary} 用于这些张量对象时恢复每个重数。
+若右边总和为 \(d\)，这同时给出 \eqref{eq:ag-weights}
+中的全部整数权、正负号及实漂移。
+更一般地，取 \(W=X^\vee\otimes Y\)
+可从同类边界阶读出 \(\dim\operatorname{Hom}_H(X\otimes e^{iut},Y)\)。
+
+本节把标准权一表示问题归结为一条算术零点阶下界。
+定理中已使用的延拓只保证相应零点阶非负，
+尚未在一般情形证明推论要求的 \(d/2\) 下界。
+
+\subsection{只用伴随表示的一条左边线条件}
+
+设 \(V\) 为 \(2g\) 维酉表示，仍在同一复乘标架内。
+尤其 \(V\) 可以是辛表示，此时
+\(\operatorname{Sym}^2V\simeq\mathfrak{sp}(V)\) 为其伴随表示。
+不必先校准 \(V\) 本身的任何扭曲。
+\begin{cor}\label{cor:ag-adjoint}
+令 \(W=\operatorname{Sym}^2V\otimes U_2^\vee\)，则
+\[
+               \mathfrak m_W(0)\le g(g+1)/2 .
+\]
+取等当且仅当 \(V|_H\simeq U^{\oplus g}\)，无时间漂移。
+左边仍可用 \eqref{eq:ag-boundary} 或 \eqref{eq:ag-boundary-shift} 读出。
+\end{cor}
+\begin{proof}
+取圆微分方向的一条中心提升 \(L_0\in\operatorname{Lie}(A)\)，
+这里 \(A=H_0^+\)。选任一奇元 \(j\)，
+令 \(L=(L_0-\operatorname{Ad}(j)L_0)/2\)。
+因 \(j^2\in A\)，\(L\) 仍为中心提升，且 \(\operatorname{Ad}(j)L=-L\)。
+在 \(\exp(\theta L)\) 上分解 \(V\) 的实权 \(x\)，
+记其重数为 \(a_x\)。奇元交换两侧，故 \(a_{-x}=a_x\)。
+\(\operatorname{Hom}_H(U_2,\operatorname{Sym}^2V)\) 的元素
+由权 \(+2\) 的一个给定基向量的像确定。
+故维数至多为 \(\operatorname{Sym}^2V\) 的该权重数
+\[
+     \tfrac12\left(\sum_x a_x a_{2-x}+a_1\right)
+        =\tfrac12\left(\sum_x a_x a_{x-2}+a_1\right).
+\]
+在每条权的模 \(2\Z\) 陪集中将相邻位置交替染成两色。
+于是 \(\sum_x a_xa_{x-2}\)
+至多为两色总重数的乘积，从而至多 \(g^2\)。
+又 \(a_1=a_{-1}\le g\)，得所需界。
+
+若取等，必有 \(a_1=a_{-1}=g\)。
+此时权 \(+2\) 子空间 \(\operatorname{Sym}^2V_1\)
+全部来自上述同态的像，故 \(J\) 及时间提升
+都在其上平凡。它们也保持 \(V_1\)，
+且对称平方的酉核仅为 \(\{\pm1\}\)。
+由 \(J\) 及时间的连通性，二者在 \(V_1\) 上平凡。
+经奇元交换，在 \(V_{-1}\) 上亦平凡，故得所述同构。
+反之，在 \(V=U^{\oplus g}\) 的情形，
+\(\operatorname{Sym}^2V\) 的 \(+2\) 和 \(-2\) 权各有重数
+\(g(g+1)/2\)，两者配成同样多份 \(U_2\)。
+\end{proof}
+
+\section{单圆商的一次角矩有锐下界}\label{sec:ag-circle}
+
+把偶支推到一个圆商，取
+\(z=e^{-t/2+i\theta}\) 为对应的乘法坐标。
+相对于 \(dt\,d\theta/(4\pi)\)，推前密度记为 \(D(1,z)^{-2}\)。
+如前文所证，\(D\) 是 \(\C^\times\) 上局部双 Lipschitz 的距离，
+满足 \(D(az,aw)=|a|D(z,w)\)，并在 \(1\) 处有切范数 \(N\)。
+这里只使用时间边缘
+\begin{equation}\label{eq:ag-circle-marginal}
+ \int_0^{2\pi}D(1,re^{i\theta})^{-2}\frac{d\theta}{2\pi}
+                         =\frac1{1-r^2},\qquad 0<r<1 .
+\end{equation}
+无须假设已知任何高次角矩。
+
+\begin{thm}\label{thm:ag-circle}
+若 \(N(\bar v)=N(v)\)，则
+\begin{equation}\label{eq:ag-circle-moment}
+     b(D)=\int_0^{2\pi}
+             \frac{1-\cos\theta}{D(1,e^{i\theta})^2}
+                          \frac{d\theta}{2\pi}\ \ge\ \frac12 .
+\end{equation}
+等号当且仅当 \(D(z,w)=|z-w|\)。
+若只在剪切坐标 \(z'=z|z|^{ia}\) 下有该切范数对称性，
+则同样的下界成立，且等号当且仅当 \(D(z,w)=|z'-w'|\)。
+\end{thm}
+
+\begin{proof}
+对每条避开零的分段光滑路径 \(z(s)\)，由相似性和三角不等式，
+\(D\) 的端点距离至多为
+\[
+                      \int |z(s)|N\big(z'(s)/z(s)\big)\,ds .
+\]
+以 \(r\uparrow1\) 在 \eqref{eq:ag-circle-marginal} 中取切极限，
+得到
+\begin{equation}\label{eq:ag-circle-area}
+                       \int_\R N(-x+i)^{-2}dx=\pi .
+\end{equation}
+详细地，令 \(\theta=(1-r)y\)，等式乘以 \(2\pi(1-r)\)。
+局部双 Lipschitz 界给出可积主函数 \(C/(1+y^2)\)，
+远离单位元部分趋于零，故先得 \(\int_\R N(-1+iy)^{-2}dy=\pi\)。
+两个积分各为范数单位球的面积，亦可分正负半轴以 \(x=1/y\) 换元。
+
+令 \(L=\pi/2\)，定义一对互逆函数及两个辅助函数
+\[
+   u(k)=\int_0^k N(-x+i)^{-2}dx,\qquad k=k(u),
+\]
+\[
+   X(u)=\exp\left(-\int_0^u k(v)\,dv\right),\qquad
+   B(u)=X(u)^2\int_0^u X(v)^{-2}dv .
+\]
+由对称性和 \eqref{eq:ag-circle-area}，
+\(k\) 是 \((-L,L)\) 到 \(\R\) 的奇、严格递增 \(C^1\) 同胚，
+且 \(k'(u)=N(-k(u)+i)^2\)。
+又 \(X\) 为正偶函数，在 \([0,L)\) 严格递减到零。
+事实上 \(k'(u)\asymp1+k(u)^2\)，
+故 \(k(u)\asymp u\) 于零点附近，
+\(k(u)\asymp1/(L-u)\) 于右端附近。
+
+取 \(0<u<L\)，以 \(v\) 从 \(u\) 降到 \(-u\) 考虑路径
+\[
+                    z(u,v)=\frac{X(u)}{X(v)}e^{i(u-v)} .
+\]
+从起点 \(1\) 到当前点的长度上界，结合 Cauchy--Schwarz 不等式给出
+\begin{equation}\label{eq:ag-circle-path}
+ \begin{aligned}
+ D(1,z(u,v))^2
+  &\le X(u)^2
+         \left(\int_v^u\frac{\sqrt{k'(s)}}{X(s)}ds\right)^2\\
+  &\le X(u)^2\big(k(u)-k(v)\big)
+                            \int_v^u X(s)^{-2}ds .
+ \end{aligned}
+\end{equation}
+令 \(v=-u\)，可得边界控制
+\begin{equation}\label{eq:ag-circle-end}
+                  D(1,e^{2iu})^2\le4k(u)B(u).
+\end{equation}
+反射路径给下半圆上相同的上界。
+
+现在把路径内部用于时间边缘。
+在 \(0<u<L,\ -u<v<u\) 中，\((u,v)\mapsto z(u,v)\) 单射，
+像在上半单位圆盘内。
+确实固定辐角 \(\theta=u-v\) 后，
+半径的对数对 \(u\) 的导数为 \(-k(u)+k(u-\theta)<0\)。
+面积 Jacobian 为
+\[
+               \frac{X(u)^2}{X(v)^2}\big(k(u)-k(v)\big).
+\]
+除以 \eqref{eq:ag-circle-path} 的右边，恰剩
+\[
+       \frac{X(v)^{-2}}{\int_v^u X(s)^{-2}ds}
+                 =-\partial_v\log\left(\int_v^u X(s)^{-2}ds\right).
+\]
+对于 \(0<R<1\) 及 \(X(u)<R\)，令 \(0<b_R(u)<u\)
+由 \(X(b_R(u))=X(u)/R\) 确定。
+半径小于 \(R\) 对应 \(-b_R(u)<v<b_R(u)\)。
+置
+\[
+    J_R(u)=
+       \log\frac{\int_{-b_R(u)}^u X(s)^{-2}ds}
+                      {\int_{b_R(u)}^u X(s)^{-2}ds},
+\]
+当 \(X(u)\ge R\) 则令 \(J_R(u)=0\)。
+用两条反射路径并在圆盘上积分，由 \eqref{eq:ag-circle-marginal} 可得
+\[
+   2\int_0^L J_R(u)\,du\le
+      \int_{|z|<R}D(1,z)^{-2}d{\rm area}(z)=-\pi\log(1-R^2).
+\]
+这是角矩估计中使用完整时间边缘的一步。
+
+对每个固定 \(0<u<L\)，
+\(u-b_R(u)\sim(1-R)/k(u)\)，故
+\[
+       J_R(u)+\log(1-R^2)\longrightarrow\log\big(4k(u)B(u)\big).
+\]
+为取积分极限，令 \(R>1/2\)。
+若 \(X(u)<R\)，由
+\(
+ -\log R=\int_{b_R(u)}^u k(s)\,ds\ge c u(u-b_R(u))
+\)
+得 \(u-b_R(u)\le C(1-R)/u\)。
+分子积分至少为 \(u\)，分母积分至多为
+\((u-b_R(u))X(u)^{-2}\)。
+所以 \(J_R(u)+\log(1-R^2)\ge\log(c' u^2 X(u)^2)\)。
+在 \(X(u)\ge R\) 的情形，\(1-R\ge c''u^2\)，
+减小常数后同一下界成立。
+该下界可积，因为 \(|\log X(u)|\ll1+|\log(L-u)|\)。
+由 Fatou 引理便得到
+\begin{equation}\label{eq:ag-circle-interior}
+                    \int_0^L\log(4k(u)B(u))\,du\le0 .
+\end{equation}
+
+令 \(P(u)=\sin^2u/(k(u)B(u))\)。
+由于 \(\int_0^L\log(4\sin^2u)du=0\)，
+式 \eqref{eq:ag-circle-interior} 表明 \(\int_0^L\log P(u)\,du\ge0\)。
+边界上用 \eqref{eq:ag-circle-end} 及反射路径，
+代入 \eqref{eq:ag-circle-moment}，得
+\[
+       b(D)\ \ge\ \frac1\pi\int_0^L P(u)\,du
+        \ \ge\ \frac12+
+                 \frac1\pi\int_0^L\big(P(u)-1-\log P(u)\big)\,du .
+\]
+这既证明下界，又表明取等必有 \(P\equiv1\)。
+于是 \(kB=\sin^2u\)，而定义给 \(B'=1-2kB=\cos(2u)\)。
+由 \(B(0)=0\) 得 \(B=\sin u\cos u\)，从而 \(k=\tan u\)。
+代回 \(k'\) 的公式可知 \(N\) 为欧氏范数。
+沿直弦、必要时绕任意小半圆，得 \(D(z,w)\le|z-w|\)。
+由 \eqref{eq:ag-circle-marginal} 及连续性即处处取等，
+半径大于一处使用反演。反向显然。
+
+最后，坐标变换 \(z\mapsto z|z|^{ia}\) 保持模长和每条同心圆的 Haar 测度，
+并逐点固定单位圆。故不变更 \(b(D)\) 及时间边缘，
+以上论证同样适用。
+\end{proof}
+
+\subsection{只用切面积的二次角矩下界}
+
+同一曲线还给出不涉及圆盘内部积分的另一个锐不等式。
+
+\begin{cor}\label{cor:ag-circle-second}
+在定理 \ref{thm:ag-circle-general} 的条件下，
+\begin{equation}\label{eq:ag-circle-second}
+     \int_0^{2\pi}
+       \frac{(1-\cos\theta)^2}{D(1,e^{i\theta})^2}
+                                  \frac{d\theta}{2\pi}\ge\frac12 .
+\end{equation}
+等号也恰好对应 \eqref{eq:ag-circle-shear}。
+因此任意非平凡一维特征满足
+\[
+                         b_{2\xi}\le4b_\xi-1 .
+\]
+\end{cor}
+\begin{proof}
+先如上作对称重排，因 \((1-\cos\theta)^2\) 仍随 \(|\theta|\) 不减，
+只须证明反射对称情形的下界。
+用 \eqref{eq:ag-circle-end}，左边至少为
+\[
+     \frac2\pi\int_0^L\frac{\sin^4u}{k(u)B(u)}du
+       \ \ge\ \frac2\pi
+           \frac{\left(\int_0^L\sin^2u\,du\right)^2}
+                {\int_0^L k(u)B(u)\,du}\ \ge\ \frac12 .
+\]
+最后一步用 \(B'=1-2kB,\ B(0)=0,\ B\ge0\)，
+故分母至多 \(L/2\)。
+若取等，Cauchy--Schwarz 的等号给 \(k(u)B(u)=\sin^2u\)，
+仍可推出切范数为欧氏范数，因而 \(D^*\) 为欧氏距离。
+定理 \ref{thm:ag-circle-general} 证明末段给出完整等号分类。
+最后用 \(1-\cos(2\theta)=4(1-\cos\theta)-2(1-\cos\theta)^2\) 即得。
+\end{proof}
+
+\subsection{每个半径的积分约束}
+
+如在定理 \ref{thm:ag-circle} 中假设切范数反射对称；
+一般样本可先取定理 \ref{thm:ag-circle-general} 的对称重排。
+沿用 \(k,X,B,L\)，记
+\[
+       x(u)=\int_0^u X(v)^{-2}dv,\qquad
+       t(u)=X(u)^{-2},\qquad g(t(u))=x(u)^2\quad (0<u<L).
+\]
+则 \(g\) 严格递增，且 \(t\) 从 \(1\) 变到 \(+\infty\)。
+有
+\[
+     g'(t(u))=x(u)/k(u),\qquad
+     \frac{g'(t)}{t\sqrt{g(t)}}dt=2\,du,\qquad
+     \frac{t g'(t)}{g(t)}=\frac1{k(u)B(u)} .
+\]
+
+\begin{cor}\label{cor:ag-circle-radius}
+对每个 \(s>1\) 有
+\begin{equation}\label{eq:ag-circle-radius}
+       (s-1)\int_1^\infty
+            \frac{g'(sa)g'(a)}
+             {\sqrt{g(a)}\left(g(sa)-g(a)\right)}\,da\le\pi .
+\end{equation}
+换言之，若 \(d\mu(a)=g'(a)da/(a\sqrt{g(a)})\)，
+则每个 \(s>1\) 都有
+\[
+   \int_1^\infty
+        \partial_s\log\frac{g(sa)-g(a)}{sa-a}\,d\mu(a)\le0 .
+\]
+这里导数在积分号内。欧氏距离在每个半径均取等。
+\end{cor}
+
+\begin{proof}
+固定 \(r=s^{-1/2}\)。在 \eqref{eq:ag-circle-path} 的曲线族中，
+\(X(u)<r\) 时，半径等于 \(r\) 的两点对应
+\(v=\pm b_r(u)\)。对固定 \(u\) 把面积积分的变量 \(v\)
+换成对数半径，导数绝对值为 \(k(b_r(u))\)。
+因此圆周积分按对数半径的密度满足
+\[
+ \frac{2\pi r^2}{1-r^2}
+  \ge
+    2\int_{X(u)<r}
+      \frac{X(b)^{-2}}{k(b)}
+       \left(\frac1{x(u)-x(b)}+\frac1{x(u)+x(b)}\right)du ,
+                       \qquad b=b_r(u).
+\]
+该换元亦可在固定半径上直接作：
+两段辐角 \(u-b,u+b\) 各自严格单调，像的内部不交，
+导数绝对值为 \(k(u)/k(b)-1\) 与 \(k(u)/k(b)+1\)。
+代入 \eqref{eq:ag-circle-path} 并计入反射下半圆正得上式。
+最后令 \(a=t(b)=r^2t(u)\)，使用前述三个微分恒等式，
+即得 \eqref{eq:ag-circle-radius}。
+欧氏情形 \(g(a)=a-1\)，积分化为
+\(\int_1^\infty da/(a\sqrt{a-1})=\pi\)。
+\end{proof}
+
+\subsection{偶支为交换像时，只须一次复乘张量的系数}
+
+取 \(A=H_0^+\)，记 \(\theta\) 对应的复乘特征为 \(\zeta\)；
+在本节用加法表示 \(A\) 的一维特征群。
+对这些特征定义
+\[
+       b_\xi=\int_A(1-\Re\xi(k))q(0,k)^{-h}dk ,
+\]
+其中 \(dk\) 仍为 \(A\) 的 Haar 概率。
+定理 \ref{thm:ag-circle-general} 说明 \(b_\xi\ge1/2\) 对每个非零特征成立。
+在复乘轴上 \(b_{n\zeta}=|n|/2\)，可由几何级数直接计算。
+
+\begin{lem}\label{lem:ag-circle-pair}
+对于任意特征 \(\xi\)，
+\[
+          b_{\xi+\zeta}+b_{\xi-\zeta}\ge1 ,
+\]
+等号当且仅当 \(\xi\in\{0,\zeta,-\zeta\}\)。
+\end{lem}
+
+\begin{proof}
+若一项为零，另一项为 \(b_{2\zeta}=1\)。
+否则每项至少为 \(1/2\)，故只须研究同时取等的情形。
+在 \(\mathfrak a^*\) 上取范数
+\[
+   \Lambda(\ell)=\int_{\mathfrak a}
+                (1-\cos\langle\ell,X\rangle)N(X)^{-h}dX ,
+\]
+其中 \(N\) 为原样本的切范数，\(dX\) 为 \(A\) 的 Haar 概率在单位元的切密度。
+径向积分给出它是 \(|\langle\ell,\omega\rangle|\)
+对球面严格正连续密度的积分乘同一正常数。
+因此它满足三角不等式，且对线性无关的向量严格，
+因为它们在球面某个开集上内积异号。
+
+若 \(b_\eta=1/2\)，则 \(\Lambda(d\eta)=1/2\)，
+这里 \(d\eta\) 表示特征角的实微分。
+事实上偶支时间切片概率 \((1-e^{-t})q(t,g_t k)^{-h}dk\)
+在 \(k=\exp(tX)\) 的坐标中趋于
+\(p(X)=N(Z+X)^{-h}\)，其中 \(Z\) 是 \(g_t\) 的时间生成元。
+这由局部距离界和可积主函数 \(C(1+\|X\|)^{-h}\) 得出。
+其特征函数在原点沿 \(\ell\) 的实部为
+\(1-s\Lambda(\ell)+o(s)\)，只须在余弦差积分中缩放并用支配收敛。
+由 \eqref{eq:ag-circle-shear}，该切密度沿 \(d\eta\)
+的投影为尺度 \(1/2\) 的平移 Cauchy 分布，故得所述值。
+于是
+\[
+ 1=\Lambda(2d\zeta)
+        =\Lambda(d(\xi+\zeta))+\Lambda(d(\zeta-\xi)).
+\]
+严格性说明 \(d\xi\) 与 \(d\zeta\) 成比例。
+两个加减方向的范数又都等于 \(1/2\)，故 \(d\xi=0\)。
+由 \(A\) 连通得 \(\xi=0\)，反向已知。
+\end{proof}
+
+\begin{thm}\label{thm:ag-circle-beta}
+设 \(V\) 的偶角像 \(V(A)\) 交换，\(d=\dim V\)，则
+\[
+                    \Re\beta_{V\otimes U}\ge d .
+\]
+等号当且仅当 \(V|_A\) 只含 \(0,\zeta,-\zeta\) 三种权。
+因而仅有 \(\Re\beta_{V\otimes U}\le d\) 就能推出 \(V|_J=1\) 和
+\eqref{eq:ag-weights}，其中非零权只允许一。
+在等号情形，进一步有
+\[
+       \Re\beta_V+\Re\beta_{V\otimes\epsilon}
+                       =d-\tfrac12\dim V^A .
+\]
+\end{thm}
+\begin{proof}
+设 \(V|_A\) 的一维特征为 \(\xi_1,\ldots,\xi_d\)，按重数排列。
+在 (A2) 中，奇支上 \(\chi_U=0\)，该分支的时间零密度总量为 \(1/4\)。
+偶支的 Haar 比例为 \(1/2\)，故
+\[
+       \Re\beta_{V\otimes U}
+             =\frac d2+\frac12\sum_{i=1}^d
+                     (b_{\xi_i+\zeta}+b_{\xi_i-\zeta}).
+\]
+由引理 \ref{lem:ag-circle-pair} 得到第一式及等号分类。
+最后一式同理由
+\(\Re\beta_V+\Re\beta_{V\otimes\epsilon}=d/2+\sum_i b_{\xi_i}\)
+得到。这里所得实系数不检测时间漂移，
+要判定它仍可使用左边线重数或正时间核。
+\end{proof}
+
+\subsection{去掉全部反射假设，并判定等号时的时间漂移}
+
+\begin{thm}\label{thm:ag-circle-general}
+只要 \(D\) 为上述局部双 Lipschitz 的乘法相似距离并满足
+\eqref{eq:ag-circle-marginal}，就有 \(b(D)\ge1/2\)。
+等号当且仅当存在 \(a\in\R\) 使得
+\begin{equation}\label{eq:ag-circle-shear}
+             D(z,w)=\left|z|z|^{ia}-w|w|^{ia}\right|.
+\end{equation}
+因此推论 \ref{cor:ag-circle-inverted} 的下界和取等时的核连通性
+对任意非平凡圆特征都成立，无须奇元条件和样本的共轭不变性。
+一般情形的圆商密度允许 \eqref{eq:ag-circle-shear} 的剪切。
+\end{thm}
+
+\begin{proof}
+写 \(d_r(\theta)=D(1,re^{i\theta})\)，角变量按长度 \(2\pi\) 的圆计。
+将每个 \(d_r\) 保分布地重排为
+\(d_r^*(\theta)\)，使它关于零对称且对 \(|\theta|\in[0,\pi]\) 不减。
+明确地，在 \(0<\alpha\le\pi\) 取
+\[
+       d_r^*(\alpha)=\inf\{a:|\{\theta:d_r(\theta)\le a\}|\ge2\alpha\},
+                \qquad d_r^*(0)=\min d_r .
+\]
+因原函数在圆上连续，取值区间内任意非空开区间的原像均有正长度，
+故分位函数连续。关于 \(r\) 的局部一致连续性
+由分位数在一致范数下的收缩性得到。
+
+原三角不等式给出两个闭次水平集之和的包含
+\[
+       \{d_r\le a\}+\{d_s\le b\}
+                       \ \subseteq\ \{d_{rs}\le a+rb\}.
+\]
+由圆上的长度和下界可知
+\[
+       d_{rs}^*(\alpha+\beta)
+                  \le d_r^*(\alpha)+r d_s^*(\beta)
+\]
+对所有角成立。事实上先取两输入角的绝对值，
+若长度和达到 \(2\pi\)，右侧次水平集为全圆；
+否则用和角的圆距离至多为两个圆距离之和。
+在最小值处也可用连续性。
+反演关系 \(d_{1/r}^*(\theta)=r^{-1}d_r^*(\theta)\) 保持，
+故重排给出乘法相似距离 \(D^*\)。
+它在单位元附近仍与欧氏距离可比，
+因为 \(d_r\) 在 \(r\) 靠近一时在整条圆上一致可比于
+\(|1-re^{i\theta}|\)，而后者已经是上述单调排列。
+切范数的存在可由前文沿单参数群的三角不等式论证得到。
+时间边缘不变，切范数关于实轴反射对称。
+
+又在单位圆上，\(1-\cos\theta\) 随 \(|\theta|\) 不减。
+把 \(d_1^{-2}\) 作正超水平集积分，
+每个给定长度的角集在中心对称弧上取得最小的
+\(1-\cos\theta\) 积分，故 \(b(D)\ge b(D^*)\)。
+定理 \ref{thm:ag-circle} 给出所需下界。
+若 \(b(D)=1/2\)，则 \(D^*\) 为欧氏距离。
+
+以下仅使用 \(D^*\) 是欧氏距离这一事实。
+写
+\[
+   E(r,\alpha)=|1-re^{i\alpha}|,\qquad
+   A(r,\alpha)=\{\theta:d_r(\theta)\le E(r,\alpha)\},
+                         \quad 0<\alpha<\pi .
+\]
+各个 \(A(r,\alpha)\) 都是长度 \(2\alpha\) 的紧集。
+若 \(1,re^{i\alpha},rs e^{i(\alpha+\beta)}\)
+依次在一直线上，\(0<\alpha,\beta,\ \alpha+\beta<\pi\)，便有
+\begin{equation}\label{eq:ag-circle-arcs}
+        A(r,\alpha)+A(s,\beta)\subseteq A(rs,\alpha+\beta).
+\end{equation}
+这是欧氏距离相加取等和原距离三角不等式的直接结果。
+
+先证每个 \(A(r,\alpha)\) 都是一条闭弧。
+固定 \(r,\alpha\)，从 \(1\) 向 \(re^{i\alpha}\) 的线段
+略微延长，便得上述位置且 \(s\to1,\ \beta\downarrow0\)。
+此时 \(A(s,\beta)\) 一致缩入零角的任意邻域，
+因为 \(E(s,\beta)\to0\) 而 \(D\) 是距离。
+若 \(A(r,\alpha)\) 不连通，可分为两个非空、不交的紧集，
+彼此距离为正。将两者分别与 \(A(s,\beta)\) 相加，
+对充分短的延长两和集仍不交。
+圆上的长度和下界使两部分合计至少长 \(2\alpha+4\beta\)，
+这与 \eqref{eq:ag-circle-arcs} 矛盾。
+于是它连通，必为闭弧。
+
+记该弧的中心为 \(c(r,\alpha)\in\R/2\pi\Z\)。
+弧的嵌套表明 \(c\) 关于 \(\alpha\) 为 \(1\)-Lipschitz，
+且 \(c(1,\alpha)=0\)，因为反演使 \(d_1\) 为偶函数而弧包含零角。
+在 \eqref{eq:ag-circle-arcs} 的共线位置，两条弧的长度相同，故
+\[
+         c(rs,\alpha+\beta)=c(r,\alpha)+c(s,\beta).
+\]
+在固定 \(r,s\) 时将两个角稍微改为 \(\alpha',\beta'\)。
+由 \(E(rs,\gamma)=E(r,\alpha')+r E(s,\beta')\)
+唯一确定附近 \(0<\gamma<\pi\)。
+隐函数定理适用，因为 \(E(rs,\cdot)\) 在该角的导数为正。
+欧氏三角不等式给 \(\gamma\ge\alpha'+\beta'\)，
+且在共线位置取等。因此光滑差满足
+\[
+       0\le \gamma-\alpha'-\beta'
+                   \ll |\alpha'-\alpha|^2+|\beta'-\beta|^2 .
+\]
+仍由弧的包含，两个中心之间的圆距离至多是半弧长之差。
+再用 \(c\) 关于角的 Lipschitz 界得到
+\begin{equation}\label{eq:ag-circle-near}
+   \operatorname{dist}_{S^1}\!
+   \left(c(rs,\alpha'+\beta'),c(r,\alpha')+c(s,\beta')\right)
+            \ll|\alpha'-\alpha|^2+|\beta'-\beta|^2 .
+\end{equation}
+
+固定 \(0<r<1\) 以及 \(0<\alpha<\arccos r\)。
+从 \(1\) 经过 \(re^{i\alpha}\) 的直线继续前进，将在
+\(re^{i\alpha_2}\) 第二次交半径 \(r\) 的圆，其中
+\(\arccos r<\alpha_2<\pi\)。
+这是因为第一交点尚处于半径严格递减段，切点的辐角为 \(\arccos r\)。
+反过来，每个 \(\alpha_2\in(\arccos r,\pi)\) 均有这样的第一交点。
+故可在 \eqref{eq:ag-circle-near} 取 \(s=1,\ \beta=\alpha_2-\alpha\)。
+先固定 \(\alpha'=\alpha\)，只改变 \(\beta'\)，
+用 \(c(1,\beta')=0\)，得 \(c(r,\cdot)\) 在 \(\alpha_2\) 导数为零。
+再固定 \(\alpha'+\beta'=\alpha_2\) 改变 \(\alpha'\)，
+同理在 \(\alpha\) 处导数为零。
+由连续性，\(c(r,\cdot)\) 在整个区间恒定，记为 \(c(r)\)。
+反演给大于一的半径同一结论。
+
+于是 \(d_r(\theta)=E(r,\theta-c(r))\)。
+最小点唯一，故 \(c(r)\) 关于 \(r\) 连续。
+当 \(0<r,s<1\) 时，在最小点的三角不等式给
+\[
+      d_{rs}(c(r)+c(s))\le(1-r)+r(1-s)=1-rs .
+\]
+由最小点唯一性，\(c(rs)=c(r)+c(s)\)。
+连续性和反演得到 \(c(r)=-a\log r\) 模 \(2\pi\)，
+即 \eqref{eq:ag-circle-shear}。反向由直接代入可见。
+最后，在剪切后的坐标中应用有限覆叠论证，
+时间零的圆核不随剪切改变，故核连通性仍成立。
+\end{proof}
+
+\begin{cor}\label{cor:ag-circle-inverted}
+设 \(A=H_0^+\) 上有非平凡一维特征 \(\xi\)，
+且某个奇元 \(j\) 的共轭把它送到逆特征。
+若偶分支样本在 \(j\) 下共轭不变，则
+\[
+   \int_A (1-\Re\xi(k))q(0,k)^{-h}dk\ge\tfrac12
+\]
+其中 \(dk\) 为 \(A\) 的 Haar 概率。
+若取等，\(\xi\) 的圆商密度是精确的复乘密度，
+并且 \(\ker(\xi:A\to S^1)\) 连通。
+\end{cor}
+\begin{proof}
+由 \(A\) 连通，\(\xi\) 满射。
+以中心时间提升定义坐标 \(e^{-t/2}\xi(k)\)，
+所得密度关于实轴反射对称，故用上一定理即可。
+等号后的连通性由定理 \ref{thm:ag-connected} 的有限覆叠论证，
+该段只涉及偶支及精确的二维推前密度。
+\end{proof}
+
+\section{只保留点态距离时的半单核模型}\label{sec:ag-semi-model}
+
+这一节区分全部紧集的合成下界和由它得到的点态三角不等式。
+下述模型满足点态不等式、全部时间边缘、反演、样本共轭不变性、
+精确的复乘投影、局部双 Lipschitz 界及切范数条件，隐藏核为
+\({\rm SU}(2)\)。这里不声称它满足所有紧集的合成下界，
+也没有把它实现为来自素数的算术样本。
+
+取
+\[
+  H=\R\times {\rm Pin}(2)\times {\rm SU}(2),\qquad h=5 .
+\]
+这里 \({\rm Pin}(2)\subset{\rm SU}(2)\) 取对角圆在 \({\rm SU}(2)\)
+中的正规化群。其偶支参数为 \(\theta\)，奇支的角参数可以任取。
+最后一因子的元素 \(y\) 的类角为
+\(x=\arccos(\frac12\tr y)\in[0,\pi]\)。定义
+\[
+    \Omega(x)=\frac{x-\sin x\cos x}{\pi},\qquad
+    P(x)=1-\Omega(x)^{2/3},\qquad s=e^{-t/2}.
+\]
+在 \(y\) 的 Haar 概率下，\(x\) 的密度为 \(2\sin^2 x/\pi\)，
+故 \(\Omega(x)\) 在 \([0,1]\) 上均匀。
+相对于 \(dt\) 乘整个角群的 Haar 概率，
+取两个分支的密度
+\begin{equation}\label{eq:ag-semi-model}
+ \begin{split}
+    f_+(t,\theta,y)&=(1+s)^{-2}
+       \left(1-\frac{4s}{(1+s)^2}\cos^2(\theta/2)P(x)\right)^{-5/2},\\
+    f_-(t,\theta,y)&=(1+s^2)^{-1}.
+ \end{split}
+\end{equation}
+两式都有 \(f(-t,k^{-1})=e^{-t}f(t,k)\)。
+记 \(a=4s\cos^2(\theta/2)/(1+s)^2\)；
+以 \(v=\Omega(x)^{1/3}\) 换元，
+\[
+        \int_0^1 3v^2(1-a+av^2)^{-5/2}dv=\frac1{1-a}.
+\]
+故偶支对 \(y\) 积分后精确为 \(|1-s e^{i\theta}|^{-2}\)，
+而奇支本身给出所需边缘。
+两分支对角积分后的总和在 \(t>0\) 为 \(1/(1-e^{-2t})\)。
+令 \(q=f^{-1/5}\)，在单位元处令 \(q=0\)。
+由 \(\Omega(x)=2x^3/(3\pi)+O(x^5)\) 得
+\[
+ q(t,\theta,y)^2
+      =2^{4/5}\left(\frac{t^2}{16}
+                 +\frac{\theta^2}{4}
+                 +\left(\frac{2}{3\pi}\right)^{2/3}x^2\right)
+                     +o(t^2+\theta^2+x^2).
+\]
+故有非退化的椭球切范数，且在单位元附近有线性双侧界。
+
+\begin{lem}\label{lem:ag-semi-angle}
+函数 \(d(x)=\arccos P(x)\) 在 \([0,\pi]\) 上递增且凹。
+因而 \(d\) 作用于 \({\rm SU}(2)\) 的球面距离后仍为距离。
+\end{lem}
+
+\begin{proof}
+记 \(B(x)=x-\sin x\cos x,\ u=(B/\pi)^{1/3}\)，则
+\(d(x)=2\arcsin(u/\sqrt2)\)。
+在开区间上 \(d'>0\)，且
+\[
+       \frac{d''}{d'}=2\cot x-
+                \frac{4-3u^2}{2-u^2}\frac{2\sin^2 x}{3 B(x)} .
+\]
+当 \(x\ge\pi/2\) 时已经非正。设 \(0<x<\pi/2\)，令 \(r=\sin x\)。
+直接求导给出
+\[
+   B(x)\le\frac1{\cos x}
+             \left(\frac{2r^3}{3}-\frac{2r^5}{15}-\frac{8r^7}{105}\right).
+\]
+事实上右边减左边的导数为 \(16r^8/(35\cos^2x)\)，且差在零处为零。
+特别 \(B(x)/\sin^3x\) 递增，其上界为 \(\pi/2\)，
+从而 \(u^2\le 2^{-2/3}r^2\le2r^2/3\)。于是
+\[
+ \frac{3\cos x\,B(x)}{r^3}
+   \le 2-\frac25r^2-\frac8{35}r^4
+   \le 2-\frac{r^2}{3-r^2}
+   \le 2-\frac{u^2}{2-u^2}.
+\]
+这就是 \(d''\le0\) 的充分条件。
+把 \(d\) 在 \(\pi\) 以后延为常数，它非负、递增、凹且在零处为零，
+故次可加。球面距离的三角不等式给出最后的断言。
+\end{proof}
+
+\begin{thm}\label{thm:ag-semi-metric}
+\eqref{eq:ag-semi-model} 给出的
+\[
+             D(g_1,g_2)=e^{-t(g_1)/5}q(g_1^{-1}g_2)
+\]
+是乘法相似距离，且
+\[
+      |1-e^{-t/5}|\le q(t,k)\le1+e^{-t/5}.
+\]
+\end{thm}
+
+\begin{proof}
+先看同一分支内的三个点。记 \(p=4/5\)，置
+\[
+ \begin{split}
+    A(t)&=\cosh(t/5)-2^{p-1}\cosh(t/4)^p,\\
+    B_0(t)&=2^{p-1}\cosh(t/4)^{p-2},\\
+    C(\theta,y)&=\cos^2(\theta/2)P(x).
+ \end{split}
+\]
+由定义直接展开得
+\[
+   q(t,k)^2=1+e^{-2t/5}
+         -2e^{-t/5}\big(A(t)+B_0(t)C(k)\big)
+\]
+对偶元 \(k\) 成立。两时间核 \(A,B_0\) 都是正定函数，
+且 \(A(0)+B_0(0)=1\)。
+具体地，令 \(a_i=e^{t_i/2}\)，则
+\[
+       A(t_i-t_j)=
+          \frac{a_i^p+a_j^p-(a_i+a_j)^p}{2(a_i a_j)^{p/2}}.
+\]
+分子为
+\(\int_0^\infty(1-e^{-a_i u})(1-e^{-a_j u})u^{-1-p}du\)
+乘以正常数，由缩放和逐项相减可知。
+\(B_0(t_i-t_j)\) 则是
+\((a_i a_j)^{(2-p)/2}(a_i+a_j)^{-(2-p)}\)
+乘以正常数，直接用 Gamma 积分即可。
+
+三个角点的 \(\cos^2\big((\theta_i-\theta_j)/2\big)\) 矩阵半正定。
+奇支的两个角点相除时，角差可能反号，余弦平方不受影响。
+三个 \(y_i\) 上的 \(P(x_{ij})\) 矩阵也半正定。
+确实这三个数为引理 \ref{lem:ag-semi-angle} 的三边长的余弦，
+各边长均在 \([0,\pi/2]\)，满足三角不等式。
+若边长为 \(a,b,c\)，则
+\(\cos(a+b)\le\cos c\le\cos(a-b)\)，
+这等价于相应的三阶 Gram 行列式非负。
+故由 Schur 乘积定理，
+\(\big(A(t_i-t_j)+B_0(t_i-t_j)C(k_i^{-1}k_j)\big)\)
+为对角元一的半正定矩阵。
+将对应的三个单位向量分别乘 \(e^{-t_i/5}\)，
+其两两欧氏距离恰为所给 \(D\)。这也证明同支距离的双侧界。
+
+若两点分支不同，写 \(r_i=e^{-t_i/5}\)，则
+\(D(g_i,g_j)=(r_i^5+r_j^5)^{1/5}\)。
+同一分支的两点距离在 \([|r_i-r_j|,r_i+r_j]\) 内。
+故任一跨分支三角形的三角不等式由 \(\ell^5\) 的反三角不等式及
+\((r_i^5+r_j^5)^{1/5}\ge r_i\) 给出。
+正定性由原公式只在单位元有 \(q=0\) 得出，
+相似性则是定义的直接推论。
+\end{proof}
+
+这个模型说明，若要排除半单核，至少需要利用超出上述点态距离、
+时间边缘、复乘校准和共轭不变性的条件。
+特别要将全体紧集的合成律用于非平凡的角集合，
+或使用来自谱和算术的额外信息。
+
+\section{半单核模型中的任意三点概率耦合}
+\label{sec:ag-semi-coupling}
+
+上一节的半单核模型甚至具有比共线耦合更强的性质。
+在基底 \(\R\times{\rm Pin}(2)\) 的任一非单位元 \(g\) 上，
+以 \(\mu_g\) 表示其 \({\rm SU}(2)\) 纤维的条件概率。
+若 \(g\) 在偶支，记 \(z=e^{-t/2+i\theta}\)，令
+\[
+      a_g=\frac{|1-z|}{1+|z|}.
+\]
+奇支令 \(a_g=1\)。对 \(0<a\le1\) 置
+\[
+  w(x)=\frac{\Omega(x)^{1/3}}{\sqrt{1-\Omega(x)^{2/3}}},\quad
+  G(u)=\frac{u^3}{(1+u^2)^{3/2}},\qquad
+  F_a(x)=G(w(x)/a).
+\]
+由前面的同一换元，\(\mu_g\) 是中心概率，其类角分布函数为 \(F_{a_g}\)。
+特别 \(F_1=\Omega\)，且
+\[
+         \frac{d F_a}{d\Omega}=
+           \frac{a^2}{(a^2+(1-a^2)\Omega^{2/3})^{5/2}}
+\]
+随角度不增。
+
+\begin{lem}\label{lem:ag-semi-w}
+若 \(x,y\ge0,\ x+y<\pi\)，则
+\(w(x+y)\ge w(x)+w(y)\)。
+函数 \(w(x)w(\pi-x)\) 在 \((0,\pi/2]\) 上不增。
+\end{lem}
+\begin{proof}
+对任意 \(c>0\)，比较 \(v\mapsto\Omega(2\arctan v)\) 和
+\(v\mapsto G(cv)\)。二者在正半轴的导数比为
+\[
+      \frac{16}{3\pi c^3}\frac{(1+c^2v^2)^{5/2}}{(1+v^2)^3}.
+\]
+此比的导数符号为 \(5c^2-6-c^2v^2\) 的符号，且比值在无穷远趋零。
+两个分布函数的差在两端为零，故在开区间内至多从负变正一次，
+不可能从正变负。因 \(G\) 递增，这证明
+\(w(x)/\tan(x/2)\) 不减。第一项由正切的加法公式给出。
+
+再令 \(r=\Omega(x)\)，则
+\[
+   \frac{d}{dr}\log w(\Omega^{-1}(r))
+      =\frac{1}{3(r-r^{5/3})}.
+\]
+在 \(0\le r\le1/2\) 上，
+\((r-r^{5/3})-((1-r)-(1-r)^{5/3})\)
+为端点为零的凹函数，故非负。
+由 \(\Omega(\pi-x)=1-\Omega(x)\) 得第二项。
+\end{proof}
+
+\begin{thm}\label{thm:ag-semi-coupling}
+给定 \(0<a\le b\le c\le1,\ c\le a+b\)。
+存在耦合的三个 \({\rm SU}(2)\) 元素，各自为中心分布，类角分布函数依次为
+\(F_a,F_b,F_c\)，并且三者乘积为单位元。
+特别地，对任意 \(g,h,gh\) 均非单位元的基底点，存在
+\[
+       X\sim\mu_g,\qquad Y\sim\mu_h,\qquad Z\sim\mu_{gh},
+       \qquad XY=Z\quad\text{几乎处处}.
+\]
+\end{thm}
+
+\begin{proof}
+以均匀变量 \(r\in(0,1)\) 参数化前两个角
+\[
+       X(r)=F_c^{-1}(r),\quad Y(r)=F_b^{-1}(r),\qquad X(r)\ge Y(r).
+\]
+我们要构造分布为 \(F_a\) 的第三个角 \(Z\)，满足
+\[
+         X-Y\le Z\le U:=\min(X+Y,2\pi-X-Y).
+\]
+简单共用分位点通常会破坏第二个上界。
+记 \(H\) 为随机变量 \(U\) 的分布函数，取
+\[
+                         Z=F_a^{-1}(H(U)).
+\]
+由于 \(X+Y\) 连续严格递增且取遍 \((0,2\pi)\)，
+\(H\) 连续严格递增，故 \(Z\) 确有规定分布。
+
+对 \(0<u<\pi\)，设 \(r_l,r_r\) 分别满足
+\(X+Y=u,2\pi-u\)，用 \(X_l,Y_l,X_r,Y_r\) 表示对应的四个角。
+我们先证
+\begin{equation}\label{eq:ag-semi-r}
+         \pi-Y_r\le X_l,\qquad X_r-Y_r\le X_l-Y_l .
+\end{equation}
+确实，令 \(e=\pi-X_r,\ f=\pi-Y_r\)，则
+\(0<e\le f,\ e+f=u\)。由引理 \ref{lem:ag-semi-w} 的第二项和对称性，
+\(w(e)w(\pi-e)\ge w(f)w(\pi-f)\)，因而
+\[
+            \frac{w(f)}{w(e)}
+                 \le \frac{w(X_r)}{w(Y_r)}
+                 =\frac cb=\frac{w(X_l)}{w(Y_l)} .
+\]
+又 \(X_l+Y_l=e+f\)，得到 \(f\le X_l\)，即 \eqref{eq:ag-semi-r}。
+
+由于 \(H(u)=r_l+1-r_r\ge r_l\)，
+\[
+     F_a^{-1}(H(u))\ge F_a^{-1}(r_l)\ge X_l-Y_l .
+\]
+最后一步用 \(w(X_l)-w(Y_l)=(c-b)G^{-1}(r_l)\le a G^{-1}(r_l)\)
+及引理 \ref{lem:ag-semi-w} 的超可加性。
+这与 \eqref{eq:ag-semi-r} 一起给出两支上的下界。
+
+为证上界，注意 \(\Omega(x+y)\ge\Omega(x)+\Omega(y)\)
+当 \(x,y\ge0,\ x+y\le\pi\) 时成立。
+这是因为 \(\Omega'(x)=2\sin^2 x/\pi\) 关于中点对称且单峰，
+同长度区间在端点处积分最小。
+由 \(Y_l+(\pi-Y_r)\le u\) 得
+\[
+                 \Omega(Y_r)-\Omega(Y_l)\ge1-\Omega(u).
+\]
+又 \(Y_l\le u\)，而 \(d F_b/d\Omega\) 不增。
+将两个区间按 \(\Omega\) 坐标比较即得
+\(F_b(Y_r)-F_b(Y_l)\ge1-F_b(u)\)。
+所以
+\[
+            H(u)=1-F_b(Y_r)+F_b(Y_l)\le F_b(u)\le F_a(u),
+\]
+这证明上界。
+
+在单位四元数表示中，给定前两个类角 \(x,y\)，
+改变两旋转轴的夹角 \(\varphi\)，乘积实部为
+\(\cos x\cos y-\sin x\sin y\cos\varphi\)。
+故上述两个界恰保证可选三元使乘积为一。
+对它们同时作均匀随机共轭，三个分布即为所要求的中心分布。
+各边的地位对称，且反演不改中心分布。
+
+最后，若三个基底点均在偶支，要验证的正是
+\(d(z_1,z_2)=|z_1-z_2|/(|z_1|+|z_2|)\)
+对 \(1,z,zw\) 满足三角不等式。
+写 \(R_i=|z_i|\)，有
+\[
+ d(z_i,z_j)^2=1-
+      2\frac{R_iR_j+\Re(z_i\overline{z_j})}{(R_i+R_j)^2}.
+\]
+第二项为对角元一的半正定核，可由
+\((R_i+R_j)^{-2}=\int_0^\infty t e^{-t R_i}e^{-t R_j}dt\)
+立即得到。于是 \(d\) 是 Hilbert 空间距离乘一个常数。
+若有奇支，三个参数中两个为一，已自动满足三角不等式。
+\end{proof}
+
+上述构造对基底点不要求共线。
+因此仅凭共线三点耦合以及由此得到的二进路径提升，
+无法排除此半单核模型。这里依然没有证明全部紧集的合成下界。
+
+\section{半单核模型的中心球合成不等式}\label{sec:ag-semi-ball}
+
+记 \(B_r\subset{\rm SU}(2)\) 为类角至多 \(r\) 的闭球，
+半径超过 \(\pi\) 时取全群。
+对偶支基底点 \(z=e^{-t/2+i\theta}\ne1\) 定义
+\(
+       M_z(A)=\int_A f_+(t,\theta,y)\,dy
+\)，\(dy\) 为 Haar 概率。
+由球面三角不等式及沿同一条大圆相乘，
+\(B_rB_s=B_{r+s}\)。
+\begin{lem}\label{prop:ag-semi-ball}
+对任意 \(z,v,zv\in\C^\times\setminus\{1\}\) 和 \(r,s>0\)，有
+\[
+ M_{zv}(B_{r+s})^{-1/2}
+      \le M_z(B_r)^{-1/2}+|z|M_v(B_s)^{-1/2}.
+\]
+即从紧集合成下界得到的纤维必要条件对这些中心球全都成立。
+\end{lem}
+\begin{proof}
+记
+\(A=|1-z|,\ B=|z||1-v|,\ C=|1-zv|\)，
+并记 \(a=a_z,\ b=a_v,\ c=a_{zv}\)。
+由前面的公式，对 \(r\ge\pi\) 约定 \(w(r)=+\infty\)，有
+\[
+ M_z(B_r)^{-1/2}=A(1+a^2/w(r)^2)^{3/4}
+       =\big\|(A,A(a/w(r))^{3/2})\big\|_{\ell^{4/3}} .
+\]
+右边第一坐标满足通常三角不等式。
+为证第二坐标也有三角不等式，先注意
+\[
+            d_p(x,y)=\frac{|x-y|}{(|x|+|y|)^p},\quad x,y\in\C^\times,
+\]
+在 \(1/2\le p\le1\) 时为距离。
+写 \(R_i=|x_i|\)，则
+\[
+ d_p(x_i,x_j)^2=(R_i+R_j)^{2-2p}
+       -\frac{2(R_iR_j+\Re(x_i\overline{x_j}))}{(R_i+R_j)^{2p}}.
+\]
+第二项带负号前是半正定核，由 Gamma 积分立即得到。
+第一项在系数和为零的实向量上给出非正二次型，由
+\(r^\alpha=\mathrm{const}\int_0^\infty(1-e^{-rt})t^{-1-\alpha}dt\)
+对 \(0<\alpha<1\) 得出，端点直接验证。
+故以任意固定点为原点、按余弦定理构造的 Gram 矩阵均半正定，
+这给出距离的三角不等式。
+
+在 \(1,z,zv\) 上应用 \(p=3/5\)，得
+\[
+         C^{2/5} c^{3/5}\le A^{2/5}a^{3/5}+B^{2/5}b^{3/5}.
+\]
+当 \(r+s<\pi\) 时，由引理 \ref{lem:ag-semi-w} 及 Hölder 不等式，
+\[
+   C(c/w(r+s))^{3/2}
+    \le\frac{(A^{2/5}a^{3/5}+B^{2/5}b^{3/5})^{5/2}}
+             {(w(r)+w(s))^{3/2}}
+    \le A(a/w(r))^{3/2}+B(b/w(s))^{3/2}.
+\]
+当 \(r+s\ge\pi\) 时左边为零。最后用 \(\ell^{4/3}\) 三角不等式。
+\end{proof}
+
+\section{多条中间支路的联合合成不等式}
+\label{sec:ag-branch}
+
+本节不只使用单个样本的紧集乘积不等式。
+我们回到《HW-Beyond》式 \texttt{loc-deep}、\texttt{loc-shallow}、
+\texttt{loc-multibox} 的整格比较，即该文源码第 1955--2029、
+2223--2245 行的论证。保留其样本 \(\Xi\)、时间权 \(R=e^t\) 和单位元 \(e\)。
+这里的结论也适用于非中心样本。
+
+取非空紧集 \(V_1,\ldots,V_m\) 及 \(J_1,\ldots,J_m\)。
+记 \(W=\bigcup_i V_i J_i\)，假设
+\(\{e\},V_1,\ldots,V_m,W\) 两两不交。
+各个 \(V_i J_i\) 之间允许相交。
+置
+\[
+    d_i=\Xi(V_i),\quad c_i=(\inf_{V_i}R)\Xi(J_i),\qquad
+    E_i(a)=(\sup_{V_i}R)
+      \int \max_{\substack{j\ne i\\y\in V_i^{-1}V_j\\a_j>0}}
+                    (a_i+a_j)\,d\Xi(y) .
+\]
+空最大值取零，\(a=(a_1,\ldots,a_m)\in[0,1]^m\)。
+定义
+\[
+      B(a)=\sum_i a_i d_i,\qquad
+      C(a)=\max\bigl(0,\min_{i:a_i>0}\{(1-a_i)c_i-E_i(a)\}\bigr)
+           \quad (a\ne0).
+\]
+
+\begin{thm}\label{thm:ag-branch}
+几乎必然同时对所有上述紧集及有限链
+\(0=a^{(0)}\le a^{(1)}\le\cdots\le a^{(n)}\le\mathbf 1\)
+成立下式。链的比较按每个坐标进行，且 \(a^{(1)}\ne0\)。
+\begin{equation}\label{eq:ag-branch}
+     \Xi(W)\ge
+       \min\left\{B(a^{(n)}),
+              \min_{1\le j\le n}\big\{B(a^{(j-1)})+C(a^{(j)})\big\}\right\}.
+\end{equation}
+特别地，若 \(a\ne0\) 且
+\begin{equation}\label{eq:ag-branch-hyp}
+                 E_i(a)\le(1-a_i)c_i\qquad(a_i>0),
+\end{equation}
+则
+\begin{equation}\label{eq:ag-branch-min}
+       \Xi\Big(\bigcup_i V_i J_i\Big)
+              \ \ge\ \min\Big\{\sum_i a_i\Xi(V_i),
+                                 \min_{i:a_i>0}c_i\Big\}.
+\end{equation}
+当 \(m=1,a_1=1\) 时恢复原合成下界。
+多条支路时允许每一个中间集合 \(V_i\) 使用不同的右乘集合 \(J_i\)。
+\end{thm}
+
+\begin{proof}
+先固定紧集及有限链。在群内取闭包紧且两两分离的开邻域
+\(U,P_1,\ldots,P_m,Q\) 分别包含 \(\{e\},V_1,\ldots,V_m,W\)，
+使 \(\bar U V_i\subset P_i,\ \bar P_i J_i\subset Q\)。
+选值域在 \([0,1]\) 的光滑截断 \(\alpha,\phi_i,\omega\)，
+支撑分别紧含于 \(U,P_i,Q\)，
+依次在 \(e,\bar U V_i,\bigcup_i\bar P_i J_i\) 的邻域取一。
+所有核放在同一充分宽的带 \(T\) 中。
+对增量 \(b\) 写 \(K(b)\subset T\)，以
+\(D_s\) 表示标量深度为 \(s\) 的下移。
+这里只用《HW-Beyond》中的性质，即深度为非负可积随机变量，
+下移保和、交、像及饱和子格，连续两次下移时深度相加。
+令
+\[
+       K_a=K(\textstyle\sum_i a_i\phi_i)
+           =\bigcap_{i:a_i>0}K(a_i\phi_i),\quad K_0=T.
+\]
+记 \(c_i',E_i'(a),C'(a)\) 为把相应表达式中的 \(V_i\) 全部换成
+\(\bar P_i\) 后的量；右乘集合 \(J_i\) 保持不变。
+
+第一步证明
+\begin{equation}\label{eq:ag-branch-out}
+                     K(\omega)\subset K_a+D_{C'(a)}T
+                           \qquad(a\ne0).
+\end{equation}
+对 \(a_i>0\) 记 \(M_i=T/K(a_i\phi_i)\)，
+\(L\) 为 \(T\) 在 \(\bigoplus_i M_i\) 中的像。
+原单块下侧深度比较给出 \(K(\omega)\) 在第 \(i\) 项上的像包含于
+\(D_{(1-a_i)c_i'}M_i\)，因为 \(\omega\) 在
+\(\bar P_i J_i\) 邻域等于一。若 \(a_i=1\)，用平凡包含即可。
+另一方面，把多块上侧深度比较用于第 \(i\) 项与其余所有项，
+得 \(K(\sum_{j\ne i}a_j\phi_j)\) 在 \(M_i\) 上的像包含
+\(D_{E_i'(a)}M_i\)。该核在其余项的像为零。
+故
+\[
+                      L\supset\bigoplus_i D_{E_i'(a)}M_i .
+\]
+为避免把格的包含逐样本解释，记 \(K(\omega)\) 的像为 \(M\)，令
+\[
+   s=C'(a),\qquad
+   u=\max_{i:a_i>0}\big(s+E_i'(a)-(1-a_i)c_i'\big)_+ .
+\]
+则 \(\min(s,u)=0\)。由各项上的深度下界，
+\(D_u M\subset\bigoplus_i D_{s+E_i'(a)}M_i\subset D_s L\)。
+又 \(M\subset L\)，所以
+\(M=D_u M+D_s M\subset D_s L\)。
+取原像并用 \(T\to L\) 的核为 \(K_a\)，即得 \eqref{eq:ag-branch-out}。
+
+第二步，对充分小的 \(\epsilon>0\) 有
+\begin{equation}\label{eq:ag-branch-in}
+    K_a\subset K(\epsilon\alpha)+D_{B_\epsilon(a)}T,
+    \qquad
+    B_\epsilon(a)=(\inf_U R)\sum_i(a_i-\epsilon)_+\Xi(V_i).
+\end{equation}
+这用单块下侧深度比较的原证明，允许第二增量有数个不同的平台。
+具体地，取 \(\epsilon'>\epsilon\)，在第一平台附近用高度
+\(\epsilon'\) 的剖面 \(r\)，支撑于 \(U\)。
+用于标量比较的另一个测试在 \(V_i\) 的邻域分别取高度
+\((\inf_U R)(a_i-\epsilon')_+\)，然后于稍大邻域截断。
+正高度的这些邻域可取得两两分离。
+若 \(z\) 属于第 \(i\) 个正平台的支撑且 \(yz^{-1}\in\supp r\)，
+则 \(\phi_i(y)=1\)，且 \(R(y)\ge R(z)\inf_U R\)。
+这正是《HW-Beyond》源码第 1980--1989 行所用的物理深度比较。
+先让单位元处的辅助测试缩小，再令外截断缩到各 \(V_i\)，
+最后使 \(\epsilon'\downarrow\epsilon\) 即得所示和式。
+
+第三步，设 \(X_j=K_{a^{(j)}}\)，
+\(Y_j=D_{C'(a^{(j)})}T\) 对 \(1\le j\le n\) 定义，
+并令 \(Y_0=0\)。
+\(X_j\) 递减，\(Y_j\) 递增。
+由 \eqref{eq:ag-branch-out} 和模律，
+\[
+    K(\omega)\subset
+         \bigcap_{j=0}^n(X_j+Y_j)
+            =X_n+\sum_{j=1}^n(X_{j-1}\cap Y_j).
+\]
+该恒等式由对 \(j\) 归纳两次使用模律得到，
+对完备格可用有限链逼近。
+由于 \(X_{j-1}\) 饱和，
+\(X_{j-1}\cap Y_j=D_{C'(a^{(j)})}X_{j-1}\)。
+故在正秩格 \(T/K(\epsilon\alpha)\) 中，由 \eqref{eq:ag-branch-in}，
+\(K(\omega)\) 的像落在深度至少
+\[
+ M_\epsilon=\min\left\{ B_\epsilon(a^{(n)}),
+   \min_{1\le j\le n}
+     \{B_\epsilon(a^{(j-1)})+C'(a^{(j)})\}\right\}
+\]
+的下移内。
+上侧深度比较又给该像包含深度
+\((1+\epsilon)(\sup_U R)\Xi(\bar U^{-1}\bar Q)\)
+的下移。因此 \(M_\epsilon\) 不超过后一深度。
+取 \(\epsilon\downarrow0\)，再收缩全部邻域。
+各紧集乘积的外连续性给 \eqref{eq:ag-branch}。
+
+上述证明先用于可数稠密中心和有理半径的闭球有限并与有理链。
+一般紧集用这样的有限并从外逼近，各项收敛，
+因与单位元分离而均由固定紧集上的有限质量控制。
+有限链可按坐标向上作有理取整逼近，保留全部零坐标与顺序，
+故可取公共满测集。
+最后在 \eqref{eq:ag-branch-hyp} 下令 \(a^{(j)}=ja/n\)，
+则 \(C(a^{(j)})\ge(1-j/n)\min_{i:a_i>0}c_i\)。
+令 \(n\to\infty\)，得到 \eqref{eq:ag-branch-min}。
+\end{proof}
+
+\section{由远左侧的零极点判定整个无穷处表示}
+\label{sec:ag-divisor}
+
+本节仍以酉变量 \(w\) 书写，令 \(z=w-1/2\)，
+\(d=\dim V\)。在前文单个共同样本上的复乘标架中，
+令 \(W_n=V\otimes U_n\otimes\rho_n\)，其中 \(\rho_n\)
+为一维有限像特征。我们只取满足以下两项的测试：
+\(W_n\) 无全局平凡分量，且所有删点的边界素数幂矩均消失。
+这可在适用《HW-Wild》深分歧消失结论时，
+用在各删点足够深的 Dirichlet 特征实现。
+也可把上述两项直接作为测试的假设。
+奇元处 \(\chi_{U_n}=0\)，偶支的有限标签平凡，故正时间无穷处核不受扭曲影响。
+
+记 \(L_n(w)\) 为相应删点函数，
+\(X=e^{-t/2}\)。采用本文 (A1) 的归一化，置
+\begin{equation}\label{eq:ag-Fn}
+  F_n(X)=X^{-1}A_{W_n}(t),\qquad
+  G_n(X)=F_n(X)-\frac{dX^n}{1-X^2} .
+\end{equation}
+先只在 \(0<X<1\) 上定义。
+由 (A2) 及 \eqref{eq:ag-sparse-delta}，
+\(G_n(1-)\) 存在，且
+\begin{equation}\label{eq:ag-Gn}
+              -\Re G_n(1-)=\Delta_n,\qquad
+                           n\Delta_n\longrightarrow c_V .
+\end{equation}
+本节中有限阶亚纯函数指两个有限阶整函数之商，
+零点阶按正数计，极点阶按负数计。
+
+\begin{lem}\label{lem:ag-divisor}
+若 \(L_n\) 在全平面有单值有限阶亚纯延拓，且它在
+\(\Re w\le0\) 的除子除有限个点外都位于
+\(\{-k/2:k\in\Z_{\ge0}\}\)，则对 \(0<X<1\) 有
+\begin{equation}\label{eq:ag-divisor-sum}
+       F_n(X)=\sum_{k\ge0}a_{nk}X^k+
+                   \sum_{\lambda\in E_n}m_\lambda X^{-2\lambda},
+      \qquad a_{nk}=\operatorname{ord}_{w=-k/2}L_n(w) .
+\end{equation}
+这里 \(E_n\) 为有限个例外点，\(m_\lambda\) 是相应有符号阶数。
+幂级数在 \(|X|<1\) 正规收敛。
+\end{lem}
+\begin{proof}
+令 \(\mathcal L(z)=L_n(1/2+z)\)，考虑亚纯商
+\[
+                    \mathcal R(z)=\mathcal L(z)/
+                                           \overline{\mathcal L(-\bar z)}.
+\]
+其对数导数为《HW-Beyond》源码第 910--912 行反射恒等式左边。
+由中心线延拓，中心线上的除子在该商中逐点抵消，
+\(\mathcal L\) 在开右半平面无零极点，
+在 \(-1/2<\Re z<0\) 亦无零极点。
+故 \(\mathcal R\) 的左侧除子恰为
+\(\lambda-1/2\) 处的 \(m_\lambda\)，其中也包括
+\(\lambda=-k/2\) 的阶数 \(a_{nk}\)。
+右侧为反射后的相反阶数。
+
+取充分大的正整数 \(N\)。
+对分子、分母各用 Hadamard 乘积，求对数导数后再求 \(N\) 次导，
+多项式项全消，得到
+\[
+   \left(\frac{\mathcal R'}{\mathcal R}\right)^{(N)}(z)
+        =(-1)^N N!\sum_\alpha
+                  \frac{\operatorname{ord}_\alpha\mathcal R}{(z-\alpha)^{N+1}} .
+\]
+取 \(N\) 足够大后，右侧在虚轴上一致绝对收敛，
+因为除有限例外外各极点为实数，且有限阶给出除子计数的多项式界。
+故可对任意支撑在正时间的光滑紧支撑测试逐项逆 Fourier 变换。
+采用双边 Laplace 核 \(e^{-zt}\)，
+左侧极点 \(\alpha\) 的单位阶数贡献
+\((-t)^N e^{\alpha t}\)，右侧极点只在负时间有贡献。
+另一方面，《HW-Beyond》源码第 2840--2852 行的分布恒等式
+与所有删点矩的消失表明，正时间恰得
+\((-t)^N A_{W_n}(t)\)。
+除去共同因子，再乘 \(e^{t/2}\) 得
+\eqref{eq:ag-divisor-sum}。
+两边连续，故对所有正时间成立。
+有限阶给出的计数界也给幂级数的正规收敛。
+\end{proof}
+
+\subsection{以一段共同的复时间正则弧代替阶数不等式}
+
+\begin{cor}\label{cor:ag-divisor-PC}
+保留引理 \ref{lem:ag-divisor} 对无穷多个 \(n\) 的前提。
+设 \(\lvert a_{nk}\rvert\ll_n (1+k)^{D}\)，
+其中 \(D\) 是不随 \(n\) 改变的非负整数。
+例如 \(L_n\) 可写成两个阶有共同上界的整函数之商时，
+由 Jensen 公式可取这样的 \(D\)。
+若有一个非空开圆弧 \(I\subset\{|X|=1\}\)，
+每个 \(F_n\) 均能全纯延拓通过 \(I\)，则定理
+\ref{thm:ag-divisor} 的所有结论仍成立，无须
+\eqref{eq:ag-divisor-tail}。
+这里 \(F_n\) 的延拓沿 \eqref{eq:ag-divisor-sum} 的任意局部对数支理解。
+各函数延拓的邻域可不相同。若 \(a_{nk}\) 对每个 \(n\) 各自最终同号，
+则也无须关于 \(D\) 的一致性。
+\end{cor}
+
+\begin{proof}
+从 \(F_n\) 减去有限例外项，得到整系数幂级数
+\(P_n(X)=\sum_k a_{nk}X^k\)，仍能通过该弧延拓。
+由
+\href{https://people.math.ethz.ch/~airibar/Polya_Carlson.pdf\#page=14}
+{Pólya--Carlson 定理和 Fatou 的有理情形}，
+\(P_n\) 是有理函数，且全部极点为单位根。
+若收敛半径大于一，由整系数已知 \(P_n\) 为多项式。
+由增长界，沿任意半径有 \(P_n(X)=O_n((1-|X|)^{-D-1})\)，
+所以极点阶不超过 \(D+1\)。
+若各列最终同号，由 \eqref{eq:ag-Gn} 在实半径处
+\(P_n(r)=O_n((1-r)^{-1})\)，三角不等式给同一个界于所有半径，
+故此时可取极点阶界为一。
+
+极点随代数共轭同时出现，因为有理函数的系数可取在 \(\Q\) 中。
+例如用 Fatou 给出的分母 \((1-X^p)^q\) 消去所有极点，
+所得多项式具有整系数。
+圆弧 \(I\) 与所有充分高阶的本原单位根集合都有交点。
+确实，按互素条件容斥，\(m\) 次本原单位根在弧中的数目为
+\[
+                 \frac{|I|}{2\pi}\varphi(m)+O(2^{\omega(m)}),
+\]
+其中 \(\omega(m)\) 是不同素因子数；
+\(\varphi(m)/2^{\omega(m)}\to\infty\) 由乘积公式即得。
+故所有 \(P_n\) 的极点阶数及其作为单位根的阶均有共同上界。
+
+选固定整数 \(M,B\ge1\) 使全部
+\(R_n(X)=(1-X^M)^B P_n(X)\in\Z[X]\)。
+因 \(P_n\) 在一处至多为单极点，且 \(dX^n/(1-X^2)\) 也如此，
+\(G_n(1-)\) 落在一个固定有理离散格中。
+详细地，取公共分母
+\((1-X^2)(1-X^M)^B\)，其在 \(1\) 处为 \(B+1\) 阶零，
+首个非零 Taylor 系数的绝对值为 \(2M^B\)；
+分子为整系数多项式，极限存在故低阶系数消失。
+有限例外在 \(X=1\) 只给一个整数。
+因此 \(\Delta_n\in(2M^B)^{-1}\Z\)。
+用 \eqref{eq:ag-Gn} 及前一定理后半段的论证即可。
+\end{proof}
+
+以上判据的全平面有限阶、极点位置或共同圆弧条件
+均是额外输入。仅有《HW-Beyond》的开带延拓并未给出这些条件。
+
+\begin{thm}\label{thm:ag-divisor}
+设对某个无界正整数集 \(\mathcal I\) 中的每个 \(n\)，
+\(L_n\) 满足引理 \ref{lem:ag-divisor} 的假设。
+另假定以下某一个不等式对所有充分大的 \(k\) 成立：
+\begin{equation}\label{eq:ag-divisor-tail}
+                 a_{nk}+a_{n,k+1}\le d
+       \qquad\text{或}\qquad
+                 a_{nk}+a_{n,k+1}\ge d .
+\end{equation}
+方向和阈值均可依赖 \(n\)。于是 \(V|_J=1\)，
+且 \(V(g_t)=1\)，即没有时间漂移。
+特别地，复乘圆上的全部权为整数。
+
+若对其中任意无穷多个 \(n\ge3\) 另有
+\begin{equation}\label{eq:ag-divisor-hodge}
+  \operatorname{ord}_{w=-n/2} L_n(w)
+     =\operatorname{ord}_{w=-(n-3)/2} L_n(w)=0 ,
+\end{equation}
+则 \(V|_H\simeq U^{\oplus d/2}\)。
+\end{thm}
+\begin{proof}
+由 \eqref{eq:ag-divisor-sum}，函数
+\[
+ (1+X)\left(G_n(X)-\sum_{\lambda\in E_n}m_\lambda X^{-2\lambda}\right)
+           =(1+X)\sum_{k\ge0}a_{nk} X^k-\frac{dX^n}{1-X}
+\]
+具有整系数，且由 \eqref{eq:ag-divisor-tail} 知它的系数最终同号。
+当 \(X\uparrow1\) 时，左边有有限极限。
+单调收敛表明非零系数只能有有限多个。
+故 \(2G_n(1-)\in\Z\)，此处每个有限例外只贡献整数的两倍。
+由 \eqref{eq:ag-Gn} 必有 \(c_V=0\)，
+于是定理 \ref{thm:ag-cm-tail} 给 \(V|_J=1\)。
+
+把 \(V\) 在时间和复乘圆上共同对角化，权和频率记作 \(w_j,b_j\)。
+由精确投影，对每个 \(n\in\mathcal I\) 有
+\begin{equation}\label{eq:ag-divisor-weights}
+ F_n(X)=\frac1{2(1-X^2)}
+        \sum_{j=1}^d X^{-2ib_j}
+                 \left(X^{|n+w_j|}+X^{|n-w_j|}\right).
+\end{equation}
+若某个 \(b_j\ne0\)，展开几何级数即得无穷个非实指数，
+且同指数的各项系数均为正，无法抵消。
+这与 \eqref{eq:ag-divisor-sum} 只有有限个非实指数矛盾。
+具体地，在 \(t=-2\log X\) 处比较两展开，
+指数实部有局部有限的离散排列。
+从首个不同实部开始，除以相应实指数因子后，
+一个有限三角和趋于零。对各频率取 Cesàro 平均便知其系数全为零。
+这证明指数展开的唯一性。
+
+最后取满足 \eqref{eq:ag-divisor-hodge} 且
+\(n>\max_j|w_j|+2\) 的一个 \(n\)。
+若有偶权，\eqref{eq:ag-divisor-weights}
+中起于 \(X^{n-|w_j|}\) 的级数必含 \(X^n\)；
+若有绝对值至少为三的奇权，则该级数必含 \(X^{n-3}\)。
+二者均与 \eqref{eq:ag-divisor-hodge} 矛盾。
+故每个 \(w_j=\pm1\)，且奇元交换两个权空间、平方作用为负一，
+得到所述表示同构。
+\end{proof}
+
+\section{允许非实除子和无限多个偏离半整数的点}
+\label{sec:ag-divisor-extra}
+
+继续假设删点矩已经消失，\(L_n\) 全平面单值有限阶亚纯。
+本节不再假设左侧除子都在半整数位置。
+取带符号的局部有限点测度
+\[
+ \nu_n=\sum_{\Re\lambda\le0}
+                \operatorname{ord}_\lambda L_n\,\delta_{-\lambda},\qquad
+ \eta_n=\nu_n+\tau_{1/2}\nu_n
+                     -d\sum_{k\ge n}\delta_{k/2},
+\]
+其中 \(\tau_{1/2}\) 把每个点向右移 \(1/2\)。
+它们在闭右半平面上，按总变差计的点数有多项式增长。
+在所用公式中写 \(\eta_n(\{r\})=b_r\)。
+由引理 \ref{lem:ag-divisor} 的同一证明，在 \(t>0\) 的分布意义下有
+\begin{equation}\label{eq:ag-eta}
+             (1+e^{-t/2})G_n(e^{-t/2})=\sum_r b_r e^{-rt}.
+\end{equation}
+确实，Hadamard 展开的极点 \(\alpha\) 离虚轴至少 \(1/2\)。
+在虚轴上按 \(|y|\le|\alpha|/2\) 及其余部分分开，
+\(\lvert iy-\alpha\rvert^{-N-1}\) 乘固定 Schwartz 测试的积分为
+\(O_N((1+|\alpha|)^{-N-1})\)，故求导后仍可逐项作逆变换。
+在正时间紧支撑光滑测试上反复分部积分，也直接给出右边的分布收敛。
+
+\begin{lem}\label{lem:ag-Laplace-discrete}
+设 \(\eta=\sum_r b_r\delta_r\) 为闭右半平面上局部有限的整系数点测度，
+除有限项外所有非零 \(b_r\) 同号。
+设其分布 Laplace 和在 \(t>0\) 由有界连续函数 \(H(t)\) 表示。
+下列条件中的任一条足以推出 \(\eta\) 只有有限多个非零项。
+\begin{enumerate}[label=(\roman*)]
+\item 对某个 \(D>0\)，
+\(N(R):=\sum_{|r|\le R}|b_r|=O((1+R)^D)\)，
+且除有限项外 \(|\arg r|\le\varphi<\pi/2\)，
+其中 \(D\varphi<\pi/2\)。
+\item \(N(R)=O((1+R)^D)\) 对某个 \(D<2\) 成立，
+且满足 \(|\Im r|>\Re r\) 的项按绝对值计在半径 \(R\) 内仅有 \(o(R)\) 个。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+删去有限多项并在必要时改变整体符号，设 \(b_r>0\)。
+在第一种情形，可取 \(p>D\) 且 \(p\varphi<\pi/2\)。
+因 \(\Re r\gg |r|\)，级数在正时间局部一致绝对收敛，
+乘 \(t^{p-1}e^{-st}\) 在正半轴积分可逐项进行。
+对 \(s>0\)，
+\[
+      \frac{s^p}{\Gamma(p)}
+           \int_0^\infty H(t)t^{p-1}e^{-st}dt
+        =\sum_r b_r \left(\frac{s}{s+r}\right)^p .
+\]
+右边每项实部非负，左边绝对值不超过 \(\|H\|_\infty\)。
+令 \(s\to\infty\) 并对实部用 Fatou 引理，得 \(\sum_r b_r<\infty\)。
+
+在第二种情形，固定 \(0<s<M\)，有
+\begin{equation}\label{eq:ag-resolvent}
+   \int_0^\infty H(t)(e^{-st}-e^{-Mt})dt
+           =\sum_r b_r\left(\frac{1}{s+r}-\frac{1}{M+r}\right).
+\end{equation}
+为说明边界合法性，用光滑截断在 \(t<\epsilon\) 和 \(t>T\)
+去掉测试函数，并在 \(2\epsilon\le t\le T/2\) 上不变。
+因为括号在零点消失，截断后的二阶导数的 \(L^1\) 范数
+对 \(\epsilon\to0,T\to\infty\) 有界，常数可依赖 \(s,M\)。
+两次分部积分给一致主函数 \(O_{s,M}((1+|r|)^{-2})\)，
+由 \(D<2\) 可和，故成立 \eqref{eq:ag-resolvent}。
+注意采用这个差是为了不预设原分布在时间零的任何取值。
+
+当 \(|\Im r|\le\Re r\)，括号实部非负，
+因为 \(\Re(1/(u+r))\) 对正 \(u\) 不增。
+其余点中 \(|r|\le M\) 的负部总和至多为 \(o(M)/M=o(1)\)。
+在 \(|r|>M,\ |\Im r|>\Re r\) 上，括号绝对值至多为 \(M/|r|^2\)，
+故用二进环求和也仅有 \(o(1)\)。
+由 \eqref{eq:ag-resolvent} 令 \(M\to\infty\)，
+对正部应用 Fatou 引理可得
+\[
+                   \sum_r b_r \Re\frac{s}{s+r}\le\|H\|_\infty .
+\]
+再次令 \(s\to\infty\)，即得 \(\sum_r b_r<\infty\)。
+整系数性在最后一步给出有限支撑。
+\end{proof}
+
+\begin{thm}\label{thm:ag-offgrid}
+对某个无穷的 \(n\) 集合，设上述 \(\eta_n\) 在有限集外具有同一符号，
+并满足引理 \ref{lem:ag-Laplace-discrete} 两种点数条件之一，
+所有界及方向都可依赖 \(n\)。
+则 \(V|_J=1\) 且无时间漂移。
+若再有 \eqref{eq:ag-divisor-hodge} 对任意无穷多个这样的 \(n\) 成立，
+仍可得 \(V|_H\simeq U^{\oplus d/2}\)。
+\end{thm}
+\begin{proof}
+\eqref{eq:ag-eta} 的左边在零点附近由 \eqref{eq:ag-Gn} 有界；
+在 \(t\ge1\) 则由时间边缘的上界有界。
+引理 \ref{lem:ag-Laplace-discrete} 给出 \(\eta_n\) 有限支撑。
+故 \(2G_n(1-)\in\Z\)，仍由 \eqref{eq:ag-Gn} 推出 \(V|_J=1\)。
+在 \eqref{eq:ag-divisor-weights} 两边乘 \(1+X\) 后，
+若有非零漂移，右边会给出无穷多个非实指数，
+系数仍为正，与 \eqref{eq:ag-eta} 的有限性矛盾。
+于是 \(F_n\) 只含非负整幂。
+由 \eqref{eq:ag-eta} 已知
+\(\nu_n+\tau_{1/2}\nu_n\) 在半整数格外最多有有限支撑。
+更直接地，\eqref{eq:ag-divisor-weights} 的收敛展开
+在正时间的 Laplace 反射式中给 \(L_n\) 的全部左侧除子。
+具体地，像《HW-Beyond》引理后的远端截断那样，
+对任意给定左半带，在核中减去该展开的充分多项，
+余项指数衰减且变换在所取带中全纯，
+故阶数正是各项系数。此后与定理 \ref{thm:ag-divisor} 的最后一步相同。
+\end{proof}
+
+例如，若每个所取 \(L_n\) 是阶至多一的整函数，
+远左侧每相邻两个半整数的零点阶之和最终至少为 \(d\)，
+则 \(\eta_n\) 最终非负。
+此时只需其余左侧零点都在某个固定开角小于 \(\pi\)、
+以负实轴为中线的角域内，或者其余左侧零点计数为 \(o(R)\)，
+便满足上述两种条件之一。
+第一种情形可取略大于一的 \(D\)，
+第二种可取任一介于一与二之间的 \(D\)。
+
+\section{除子任意变号时的稀疏性判据}
+\label{sec:ag-divisor-thin}
+
+保留 \eqref{eq:ag-eta}，不限制剩余除子的符号、辐角或在半整数格外的位置。
+零极点相距很近可相互抵消，故不要求剩余除子具有有限支撑。
+
+\begin{lem}\label{lem:ag-thin}
+设闭右半平面上有局部有限的整系数点测度
+\(\eta=\sum b_r\delta_r\)，按总变差计的点数 \(N(R)\)
+为 \(O((1+R)^D)\)。
+假设在正时间的分布意义下
+\(H(t)=\sum_r b_r e^{-rt}\)，
+其中 \(H\) 是连续函数，在 \(t\downarrow0\) 有有限极限 \(L\)。
+若有某个正整数 \(M\) 和某列 \(R_j\to\infty\) 使
+\begin{equation}\label{eq:ag-thin-hyp}
+ \sup_j\sum_{r\ne0}|b_r|
+     \min\big((|r|/R_j)^M,(R_j/|r|)^M\big)<\infty ,
+\end{equation}
+则 \(L\in\Z\)。
+特别地，\(\liminf_{R\to\infty}N(R)/\log R<\infty\) 足以推出结论。
+\end{lem}
+\begin{proof}
+记 \(w(x)=\min(|x|^M,|x|^{-M})\)。
+将 \(r\ne0\) 的点送到 \(x=r/R_j\)，得到测度 \(\eta_j\)。
+在任意避开零的紧环带内，正负两部分的总质量均一致有界。
+故可取同一子列，使两部分在去心闭右半平面上均模糊收敛，
+极限为 \(\eta^+,\eta^-\)。
+这里以正负部分分别取极限，允许相反符号的点合并。
+因每个原子质量均为正整数，
+每个这样的紧环带内只有有界多个点，
+故两个极限都是局部有限的整数原子测度。
+记 \(\eta_*=\eta^+-\eta^-\)。
+有 \(\int w\,d(\eta^++\eta^-)<\infty\)。
+
+取 \(\phi\in C_c^\infty(0,\infty)\)，要求
+\(\int t^a\phi(t)dt=0\) 对 \(0\le a\le M\) 成立。
+记 \(K(x)=\int\phi(t)e^{-xt}dt\)。
+Taylor 展开与分部积分给出
+\[
+             |K(x)|\ll_\phi \min(|x|^{M+1},|x|^{-M-1})
+                         \qquad(\Re x\ge0).
+\]
+故可由 \eqref{eq:ag-thin-hyp} 一致去掉两头，得到
+\[
+       \int K(x)d\eta_*(x)
+         =\lim_{j\to\infty}\int \phi(t)H(t/R_j)dt=0.
+\]
+这条等式迫使 \(\eta_*=0\)。
+取 \(s>0\)，逼近测试
+\(\phi_s=(d/dt)^{M+1}(t^{2M+2}e^{-st})\)。
+在括号内先乘去掉零点附近和无穷远的光滑截断，
+再求 \(M+1\) 次导。所得紧支撑测试自动满足全部矩条件。
+它们乘 \(t^{M+1}\) 的 \(L^1\) 范数及各自第 \(M+1\) 阶导数的
+\(L^1\) 范数一致有界，在零点处用括号内有 \(2M+2\) 阶零即可。
+因此存在上式同一类型的统一主函数，可以取极限，
+由 Laplace 变换得
+\[
+            \int \frac{x^{M+1}}{(s+x)^{2M+3}}\,d\eta_*(x)=0 .
+\]
+由于极限原子局部有限，左边在去心复平面上亚纯。
+确实，任意避开零且避开极点的紧集上，
+两端级数由 \(w\) 的可积性正规收敛。
+由恒等定理它恒为零，每个非零原子的最高极部遂迫使其系数为零。
+
+选 \(1<\alpha<2\)，使半径 \(\alpha\) 的圆上
+\(\eta^++\eta^-\) 无质量。
+再取 \(\psi\in C_c^\infty(0,\infty)\) 满足
+\(\int\psi=1\)，\(\int t^a\psi(t)dt=0\) 对 \(1\le a\le M\) 成立。
+这些条件可用 \(M+1\) 个不同点附近的小区间测试实现，
+因为矩条件的系数矩阵是 Vandermonde 矩阵的小扰动。
+其 Laplace 变换 \(K_\psi\) 在零点为
+\(1+O(|x|^{M+1})\)，在无穷远为 \(O(|x|^{-M-1})\)。
+于是
+\[
+ \begin{aligned}
+ \int\psi(t)H(t/R_j)dt-\sum_{|r|\le\alpha R_j} b_r
+   &=\int\big(K_\psi(x)-\mathbf1_{|x|\le\alpha}\big)\,d\eta_j(x)
+   \longrightarrow 0 .
+ \end{aligned}
+\]
+两端仍由 \(w\) 控制，中间环带在唯一的不连续圆上无极限质量。
+左侧第一项趋于 \(L\)，第二项为整数，故 \(L\in\Z\)。
+
+最后若 \(N(T)\ll\log T\) 对一列 \(T\to\infty\) 成立，
+取整数 \(M>3D\)。
+对 \(T^{1/3}\le R\le T^{2/3}\)，
+\(|r|>T\) 的加权和由二进环估计为 \(O(T^{D-M/3})\)。
+其余点中，每一个相对于 \(dR/R\) 的权重积分至多为 \(2/M\)，
+因此全和在该对数区间上的平均有界。
+逐个 \(T\) 取平均以下的 \(R\) 即满足 \eqref{eq:ag-thin-hyp}。
+\end{proof}
+
+\begin{cor}\label{cor:ag-divisor-thin}
+对某个无穷的 \(n\) 集合，若各 \(L_n\) 为全平面有限阶亚纯，
+且其 \(\eta_n\) 分别满足 \eqref{eq:ag-thin-hyp}，
+则 \(V|_J=1\) 且无时间漂移。
+若对其中任意无穷多个再有 \eqref{eq:ag-divisor-hodge}，
+则 \(V|_H\simeq U^{\oplus d/2}\)。
+\end{cor}
+\begin{proof}
+将引理用于 \eqref{eq:ag-eta}，得
+\(2G_n(1-)\in\Z\)。由 \eqref{eq:ag-Gn} 再次得到 \(V|_J=1\)。
+将 \eqref{eq:ag-divisor-weights} 的每一项在左半带中作 Laplace 反射，
+如定理 \ref{thm:ag-offgrid} 末段所示，
+可读出 \(\nu_n\) 的全部阶数。
+若有非零漂移，\(\nu_n+\tau_{1/2}\nu_n\)
+将含一条非实、同号、步长为 \(1/2\) 的无穷等差列，
+在 \(R\le |r|\le2R\) 的总变差至少为常数乘 \(R\)，
+而从中减去的测度只在实轴上。
+这与 \eqref{eq:ag-thin-hyp} 矛盾。
+余下的两位置检验同前。
+\end{proof}
+
+此条件只要求在某些尺度上剩余除子很少。
+例如若有一列 \(R\to\infty\)，
+在 \(R^{1-\delta}<|r|<R^{1+\delta}\) 内没有点，
+其中 \(0<\delta<1\) 固定，
+则由总点数的多项式界，取 \(M\) 充分大即可直接验证
+\eqref{eq:ag-thin-hyp}。
+不同 \(n\) 的尺度、次数和常数均无须相同。
+
+\end{document}

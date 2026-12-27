@@ -1,0 +1,74 @@
+\renewcommand{\thechapter}{N6}\renewcommand{\TagNumber}{N6}
+\chapter{有向常数项的格及严格合成}\label{TN6-865cc0d0291e}
+
+\section{方向与母位置}\label{TN6-fa749f4df9c1}
+
+固定一组非空辅助点 \(x_i\) 及 N1 的资料。用 \(P_{i,\bullet}\) 表示在 \(B'_i\) 的相应有序分支上，一份单独增强的投射解消，沿 \(R_i\) 取自由。以下先作一份复形，最后才在各处按 (N1.1) 取线性组合。记 \(p_i\) 为 \(W_{B'_i}\bar t_i\) 对应的母中心页，不取整个 \(W_{B_i}\) 轨道。在只讨论特征零时，用普通页及其形式邻域。
+
+一个方向 \(x=(x^{(i)})_i\)，\(x^{(i)}\in X_*(R_i)_\mathbb R\)，要求各向量在大 Weyl 群下的共同优势代表为 \(d_x^+\)。此处 \(x\) 是扇的点，\(x_i\) 才是曲线上的地点。所有这些方向组成有限个有理多面锥之并。按各个 \(x^{(i)}\) 及 \(d_x^+\) 所在的 Weyl 面共同细分。记 \[
+         \widehat M_x=Z_L(d_x^+),\qquad
+              w_i^x x^{(i)}=d_x^+,\qquad w_i^x\ \text{最短}.
+\] 只保留有理母，由主卷 (16.1) 作此判断。若当前使用相对有理扇，需同时作该扇的细分，并在每个有理面上按此式计算。\(w_i^x\) 保持 \(Z_L(x^{(i)})\) 中的正根为正，特别把 \(B'_i\) 的正根送到 \(\widehat M_x\) 的正根。
+
+在 \(M_x\) 处，其他各地点仍取到环境群的归诱层变量，在 \(x_i\) 取母 Iwahori 变量、\(w_i^x p_i\) 页，及按 \(w_i^x\) 搬运的 \(P_{i,\bullet}\)。幂等元的搬运是环面字的 Weyl 作用。经 N4 的满角，保留正根子系为 \[
+                 w_i^x\big(\Phi^+_{B_i}
+                                  \cap\Phi_{Z_L(x^{(i)})}\big).
+\] 因为 \(B'_i\) 原在 \(B_i\) 中标准，其简单根仍为这个子系的简单根。故搬运后的 Hecke 作用在对应页上有整定义。
+
+\section{一次面箭头}\label{TN6-5bc5b5456abf}
+
+对面 \(\sigma\preceq\tau\)，以 \(M_\sigma,M_\tau,w_i^\sigma,w_i^\tau\) 表示上述位置，\(M_\tau\subset M_\sigma\)。以 \(\sigma\) 的相对内点加上正小倍的 \(\tau\) 内点仍在 \(\tau\) 的相对内部，可见 \[
+       v_i=w_i^\tau (w_i^\sigma)^{-1}\in W_{\widehat M_\sigma},
+             \qquad\ell(w_i^\tau)=\ell(v_i)+\ell(w_i^\sigma).
+\] \(v_i\) 将新的母内方向送到相对优势，保持该方向为零的母内正根为正。写 \[
+   \begin{aligned}
+    \Psi_{\tau/\sigma}&=\Phi^+_{\widehat M_\sigma}
+                          \smallsetminus\Phi^+_{\widehat M_\tau},\\
+    \Sigma_i&=W_{B'_i}\Phi_L^-,\\
+    \Psi_i^{\rm sat}&=\{\alpha\in\Psi_{\tau/\sigma}:
+                                   (w_i^\tau)^{-1}\alpha\in\Sigma_i\}.
+   \end{aligned}
+\]
+
+省略 \(i\)，在交叉积中令 \[
+     D_{\rm sat}=\prod_{\alpha\in\Psi_i^{\rm sat}}(1-\theta_{-\alpha}),
+ \qquad
+     B_{\tau/\sigma}=
+              \left(\prod_{\alpha\in\Psi_i^{\rm sat}}
+                           (1-Q\theta_{-\alpha})\right)v_i .       \tag{N6.1}
+\] 最后一项是\textbf{纯 Weyl 元}。取任意整数 \(n\ge0\)，函数方向的箭头为 \[
+       f\longmapsto
+          \Big(\prod_i{\rm ev}_{1,x_i}\Big)
+          \Big(\prod_i D_{{\rm sat},i}^{\,n}
+                          B_{\tau/\sigma,i}\Big)c_{M_\tau}^{M_\sigma}f .
+                                                                    \tag{N6.2}
+\] 常数项取实际有理标准抛物，归一如 (M1.1)。若已有反向散射，先做全域散射再施局部算子并求幺元值。若在局部诱导模型上使用 (N3.1)，末两步直接是 \(\varphi\mapsto\varphi(D_{\rm sat}^{\,n} B_{\tau/\sigma}p)\)， \(p\) 是输入页。
+
+令 \(s\) 为一简单反射，\(\alpha\) 其根。由 Bernstein 关系有 \[
+      U_s=(1-\theta_{-\alpha})T_s-(Q-1)
+                     =(1-Q\theta_{-\alpha})s .
+\] 沿约化字相乘，\(U_{v_i}\) 为 \(v_i\) 左乘所有倒根的 \(1-Q\theta_{-\alpha}\) 乘积。全部倒根在 \(\Psi_i^{\rm sat}\)，因为 \(w_i^\sigma\) 对根值为零的旧方向保正。因此 \(B_{\tau/\sigma}\) 为整 Hecke 元，未除去任何可能非单位的因子。
+
+\(\Psi_{\tau/\sigma}\) 是 \(W_{\widehat M_\tau}\) 稳定集，而 \(\Sigma_i\) 为 \(W_{B'_i}\) 稳定集。因此两乘积对 \(w_i^\tau W_{B'_i}(w_i^\tau)^{-1}\) 不变。由简单元的有理表达式，(N6.1) 交织相应的两份小母作用，等式在整格上由 Hecke 标准基无挠成立。于是 (N6.2) 在取解消 Hom 后仍给链映射，并保持有序中心变量。饱和的作用就在于保证这一交织性，不能只因 \(v_i\) 最短便略去。
+
+饱和额外补入的因子在本页上是单位。确若 \(\alpha\) 额外补入，\(\beta=(w_i^\tau)^{-1}\alpha\) 是一条正根，经 \(W_{B'_i}\) 可变负。若 \(\beta\in\Phi_{B_i}\)，因 \(B'_i\) 是其中的标准 Levi，有 \(\beta\in\Phi_{B'_i}\)，与 \(\alpha\) 在新母外矛盾。故 \(\beta\notin\Phi_{B_i}\)，用 (N4.1) 即得。特别两套乘积中额外的 \(1-Q\theta_{-\alpha}\) 和 \(1-\theta_{-\alpha}\) 对计算阶数都无贡献。
+
+局部层和旧变量中的每一次 Hecke 卷积都只涉及有限个平移。常数项按幺根商体积一取值，涉及幺根紧开及有限有理稳定群的测度比，分母仅含 \(p\) 的幂，测度证明见 L147 §三。故在函数方向是逐行有限的整算子。转置到紧支撑格后取相应局部化和完成，这时在有限模块上解释所用中心幂等元。
+
+\section{合成与格的改动}\label{TN6-b4f370afde02}
+
+对三面 \(\sigma\preceq\tau\preceq\upsilon\)，从 \(\tau\) 至 \(\upsilon\) 的 Weyl 元属于 \(W_{\widehat M_\tau}\)，故保持 \(\Psi_{\tau/\sigma}\)。它搬运 \(\Psi_i^{\rm sat}(\tau/\sigma)\)，同 \(\Psi_i^{\rm sat}(\upsilon/\tau)\) 不交并成 \(\Psi_i^{\rm sat}(\upsilon/\sigma)\)，因为 \(\Sigma_i\) 始终按原群取。故相应两次 (N6.1) 相乘即是直接公式，\(D_{\rm sat}^{\,n}\) 同样合成。中间的幺元求值由 (N3.1) 对中母 Hecke 线性，全域常数项也严格传递，故 (N6.2) 严格合成。若非相关母填零，此性质不变，因为含有相关母的每个上母仍相关。
+
+也可把 \(D_{\rm sat}^n B_{\tau/\sigma}\) 改为 \[
+  D_{\rm all}^{\,m}D_{\rm sat}^{-1}B_{\tau/\sigma},\qquad
+  D_{\rm all}=\prod_{\alpha\in\Psi_{\tau/\sigma}}(1-\theta_{-\alpha}),
+                       \qquad m\ge1.                          \tag{N6.3}
+\] 这是整多项式与 \(B_{\tau/\sigma}\) 的乘积，仍交织小母且严格合成。形式上，第一种族外推到 \(n=-1\)，第二种外推到 \(m=0\)，指向同一个有理交织。下文将先对每个足够大的非负整数作整比较，再在特征零指标上证多项式性。不把这个外推值作为整箭头。
+
+\section{局部同构判据}\label{TN6-046dc8012690}
+
+在 (N3.1) 的 \(\widehat M_\sigma\) 模型中，考虑一份有序分支。设有一个附于该分支的方向 \(\gamma_i\)，由普通权及所用基环标签唯一确定，按 Weyl 作用搬运。设 \(v_i\) 将 \(\gamma_i\) 送到共同优势代表 \(\gamma\)，其在 \(\widehat M_\sigma\) 中的中央化群为 \(\widehat M_\tau\)。在输出诱导的母中只保留具有方向 \(\gamma\) 的母权，按小母轨取页。倘若在所取局部环中，凡 \(\alpha\) 对 \(\gamma\) 非零的根，输出值上的 \[
+                1-\theta_{\alpha},\qquad 1-Q^{\pm1}\theta_\alpha
+\] 均为单位，则局部送页及幺元求值为同构。确每一倒根的 \(U_s\) 和反向 \(U_s\) 在相应页均可逆，额外因子亦为单位，故送页可逆。送完后只有 \(W_{\widehat M_\tau}\backslash W_{\widehat M_\sigma}\) 的幺陪集可出现，因为 \(W_{\widehat M_\tau}\) 是 \(\gamma\) 的稳定子。由 N3.3 幺元求值亦为同构。该论证可逐一用于同时有多批方向的有序页，先用第一批方向确定母，再在其中用第二批方向。
+
+第一种应用是 (N5.3) 中非零实增长的良向，另一种是形式次数在非闭素上分出的非零方向。后者的单位判别须在一般点的局部环中作。此处从未声称去掉所选方向后，完整的幺元求值对所有分支都可逆。

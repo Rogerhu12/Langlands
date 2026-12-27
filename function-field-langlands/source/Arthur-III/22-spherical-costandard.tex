@@ -1,0 +1,92 @@
+\setcounter{chapter}{21}
+\chapter{球余标准核和不动点格}\label{S22-28a59667ed03}
+
+本章起证明好点几何估计要用的一份球余标准核公式。结论将在第二十四章完成。取分裂连通约化 \(G\)，仍以 \(L\) 为其特征零对偶。所用一切 Satake 标签和环面等变上同调都取有理 \(\ell\) 进系数。
+
+\section{目标}\label{S22-dc0f152104af}
+
+令 \(X=L/B\)，定义 \[
+     \widetilde{\mathfrak l}=L\times^B\mathfrak b,\qquad
+     \widetilde{\mathcal N}=L\times^B\mathfrak n,\qquad
+                 \mathcal L_\eta=L\times^B k_{-\eta}.
+\] 线丛在 \(\eta\) 优势时为 nef，在严格优势时充足，其在这两个丛上的拉回用同一符号。置 \(h=2\rho_L^\vee\) 为 \(L\) 上的余标，\(d_\eta=\langle h,\eta\rangle\)。取 \(\eta\in X^*(T)=X_*(T_G)\) 严格优势，物理球轨道取包含 \(\varpi^{-\eta}\) 的那一条。它的优势标号为 \(-w_0\eta\)，维数为 \(d_\eta\)。记其在仿射 Grassmann 簇中的局部闭嵌入为 \(j_\eta\)，置 \[
+          \nabla_\eta^{\rm sph}
+               =Rj_{\eta,*}k[d_\eta](d_\eta/2).
+\] 这是普通星推前，不取中间延拓。
+
+\textbf{定理 22.1。} 在 (10.1) 的球导出模型中， \[
+              \nabla_\eta^{\rm sph}\ \longleftrightarrow\
+                  \Gamma(\widetilde{\mathfrak l},\mathcal L_\eta)_{\rm sh}.
+                                                                    \tag{22.1}
+\] 右边取普通截面，每个纤维线性坐标放在上同调次数二，微分为零。取足够深的优势 \(\eta\) 后，右边也等于导出截面的重排。将它沿投影 \(\widetilde{\mathfrak l}\to\mathfrak t\) 的线性 Cartan 坐标取 Koszul 复形，就给 \[
+                     R\Gamma(\widetilde{\mathcal N},
+                                      \mathcal L_\eta)_{\rm sh}.      \tag{22.2}
+\] ``足够深''的一个根数据界见 24.5。使用 Cartan 算子的步骤在等价 (10.1) 中进行，不要求每个算子都来自普通次数零的 Hecke 函数。
+
+本章先计算 (22.1) 的左边在各自由表示生成元上的右模。第二十三章确定次数二生成元在等变 Satake 纤维函子上的规范形。第二十四章将两者与右边的截面比较，连同增强和有界构造的代价一起处理。
+
+\section{不动点限制}\label{S22-eec35215c6e9}
+
+记 \(\mathfrak t_G=X_*(T_G)\otimes k\)，并将 \[
+              R=H^\bullet(BT_G,k)=k[\mathfrak t_G]
+\] 的线性变量置于次数二。令 \(i_a\) 表 Grassmann 簇中 \(\varpi^a\) 这一 \(T_G\) 不动点。对有限维 \(L\) 表示 \(V\) 记 \[
+             \omega_R(V)=H^\bullet_{T_G}(\operatorname{Gr}_G,S(V)),
+             \qquad M_a(V)=H^\bullet_{T_G}(i_a^*S(V)).
+\]
+
+这两个模都是有限秩分次自由 \(R\) 模。确按分量分别计，普通 IC 茎在每点只有同一奇偶的次数，普通整体上同调亦然，后者可按 Iwahori 仿射胞腔的紧支上同调逐层算出。于是环面等变上同调谱序列均由奇偶性退化，所得关联分次自由。逐次取生成元的齐次提升即得自由性和在 \(R\) 原点的普通专门化。记自然限制为 \(r_a:\omega_R(V)\to M_a(V)\)。
+
+有自然等式 \[
+  \begin{aligned}
+    \operatorname{Hom}^\bullet_K(S(V),\nabla_\eta^{\rm sph})
+          &=\operatorname{Hom}^\bullet_{T_G}
+                    (i_{-\eta}^*S(V), k[d_\eta](d_\eta/2))\\
+          &=\operatorname{Hom}_{R}^\bullet(M_{-\eta}(V),R)[d_\eta]
+                                                        (d_\eta/2).
+  \end{aligned}                                                       \tag{22.3}
+\] 第一步由星推前伴随及齐次空间的等变下降。因 \(\eta\) 正则，\(\varpi^{-\eta}\) 的 \(K\) 稳定子模幺根为 \(T_G\)，用常环面给截面，射流核对有理等变 Hom 无影响。第二步因为在环面等变的点上，各普通上同调层为平凡局部系统，且同一奇偶的截断连接落在奇次 \(H^\bullet(BT_G)\) 中，故对象分裂为移位的常层直和。将态射送至其对等变上同调的作用，对这些直和项是同构，所以 (22.3) 的比较是自然的，即使实际分裂没有作典范选择。
+
+下面证明 \(r_a^\vee:M_a(V)^\vee\to\omega_R(V)^\vee\) 是饱和嵌入，此处对偶指分次 \(R\) 对偶。结论要控制整个格，而非只控制一个行列式。
+
+\section{局部化和双曲限制}\label{S22-59af3cda7af6}
+
+设 \(S'\subset T_G\) 是子环面，\(\mathfrak p\subset R\) 是不包含任何在 \(S'\) 上非平凡的字符所给线性形式的素理想。在 \(\mathfrak p\) 局部化后，有限 Schubert 支撑上的 \(T_G\) 等变上同调到 \(S'\) 不动点的限制是同构。为说明这一点，按 \href{https://arxiv.org/pdf/1805.07081\#page=13}{Haines--Richarz，定理 3.17 证明中的线性嵌入}，取一份使商拟仿射的忠实闭线性嵌入，所得 Grassmann 簇间的映射由拟紧浸入及源的 ind 真性成为闭嵌入。有限 Schubert 支撑映到线性 Grassmann 簇的有界部分，再由 Plücker 映射到有限维射影空间。仿射 Grassmann 簇的线性描述见 \href{https://arxiv.org/pdf/1805.07081\#page=10}{Haines--Richarz，注 3.9 及命题 3.10}。这里只要该映射对几何点单射。确在代数闭域的 Laurent 系数中，\(G\) 的元若在一般线性群中保持标准格，其坐标给整点且满足定义 \(G\) 的闭方程，故本来就是 \(G\) 的整点。
+
+在射影空间内取 \(T_G\) 权坐标。固定点补集中的点必有一对非零坐标在 \(S'\) 上的权不同，否则其像被 \(S'\) 固定，几何点单射即使该点也固定。按非零坐标集合分层，每层上取一对这样的坐标。其比值给相应权差的字符线丛的无零点截面，所以该线性等变 Chern 类作用为零，局部化后该层紧支等变上同调消失。
+
+有限分层和真支撑给所称限制同构。同一消去也适用于下述吸引集去掉固定截面后的紧支计算，因为可将这些坐标分层沿吸引图的源映射拉回。
+
+取 \(S'\) 内足够一般的余标，使它在所用有限个权差上的消失与 \(S'\) 相同，并使其中央化子正是 \(M=Z_G(S')\)。令 \(P\) 是相应抛物。由 \href{https://arxiv.org/pdf/1805.07081\#page=12}{Haines--Richarz 定理 3.17}，不动点和吸引图为 \[
+                 \operatorname{Gr}_M\xleftarrow{q}
+                          \operatorname{Gr}_P\xrightarrow{j}
+                                    \operatorname{Gr}_G.
+\] 每次只用所给射影支撑的吸引图。可按余标在射影空间的权过滤，取有共同最低非零权的局部闭层，沿参数趋零的极限就是这些最低权坐标的投影。这里也可直接在有界射影支撑上取吸引图，因作用保持该支撑，整条轨道及其极限都在其中。故只涉及有限型空间及有限多层。
+
+记 \(i:\operatorname{Gr}_M\to\operatorname{Gr}_G\)，\(A_M=Rq_!j^*S(V)\)。由吸引图的固定截面有自然箭头 \[
+                            A_M\longrightarrow i^*S(V).
+\] 在 \(\operatorname{Gr}_M\) 的等变上同调及任一 \(T_G\) 不动点的茎等变上同调上，经 \(\mathfrak p\) 局部化该箭头都为同构。前者用吸引集去截面的紧支消失及其固定部分支撑的真性，后者只在单个吸引纤维上作同一消去。
+
+因这些映射都是由固定截面限制给出，所成的茎限制方块交换。故 \(r_a\) 在 \(\mathfrak p\) 处满射等价于 \[
+                   H^\bullet_{T_G}(\operatorname{Gr}_M,A_M)
+                      \longrightarrow H^\bullet_{T_G}(i_a^* A_M)
+\] 在该处满射。现在使用 \href{https://arxiv.org/pdf/1603.05593\#page=66}{Zhu 定理 5.3.9} 和\href{https://arxiv.org/pdf/1603.05593\#page=68}{注 5.3.16} 的双曲限制结论。\(A_M\) 按 \(\operatorname{Gr}_M\) 的分量作相应移位后，是 \(M\) 的球反常层。当 \(M=T_G\) 时，各个点的双曲限制是 \(V\) 的相应权空间，按上同调次数 \(\langle 2\rho_G,a\rangle\) 集中。后一句对固定的正室采用优势的吸引方向。
+
+\section{半单秩至多一时的限制}\label{S22-149d63c6b37e}
+
+记 \(K_R=\operatorname{Frac}R\)。对 \(S'=T_G\) 在分式域上用 22.3，得到 \[
+                         \operatorname{rk}_R M_a(V)=\dim V(a),       \tag{22.4}
+\] 其中 \(V(a)\) 是 \(T\) 权 \(a\) 的子空间。普通茎奇偶性又使此秩等于普通茎全部上同调的总维数。
+
+若群的半单秩为一，则每份球 IC 是其支撑上的移位常层。确将 (22.4) 用于该群和一份不可约表示，所有权的重数至多为一。另一方面，在不可约 Schubert 支撑的任一点，IC 的最低上同调层是稠密光滑开轨上常层的普通零次星推前，因而该点的最低茎含非零常数。每个球轨道包含一个环面不动点，由等变性可知支撑中的所有点都只有最低次数一个一维茎。常层到这份最低层的映射各点均为同构，故为移位常层。环面等变性也由常数映射保持。于是其等变整体上同调到任一不动点茎满射，因常数类已生成该茎。这个论证允许群有连通中心或非单连通导群。
+
+现在令 \(\mathfrak p\) 的高度为一。若它不含非零字符的线性形式，可取 \(S'=T_G\)，故 \(r_a\) 局部满射。否则取一个线性形式落入 \(\mathfrak p\) 的非零字符 \(\alpha\)，令 \(S'=(\ker\alpha)^\circ\)。因高度一素理想不能含两个线性无关的一次式，所有落入该理想的字符均有理比例于 \(\alpha\)。于是 22.3 的局部化适用，且 \(M\) 的半单秩至多为一。其球反常层几何半单，故 \(A_M\) 是各分量上移位的球 IC 的直和。上段已证这些层的限制均满，环面情形更直接。由 22.3，\(r_a\) 在 \(\mathfrak p\) 处满射。
+
+\section{整格的交}\label{S22-8212537ebd88}
+
+到全部不动点的限制在 \(K_R\) 上为同构，故 \(r_a^\vee\) 在分式域上是某个直和因子的包含。原模自由，故在 \(R\) 上也单射。若 \(u\in\omega_R(V)^\vee\) 在分式域中属于该因子，记 \(\widetilde u\) 为其在 \(K_R\otimes_R M_a(V)^\vee\) 中的唯一原像。在每个高度一素理想处，\(r_a\) 是有限自由模之间的满射，故有局部分裂。\(\widetilde u\) 遂属于该处的整格。多项式环正规，有限秩自由模等于其在全部高度一素理想处局部化的交。因此 \[
+        r_a^\vee M_a(V)^\vee
+          =\omega_R(V)^\vee\cap
+                    r_a^\vee\big(K_R\otimes_R M_a(V)^\vee\big).       \tag{22.5}
+\] 若 \(R=k\)，则式子直接由分式域版本成立。后文将用上式把泛点上的本征空间恒等式还原为多项式格的恒等式。
+
+这里的射影支撑及其吸引图都可在几何约化层面计算，因为 étale 拓扑对幂零加厚不变。不需要断言任意等源型的仿射 Grassmann 簇概形约化或正规。除了分裂情形和 \(\ell\ne p\)，本章不另设 \(p\) 界。

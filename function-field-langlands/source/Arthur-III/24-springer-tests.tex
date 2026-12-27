@@ -1,0 +1,89 @@
+\setcounter{chapter}{23}
+\chapter{由特征格构造 Springer 检验}\label{S24-48947dbdf233}
+
+取 \(X=L/B\) 及 (22.1) 的记号。前两章已经确定球余标准核在所有自由生成元上的分次右模。本章把它认成 Grothendieck 解消上的截面，再到零 Cartan 纤维取 Springer 解消。最后所需的界，是当线丛的优势权移向无穷时所用移位和锥的数目有共同上界。
+
+\section{截面求值}\label{S24-33f014f62a3b}
+
+考虑映射 \[
+ \left(V^\vee\otimes\Gamma(\widetilde{\mathfrak l},
+                                      \mathcal L_\eta)\right)^L
+          \longrightarrow\mathscr E_\eta(V),\qquad
+        F\longmapsto f(\zeta)=F(e_{\rm pr}+\zeta).                \tag{24.1}
+\] 左侧按齐次丛下降，写成所有多项式 \(F:\mathfrak b\to V^\vee\) 满足 \[
+       F(\operatorname{Ad}(b)x)=
+                  \eta(b)^{-1}\rho_{V^\vee}(b)F(x),\quad b\in B.
+                                                                    \tag{24.2}
+\] 在 \(x=e_{\rm pr}+\zeta\) 取 \(x\in\operatorname{Lie} Z_B(x)\) 微分，即得 (23.5) 的方程。若 \(\zeta\) 正则半单，则 \(\zeta+\mathfrak n\) 中所有点均与它在 \(N\) 下共轭。按正根高度逐层消元即可，因为每步待解系数为相应的非零根值。因此限制决定 \(F\) 在稠密开集的值，(24.1) 单射。
+
+\section{从特征向量下降到整个上三角李代数}\label{S24-a8a86a69cb3f}
+
+考虑 \[
+        \psi:B\times\mathfrak t\longrightarrow\mathfrak b,\qquad
+           (b,\zeta)\longmapsto\operatorname{Ad}(b)(e_{\rm pr}+\zeta).
+\] 这是光滑映射，像的补集余维至少二。确由主三元组分解，\([e_{\rm pr},\mathfrak b]=\mathfrak n\)。括号空间 \([e_{\rm pr}+\zeta,\mathfrak b]\) 总含于 \(\mathfrak n\)，其维数在将 \(\zeta\) 换成 \(z^2\zeta\) 时不变，其中 \(z\ne0\)。令 \(z\to0\) 用矩阵秩的下半连续性，故对一切 \(\zeta\) 此括号空间已是 \(\mathfrak n\)。与 Cartan 方向合起来给出 \(\psi\) 的满微分。像为开集，在每个 \(\zeta+\mathfrak n\) 上均含非空开集。由上节，补集仅在有限个根超平面上方出现，故在 \(\mathfrak b\) 中余维至少二。
+
+给定 \(f\in\mathscr E_\eta(V)\)，在 \(\psi\) 的源上取 \[
+                           \eta(b)^{-1}\rho_{V^\vee}(b)f(\zeta).
+\] 检验它沿 \(\psi\) 下降，即检验其在双纤维积的两个拉回相同。纤维积中两份 \(\zeta\) 总相同，由 \(\mathfrak b\to\mathfrak t\) 可读出。在一般 \(\zeta\) 处，\(Z_B(e_{\rm pr}+\zeta)\) 是与 \(T\) 由 \(N\) 共轭的环面。
+
+把 \(\zeta\) 限制到再避开不同表示权之间及各表示权与 \(\eta\) 之间非零差的零点。由 (23.5)，\(f(\zeta)\) 在该环面下按 \(\eta\) 变换，未出现该权时它为零。这就验证了此开集上的下降等式。双纤维积至 \(B\times\mathfrak t\) 的投影光滑，故双纤维积光滑约化且每个分支支配 \(\mathfrak t\)。下降等式在其上处处成立。沿光滑满射下降到像开后，\(\mathfrak b\) 的正规性给出唯一多项式延拓。式 (24.2) 再按稠密性成立。故 (24.1) 是同构。
+
+\section{分次和全部右作用}\label{S24-ed78a7a88b2d}
+
+若 \(F\) 为齐次 \(j\) 次多项式，则由 (24.2) 有 \[
+ \begin{aligned}
+    f(z^2\zeta)
+       &=F\big(z^2\operatorname{Ad}(h(z)^{-1})(e_{\rm pr}+\zeta)\big)\\
+       &=z^{2j+d_\eta}\rho_{V^\vee}(h(z)^{-1})f(\zeta).
+ \end{aligned}
+\] 在 \(R\otimes V^\vee\) 中总次数为 \(2j+d_\eta\)，按 (22.3) 的移位，在所求 Hom 上恰为 \(2j\)。对任意 \(L\) 等变矩阵多项式 \(A(x)\) 作预合成，沿截面求值后为 (23.6)。故 (24.1) 对全部这样态射相容，给出分次右模的同构。
+
+\section{增强及 Weil 结构}\label{S24-78754082c143}
+
+先说明 (22.3) 的次数 \(i\) 上 Frobenius 是标量 \(Q^{i/2}\)，其中 \(Q\) 为此处剩余域阶。这个断言需要排除同权的幺幂扩张。给出一种避免等变分裂选择的验证。
+
+第一步，\(\omega_R(V)\) 的次数 \(i\) 上 Frobenius 就是 \(Q^{i/2}\)。只须对一份不可约标签。对其 Schubert 支撑中稠密的 Iwahori 胞腔取约化表达，以 Bott--Samelson 迭次最小抛物投影得到真模型，稠密胞腔上是同构。若在非中性分量，先加相应长度零平移。该模型 \(T_G\) 等变，每一步是光滑射影直线丛。对 \(BT_G\) 的高维射影空间乘积逼近，在其上用环面挠子扭这份真映射，仍逐步为射影直线丛。在每一步，相对切丛第一 Chern 类的一半在几何纤维上给次数一的除子类，故由真基变换得到保 Frobenius 的 Leray--Hirsch 分解。整个模型的普通上同调在偶次 \(2j\) 上是 \(Q^j\) 标量，奇次为零。
+
+所需 IC 上同调是这个模型按纤维维数和相应半 Tate 归一后的 Frobenius 稳定直和项。具体在该有限逼近上用 \href{https://arxiv.org/pdf/1602.00645\#page=41}{de Cataldo--Haines--Li 命题 5.1.1}。稠密胞腔上一份移位常线强制唯一的全支撑项，其他项在该开集限制为零。
+
+全支撑项是这条线的中间延拓，局部平凡化后即 Satake 层的等变逼近版本。这里若按总维数引用分解，则在两边撤掉逼近底的同一移位与扭转，留下按 Schubert 维数的归一。对任一给定次数取足够高的逼近，即得第一步。
+
+第二步，(22.5) 的嵌入将 \(M_{-\eta}(V)^\vee\) 放入 \(\omega_R(V)^\vee\) 中，且限制及 \(R\) 对偶都与 Weil 结构相容。因 \(R\) 上次数 \(2j\) 的 Frobenius 是 \(Q^j\)，分次 \(R\) 对偶仍在每次 \(i\) 上给标量 \(Q^{i/2}\)。按 (22.3) 同时移位与扭转后同一公式成立。与 (24.1) 右边纤维线性坐标乘 \(Q\) 的规定相同。故 (24.1) 的分次右模比较已经与 Frobenius 交换。
+
+把所有球表示标签到 \(\nabla_\eta^{\rm sph}\) 的映射复形看作一个右模，在标签范畴旁加一个对象即可表示。仅容许来自各标签的箭头、这个对象的标量自映射，不加反方向箭头。由前两步及第 10.8 节的生成元比较，所有映射复形逐次数纯，复合与 Frobenius 相容。用第 4.5 节的纯映射提升，同时形式化生成元和这一右模。因只添加一个右模，此处无须把 \(\nabla_\eta^{\rm sph}\) 当成另一个幺半生成元。
+
+在代数侧，\(\widetilde{\mathfrak l}\to\mathfrak l\) 真，故普通截面模有限于 \(k[\mathfrak l]\)。取有限维齐次 \(L\) 稳定生成空间并对核重复，可得等变分次自由解消。因 \(k[\mathfrak l]\) 为多项式环，有限步后核射影，作为分次等变模亦为直和项。确可先把一个分裂取为次数零部分，再在有理 \(L\) 模上作不变量投影。将多项式次数 \(j\) 加到上同调次数中时计作 \(2j\)，得到完美 \(S_0\) 模。在每个自由源 \(S_0\otimes V\) 上，映射复形就是 (24.1) 左边重排后的零微分复形，这是因 \(L\) 不变量正合。上面的增强右模比较和生成元上的 Yoneda 全忠实性证明了 (22.1)。
+
+\section{有限的优势阈值与零 Cartan 纤维}\label{S24-fa2e51f7eb94}
+
+令 \(\mathcal W\) 为 \[
+             \bigwedge\nolimits^\bullet(\mathfrak l/\mathfrak b)^\vee,
+             \qquad
+             \bigwedge\nolimits^\bullet(\mathfrak l/\mathfrak n)^\vee
+\] 这两个 \(B\) 模中所有的 \(T\) 权。若有根，取 \[
+             c=1+\max_{\substack{\alpha\text{ 简单}\\ \omega\in\mathcal W}}
+                                  \langle\omega,\alpha^\vee\rangle .
+                                                                    \tag{24.3}
+\] 粗取 \(1+3\dim L\) 也足够，因每个权是至多 \(\dim L\) 个根或零的和，每个与一个简单余根的配对至多三。若无根则下述深度条件为空。
+
+设所有 \(\langle\eta,\alpha^\vee\rangle\ge c\)。在 \(\mathfrak l\times X\) 中，\(\widetilde{\mathfrak l}\)、\(\widetilde{\mathcal N}\) 均为向量子丛。两份结构层的 Koszul 解消各由相应商丛对偶的外幂构成，外幂来自上面列出的有限维 \(B\) 模。按 Lie--Kolchin 逐次取角色商，张量 \(\mathcal L_\eta\) 后，所得线丛是 \(\mathcal L_{\eta-\omega}\)，均优势。其正次上同调消失。事实上，取正根和 \(2\rho_L\)，有 \(\omega_X=\mathcal L_{-2\rho_L}\)，由余切空间的权立得。又 \(\mathcal L_{\eta-\omega+2\rho_L}\) 严格优势而充足，故在光滑射影的特征零旗簇上直接应用 Kodaira 消失定理。沿 \(\mathfrak l\times X\to\mathfrak l\) 推前两份解消，仅有非正次，而这是对零次层的右导出推前，故均集中在零次。
+
+从 \(\widetilde{\mathfrak l}\) 到 \(\mathfrak t\) 的 Cartan 投影纤维方向为满射，且其零纤维为 \(\widetilde{\mathcal N}\)。选线性坐标作正则列，取相应 Koszul 解消并张量 \(\mathcal L_\eta\)。由上段消失，取导出截面可直接用 (22.1) 的普通截面模计算。Koszul 外生成元原有上同调次数负一、多项式次数一，重排后次数为一，微分仍为次数一。这样得到 (22.2)。整个 Koszul 复形在代数侧是实作的复形，再由增强等价运回。所用移位数、锥数及直和项数只取决于 \(\operatorname{rk} L\)。这完成定理 22.1 的证明。
+
+\section{固定系数和墙上的优势权}\label{S24-fd373c4848f4}
+
+记 \(p_0:\widetilde{\mathcal N}\to X\)。对任意固定的 \(L\) 等变完美复形 \(D\) 及任意优势权 \(\eta\)，定义 \[
+          \mathcal T_\eta(D)=
+           R\Gamma\big(\widetilde{\mathcal N},
+                         p_0^*(D\otimes\mathcal L_\eta)\big)_{\rm sh}.
+                                                                    \tag{24.4}
+\] 在 (10.1) 中，它由固定有限种球标签和球余标准核 \(\nabla^{\rm sph}_{\eta+n\eta_0}\) 的卷积，经有限直和、移位、锥及取直和项得到。这里 \(\eta_0\) 为固定严格优势权，\(n\) 限于固定有限集，且所有这些权可取满足 (24.3) 的深度。整个构造的项数、移位和锥数与 \(\eta\) 无关。
+
+证明时先对 \(D^\vee\) 的各凝聚上同调层作如下构造。给定任意大的整数 \(n_0\)，由 Serre 生成定理，可取某个 \(n\ge n_0\)，以 \[
+                     V^\vee\otimes\mathcal L_{-n\eta_0}
+\] 等变满射至该层，此处 \(V^\vee\) 可取相应正扭的截面表示。对核重复。\(X\) 光滑，局部到整体 Ext 谱序列给出 \(\operatorname{Ext}^i\) 在 \(i>2\dim X\) 消失，取 \(L\) 不变量正合故等变时亦然。故取长于 \(2\dim X\) 的解消片段，最末核与原目标之间的连接类为零，原目标是这个片段的直和项。
+
+对有限个上同调层作完后以截断三角合并，再对偶，即得 \(D\) 的固定构造。张量 \(\mathcal L_\eta\)，将 \(n_0\) 预先取足够大，则出现的每个权都满足第 24.5 节的要求。拉回、取导出截面及重排均保持上述有限构造。重排可按纤维多项式次数逐项做，因 \(\widetilde{\mathcal N}\to X\) 仿射，且 \(X\) 上可用有限仿射覆叠的 Čech 复形计算。常表示张量在 (10.1) 中就是卷积固定球标签。这证明断言。若 \(L\) 为环面则 \(X\) 为点，可直接取 \(\eta_0=0\)。
+
+本章的代数消失和等变射影解消用的是对偶侧的特征零。几何侧只需分裂群的仿射 Bruhat 分解、有理系数的真分解和 \(\ell\ne p\)，没有新增底特征下界。

@@ -1,0 +1,795 @@
+\documentclass[UTF8,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{mute}{HTML}{4A6272}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={有限扩张上的低次函数方程与原域的单值亚纯延拓}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace Hasse--Weil $L$ 函数}
+\fancyhead[R]{\small\color{mute}研究稿 \quad 2026.12.27}
+\fancyfoot[L]{\footnotesize\color{mute}条件性研究稿 \quad 引用的预印本与本稿论证均待独立审查}
+\fancyfoot[R]{\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.65em}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=3pt},subsection={format=\normalsize\bfseries\color{teal},beforeskip=7pt,afterskip=2pt}}
+\renewcommand\proofname{证明}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\End}{\operatorname{End}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\boxtext}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{#1}}}\par\smallskip}
+\newcommand{\base}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/}
+\newcommand{\saci}{\base Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex}
+\newcommand{\saciv}{\base Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex}
+\newcommand{\bsd}{\base The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex}
+\newcommand{\eqbsd}{\base Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex}
+\newcommand{\V}{\base The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex}
+\linespread{1.13}\raggedbottom
+\newcommand{\ChenE}{https://hexagonmath.org/pdf/2612.09168v1}
+\newcommand{\ChenT}{https://hexagonmath.org/pdf/2612.09165v1}
+\newcommand{\ChenJ}{https://hexagonmath.org/pdf/2612.09214v1}
+\newcommand{\oldrh}{\base The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex}
+\newcommand{\oldrk}{\base On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex}
+\newcommand{\HHs}{\operatorname{HS}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\hs}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pa}{\partial}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\begin{document}
+
+
+
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Std}{\operatorname{Std}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\fA}{\mathfrak f}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Hi}{H^1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\wt}{\widetilde}
+{\color{teal}\bfseries 算术几何\quad 研究稿 IX}\par
+{\LARGE\bfseries\color{ink} 有限扩张上的低次函数方程\\[2pt]与原域的单值亚纯延拓\par}
+\medskip
+{\color{mute}2026 年 12 月 27 日 \qquad 条件性研究稿 \quad 供独立复核}
+
+\textbf{问题。}设 $A/F$ 为任意数域上的阿贝尔簇。
+若某一有限扩张 $L/F$ 上有足够的低次函数方程，
+能否把 $\Hi(A)$ 及其所有张量的 $L$ 函数延拓到全平面？
+这里对 $L/F$ 不作 Galois 或可解性假设。
+
+\boxtext{\textbf{答案的范围。}在下文列出的条件下，原来的有限 $L$ 函数单值亚纯。
+在每个指定的有限位，解析方法给出一个真正的 Frobenius 半单化
+Weil--Deligne 参数。它在 $L$ 上给出正确的总局部因子，回到 $F$ 时只剩有限个选择。
+以这些参数完成，有标准 Hodge 因子、相应的导子、模一相位的反射式和临界线结论。
+对原来的几何局部因子，误差是明确形状的有限个多项式的比。
+是否存在额外极点可由局部表示的重数检验。}
+
+\textbf{两个取等判据。}若有足够多满足加强条件的扩张使每个局部元素固定其中一个嵌入，
+则全部参数正确。反过来，只要有一个参数不对，
+就有一种有限像扭曲使原来的权一有限 $L$ 函数有无穷多个极点。
+在一个固定的有限删集内，只用预先选好的有限多个扭曲就能完成这项检验。
+
+\textbf{状态。}这是一条条件归约。使用 [III]、[V]、[VI]、[VII] 的未核验结果，
+涉及 Chen 和 OpenAI 的预印本。所需低次函数方程也未在任意数域上给出。
+不声称已证明一般 Hasse--Weil 猜想。
+
+{\renewcommand{\contentsname}{目录}\footnotesize\setlength{\parskip}{0pt}\linespread{0.95}\selectfont\tableofcontents}
+\clearpage
+
+\section{假设、记号和结论}\label{s:d-hyp}
+令 $F$ 为数域，$A/F$ 为 $g$ 维阿贝尔簇，$V=\Hi(A)$，$d=2g$。
+写 $V_L$ 为基变换，$G_F$ 为绝对 Galois 群。称一个测试\emph{已校准}，
+若它有单值亚纯延拓及带真正的全部局部因子和导子的函数方程。
+在中心坐标中反射采用 $\Lambda(z)=\epsilon\overline{\Lambda(-\bar z)}$，
+只需 $|\epsilon|=1$，允许极点。对等权的几何张量采用标准的酉归一化。
+
+\subsection{低次条件}
+取一个有限扩张 $L/F$，只假设下列条件。
+\begin{enumerate}[label=\textup{(L\arabic*)}]
+\item $A_L$ 在每个有限位半稳定。$V_L$ 本身已校准。
+\item 对每个在 $L$ 上有正环面秩的有理素数 $p$，可取一条
+在 $p$ 处分裂乘法约化的椭圆曲线 $E_p/\Q$，记 $U_p=\Hi(E_p)$，
+使 $V_L\otimes U_{p,L}$ 已校准。
+\item 存在一条椭圆曲线 $E_\infty/\Q$，使
+$V_L\otimes\Hi(E_\infty)_L$ 已校准。可以使用前一项的任一条曲线。
+\end{enumerate}
+称这三个条件为\emph{基本条件}。它们只涉及有限多个函数。
+若同一条曲线在所需的所有有限位均分裂乘法约化，便只需要
+\[
+                         V_L,\qquad V_L\otimes\Hi(E)_L .
+\]
+不要求 $V_L^{\otimes2}$ 的函数方程。为把不同的 $p$ 进位单独区分开，
+另考虑下列\emph{加强条件}。
+\begin{enumerate}[label=\textup{(L4)}]
+\item $V_L$ 的每个有限阶 Hecke 扭曲也已校准。
+\end{enumerate}
+这个附加条件只用在逐位限制的结论中。
+第 \ref{s:d-general} 节给出不用半稳定性的另一种假设。
+
+以上测试均在 $L$ 上先作所写的运算，再诱导到 $\Q$。
+例如 $V_L^{\otimes2}$ 只在同一个嵌入内取平方。
+不同 $A$ 可以使用不同扩张，也无须给出两个 $A$ 之间的配对函数方程。
+若本来已知 $V_L$ 和需要的 $U_{p,L},U_{\infty,L}$ 对应一般线性群上
+带全处参数的酉等压表示，则标准及 Rankin--Selberg 函数方程提供这些测试，
+这里仍要单独满足半稳定性或第 \ref{s:d-general} 节的替代条件。
+
+\subsection{共同输入}
+本文把 [VII] 第 1 节的四项输入当作假设。
+对本稿用到的每张有限图表，要求幂迹、共同标架、正性、广义完成、
+有限处和无穷处支撑、零时刻的圆分比较成立。
+对前稿清单以外的几何简单因子，先以紧角群平凡重数 $r_Y$ 陈述结论，
+不假定 [T] 定理 19.3 的不变量比较在清单外已证。
+还用 [V] 第 11--13 节的满支撑和 Haar 极限，
+以及 [VII] 对 $\Q$ 上椭圆曲线的结论。
+全部使用有限层，不假定有一个同时适用所有辅助数据的概率空间。
+
+取有限个满足以上条件的 $A_\alpha/F_\alpha$。
+在任一共同扩域 $D$ 上取它们的一阶上同调作等权多项式函子，
+允许限制、有限诱导、直和、张量、Schur 函子，最后或在中间乘任意有限像扭曲。
+得到纯权 $w$、维数 $d_Y$ 的 $Y/D$。
+设 $s=(w+1)/2+z$。用 $S$ 表示\emph{这一目标}的有限有理删集，
+包含全部坏处、有关域和有限数据的分歧及所需初始标架的例外素数。
+可随时把一个指定素数并入。写 $L^S(Y,s)$ 为相应删点乘积。
+
+\begin{thm}\label{th:d}
+在上述假设下，有下列结论。
+\begin{enumerate}
+\item 对每个 $A/F$ 和有限位 $v$，存在唯一由第 \ref{s:d-unique} 节的扭曲矩
+指定的酉参数 $\wt R_v$。写 $R_v$ 为真正的归一化局部参数。
+写
+\[
+  R_v=W_v\oplus (B_v\otimes\Std),\qquad
+  \wt R_v=\wt W_v\oplus(\wt B_v\otimes\Std).
+\]
+两边的总维数均为 $d$。$W,\wt W$ 是有限惯性的酉 Weil 表示，
+$B,\wt B$ 的像有限，$\Std$ 指单值算子对应的 $\SU(2)$ 的标准表示。
+在每个 $L_u$ 上，修正后的两个 Weil 部分均未分歧。对给定有理素数 $p$，
+修正前后在 $L$ 上方的总 Euler 多项式一致，候选同构类有限。
+若还满足 (L4)，则对每个 $u\mid v$，两参数限制到 $L_u$ 后同构。
+\item 在 $p\in S$ 上以 $\wt R_v$ 替代各基础参数，依照 $Y$ 的形成规则
+计算 $\wt Y$ 的局部数据，包含诱导和扭曲。设
+\[
+ \wt\Lambda_Y(z)=\wt N_Y^{z/2} L_\infty(Y,s)
+     L^S(Y,s)\prod_{p\in S}L_p(\wt Y,s).
+\]
+$\wt N_Y$ 为相应的标准导子，含判别式；
+$L_\infty$ 是原来的标准 Hodge 因子。则
+$\wt\Lambda_Y(z)=\epsilon_Y\overline{\wt\Lambda_Y(-\bar z)}$，$|\epsilon_Y|=1$。
+除了 $z=\pm1/2$ 各有 $r_Y$ 阶极点外无极点。
+$(z^2-1/4)^{r_Y}\wt\Lambda_Y(z)$ 整且阶至多一，所有零点在 $\Re z=0$。
+奇权时 $r_Y=0$。在 [T] 清单内，偶权时
+$r_Y=\dim(Y_\ell(w/2))^{G_D}$。
+\item 原来的有限 $L$ 函数在全平面单值亚纯，准确地有
+\begin{equation}\label{e:d-ratio}
+ L(Y,s)=
+ \frac{\wt\Lambda_Y(z)}{\wt N_Y^{z/2}L_\infty(Y,s)}
+ \prod_{p\in S}\frac{P_{p,\wt Y}(p^{-s})}{P_{p,Y}(p^{-s})},
+ \qquad L_p(Z,s)=P_{p,Z}(p^{-s})^{-1}.
+\end{equation}
+特别对于 $Y=V\otimes\rho$，其中 $\rho$ 为 $G_F$ 的任意有限像表示，
+原来的有限函数可能的极点只在 $\Re s=1/2,0$ 的有限多个竖直等差数列上。
+\end{enumerate}
+\end{thm}
+
+
+\section{扩张上的逐点识别}\label{s:d-trace}
+固定 $\overline\Q$ 的一个 $p$ 进位置。
+$\Phi$ 指算术 Frobenius 提升，$I$ 指 $\Q_p$ 的绝对惯性群。
+标签用算术作用，在 $\Hi$ 上采取协变 Tate 模的酉化，
+对上同调扭曲用对偶作用，这样幂迹对应原来几何 Frobenius 的幂迹。
+$W_{\Q_p}$ 的元素写作 $\delta\in\Phi^n I$，$n\in\Z$。
+若 $\delta$ 固定嵌入 $i:F\hookrightarrow\overline\Q$，
+它在对应位置 $v$ 上的剩余指数为 $n/f_v$，其中 $f_v$ 是绝对剩余次数。
+经 $i$ 的识别记这个元素为 $\delta_i\in W_{F_v}$。
+在 $L$ 的嵌入上用相同约定。
+
+\subsection{比较公式}
+对删点 $p$，[VII] 第 1 节给出有限层样本、紧子群 $H$、正规化 $H$ 的 $g_p$
+以及支撑恰为 $g_p^nH$ 的概率 $\eta_n$，$n\ge1$。
+该样本可在任意预定的有限标签上同时把陪集映到 $\Phi^n I$ 的像，
+且 $H$ 投满惯性像。过渡到较大有限层时可以重新取样。
+在共轭不变的角测试 $\chi_Z$ 上有
+\[
+ b_{p,n}(Z)=\int\chi_Z(k)\,\dd\eta_n(k).
+\]
+它是删点的广义局部幂迹，定义为 [VII] 式 (1.1) 右端原子系数除以 $\log p$。
+只要保留素数的幂迹相同，$b_{p,n}$ 与增添的辅助选择无关。
+保留素数上的素数和先确定平凡重数，再确定删点显式公式；
+增删别的素数只改变其对应的非零原子。无穷处核 $A_Z(t)$ 和
+零时刻导子量 $D_Z$ 也有这种一致性。
+
+令 $u\in\SU(2)$，$x(u)=\tr u$，$X_j(u)=\tr\Sym^j(u)$。
+对于一个已校准的 $Z$，由 [VII] 引理 2，
+\begin{equation}\label{e:d-known}
+ b_{p,n}(Z)=\int_{\Phi^n I}\int_{\SU(2)}
+     T_Z(\delta,u)\,\frac{\dd u}{1-p^{-n/2}x(u)+p^{-n}}\,\dd\delta .
+\end{equation}
+$T_Z$ 是真正的归一化参数诱导到 $\Q_p$ 后的迹，两个无权 Haar 测度均为概率。
+内层的 $X_j$ 矩为 $p^{-nj/2}$，因为取 $\ker N$ 保留第 $j$ 条链的低权端。
+所有张量共同使用一个 $\SU(2)$ 变量。
+
+\subsection{半稳定情形的维数等式}
+在 $p$ 取 (L2) 中的椭圆曲线，若全部环面秩为零，任取一条在 $p$ 分裂乘法约化的
+$\Q$ 上椭圆曲线，例如 $y^2+xy=x^3+p$。简记其坐标为 $U$。
+若多个对象有不同的辅助曲线，它们在支撑上的迹相等。
+确实，$|\tr U_1-\tr U_2|^2$ 由 [VII] 和式 \eqref{e:d-known} 校准，
+经典积分为零，故由满支撑在每个正时间陪集上为零。
+取 $g_p^{n_l}\to1$，$n_l\to\infty$，得在 $H$ 上也等于零。
+以下可用同一条曲线作迹的计算。
+
+\begin{lem}\label{l:d-sat}
+固定包含 $L$ 正规闭包的有限标签层 $\Gamma$。对每个
+$j:L\hookrightarrow\overline\Q$ 记 $H_j=\{h\in H:\gamma(h)j=j\}$，
+其中 $\gamma$ 为到预定层的标签。记 $i=j|_F$。
+在 $H_j$ 上，$V_i$ 是若干份平凡表示和若干份 $U$ 的直和。
+\end{lem}
+\begin{proof}
+由 [VII] 的椭圆曲线对称幂及式 \eqref{e:d-known}，
+$\int X_a(U(k))\,\dd\eta_n=p^{-na/2}$，$a\ge1$。
+取 $g_p^{n_l}\to1$ 且 $n_l\to\infty$。由 [V] 的陪集密度界，
+$\eta_{n_l}$ 弱收敛到 $H$ 上的 Haar 概率。
+所以 $U(H)$ 在每个非平凡不可约 $\SU(2)$ 表示上都无不动向量。
+若 $U(H)$ 是真闭子群，Peter--Weyl 定理应用于
+$\SU(2)/U(H)$ 的非常值函数会给出这样的不动向量。故 $U(H)=\SU(2)$。
+每个 $H_j$ 的像是闭有限指数子群，由连通性也是 $\SU(2)$。
+
+令 $r_j$ 和 $s_j$ 分别是 $1$ 和 $U$ 在 $V_i|_{H_j}$ 中的重数，
+$c_j=[H:H_j]^{-1}$。由不可约性，
+\begin{equation}\label{e:d-sat}
+                r_j+2s_j\le d .
+\end{equation}
+在上面的子列中还可要求 $n_l$ 是 $\Gamma$ 的指数的倍数，
+在每个 $u\mid p$，真正参数的两个酉 Weil 部分在
+$\Phi_u^{n_l/f_u}$ 的值同时趋于单位矩阵。
+只须在有限个紧群的直积中对一个元素取趋于单位的正幂子列。
+
+计算 $V_L$ 的第 $n_l$ 个广义幂迹的极限。
+按嵌入求和并取 Haar 极限，得到 $\sum_j c_j r_j$。
+在经典侧，$A_L$ 半稳定，两个 Weil 部分的惯性作用平凡。
+设 $t_j$ 是对应位置的环面秩。固定 $j$ 的标签比例同为 $c_j$，
+阿贝尔部分的迹趋于 $d-2t_j$，环面部分带有 $p^{-n_l/2}$，极限为零。
+由 (L1) 得
+\[
+                  \sum_j c_j r_j=\sum_j c_j(d-2t_j).
+\]
+若全部 $t_j=0$，已知 $r_j=d$，结论成立。
+否则对 $V_L\otimes U_L$ 再作一次相同的比较。
+由于 $\int x^2\,\dd P_{p^{-n/2}}=1+p^{-n}$，其中 $P$ 为式
+\eqref{e:d-known} 内层概率，(L2) 给出
+\[
+                   \sum_j c_j s_j=\sum_j c_j t_j .
+\]
+两式相加时给第二式系数二，得到式 \eqref{e:d-sat} 的加权和取等。
+所有 $c_j>0$，故每项都取等。这就排除了其余全部不可约表示。
+此时还不必有 $s_j=t_j$，这里只用了总和。
+\end{proof}
+
+\subsection{无穷处的维数等式}
+用 [V] 第 14 节的无穷处样本。
+其支撑补上单位元后为 $\R\times K$ 的闭子群，
+时间 $t$ 处是 $g_t H_0$，$g_t$ 为单参数群且正规化 $H_0$。
+记
+\[
+        C=\overline{\bigcup_{t\in\R} g_t H_0}\ \subset K .
+\]
+对任一中心角色测试 $\chi_Z$ 有
+\begin{equation}\label{e:d-infmean}
+ \int_C\chi_Z(k)\,\dd k=
+       \lim_{T\to\infty}\frac1T\int_1^T A_Z(t)\,\dd t .
+\end{equation}
+确实，由 [V] 的远端密度界，右侧可将真实积分换成各陪集的 Haar 积分，
+误差平均趋零。后者是 $g_t$ 在 $Z^{H_0}$ 上的迹。
+取时间平均仅留下零频，即 $C$ 上的不动维数。
+
+标签中纳入一个虚二次域。有限标签像只含单位元与复共轭类，
+而两个复共轭之积在该虚二次域上平凡，故像至多为二阶。
+两类都出现，由标量的正负两支矩可知。
+写 $C^+$ 为单位标签核，指数为二。令 $U_0=\Hi(E_\infty)$。
+负标签支上的 $\tr U_0$ 恒为零，由 [VII] 在负支指标上校准
+$|\tr U_0|^2$ 并用支撑闭包即可。于是
+\[
+  \int_{C^+}|\tr U_0(k)|^2\,\dd k=2 .
+\]
+此处 $C^+$ 取自身的 Haar 概率。确实，式 \eqref{e:d-infmean}
+在 $C$ 上给出一，因权一标准角的平方在正支极限积分为
+$\frac12\int_0^{2\pi}(2\cos\theta)^2\,\dd\theta/(2\pi)=1$，
+负支积分为零。因此在 $C^+$ 上，$U_0$ 恰为两条不同的一维特征
+$\chi,\chi^{-1}$ 的和。用同一论证比较任意两条辅助曲线的迹，或在 [VII]
+中校准其迹差平方，所有辅助曲线可用同一个 $U_0$。
+
+由 (L3) 及式 \eqref{e:d-infmean}，
+\[
+ \sum_{j:L\to\overline\Q}
+     \int_{C^+}\tr V_{j|_F}(k)\,\overline{\tr U_0(k)}\,\dd k
+              =d[L:\Q] .
+\]
+左侧乘 $1/2$ 即 $C$ 上诱导测试的积分。
+在经典侧，每个嵌入给 $g$ 份上述标准角平方，故右端如式。
+每一被加项是 $\chi,\chi^{-1}$ 在相应块中的重数之和，至多为 $d$，
+所以每项均为 $d$。由酉辛性，两种重数均为 $g$。
+每个 $F$ 的嵌入都能延拓到 $L$，因此在整个 $C^+$ 上
+$V_i$ 的谱都恰为 $U_0$ 的 $g$ 份。
+
+若 $k\in C\setminus C^+$，则 $U_0(k)^2=-1$。
+若标签固定 $i$，即使它不固定任何延拓 $j$，
+仍有 $k^2\in C^+$，所以 $V_i(k)^2=-1$。
+由酉辛性，$V_i(k)$ 的 $+\ii$ 和 $-\ii$ 重数都是 $g$。
+若标签交换嵌入，用 $k^2$ 计算返回矩阵。
+因此在无穷处支撑上，可将每个 $V$ 换成 $g$ 份 $U_0$，保留有限标签。
+由 [VII] 的两分支矩，所得正是标准 Hodge 核 $A_Y^*(t)$。
+
+单位标签支上 $U_0$ 的角在每个正时间区间有连续分布。
+具体地，在单位标签指标上比较全部 $X_j$ 矩，得到圆周上密度与
+$|1-e^{-t/2+\ii\theta}|^{-2}$ 成比例的测度的迹推前。
+对有限给定的奇权张量，可取支撑点使谱中所有 $e^{\ii m\theta}$
+在所需奇整数 $m$ 处均不等于 $1$，此时全部有限标签平凡。
+故目标没有紧角群不动向量，$r_Y=0$。
+
+
+
+\section{从惯性核构造原域的候选参数}\label{s:d-proxy}
+以下固定一个 $p$ 和引理 \ref{l:d-sat} 的共同样本。
+设 $X=\Res_{F/\Q} A$，$V_X=\bigoplus_i V_i$，
+其中 $i$ 遍历 $F$ 的所有嵌入。用 $\gamma$ 表示预定层 $\Gamma$ 的标签，
+$\bar I,\bar\Phi$ 是 $I,\Phi$ 在该层的像。
+增添测试时保持这个较小的商不变。
+
+\subsection{两个满射}
+设
+\[
+ \mathcal H_p=\{(n,k)\in\Z\times K:k\in g_p^nH\},
+ \qquad
+ \mathcal D_p=\{(n,a)\in\Z\times\Gamma:a\in\bar\Phi^n\bar I\}.
+\]
+两者在逐分量乘法下都是群，因 $g_p$ 正规化 $H$，$\bar\Phi$ 正规化 $\bar I$。
+在 $\mathcal H_p$ 上保留 $n$，即使同一个 $k$ 出现在多个时间也不把它们合并。
+
+\begin{lem}\label{l:d-factor}
+同态
+\[
+ q:\mathcal H_p\longrightarrow\mathcal D_p\times\SU(2),
+ \qquad (n,k)\longmapsto((n,\gamma(k)),U(k))
+\]
+满射。$(n,k)\mapsto V_X(k)$ 在其核上平凡。
+\end{lem}
+\begin{proof}
+引理 \ref{l:d-sat} 的证明给出 $U(H)=\SU(2)$。
+$U(H\cap\ker\gamma)$ 是其中的闭有限指数子群，故也是整个 $\SU(2)$。
+再由 $\gamma(H)=\bar I$ 得满射。这是群的结论，不要求概率测度为直积。
+
+若 $(0,h)\in\ker q$，其标签固定 $L$ 的全部嵌入，且 $U(h)=1$。
+对每个 $i$ 取延拓 $j$，由引理 \ref{l:d-sat} 知 $V_i(h)=1$。
+各块均固定，故 $V_X(h)=1$。
+\end{proof}
+
+\subsection{取回局部嵌入块}
+由引理 \ref{l:d-factor}，$V_X$ 给出 $\mathcal D_p\times\SU(2)$
+的真正酉表示。它连续，因为在每个 $n$ 上 $q$ 是从紧空间到 Hausdorff 空间的商映射。
+沿着
+\[
+  W_{\Q_p}\times\SU(2)\ \longrightarrow\ \mathcal D_p\times\SU(2),
+  \quad(\delta,u)\longmapsto ((n,\bar\delta),u),\quad \delta\in\Phi^n I,
+\]
+拉回。标签仍按通常方式置换嵌入块。
+每个 $v\mid p$ 对应一个 $W_{\Q_p}$ 轨道。选其上一个嵌入 $i$，
+稳定子是 $W_{F_v}$，因 $W_{\Q_p}$ 在分解群中稠密，且嵌入集有限。
+从 $V_i$ 得到 $W_{F_v}\times\SU(2)$ 的表示 $\wt R_v$，
+换同轨道的嵌入给出经搬运同构的表示。整个表示为
+$\bigoplus_{v\mid p}\Ind_{W_{F_v}}^{W_{\Q_p}}\wt R_v$，诱导保留 $\SU(2)$ 因子。
+
+对任意 $u\mid v$，用与 $u$ 对应的 $j$。
+由引理 \ref{l:d-sat}，限制到 $I_{L_u}\times\SU(2)$ 时，
+整个表示是平凡表示和 $\Std$ 的直和，并在 $I_{L_u}$ 上平凡。
+确实，给定该直积中的任一元素，可选一个 $h\in H$ 提升其有限标签和
+$\SU(2)$ 坐标，这个 $h$ 自动属于 $H_j$。在固定 $j$ 下的一个基中，
+$V_i(h)$ 是若干单位块和若干 $U(h)$ 的直和。
+由 $\SU(2)$ 的等型分解，得到
+$\wt R_v=\wt W_v\oplus(\wt B_v\otimes\Std)$。
+两个 Weil 部分的惯性像均有限，Frobenius 为酉半单。
+用 $\SU(2)$ 各型的代数复化即可得到通常的 Frobenius 半单化
+Weil--Deligne 参数。这一构造还保留固定块的辛型。
+此刻尚未证明 $\wt B_v$ 的整个像有限，也未证明两种型的重数各自正确。
+
+
+\section{有限多个扭曲决定所有选择}\label{s:d-unique}
+先说明取样顺序。对任意给定有限个目标，在原先的 $\Gamma$ 中包括它们的
+嵌入置换和扭曲所需的数据。取 $\bar D$ 为 $p$ 的分解群在 $\Gamma$ 的像。
+在选样前，对 $\bar D$ 的所有不可约角色加入下一段所述的整体虚提升。
+引理 \ref{l:d-factor} 仍在较小的 $\Gamma$ 上使 $V_X$ 分解。
+因而无须在取样前知道未知的 Frobenius 特征值。
+
+\subsection{每个目标的幂迹}
+给定有限个目标，取全部基础因子及低次测试的共同样本。
+对 $k\in g_p^nH$ 及其标签提升 $\delta\in\Phi^n I$，
+目标迹为
+\begin{equation}\label{e:d-poly}
+ \chi_Y(k)=T_{\wt Y}(\delta,U(k))
+       =\sum_j c_{n j}(\bar\delta) X_j(U(k)),
+       \qquad n\in\Z .
+\end{equation}
+第一式由上述群表示的分解得到。
+对中间域上的运算，取固定嵌入块。若有嵌入在第 $e$ 次幂才返回，
+则用 $(\delta^e,U(k)^e)$ 计算返回矩阵 $P$，
+整个轨道的特征多项式按 $\det(1-X^eP)$ 计算。
+这等价于先诱导再取该目标的特征值。
+多个 $U$ 以相等的迹给出相同的共轭类，故各因子可共用一个 $U$。
+第二式先按 $\SU(2)$ 型分解。对固定 $n$，
+每个重数空间的迹是 $\bar\Phi^n\bar I$ 上在 $\bar D$ 共轭下不变的函数，
+因为 $\mathcal D_p$ 投满 $\bar D$ 且共轭不改变 $n$。
+在该陪集外补零，便可按同一张有限角色表展开。
+当 $n=0$ 要计算导子时，使用实际的惯性角色。
+此时系数的延拓可用有限像 Weil 成分，见下文第 \ref{s:d-cond} 节。
+
+由 [VII] 引理 3 第二项，$\bar D$ 的每个不可约角色在整个局部分解群上
+可用若干整体有限像表示的虚和实现。具体可先在局部有限商 Brauer 诱导，
+再取一个有唯一 $p$ 进完成且此完成为指定局部域的数域，
+在该位用 [W] 延拓一维特征，最后诱导。
+对这些有限扭曲的 $\Sym^j U$ 应用 [VII] 和式 \eqref{e:d-known}，即得
+\begin{equation}\label{e:d-measured}
+ b_{p,n}(Y)=\int_{\Phi^n I}\int_{\SU(2)}
+  T_{\wt Y}(\delta,u)\frac{\dd u}{1-p^{-n/2}x(u)+p^{-n}}\dd\delta ,
+       \quad n\ge1 .
+\end{equation}
+从而在 $p$ 处读到 $\wt Y$ 的全部标准幂迹。此处不需要样本的
+$\SU(2)$ 坐标在给定标签后的条件分布为共轭不变测度。
+只用到了由扭曲给出的各个混合矩。
+
+\subsection{先恢复总多项式，再列出有限清单}
+把式 \eqref{e:d-measured} 用于 $V_L$。由 (L1)，真正参数在式
+\eqref{e:d-known} 中给出完全相同的各次幂迹。于是修正前后有
+\begin{equation}\label{e:d-agg}
+ \prod_{u\mid p}\!
+ \det(1-\wt W_{L,u}(\Phi_u) X^{f_u})
+ \det(1-q_u^{-1/2}\wt B_{L,u}(\Phi_u) X^{f_u})
+   =P^{\rm u}_{p,V_L}(X) .
+\end{equation}
+这里 $\wt W_{L,u},\wt B_{L,u}$ 表示限制到 $L_u$，
+$q_u=p^{f_u}$。它们未分歧，因而不损失任何特征值。
+右边是用真正参数作完全相同运算的酉化多项式，
+即 $P_{p,V_L}(p^{-1/2}X)$。比较依据为对数幂级数相等，常数项均为一。
+
+右侧的逆根只分两组，模长分别为一和 $p^{-1/2}$。
+故每个 $\wt W_{L,u}(\Phi_u)$ 的特征值都是第一组某个逆根的 $f_u$ 次幂。
+$\wt B_{L,u}(\Phi_u)$ 的特征值则是第二组某个逆根乘 $\sqrt p$ 后的 $f_u$ 次幂。
+后者均为单位根，因此 $\wt B_v$ 在有限指数子群上像有限，整个像也有限。
+对每个 $u$，得到两张有限的未分歧特征清单，无须先辨认不同位置的根。
+
+对每个 $v$ 任选 $u\mid v$。令 $\mathcal C_v$ 为两张清单中所有特征从
+$W_{L_u}$ 诱导到 $W_{F_v}$ 后的不可约成分的并集。
+这张表同时包含 $W_v,B_v,\wt W_v,\wt B_v$ 的全部不可约成分。
+事实上，任一表示先限制再诱导等于原表示张量陪集置换表示，
+包含原表示为直和因子。给定总维数 $d$ 后，可取重数只有有限多个。
+上述步骤对任何包含 $\Gamma$ 及所需局部虚提升的足够大样本都成立。
+现在可以重取样本，加上下述由真正多项式预先列出的有限检验组。
+
+\subsection{把单个局部不可约表示的重数读出来}
+\begin{lem}\label{l:d-probe}
+给定 $p$、$v\mid p$ 和 $X\in\mathcal C_v$，可预先取一个真正的有限像
+$G_F$ 表示 $\rho_X$，使 $b_{p,n}(V\otimes\rho_X)$ 的有限多个值
+同时确定
+\[
+       [\wt W_v:X],\qquad [\wt B_v:X] .
+\]
+同一测试用于真正参数时给出 $[W_v:X]$ 和 $[B_v:X]$。
+\end{lem}
+\begin{proof}
+写 $X=X_f\otimes\zeta$，$X_f$ 有限像，$\zeta$ 未分歧，
+$\zeta(\Phi_v)=z_X$。取有限 Galois 扩张 $M/F$，
+在 $v$ 的一个延拓 $w$ 处使 $M_w$ 包含 $X_f$ 对应的局部扩张。
+可用 Krasner 引理和正规闭包做到。设 $D_w$ 为分解群，
+$J=M^{D_w}$，$u=w|_J$，则 $J_u=F_v$。
+由 $D_w=\Gal(M/J)$ 上的 $X_f^\vee$ 得 $G_J$ 的有限像表示 $C$。
+以下所写的有限扭曲用算术标签，换回上同调约定时取对偶。
+
+在 $u$ 处指定平凡特征。在 $J$ 的其他每个 $p$ 进位 $u'$，
+给 $C_{u'}$ 乘局部有限阶特征，使其与对应 $F_{v'}$ 上
+$\mathcal C_{v'}$ 的每个成员限制到 $J_{u'}$ 后张量均没有惯性不变量。
+只要在这有限多个惯性表示都平凡的一个开惯性子群上仍非平凡即可。
+任意深的主单位群有非平凡有限商，故有这样的特征。
+用 [W] 同时延拓为 $J$ 上特征 $\xi$，取
+$\rho_X=\Ind_{G_J}^{G_F}(C\otimes\xi)$，按上句的方向约定使用。
+
+由 Mackey 公式和投影公式，$p$ 的所有其他分支均无贡献。
+唯一余项在 $F_v$ 上为与 $X_f^\vee$ 的张量。
+若 $Q$ 是任一可能的 $W$ 或 $B$ 部分，在
+$(Q\otimes X_f^\vee)^{I_v}=\Hom_{I_v}(X_f,Q)$
+上 Frobenius 的特征值 $z_X$ 的重数恰是 $\dim\Hom_{W_{F_v}}(X,Q)$。
+写 $q_v=p^{f_v}$，则
+\begin{equation}\label{e:d-probe}
+  \frac{b_{p,mf_v}(V\otimes\rho_X)}{f_v}
+      =\sum_{\alpha\in\mathcal U}\alpha^m
+        +\sum_{\beta\in\mathcal T}(q_v^{-1/2}\beta)^m .
+\end{equation}
+$\mathcal U,\mathcal T$ 是对 $\wt W_v,\wt B_v$ 分别作上述取不变量后的
+酉根多重集。因从 $q_v$ 改写成 $p$ 的对数级数，会有因子 $f_v$。
+两组模长分别是 $1$ 和 $q_v^{-1/2}$。根数之和至多 $d\dim X_f$，
+故前 $d\dim X_f$ 个幂和足够，未知个数可先用零补足再用 Newton 恒等式。
+在两个模长上分别读出 $z_X$ 和 $q_v^{-1/2} z_X$ 的重数即得。
+\end{proof}
+
+对每一个 $v\mid p$ 的每一个 $X$ 预先加入这些测试。
+它们的 $b_{p,n}$ 与取样无关，故全部 $\wt R_v$ 的同构类唯一。
+以后再加任意目标，只须和这有限组测试一起作比较。
+若还有另一组可用扩张 $L'$ 或不同的辅助曲线，在共同有限层上重复两套论证。
+或者对两张候选清单的并集应用引理 \ref{l:d-probe}。
+由相同的幂迹得到相同参数。
+
+\subsection{加强条件下的逐位限制}
+若只满足基本条件，
+对每个可用 $L$ 得到的是未分歧性和式 \eqref{e:d-agg}。
+若再满足 (L4)，则给定 $n>0$ 和 $u\mid p$，$f_u\mid n$，
+可取一个 $L$ 上有限阶特征 $\xi$，在 $u$ 未分歧且
+$\xi(\Phi_u)^{n/f_u}=-1$，在其余 $p$ 进位均平凡。
+由 [W] 可同时实现。比较 $V_L$ 与 $V_L\otimes\xi$ 的
+第 $n$ 个广义幂迹，作差除以二，只留下 $u$ 的贡献。
+修正后由式 \eqref{e:d-measured} 计算，真正参数由 (L4) 计算。
+对 $n=mf_u$ 逐一取值，得到两个单独的 $u$ 处多项式相等。
+两种模长分离且两边均未分歧，故
+\begin{equation}\label{e:d-restrict}
+      \wt R_v|_{W_{L_u}\times\SU(2)}
+           \simeq R_v|_{W_{L_u}\times\SU(2)} .
+\end{equation}
+事实上，只需用到 $1\le m\le d$ 时的特征。
+
+
+
+\section{导子与标准 Hodge 完成}\label{s:d-cond}
+\subsection{导子的局部读取}
+对 $p\in S$，令 $\varepsilon_{p,a}$ 是标签在 $\Q(\mu_{p^a})$ 上非平凡的指标。
+对紧角表示 $Z$，写 $F_Z=\dim Z-\Re\chi_Z$，
+$D_Z=\omega_{F_Z}(\{0\})$，其中 $\omega$ 是 [VII] 第 1 节的时间分布。
+令 $a_p(\wt Z;\varepsilon)$ 为下列带指标的通常导子积分，
+$\wt Z$ 已诱导到 $\Q_p$，
+\begin{align}
+ a_p(\wt Z;\varepsilon)
+ &=\int_I\int_{\SU(2)}
+       \varepsilon(i)\big(\dim Z-\Re T_{\wt Z}(i,u)\big)
+       \frac{\dd u}{2-x(u)}\,\dd i \label{e:d-a}\\
+ &\quad+\int_0^\infty\int_{I^b}
+       \varepsilon(i)\big(\dim Z-\Re T_{\wt Z}(i,1)\big)\,\dd i\,\dd b .\notag
+\end{align}
+$I^b$ 采用上编号。取 $\varepsilon=1$ 得
+$\dim Z-\dim(\ker N)^I+\operatorname{Swan}(\wt Z)$。
+第一行的 $\SU(2)$ 测度对每个 $X_j$ 的积分等于一，
+由 \eqref{e:d-known} 的生成函数令 $p^{-n/2}$ 形式上趋于一，
+用三维群上单位元附近二阶极点的可积性即可。
+
+由 [VI] 定理 1 及 [VII] 第 7 节，
+\begin{equation}\label{e:d-eps}
+  \omega_{\varepsilon_{p,a} F_Z}(\{0\})
+      =(\log p)\,a_p(\wt Z;\varepsilon_{p,a}).
+\end{equation}
+核对该调用。对固定 $a$ 先把所需有限层、全部候选的局部虚角色提升
+和第 \ref{s:d-unique} 节的检验扭曲加入。
+因 $\varepsilon_{p,a}$ 在角单位元附近为零，
+左侧可用共同样本在 $H$ 上的零时刻测度读取，带因子 $\log p$。
+在这个支撑上用式 \eqref{e:d-poly} 的 $n=0$ 公式替换角迹，
+再由相同的零时刻比较回到整体时间分布。
+在 $n=0$ 可让替换系数都来自真正有限像局部角色的整数虚和。
+将每个 Weil 不可约成分除以一个未分歧酉特征，即可使像有限且不改变惯性。
+可对第 \ref{s:d-unique} 节全部候选的有限张表提前提升，故无须用带复系数的
+虚和去计算导子。所得整体虚测试只用 $\Sym^j U$ 的有限像扭曲。
+指标是圆分商上维数零的有理虚角色，在每个 $q\ne p$ 的惯性上恒零，
+故 [VII] 的导子校准只留下 $p$ 的式 \eqref{e:d-a}。
+以上不要求跨层取样的相容性，因为引理 \ref{l:d-probe} 已保证
+$\wt R_v$ 的同构类对所有层相同。
+
+\subsection{消去单位元处的剩余}
+在每个固定的 $I^b$ 上，$p$ 进圆分塔的像无限，
+故 $\varepsilon_{p,a}\uparrow1$ 几乎处处。令
+\[
+ Q_a(Z)=\omega_{F_Z\prod_{p\in S}(1-\varepsilon_{p,a})}(\{0\}) .
+\]
+由 [VII] 式 (7.3) 和引理 8，$Q_a$ 可加、非负，并满足
+\begin{align*}
+ Q_a(Z)&=D_Z-\sum_{p\in S}\omega_{\varepsilon_{p,a}F_Z}(\{0\}),\\
+ Q_a(C^{\otimes2})&\le 2\dim C\, Q_a(C)\qquad(\chi_C\text{ 为实值}).
+\end{align*}
+第一式使用不同素数圆分指标的交在惯性边缘上为零测，
+第二式使用 $F_{C^{\otimes2}}=2(\dim C)F_C-F_C^2$
+和 [III] 的四阶消失截断。式 \eqref{e:d-a} 可积且深层终为零，
+故由式 \eqref{e:d-eps} 得
+\begin{equation}\label{e:d-res}
+             \lim_{a\to\infty}Q_a(Z)=D_Z-\log\wt N_Z .
+\end{equation}
+
+这里不能先把 $Z=V$ 的剩余设为零。改取
+$Z=\Ind_{G_L}^{G_\Q}V_L$。
+由半稳定性和式 \eqref{e:d-agg}，$\wt Z$ 在 $S$ 的全部导子正确。
+具体地，$L$ 上各处半稳定参数的导子指数等于环面秩。
+故同一有理素数上的总指数除去判别式项就是
+$\sum_{u\mid p} f_u\dim\wt B_{L,u}$，它等于式 \eqref{e:d-agg}
+中模长 $p^{-1/2}$ 的逆根总数。判别式项只由域和总维数决定。
+这一步不需要 (L4)。而 $D_Z=\log N_Z$ 由 (L1) 给出。
+故其 $Q_a$ 趋于零。投影公式给出
+\[
+    \Ind_{G_F}^{G_\Q} V\ \mid\ 
+    \Ind_{G_F}^{G_\Q}\big(V\otimes\Ind_{G_L}^{G_F}1\big)
+       =\Ind_{G_L}^{G_\Q}V_L ,
+\]
+竖线指直和因子。此式在共同角群上也成立，由置换表示中的常值向量就可看见。
+所以原域的总生成元的 $Q_a$ 也趋于零。
+把这些实迹生成元、有限标签的正则表示和一份平凡表示相加。
+对其不断取张量平方，固定次数的 $Q_a$ 仍趋于零。
+目标是足够大一次这种幂的有限直和的直和因子，
+因为有限诱导用投影公式，限制时取指定嵌入块，
+而 Schur 函子是相应张量幂的直和因子。
+此处正则表示只涉及生成目标所需的固定有限数据，$S$ 含其分歧，
+与后来用以测量的标签及 $a$ 无关。
+由非负可加性，$Q_a(Y)\to0$，式 \eqref{e:d-res} 给出 $D_Y=\log\wt N_Y$。
+
+\subsection{完成函数}
+无穷处已经得到 $A_Y=A_Y^*$，式 \eqref{e:d-measured} 给出修正后的
+Euler 因子，现又有导子。按 [VII] 引理 2 的逆向论证，
+这三项代入 [III] 第 9 节的广义完成即可。
+该方向只使用幂迹和 Gamma 核的等式以及指数常数，
+不要求 $\wt Y$ 来自一套整体 Galois 表示。
+非平凡分量由 [III] 定理 14 给出整性、阶和临界线结论。
+平凡分量用完成的 $\zeta_\Q(1/2+z)$。
+在 [T] 清单内按 [VII] 读取极阶，在清单外用紧角不动维数。
+最后原样补回有限个真正 Euler 因子得到式 \eqref{e:d-ratio}，
+这只涉及有整数重数的多项式。
+对权一扭曲，$\ker N$ 里的两种根的模长分别为 $p^{1/2},1$，
+故可能的极点如定理所述。这证明了定理 \ref{th:d}。\hfill$\square$
+
+
+
+\section{几何局部因子的取等判据}\label{s:d-general}
+
+\begin{thm}\label{th:d-poles}
+在基本条件下，下列两项等价。
+\begin{enumerate}
+ \item 对每个有限位 $v$ 有 $\wt R_v\simeq R_v$。
+ \item 对每个有限像 $\rho$，$L(V\otimes\rho,s)$ 在全平面整。
+\end{enumerate}
+若第一项在一个给定的 $v$ 失效，引理 \ref{l:d-probe} 中对应 $v$ 的
+有限多个 $\rho_X$ 至少有一个使该有限函数有无穷多个极点。
+\end{thm}
+\begin{proof}
+第一项推出第二项由定理 \ref{th:d}，因为权一时没有平凡角分量，
+Gamma 函数的倒数整。若有一处不同，由
+$\dim W_v+2\dim B_v=\dim\wt W_v+2\dim\wt B_v$，
+必有某个不可约 $X$ 在真正的 $W_v$ 或 $B_v$ 中的重数严格较大。
+用引理 \ref{l:d-probe} 的扭曲作检验。
+真、假两组幂迹分别由式 \eqref{e:d-probe} 给出，
+所选模长上该相位在真正分母中的重数较大。
+于是式 \eqref{e:d-ratio} 在该素数上有一条正极阶的无限等差数列。
+两类根的模长不同，不能互相抵消。
+不同有理素数给出的虚部步长之比无理，故其他有限多个局部多项式的零点
+在这条数列上只会消去有限个位置。
+完成函数的零点在 $\Re s=1$，而该数列在 $\Re s=1/2$ 或 $0$。
+权一 Gamma 倒数的零点在实轴，至多再消去一个位置。
+所以有无穷多个极点。
+\end{proof}
+
+这个判据使用的是存在性检验。引理 \ref{l:d-probe} 给出精确的幂和项数界，
+没有给出从绝对收敛区域的 Euler 乘积数值恢复这些广义幂迹的误差算法。
+我们也未断言对任意变动的基域和扭曲都有一个统一的有限删集。
+对每个目标，式 \eqref{e:d-ratio} 中只出现有限多个素数。
+
+\begin{cor}\label{cor:d-cover}
+若在 $v$ 处有一组满足加强条件的扩张 $L_j/F$，使得每个
+$\delta\in W_{F_v}$ 固定其中某个 $L_j$ 到 $\overline{F_v}$ 的 $F$ 嵌入，
+则 $\wt R_v\simeq R_v$。
+特别地，若某个可用扩张在 $v$ 有一个一次完成，结论成立。
+若一组有限扩张的共同正规闭包的 Galois 群
+被对应子群的共轭之并覆盖，且每个扩张均满足加强条件，
+则对所有有限位均成立。
+\end{cor}
+\begin{proof}
+对任意 $(\delta,u)\in W_{F_v}\times\SU(2)$，
+在一个被固定的嵌入上使用式 \eqref{e:d-restrict} 即得两迹相等。
+在联合像的紧闭包上用角色唯一性即可。有限群的覆盖条件逐元素给出所需固定嵌入。
+\end{proof}
+
+例如双二次扩张的三个二次中间域给出这样的覆盖。
+覆盖条件不等于扩张的交为原域。考虑局部未分歧二次扩张，
+两份二维酉辛参数
+$\operatorname{diag}(\lambda,\lambda^{-1})$ 与
+$\operatorname{diag}(-\lambda,-\lambda^{-1})$
+均有平凡惯性和零单值算子，这里所写矩阵指 Frobenius。
+取 $|\lambda|=1$ 且 $\lambda+\lambda^{-1}\ne0$。
+它们在二次扩张上同构，在原域上不同。
+这个例子只刻画限制映射的信息损失，不提供任何实际的 Hasse--Weil 反例。
+
+\subsection{另一组不要求半稳定的充分条件}
+若有一个有限扩张 $L/F$，在该域上 $V_L,V_L^{\otimes2}$
+及 $V_L\otimes U_L$ 均可用任意有限像扭曲校准，
+对每个需测的有理素数选 $p$ 处分裂乘法约化的 $U$，
+并有一条曲线可用于无穷处比较，
+则无须假定 $A_L$ 半稳定。在所有环面秩为零的 $p$ 可略去当地交叉测试。
+这里第三个测试只需对存在正环面秩的有限多个 $p$ 和无穷处安排。
+结论包括逐位的式 \eqref{e:d-restrict}。
+
+说明替代证明。先把 $L$ 上两个 Weil 部分的有限像坐标及所有嵌入置换
+放进一个固定商 $\Gamma$。在固定正指数 $n$ 上，
+真正的迹为 $a_j(\delta,n)+b_j(\delta)\tr U$。
+两个系数由对应局部有限商的类函数给出。用 [VII] 引理 3 第一项，
+去掉辅助域全实的要求，即可在 $L$ 上的指定 $p$ 进层同时实现这些系数。
+积分
+\[
+   \sum_{\delta j=j}
+        |\tr V_{j|_F}(k)-a_j(\delta,n)-b_j(\delta)\tr U(k)|^2
+\]
+只需上述校准及 [VII]。在经典积分中逐项为零，
+故在整个 $g_p^nH$ 上逐点为零。
+按 [VII] 引理 6 的递推，只需先作 $1\le n\le 2d\exp(\Gamma)$。
+对固定 $h\in H$，沿同一剩余类取 $g_p^nh$，
+两侧分别为至多 $d$ 个非零底数的指数和。
+由 Vandermonde 行列式，两侧相等延至所有 $n\in\Z$，特别是 $n=0$。
+
+当标签及 $U$ 均平凡时，取 $\delta=1$，固定块达到最大迹 $d$。
+于是引理 \ref{l:d-factor} 的核仍平凡作用。
+再取任意固定 $j$ 的 $\delta$ 和 $u\in\SU(2)$，
+以该满射和逐点等式直接比较得式 \eqref{e:d-restrict}。
+此时 $\wt R_v$ 的有限候选可从 $R_v|_{W_{L_u}\times\SU(2)}$
+诱导回去取直和因子列出。第 \ref{s:d-unique} 节的检验组仍然适用。
+由于逐位参数正确，生成元 $\Ind_{G_L}^{G_\Q}V_L$ 的导子计算直接成立。
+无穷处与前文完全相同。
+
+\subsection{输入的实际用途}
+\begin{itemize}
+\item 由 [VII]、[VIII] 的生成元在有限扩域上给出上述测试时，
+可使用最后一种形式。若有多种可用扩张，取等判据只需逐位作覆盖。
+\item 基本条件允许一个本身并无可用下降定理的扩张。
+常见的充分输入是 $A_L$ 半稳定，且 $V_L$ 和选定的辅助椭圆曲线的
+酉化均有全处相容的自守实现。这同时给出加强条件。
+\item 对没有上述低次输入的一般高维阿贝尔簇，
+本稿不能从已知的广义完成自动推出整性。
+单值亚纯延拓和精确恢复全部几何局部参数是两个不同的步骤。
+\end{itemize}
+
+\section*{依赖与定位}
+\begingroup\small\raggedright
+\begin{description}[leftmargin=4.9em,style=multiline,itemsep=3pt]
+\item[{[III]}] 同组稿 \texttt{HW-Frontier} 第 6--10 节，正性、广义完成。
+\item[{[V]}] 同组稿 \texttt{HW-Beyond} 第 11--14 节，陪集密度和极限；
+末两节的局部表示及扭曲检验。
+\item[{[VI]}] 同组稿 \texttt{HW-Wild} 定理 1，时间零的支撑和圆分比较。
+\item[{[VII]}] 同组稿 \texttt{HW-Tensors}，第 1 节共同条件，第 2 节比较公式，
+第 3 节局部提升，第 7 节导子。
+\item[{[VIII]}] 同组稿 \texttt{HW-Extensions}，含 [VII] 的证明和高维生成元扩展。
+\item[{[T]}] W. Chen，
+\href{\ChenT}{The strong Tate conjecture for products of abelian varieties of dimension at most three}，
+2612.09165v1，命题 15.2，定理 16.2 和 19.3。只在其清单范围内使用不变量比较。
+\item[{[E, J]}] W. Chen，
+\href{\ChenE}{The central order of an elliptic curve over a number field}，
+\href{\ChenJ}{Quantitative Sato--Tate for joint Frobenius spectra of abelian varieties}。
+\item[{[I]}] OpenAI，
+\href{\saci}{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}。
+\item[{[W]}] S. Wang，\href{https://arxiv.org/pdf/1401.0389\#page=7}{Grunwald--Wang theorem, an effective version}，
+定理 2.2。
+\end{description}
+\endgroup
+\end{document}
+

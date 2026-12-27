@@ -1,0 +1,1096 @@
+\documentclass[UTF8,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{mute}{HTML}{4A6272}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={野惯性的分层与高分歧扭曲的精确消失}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{mute}算术几何 \enspace / \enspace Hasse--Weil $L$ 函数}
+\fancyhead[R]{\small\color{mute}研究稿 \quad 2026.12.27}
+\fancyfoot[L]{\footnotesize\color{mute}条件性研究稿 \quad 引用的预印本与本稿论证均待独立审查}
+\fancyfoot[R]{\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.65em}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=3pt},subsection={format=\normalsize\bfseries\color{teal},beforeskip=7pt,afterskip=2pt}}
+\renewcommand\proofname{证明}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\End}{\operatorname{End}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\boxtext}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{#1}}}\par\smallskip}
+\newcommand{\base}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/}
+\newcommand{\saci}{\base Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex}
+\newcommand{\saciv}{\base Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex}
+\newcommand{\bsd}{\base The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex}
+\newcommand{\eqbsd}{\base Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex}
+\newcommand{\V}{\base The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex}
+\linespread{1.13}\raggedbottom
+\newcommand{\ChenE}{https://hexagonmath.org/pdf/2612.09168v1}
+\newcommand{\ChenT}{https://hexagonmath.org/pdf/2612.09165v1}
+\newcommand{\ChenJ}{https://hexagonmath.org/pdf/2612.09214v1}
+\newcommand{\oldrh}{\base The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex}
+\newcommand{\oldrk}{\base On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex}
+\newcommand{\HHs}{\operatorname{HS}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\hs}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pa}{\partial}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\begin{document}
+
+
+
+{\color{teal}\bfseries 算术几何\quad 研究稿 VI}\par
+{\LARGE\bfseries\color{ink} 野惯性的分层与高分歧扭曲的精确消失\par}
+\medskip
+{\color{mute}2026 年 12 月 27 日 \qquad 条件性推导 \quad 供复核}
+\medskip
+
+对来自任意数域上阿贝尔簇一阶上同调的 \(d\) 维几何表示 \(V\)，
+允许预先作限制纯量、有限扭曲和复自同态投影。
+令 \(S\) 为所选标架的原删点，\(\rho\) 为有理数域的任意有限像复表示。
+记 \(b_{p,n}(V\otimes\rho)\) 为第五稿中由边界测度读出的归一化素数幂矩，
+\(D_{V\otimes\rho}\) 为第三稿广义完成函数的对数导子参数。
+
+\boxtext{\textbf{主结论。}在 [III]、[V] 所列输入和推导成立时，
+可在每个旧删点 \(p\in S\) 选定同一个上编号阈值，使其上足够深的扭曲满足
+\[
+ b_{p,n}(V\otimes\rho)=0\quad(n\ge1),\qquad
+ D_{V\otimes\rho}=d\log N(\rho)+(\dim\rho)B_V .
+\]
+这里第二式要求在所有旧删点满足深度条件。阈值只依赖 \(V\) 及所选标架。
+\(B_V\ge0\) 与 \(\rho\) 无关。
+同奇偶重数的两扭曲由此得到全平面的商反射公式，即使它们在旧删点的导子指数不同。}
+
+\textbf{两部分可分开检验。}
+第 \ref{sec:w-abstract} 节的分层定理是一条独立的局部测度命题。
+它不依赖算术几何手稿。核心是上编号的任意两个不同正深度之间指数无限，
+使乘积质量下界自动给出严格的平移不变性。
+第 \ref{sec:w-intro} 节与第 \ref{sec:loc-ramified} 节说明怎样从
+[V] 的接触测度及秩比较得到这一局部命题的输入。
+第 \ref{sec:w-appl} 节给出导子公式和应用。
+末节另用向量轨道取代整个群，统一改进第五稿的延拓宽度。
+
+\textbf{审查范围。}文中 [III] 为 \texttt{HW-Frontier}，[V] 为 \texttt{HW-Beyond}，
+均是本组研究稿。引用这两稿时包含其外部依赖，特别是 Chen 与 OpenAI 的预印本；
+尚无独立审定。本文没有识别所有驯分歧数据、无穷处因子或 \(B_V\)。
+
+{\renewcommand{\contentsname}{目录}\footnotesize\setlength{\parskip}{0pt}\linespread{0.97}\selectfont\tableofcontents}\clearpage
+
+\section{局部输入的记号}\label{sec:w-intro}
+
+按 [V] 第 10--12 节，取 \(Z=\R\times K\)，\(e=(0,1)\)，
+\(K\) 为含所需有限标签的实际紧角群，\(R(t,k)=e^t\)。
+在 \(Z\setminus\{e\}\) 上有随机正 Radon 测度 \(\Xi\)，
+其均值 \(\gamma\) 由 [V] 式 (10.1) 给出。正时间边缘为
+\(\dd t/(1-e^{-2t})+\sum_{q,n\ge1}(\log q)\delta_{n\log q}\)，其中 \(q\) 取素数。
+反演时 \(\dd\Xi(y^{-1})=R(y)^{-1}\dd\Xi(y)\)。
+若 \(\{e\},A,AB\) 两两不交，\(A,B\) 为非空紧集，则
+\[
+ \Xi(AB)\ge\min\{\Xi(A),(\inf_A R)\Xi(B)\}.
+\]
+在素数事件上，正时间样本只在该素数幂时刻有质量，归一后在各时刻的条件概率
+\(\eta_n\) 支撑于 \(g_p^nH_p\)，其共轭平均确定。
+以下在需要时均可加入一个虚二次标签，使 [V] 式 (14.1) 适用。
+时间零的全局均值在有限标签单位元外由 [III] 式 (9.10) 给出。
+
+
+\section{时间零处的圆分标签与支撑}\label{sec:ac-origin}
+
+本节使用[V] 定理 14、[V] 22 的证明，
+以及无穷处时间边缘 [V] 式 (14.1)。
+仍写 \(e=(0,1_K)\)。将 \(\gamma,\Xi\) 在时间零限制到 \(K\setminus\{1_K\}\)
+的正测度分别记作 \(\gamma_0,\Xi_0\)。
+这里尚不把单位元上的二阶分布当成正测度的一部分。
+写 \(\Omega_p=\{m_p>0\}\)，其中
+\(m_p=\Xi(\{\log p\}\times K)\)，\(u_p=\log p\)。
+记
+\[
+ G_{p,a}=(\mathbb Z/p^a\mathbb Z)^\times,\qquad
+ \sigma_{p,a}:K\longrightarrow G_{p,a}
+\]
+为相应的圆分标签，考虑这些标签及一个虚二次标签已加入的共同构造。
+
+\begin{thm}\label{thm:ac-origin}
+在上述任意固定有限层上，几乎必然有下列结论。
+\begin{enumerate}
+\item 若样本不在任何 \(\Omega_p\) 上，则 \(\Xi_0=0\)。
+\item 在 \(\Omega_p\) 上有 \(\operatorname{supp}\Xi_0\subset H_p\)，
+其中 \(g_p^nH_p\) 是[V] 引理 18 的正时刻支撑。
+对任意共轭不变紧集 \(J\subset K\setminus\{1_K\}\)，有
+\[
+                   \Xi_0(J)\le (m_p/u_p)\gamma_0(J).
+\]
+\item 对任意 \(y\ne1\) 属于 \(G_{p,a}\)，有
+\begin{equation}\label{eq:ac-cyclo}
+ \Xi_0(\sigma_{p,a}=y)
+  =\frac{m_p}{u_p}\gamma_0(\sigma_{p,a}=y)
+  =\frac{m_p}{\varphi(p^a)}p^{\operatorname{ord}_p(y-1)}.
+\end{equation}
+特别地，这一质量在其他素数事件上为零。相同等式可在
+\(\{\sigma_{p,a}=y\}\) 两边同时交上同一个共轭不变 Borel 集，
+此时最后一项改为相应的条件质量。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+先处理 \(c>0\) 的无穷处事件。若某个 \(r>0\) 满足
+\(I=\{0\}\times\{k:d_K(k,1)\ge 2r\}\) 有正质量，
+取 \(J\) 为正时间 \([\delta,\epsilon]\) 与闭角球 \(\bar B_r(1)\)
+之积，\(0<\delta<\epsilon\)。由 [V] 式 (14.1) 和单位元外局部有限性，
+固定 \(\epsilon\) 后让 \(\delta\downarrow0\)，则 \(\Xi(J)\to\infty\)。
+但 \(IJ\) 落在 \((0,\epsilon]\times\{k:d_K(k,1)\ge r\}\) 中，
+后者质量随 \(\epsilon\downarrow0\) 趋零。
+这和 [V] 式 (10.3) 矛盾。令 \(r\) 取正有理数即可。
+
+在 \(\Omega_p\) 上，任意 \(x\in\operatorname{supp}\Xi_0\) 和
+\(y\in g_pH_p\) 满足 \(xy\in g_pH_p\)，因为对二者的小闭邻域
+可以应用 [V] 式 (10.3)，前者时间为零，后者时间为 \(u_p\)。
+由 \(g_p\) 正规化 \(H_p\) 得 \(x\in H_p\)。
+
+为证上界，照[V] 定理 22 的证明取
+\(Y=\{0\}\times J\)。该证明只需要 \(Y\) 与 \(e\) 分离、共轭不变，
+且在两处矩形比较中有 \(R(x)/R(y)<2\)。
+这里最后一条由 \(Y\) 的时间为零以及截断足够小仍然成立。
+[V] 式 (12.4) 原样适用，
+故在 \(\Omega_p\) 上有题述上界。在所有非零时刻质量均为零的剩余事件上，
+同样的调和分配对任意固定 \(b>0\) 都有 \(s_i/R_i=o(1)\)。
+事实上仅时间零且角位移远离单位元的紧集可能贡献，
+乘上 \(O_b(1/\log T)\) 即可。
+若某子事件上 \(\Xi_0(J)>3\epsilon\)，取任意 \(b>\gamma_0(J)\)，
+同一秩比较仍将给出 \(b\le\gamma_0(J)\)，矛盾。
+对共轭类空间单位元外的可数个紧集测试取共同满测集，
+由正则性可令上界对所有共轭不变 Borel 集同时成立。
+在剩余事件上用穷竭即知 \(\Xi_0=0\)。
+
+在 \(\Omega_q,\ q\ne p\) 上，圆分标签 \(\sigma_{p,a}\)
+在正时间 \(\log q\) 只有 \(q\bmod p^a\) 一个值，
+由标量有限边缘和正性即得。于是它在 \(H_q\) 上平凡。
+故 \(\Xi_0(\sigma_{p,a}=y)\) 仅可能在 \(\Omega_p\) 上非零。
+对上界取期望，用 \(\mathbb E m_p=u_p\)，两边期望相同，必取等。
+与共轭不变 Borel 集相交也一样。
+最后由 [III] 式 (9.10)，
+完全分歧圆分扩张上非平凡 \(y\) 的质量等于
+\(u_p i(y)/\varphi(p^a)\)。在一致化元 \(\zeta_{p^a}-1\) 上计算
+\(i(y)=v_{\mathbb Q_p(\zeta_{p^a})}(\zeta_{p^a}^{y-1}-1)
+     =p^{\operatorname{ord}_p(y-1)}\)，
+即得 \eqref{eq:ac-cyclo}。对 \(p=2\) 同一计算也成立。
+\end{proof}
+
+\subsection{非单位角质量全部由固定有限个圆分塔看见}
+
+固定酉表示 \(V\)，维数 \(d\)，写
+\[
+ r_V(k)=\|V(k)-1\|_{\rm HS},\qquad
+ F_V(k)=d-\Re\chi_V(k)=r_V(k)^2/2.
+\]
+假设在某个固定有限集 \(S\) 以外，
+每个保留素数 \(q\) 处的 \(V(k_q)\) 有确定的特征值多重集，
+对以后加入的全部有限标签仍用这些共同的好素数数据。
+头几个辅助删点可列入 \(S\)。对额外删去的好素数，先用平方角测试恢复。
+这些假设对阿贝尔簇的一阶上同调及前文的投影均成立。
+对 \(r>0\) 置 \(A_r=\{r_V\ge r\}\)，
+\(U_{p,a}=\{\sigma_{p,a}\ne1\}\)，\(U_a=\bigcup_{p\in S}U_{p,a}\)。
+
+\begin{lem}\label{lem:ac-exhaust}
+有
+\[
+       \lim_{a\to\infty}\gamma_0(A_r\setminus U_a)=0
+       \qquad(r>0).
+\]
+此外，在每一固定层的 \(\Omega_q\) 上，若 \(q\notin S\)，
+则 \(V|_{H_q}=1\)，从而 \(r_V=0\) 在 \(\Xi_0\) 上几乎处处成立。
+\end{lem}
+
+\begin{proof}
+这里对 \(A_r\) 及其与固定圆分标签的交集所取的质量与加细无关。
+为说明这一点，先取光滑测试 \(h(r_V^2)\) 在零附近恒为零，
+再乘固定有限标签的类函数。把 \(h(x)/x^2\) 在 \([0,4d]\) 上
+用多项式在光滑拓扑逼近，乘回 \(x^2\)。
+每个逼近项是固定张量表示与标签表示的特征标组合，
+其保留素数幂迹和零频平凡重数均由共同数据给定，
+后者也可取好素数迹的均值。故时间分布不变。
+[V] 引理 3 使光滑逼近在分布中收敛。
+对极限测试用单位元外正测度表示，可知在 \(r_V>0\)
+与固定标签上的推前测度不变。
+同样地，对任一个新增好素数 \(q\)，在 \(\gamma\) 中补回正素数幂项后，
+这个位置的全部 \(V\)-特征值多重集仍由固定数据给定。
+也可只用每个 \(n\) 处的迹等于给定值这一结论。
+
+确实，在 \(\Omega_q\) 上，正时间 \(nu_q\) 的整个支撑 \(g_q^n H_q\)
+上都有 \(\Re\chi_V=\Re\operatorname{tr}U_q^n\)，
+其中 \(U_q\) 是上述给定的酉矩阵代表。这由支撑与正均值可得。
+取共同回归子列 \(g_q^{n_j}\to1,\ U_q^{n_j}\to1\)，
+对每个 \(h\in H_q\) 有 \(\Re\chi_V(h)=d\)。故 \(V(h)=1\)，
+时间零的结论由定理 \ref{thm:ac-origin} 得到。
+
+固定 \(r>0\) 和 \(b\)。随后取 \(a>b\) 充分大，
+在同时带有这两层圆分标签的一个框架内工作。
+由 \eqref{eq:ac-cyclo}，在 \(\Omega_p,\ p\in S\) 上，
+\[
+  \Xi_0(U_{p,a}\setminus U_{p,b})
+       =\frac{m_p}{u_p}
+           \big(\gamma_0(U_{p,a})-\gamma_0(U_{p,b})\big).
+\]
+括号随 \(a\) 趋于无穷，因为 \(\gamma_0(U_{p,a})\)
+是所有模 \(p^a\) 特征的对数导子均值。
+也可直接把 \eqref{eq:ac-cyclo} 对 \(y\ne1\) 求和。
+取 \(a\) 大到各个括号都超过 \(2\gamma_0(A_r)\)。
+定理 \ref{thm:ac-origin} 的上界保证在每个这样的事件上，
+\[
+ I=A_{2r}\setminus U_a,\qquad
+ J=\{r_V\le r\}\cap(U_{p,a}\setminus U_{p,b})
+\]
+满足 \(\Xi_0(J)\ge\Xi_0(I)\)。
+作乘积时，\(r_V(xy)\ge r_V(x)-r_V(y)\)，
+且标签 \(p\) 在 \(IJ\) 上到 \(b\) 层平凡，在 \(a\) 层非平凡。
+因此 \(\{1_K\},I,IJ\) 两两分离。
+这里在 \(\Omega_p\) 上其他素数的圆分标签在 \(\Xi_0\) 的支撑上平凡，
+故可在 \(J\) 中再交上它们的单位原像。
+由 [V] 式 (10.3) 得
+\[
+ \Xi_0(A_{2r}\setminus U_a)
+     \le \Xi_0\big(A_r\cap(U_a\setminus U_b)\big).
+\]
+在其他事件上左边为零。取期望，先使 \(a\to\infty\) 再令 \(b\to\infty\)。
+右侧的期望是两个递增有界质量之差，趋于零。
+替换 \(r\) 为 \(r/2\) 即得结论。
+整个论证无需把不同有限层的逐样本模型放在同一概率空间上。
+\end{proof}
+
+
+
+\section{分开时间零的各个地方}\label{sec:loc-ramified}
+
+本节保留定理 \ref{thm:ac-origin} 的记号。
+先恢复任意有限伽罗瓦层上的逐元素质量，再对每个指定素数取逆极限。
+
+
+\subsection{时间零的逐元素公式}
+
+给定有限伽罗瓦扩张 \(F/\mathbf Q\)，令 \(G=\operatorname{Gal}(F/\mathbf Q)\)，
+\(d=[F:\mathbf Q]\)。对 \(v\mid p\) 记
+\[
+ D_v=\operatorname{Gal}(F_v/\mathbf Q_p),\quad I_v=D_v^0,\quad
+ \beta_v=|D_v|/d,\qquad
+ a_v(g)=\int_{-1}^{\infty}\frac{1_{\{g\in D_v^t\}}}{|D_v^t|}\,dt\quad(g\ne1),
+\]
+其中 \(-1<t\le0\) 取惯性群，正参数取上编号。
+若 \(g\in I_v\setminus\{1\}\)，写
+\(i_v(g)=v_{F_v}(g\varpi-\varpi)\)，其中 \(\varpi\) 是一致化元，取整赋值。
+由上下编号换元 \(a_v(g)=i_v(g)/|I_v|\)，在惯性群外为零。
+由 [I] 第 2152--2220 行的 Artin 显式公式，时间零的均值为
+\begin{equation}\label{eq:loc-inertia-mean}
+ \gamma_0(g)=\sum_p(\log p)\sum_{v\mid p}\beta_v a_v(g)
+ \qquad(g\ne1).
+\end{equation}
+这里及以下 \(g\) 作测度的参数表示有限商中该标签的全原像。
+上编号与商相容，故每处的 \(a_v\) 在非单位标签上与投影相容。
+
+\begin{thm}\label{thm:loc-full-inertia}
+给定 \(F\) 后再加入一个有限伽罗瓦层。
+则在每个 \(p\) 事件 \(m_p>0\) 上几乎必然可以选同一 \(v\mid p\)，使
+\[
+ (\eta_n)_G=\operatorname{Haar}(\sigma_v^n I_v)\quad(n\ge1),
+ \qquad
+ \Xi_0(g)=m_p a_v(g)\qquad(g\in G,\ g\ne1).
+\]
+这里 \(\sigma_v\) 为算术 Frobenius 的提升。
+结论只对预先指定的有限个 \(p\) 和所有在 \(F\) 中分歧的 \(p\) 同时要求。
+在其余素数的事件上，时间零投到 \(G\setminus\{1\}\) 的质量也是零。
+\end{thm}
+
+\begin{proof}
+\textbf{分离不同地方。}
+对给定 \(g\ne1\) 和 \(F\) 中两个不同有限地方 \(v,v'\)，
+在某个有限伽罗瓦细化中，没有 \(g\) 的提升同时固定这两个地方的各一个提升。
+这是 [I] 第 21035--21061 行的有限层推论。
+若不然，由逆极限紧性得到非平凡绝对伽罗瓦元素 \(\tau\) 同时固定两个绝对地方。
+在 \(\tau\) 的固定域中，这两个地方的限制不同：
+在 \(F^{\langle g\rangle}\) 中若相同，则 \(\langle g\rangle\)
+在其上方各地方传递，又固定两个不同的地方，矛盾。
+取固定域上某个被 \(\tau\) 移动的元素的极小多项式，
+再取同次数的单根全分裂多项式。
+在固定域内的一个数域上作弱逼近，使同一首一多项式在第一处接近前者、
+在第二处接近后者。系数充分接近时，各根的小不交圆盘各有恰一新根，
+且这个对应在各处分别与 \(\tau\) 相容。确实把新多项式在每一旧根的绝对值
+压到圆盘半径的次数次幂以下即可，这由根的乘积公式直接看出。
+于是 \(\tau\) 在同一新根集上既非平凡又平凡，矛盾。
+
+在所有 \(g\ne1\) 及 \(F\) 中分歧有理素数上方的有限多个地方间同时作此分离，
+取公共细化 \(F'\)。再按[V] 定理 20 对 \(F'\)
+和所需有限多个素数加入正时间的见证层。
+下文直至同时取等这一步，先限于在 \(F\) 中分歧的 \(p\)。
+对给定 \(v\mid p\) 和 \(g\ne1\)，令 \(J\) 为 \(g\) 在
+\(\operatorname{Gal}(F'/\mathbf Q)\) 中固定 \(v\) 的某个提升的所有提升。
+它对 \(\operatorname{Gal}(F'/F)\) 的共轭不变，并有
+\begin{equation}\label{eq:loc-single-mean}
+ \gamma_0(J)=\beta_v(\log p)a_v(g).
+\end{equation}
+事实上在 \eqref{eq:loc-inertia-mean} 的高层版本中，
+任何贡献对应的低层地方都在 \(F\) 中分歧，且因分离只能是 \(v\)；
+每个 \(v\) 的提升上，凡是投到 \(g\) 的惯性元素均在 \(J\) 内。
+按上编号相容性和地方权相加即得等式。
+
+\textbf{核标签上的秩估计。}
+固定 \(p\) 事件，在 \(F'\) 的正时间支撑选相应地方并投到 \(F\) 得 \(v\)。
+按定理 \ref{thm:ac-origin} 的支撑断言，时间零的支撑投到
+\(F'\) 后落在所选地方的惯性群。因此在这个子事件上 \(\Xi_0(g)=\Xi_0(J)\)。
+我们证明
+\begin{equation}\label{eq:loc-single-pressure}
+ \Xi_0(J)\le \frac{m_p}{\beta_v\log p}\gamma_0(J).
+\end{equation}
+
+重做[V] 定理 22 的调和分配，
+仅用 \(K\to G\) 的核 \(K'\) 内的角截断，将总角积分至少取到
+\((1-h)/d\)，并把分子 \(b\) 换成 \(db\)。
+故总块质量下极限仍至少为 \((1-h)^2b\)。
+所有块差集的角坐标均在 \(K'\) 内。
+由正时间已知的有限投影，在正时间轴上限制角标签到 \(K'\) 后，
+每隔 \(f_v\log p\) 出现一次质量 \(m_p/|I_v|\)，其中
+\(f_v=|D_v|/|I_v|\)。故区间质量为
+\[
+ \frac{m_p}{|D_v|\log p}\,|I|+O(m_p).
+\]
+将此速率代入 [V] 式 (12.4) 的求和得到
+\[
+ s_i/R_i\le e^\Delta b\,\frac{m_p}{\beta_v\log p}+o(1).
+\]
+其余误差和网格次序不变。
+测试 \(Y=\{0\}\times J\) 取全原像，支撑离开 \(e\)，
+且对这些块中心有 \(x_iY=Yx_i\)。
+时间零仍保证两个矩形比较所需频率比小于二。
+若 \eqref{eq:loc-single-pressure} 失败，
+取 \(b>\gamma_0(J)\) 和有一致正余量的正概率子事件，
+与[V] 定理 22 完全相同的秩比较将给出
+\(b\le\gamma_0(J)\)。因此 \eqref{eq:loc-single-pressure} 成立。
+所选地方有歧义时可按有限枚举先后选取，条件由有限个标签支撑决定。
+
+\textbf{同时取等。}
+结合 \eqref{eq:loc-single-mean} 已知 \(\Xi_0(g)\le m_p a_v(g)\)。
+在未分歧于 \(F\) 的其他素数 \(q\) 的事件上，
+由 [V] 式 (6.2) 对 \(\log q\) 的支撑及其所有正整数倍，
+在 \(|G|\log q\) 处投到 \(G\) 后只有单位元。
+故该样本的 \(H_q\) 投到 \(G\) 后平凡，时间零也只能是单位标签。
+在无素数事件上 \(\Xi_0=0\) 由定理 \ref{thm:ac-origin} 给出。
+现将各 \(g\ne1\) 的上界求和。
+\(\sum_{g\ne1}a_v(g)\) 对同一 \(p\) 的各个 \(v\) 相同，
+所以右端的期望之和恰为式 \eqref{eq:loc-inertia-mean} 对所有 \(g\ne1\) 的和。
+因各项非负亏损只能同时为零，得到逐元素取等。
+\end{proof}
+
+\subsection{在绝对惯性群上的共同模型}\label{sec:loc-absolute}
+
+固定有理素数 \(p\) 和 \(\overline{\mathbf Q}\) 的一个 \(p\) 上方地方。
+记其分解群为 \(D\)，惯性群为 \(I\)，固定算术 Frobenius 的提升
+\(\sigma\in D\)。固定酉角表示 \(V\)，令 \(K_0=U(V)\)。
+假设 \(V,\bar V\) 的全部张量幂以及它们与任意固定有限标签表示的张量积，
+在添加有限标签后保留素数上的所有幂迹保持不变。
+这对具有确定 Frobenius 迹的标准表示、固定自同态投影及其固定有限扭曲成立。
+
+\begin{cor}\label{cor:loc-absolute}
+在局部紧群
+\[
+ \mathcal G=(\log p)\mathbf Z\times K_0\times D
+\]
+去掉单位元后，存在正 Radon 测度 \(\Lambda\)，
+具有[V] 定理 14 的反演律和全部紧集的合成不等式。
+记 \(\Lambda_j\) 为时间 \(j\log p\) 的角及分解群测度，则
+\begin{enumerate}
+\item \(j\ge1\) 时 \(\Lambda_j\) 为概率，投到 \(D\) 为
+\(\operatorname{Haar}(\sigma^j I)\)。对任一固定有限像全局伽罗瓦表示 \(\rho\) 有
+\[
+ \int \operatorname{tr}(v)\chi_\rho(\tau)\,d\Lambda_j(v,\tau)
+   = b_{p,j}(V\otimes\rho).
+\]
+同样可将 \(\operatorname{tr}(v)\) 换为上述张量表示的特征标。
+\item 时间零支撑在 \(K_0\times I\) 内，且在 \(I\setminus\{1\}\) 上有
+\begin{equation}\label{eq:loc-absolute-inertia}
+ (\operatorname{pr}_{I})_*\Lambda_0
+  =\operatorname{Haar}(I)+\int_0^\infty \operatorname{Haar}(I^t)\,dt .
+\end{equation}
+\item 对每个 \(\delta>0\) 都有
+\begin{equation}\label{eq:loc-far}
+ \Lambda_0\{(v,\tau):\|v-1\|_{\mathrm{HS}}\ge\delta\}\le C_\delta<\infty ,
+\end{equation}
+其中常数只由 \(p,V,\delta\) 决定。相同上界在有限层对
+\(m_p^{-1}\Xi_0\) 也成立。
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+先核对一致界。由定理 \ref{thm:ac-origin}，
+\(m_p^{-1}\Xi_0\) 在共轭不变紧集上的值至多为
+\((\log p)^{-1}\gamma_0\) 的相应质量。
+这里 \(r_V(k)^2=\|V(k)-1\|_{\mathrm{HS}}^2
+  =2(\dim V-\Re\chi_V(k))\)，
+取在 \(r_V\ge\delta\) 为一、在 \(r_V\le\delta/2\) 为零的非负光滑截断，
+可取为 \(r_V^2\) 的光滑函数。该截断在 \(\gamma_0\) 下的积分与辅助有限层无关。
+事实上这类标量函数可在任意给定阶光滑范数内由多项式逼近，
+而各多项式对应的时间分布仅用 \(V,\bar V\) 的张量幂，
+均由保留素数迹决定，见[V] 推论 24 证明末段。
+对固定的两层作光滑分布极限足矣，不要求逼近对所有层一致。
+最后以时间零的收缩截断取原子即可。这证明有限层的统一界。
+
+取有限伽罗瓦层 \(F_j\) 递增穷尽 \(\overline{\mathbf Q}\)，
+在每一层另加定理 \ref{thm:loc-full-inertia} 的全部有限见证。
+选一个满足所有已证结论且 \(m_p>0\) 的样本，
+将 \(\Xi/m_p\) 限制于 \((\log p)\mathbf Z\) 的时间。
+把本层选定地方调整到预先固定的地方在 \(F_j\) 上的限制。
+为此将整个样本作一次角共轭即可，因为角群映满有限伽罗瓦商，
+而共轭保持所有群不等式及中心矩。
+记 \(D_i,I_i\) 为 \(D,I\) 在 \(F_i\) 层的像。
+对每个 \(i\le j\)，样本由 \(V\) 与有限标签投到
+\[
+ \mathcal G_i=(\log p)\mathbf Z\times K_0\times D_i,
+\]
+只在单位元外取像测度。
+该投影满足反演、合成及所述正时间有限标签律，
+时间零在 \(I_i\setminus\{1\}\) 上的投影为式 \eqref{eq:loc-absolute-inertia}
+的对应有限投影。对合成不等式，只要取两紧集在原时间格和角群中的全原像，
+其乘积在所测乘积的原像中即可。
+这里使用了[V] 引理 21 及时间零支撑结论，
+保证无需在未指定地方的平移类上另加质量。
+
+对固定 \(i\)，这些测度在 \(\mathcal G_i\setminus\{1\}\) 的每个紧集上质量一致有界。
+非零时间由概率和反演控制，时间零的非单位标签由有限导子积分控制，
+剩余部分用刚证明的角远离单位元时的一致上界。
+对所有 \(i\) 同时取对角子列得到模糊极限。
+它们在去掉下层单位元的区域相容，因为拉回紧支撑连续测试仍为紧支撑连续测试。
+因此在 \(\mathcal G\setminus\{1\}\) 上定义唯一的正 Radon 测度：
+先对由有限层拉回的测试积分，再用局部一致逼近和 Riesz 表示。
+任一离开单位元的紧集在充分高的有限层的投影仍离开单位元，
+可用该层的紧支撑截断控制整个逼近过程。
+这也解释了为何有限层投到单位元的质量不会污染所需区域。
+
+反演传到极限。合成在每个有限层取模糊极限时仍成立：
+给定允许的紧集，取两者具有紧闭包的开邻域 \(A,B\)，
+使 \(\{1\},\bar A,\bar A\bar B\) 仍两两不交。
+用 \(\bar A\bar B\) 的质量上极限和 \(A,B\) 的质量下极限，
+再令邻域收缩，得到紧集不等式。
+在绝对层上，允许的紧集对投到一切充分高的有限层后仍满足分离，
+因为相关紧集在逆极限中不交。拉回这些投影的原像单调递减至原紧集，
+乘积的投影正是投影的乘积，故合成不等式传到绝对层。
+正时间矩在各有限层由[V] 定理 22 给出，
+对固定测试从某层起不变，故传到极限。
+时间零逐个有限标签的质量公式和上编号的商相容性
+给出 \eqref{eq:loc-absolute-inertia}，由有限层的截断界也得 \eqref{eq:loc-far}。
+\end{proof}
+
+
+
+\section{绝对惯性群上的分层}\label{sec:w-abstract}
+
+以下论证只使用紧群、测度和有限商。设 \(p\) 是有理素数，
+\(I\) 是 \(\Q_p\) 的绝对惯性群，\(I^b\) 是上编号分歧群，\(b>0\)。
+写 \(I^0=I\)，\(P=I^{0+}=\overline{\bigcup_{b>0}I^b}\) 为野惯性。
+\(\lambda_L\) 表示紧群 \(L\) 的 Haar 概率。选择算术 Frobenius 提升 \(F\)。
+令 \(C\) 为紧矩阵群，定义局部紧群
+\[
+ \mathcal Z=\coprod_{n\in\Z}\{n\}\times C\times F^n I,\qquad
+ {\bf e}=(0,1,1).
+\]
+乘法在三坐标分别取加法及两个群乘法，\(\pi\) 为最后的投影。
+在时间零把 \(\mathcal Z_0\) 与 \(C\times I\) 等同。
+\(I\) 有可数的开正规子群基，且可令它们都正规于分解群。
+
+\subsection{上编号之间的指数}
+
+\begin{lem}\label{lem:w-index}
+对任意 \(0\le a<b\) 都有
+\([I^a:I^b]=\infty\)。另外 \([I:P]=\infty\)。
+\end{lem}
+\begin{proof}
+取不被 \(p\) 整除的充分大的 \(e\)，使
+\(\lceil ea\rceil<\lceil eb\rceil\) 且 \(\lceil eb\rceil\ge2\)。
+令 \(f\) 沿满足 \(e\mid p^f-1\) 的正整数趋于无穷。
+在 \(f\) 次未分歧扩张上添加 \(p^{1/e}\)，
+所得 \(E/\Q_p\) 为分歧指数 \(e\) 的驯分歧伽罗瓦扩张，
+剩余域有 \(p^f\) 个元素。对 \(s>0\)，有
+\[
+ I^s=G_E^{es}.
+\]
+这是 Herbrand 的塔公式，因为驯分歧扩张的逆 Herbrand 函数在正半轴上为 \(s\mapsto es\)。
+若 \(a>0\)，由局部互反律，这两群在 \(G_E^{\rm ab}\) 上的像分别对应
+\(U_E^{\lceil ea\rceil},U_E^{\lceil eb\rceil}\)，商的阶至少为 \(p^f\)。
+若 \(a=0\)，用 \(I_E\subset I\) 和 \(U_E^0=\mathcal O_E^\times\) 即可。
+最后 \([I:P]\) 可由任意大的驯分歧指数检验。
+所用上编号和互反律的公式见 [Sh] 第 9.6 节。
+\end{proof}
+
+对 \(i\in I\setminus\{1\}\)，置
+\[
+ v(i)=\sup\big(\{0\}\cup\{b>0:i\in I^b\}\big).
+\]
+取一个检测 \(i\) 的有限商可知 \(v(i)<\infty\)。
+上编号左连续给出 \(v(i)\ge b\) 当且仅当 \(i\in I^b\)（\(b>0\)）。
+由引理 \ref{lem:w-index}，\(\lambda_{I^b}\) 几乎处处有 \(v=b\)，
+而 \(\lambda_I\) 几乎处处在 \(I\setminus P\) 上。
+因此
+\begin{equation}\label{eq:w-marginal}
+ \ell_I=\lambda_I+\int_0^\infty\lambda_{I^b}\,\dd b
+ \quad\text{在 }I\setminus\{1\}\text{ 上的限制}
+\end{equation}
+是 Radon 测度，深度的推前为 \(\delta_0+\dd b\)。
+对给定有限商，在单位元以外这就是标准的 Artin 导子测度。
+
+\subsection{测度假设与结论}
+
+设 \(\xi\) 是 \(\mathcal Z\setminus\{{\bf e}\}\) 上的正 Radon 测度，
+时间 \(n\ge1\) 的限制为概率 \(\eta_n\)，时间零的限制为 \(\nu\)。
+下列条件是本节仅有的测度输入。
+\begin{enumerate}[label=(\roman*)]
+\item \(\pi_*\eta_n\) 为 \(F^nI\) 上的 Haar 概率。
+\item 在 \(I\setminus\{1\}\) 上 \(\pi_*\nu=\ell_I\)。
+这里事先允许 \(\nu\) 在 \(\pi=1\) 且角不为一处还有质量。
+\item 对非空紧集 \(A,B\) 满足
+\(\{{\bf e}\},A,AB\) 两两不交且 \(A\) 的时间恒为 \(n\ge0\)，有
+\begin{equation}\label{eq:w-min}
+ \xi(AB)\ge\min\{\xi(A),p^n\xi(B)\}.
+\end{equation}
+\end{enumerate}
+
+\begin{thm}\label{thm:w-filtration}
+存在递减闭子群族 \(J_b\subset C\times I\)（\(b>0\)）满足
+\(\pi(J_b)=I^b\)，以及概率 \(\nu_{\rm t}\) 推到 \(\lambda_I\)，使
+\begin{equation}\label{eq:w-dis}
+ \nu=\nu_{\rm t}+\int_0^\infty\lambda_{J_b}\,\dd b
+ \qquad\text{在 }(C\times I)\setminus\{(1,1)\}\text{ 上}.
+\end{equation}
+\(\nu_{\rm t}\) 浓集在 \(\pi\notin P\) 上。
+所有 \(\eta_n\) 及 \(\nu_{\rm t}\) 都右不变于
+\(J_{0+}=\overline{\bigcup_{b>0}J_b}\)。
+存在有限 \(b_*\) 使
+\begin{equation}\label{eq:w-cut}
+ J_b=\{1\}\times I^b\qquad(b>b_*).
+\end{equation}
+从而每一个 \(\eta_n\) 都对同一个深惯性子群的纯标签平移严格不变。
+\end{thm}
+
+\subsection{小质量集合的平移}
+
+\begin{proof}
+\textbf{第一步。} 固定 \(b>0\)，把 \(\nu\) 限于
+\(\pi\in I^b\setminus\{1\}\)，记其支撑生成的闭子群为 \(M_b\)。
+由投影的边缘，\(M_b\) 在最后一坐标的像为
+\(I^{b+}=\overline{\bigcup_{s>b}I^s}\)。确实后者包含所有相关支撑投影，
+而任意碰到某一 \(I^s,\ s>b\) 的开集在一整个非退化深度区间上有正 Haar 质量。
+处理单位元时只需取闭包。记
+\[
+ \nu_{<a}=\nu|_{\pi\notin I^a}\qquad(0<a<b).
+\]
+它的总质量是 \(1+a\)。
+我们证明 \(\nu_{<a}\) 和每个 \(\eta_n\) 都右不变于 \(M_b\)。
+
+先取生成支撑中的 \(y\) 且 \(\pi(y)\ne1\)。
+给定其任意充分小的邻域，可在邻域内取紧集 \(B_0\)，
+使 \(\pi(B_0)\subset I^b\setminus\{1\}\)，且 \(m=\nu(B_0)>0\)。
+缩小邻域使其投影避开单位元。令 \(N\) 沿分解群正规、在惯性内开且递减的子群趋于一，
+写 \(q_s(N)=|I^sN/N|\)。引理 \ref{lem:w-index} 给出
+\[
+               q_a(N)/q_b(N)\longrightarrow\infty .
+\]
+在 \(\pi\) 的单个模 \(N\) 陪集内，\(\nu_{<a}\) 的质量至多
+\((1+a)/q_a(N)\)，因为式 \eqref{eq:w-marginal} 中每个 \(s<a\)
+在该陪集的质量至多为 \(1/q_a(N)\)。
+\(\eta_n\) 在每个陪集的质量为 \(1/q_0(N)\)。
+而 \(B_0\) 只占至多 \(q_b(N)\) 个陪集。
+于是选 \(N\) 充分细，能在某个非单位陪集内取紧集 \(B\subset B_0\)，满足
+\[
+ \nu(B)\ge m/q_b(N)\ge (1+a)/q_a(N).
+\]
+
+让 \(\rho\) 为 \(\nu_{<a}\) 或任一 \(\eta_n\)，取其定义区域内的紧集 \(A\)。
+按 \(\pi\bmod N\) 将它分成有限个非空紧片 \(A_i\)。
+各 \(A_iB\) 的标签两两分离，且 \(A_iB\) 与 \(A_i\) 的标签不同。
+在时间零时，右乘 \(I^b\) 保持 \(I\setminus I^a\)，故输出仍在同一区域。
+逐片用 \eqref{eq:w-min} 并求和得
+\[
+                    \rho(AB)\ge\sum_i\rho(A_i)=\rho(A).
+\]
+使原邻域任意小，以紧集的外连续性得到 \(\rho(Ay)\ge\rho(A)\)。
+两边总质量相等，故得到右平移不变性。
+非单位投影的点在上述支撑中稠密，而有限测度的平移稳定子闭，
+故对整个 \(M_b\) 成立。
+
+\textbf{第二步。} 对时间零且 \(\pi\ne1\) 的限制按 \(v(\pi)\) 作测度分解，
+得 \(\nu_{\rm t}+\int_0^\infty\nu_u\,\dd u\)，条件测度均为概率。
+在每个有界深度区间上这是标准 Borel 空间上有限测度的分解。
+按边缘有 \(\pi_*\nu_{\rm t}=\lambda_I\)，几乎处处 \(\pi_*\nu_u=\lambda_{I^u}\)。
+若 \(0<a<b\)，右乘 \(M_b\) 保持每个 \(v<a\) 的层，
+故第一步和条件测度的唯一性给出
+\(\nu_{\rm t}\) 及几乎处处的 \(\nu_u\ (0<u<a)\) 均右不变于 \(M_b\)。
+这里取有理 \(a,b\)，对每一 \(M_b\) 取可数稠密子群，
+对连续测试再取可数决定族，即可同时成立。
+另一方面，\(u>b\) 时 \(\nu_u\) 几乎处处支撑在 \(M_b\) 内。
+
+置
+\[
+ J_u=\bigcap_{0<b<u}M_b,\qquad J_{u+}=\overline{\bigcup_{b>u}M_b}.
+\]
+由紧性和上编号左连续性，\(\pi(J_u)=I^u\)。
+除可数多个 \(u\) 外有 \(J_u=J_{u+}\)。
+事实上对紧度量群中可数稠密集的每一点，考察到 \(M_b\) 的距离，
+每条单调实函数只有可数多个跳点，所有这些距离共同确定闭子集。
+于是几乎处处 \(\nu_u\) 支撑于 \(J_u\) 且右不变于 \(J_u\)，
+必为 \(\lambda_{J_u}\)。各个 \(\eta_n,\nu_{\rm t}\) 均右不变于
+\(J_{0+}\)，亦由第一步直接得到。
+
+\textbf{第三步。} 固定 \(C\) 到酉群的忠实嵌入。
+若 \(J_u\) 在 \(C\) 上的像非平凡，则其 Haar 概率满足
+\[
+ \int_{J_u}\|x-1\|_{\rm HS}^2\,\dd\lambda_{J_u}(x,i)
+ =2\operatorname{codim}(\C^d)^{J_u}\ge2 .
+\]
+这里 \(d\) 为所用矩阵维数。被积函数至多为 \(4d\)，故
+\(\|x-1\|_{\rm HS}\ge1\) 的概率至少为 \(1/(4d)\)。
+该角紧集离开 \({\bf e}\)，其 \(\nu\) 质量有限。
+由于群族递减，存在 \(b_*<\infty\)，当 \(u>b_*\) 时角投影必平凡，
+结合 \(\pi(J_u)=I^u\) 给出 \eqref{eq:w-cut}。具体可取
+\[
+             b_*=4d\,\nu\{\|x-1\|_{\rm HS}\ge1\}.
+\]
+
+\textbf{第四步。} 至今未使用 \(\nu\) 在 \(\pi=1\) 上的值。
+若该处有正质量，则有紧集 \(A\) 的投影为 \(1\)，
+角像离开单位元，且 \(0<\nu(A)<\infty\)。
+取 \(u>b_*\)，在 \(\pi\in I^u\setminus\{1\}\) 上已有的分解说明，
+该区总质量无限且角坐标几乎处处为一。
+在此区内取角恒为一的紧集 \(B\)，使 \(\nu(B)\ge\nu(A)\)。
+则 \({\bf e},A,AB\) 分离，\(AB\) 的角像离开单位元，故 \(\nu(AB)=0\)。
+这与 \eqref{eq:w-min} 矛盾，完成证明。
+\end{proof}
+
+\begin{cor}\label{cor:w-vanish}
+对任意有限像的复 Weil 表示 \(\tau\) 及任意 \(u>b_*\)，
+若 \(\tau^{I^u}=0\)，则对每个 \(n\ge1\) 和每个有界 Borel 测试 \(f\)，有
+\[
+ \int f(x)\,\tau(\sigma)\,\dd\eta_n(x,\sigma)=0 .
+\]
+对任一 \(\tau\)，上述积分只读取 \(\tau^{I^u}\) 上的作用。
+\end{cor}
+\begin{proof}
+在 \(\{1\}\times I^u\) 上作右平移平均即得。
+\end{proof}
+
+\begin{cor}\label{cor:w-kernel}
+固定 \(p,C\)。在陈述的假设下有
+\[
+ \int\big(d-\Re\tr x\big)\dd\nu(x,i)\le 2d(1+b_*).
+\]
+若将 \(x\) 换成 \(x^m\)，同一上界对每个整数 \(m\) 同时成立。
+此外，对 \(u>b_*\) 和任一 \(\tau^{I^u}=0\) 的有限像表示，
+\[
+ \int (d-\tr x)\,\tau(i)\,\dd\nu(x,i)=0.
+\]
+\end{cor}
+\begin{proof}
+在 \(b>b_*\) 的层上角像平凡，其余层总质量 \(1+b_*\)。
+最后一式在较浅层和驯分歧层上逐层平均，因为 \(J_b\) 递减。
+\end{proof}
+
+
+\section{回到几何表示与所有有限扭曲}\label{sec:w-appl}
+
+固定一个几何表示 \(V\)，令 \(d=\dim V\)，\(S\) 包含旧标架的全部删点。
+将推论 \ref{cor:loc-absolute} 的局部群中时间 \(n\log p\) 改标为 \(n\)，
+并在各层只保留 \(F^nI\) 的支撑，恰得定理 \ref{thm:w-filtration} 所需的测度。
+下文在 \(p\in S\) 写 \(\nu_p\) 和 \(J_{p,b}\)，取 \(C=U(d)\)。
+
+\subsection{时间零的局部公式}
+
+对一个有限像复表示 \(\rho\) 及 \(x\in U(d)\)，设
+\(D(x)=d-\Re\tr x\)。
+以 \(\gamma_0\) 表示时间零去掉角单位元后的测度。
+以下以角测试 \(x=V(k)\) 和有限标签 \(\tau\) 记其推前，
+\(\chi_\rho\) 为有限标签的特征标。
+若 \(f\) 是 \(U(d)\) 上有界中心函数且在单位元邻域为零，则有
+\begin{equation}\label{eq:w-balance}
+ \int f(V(k))\chi_\rho(\tau)\,\dd\gamma_0
+       =\sum_{p\in S}(\log p)\int f(x)\chi_\rho(i)\,\dd\nu_p(x,i).
+\end{equation}
+这里取 Borel 中心函数即可。两边只读同时共轭不变的测试。
+
+\begin{proof}
+先在左边再乘圆分标签 \(\sigma_{p,a}\ne1\) 的指示函数。
+据定理 \ref{thm:ac-origin} 的逐样本等式，
+这等于右边的第 \(p\) 项乘同一指标。
+这一比较可先对连续中心测试作出。
+在构造推论 \ref{cor:loc-absolute} 中同时要求可数的决定测试和各固定标签的断言，
+所选样本仍可取在共同满测集上。
+各层的积分相同，且测试支撑离开单位元，故可传到极限。
+由正则性推广到 Borel 测试。
+对任何有限 \(b\)，\(I^b\) 在圆分塔上的像无限，按局部互反律可见。
+因而 \(\lambda_{I^b}\) 及 \(\lambda_I\) 在圆分塔上的单位元质量为零。
+结合定理 \ref{thm:w-filtration}，令 \(a\to\infty\) 就取到右端整项。
+
+各个 \(p\) 的非单位标签事件两两交集为零测，因为 \(\gamma_0\) 的有限边缘
+是各处惯性上的导子测度。
+由引理 \ref{lem:ac-exhaust}，左边在 \(V(k)\ne1\) 上也由这些事件穷竭。
+故 \eqref{eq:w-balance} 成立。
+\end{proof}
+
+特别地，以 \(\delta\downarrow0\) 穷竭区域 \(\|V(k)-1\|_{\rm HS}\ge\delta\)
+并使用 \eqref{eq:w-dis}--\eqref{eq:w-cut}，
+可知左边在 \(V(k)\ne1\) 上的总质量有限，至多为
+\(\sum_{p\in S}(1+b_{*,p})\log p\)。
+因此 \eqref{eq:w-balance} 对一切有界中心 \(f\) 满足 \(f(1)=0\) 成立。
+
+\subsection{野分歧的有限个可见子空间}
+
+令 \(\mathcal N_{p,b}=\{x:(x,1)\in J_{p,b}\}\)，置
+\(E_{p,b}=(\C^d)^{\mathcal N_{p,b}}\)。
+这些是随 \(b\) 递增的子空间，严格增大至多 \(d\) 次。
+若 \((x,i)\in J_{p,b}\)，则 \(x\) 在 \(E_{p,b}\) 上的作用只依赖于 \(i\)。
+这给出 \(I^b\) 的有限像酉表示，因为相应紧群商上的作用连续，
+像是既为 profinite 群又为 Lie 群的紧群，故有限。
+若 \(b<b'\)，则 \(E_{p,b}\subseteq E_{p,b'}\)，
+\(I^{b'}\) 在小空间上的作用就是原作用的限制。
+这直接来自群族递减，无须假设这些子群在整个角群内正规。
+对任意 \(\rho\) 有
+\begin{equation}\label{eq:w-readable}
+ \int_{J_{p,b}}\tr x\,\chi_\rho(i)\,\dd\lambda_{J_{p,b}}(x,i)
+        =\dim(E_{p,b}\otimes\rho)^{I^b}.
+\end{equation}
+确实可先投影到 \(\mathcal N_{p,b}\) 的不变量，再对 \(I^b\) 积分。
+
+记 \(r_p\) 为 \(J_{p,b}\) 的角像非平凡的 \(b>0\) 的上确界，空集时为零。
+按定理 \ref{thm:w-filtration} 它有限。
+由 [III] 引理 13 的正性、[III] 推论 17 证明中的导子分割和引理
+\ref{lem:ac-exhaust}，令
+\[
+ D_V=\omega_{d-\Re\chi_V}(\{0\}),\qquad
+ B_V=D_V-\int D(V(k))\,\dd\gamma_0\ \ge0 .
+\]
+这里 \(D_V\) 是广义完成函数中指数因子的参数，暂未认定它为几何导子的对数。
+由 \eqref{eq:w-balance}，每个 \(0<b<r_p\) 对
+\(\int D(x)\dd\nu_p\) 的积分密度是角群作用的不变量余维，至少为一。
+因此有定量界
+\begin{equation}\label{eq:w-break}
+              \sum_{p\in S}r_p\log p\le D_V-B_V\le D_V .
+\end{equation}
+
+
+\subsection{所有扭曲的导子和深分歧消失}
+
+\begin{thm}\label{thm:w-all}
+令 \(m=\dim\rho\)，\(N(\rho)\) 为 Artin 导子，则
+\begin{align}
+ D_{V\otimes\rho}
+ &=d\log N(\rho)+m B_V \nonumber\\
+ &\quad+\sum_{p\in S}(\log p)
+      \Re\int(d-\tr x)\chi_\rho(i)\,\dd\nu_p(x,i).
+                         \label{eq:w-conductor}
+\end{align}
+不要求 \(\chi_V\) 实值。若每个 \(p\in S\) 都有某个 \(u_p>r_p\)
+使 \(\rho^{I_p^{u_p}}=0\)，则
+\begin{equation}\label{eq:w-high}
+ D_{V\otimes\rho}=d\log N(\rho)+m B_V,\qquad
+ b_{p,n}(V\otimes\rho)=0\quad(p\in S,\ n\ge1).
+\end{equation}
+\end{thm}
+\begin{proof}
+用分解
+\[
+ dm-\Re(\chi_V\chi_\rho)
+ =m(d-\Re\chi_V)+d(m-\Re\chi_\rho)
+       +\Re\big((d-\chi_V)(\chi_\rho-m)\big).
+\]
+第二项的时间零原子为 \(d\log N(\rho)\)，见 [III] 式 (9.10)。
+第三项在有限标签的单位原像上为零，故其时间零原子只由 \(\gamma_0\) 决定。
+用 \eqref{eq:w-balance}，其中的 \(-m\) 项与第一项内的局部积分抵消，
+即得 \eqref{eq:w-conductor}。
+再用推论 \ref{cor:w-vanish}、\ref{cor:w-kernel}，其阈值可按定义换成 \(r_p\)。
+\end{proof}
+
+式 \eqref{eq:w-conductor} 还把每个 \(p\in S\) 的导子贡献分成两项。
+在 \(0<b<\infty\) 的野分歧积分上，连同 \(d\log N(\rho)\) 的该部分，
+被积函数由 \eqref{eq:w-readable} 等于
+\[
+         dm-\dim(E_{p,b}\otimes\rho)^{I_p^b}.
+\]
+在驯分歧层则等于 \(dm-\Re\int\tr x\,\chi_\rho(i)\,\dd\nu_{{\rm t},p}\)。
+后者只使用驯分歧层的条件概率，不假定其角变量均匀。
+
+
+\subsection{允许旧删点处的深分歧部分完全不同}
+
+对 \(p\in S\)，固定 \(u_p>r_p\) 还使真正的局部 Weil--Deligne 表示
+在 \(I_p^{u_p}\) 上平凡。这可做到，因为惯性在该表示上的像有限。
+写 \(G_\pm(V,z)\) 表示 [III] 式 (9.3) 的无穷处函数，
+分别对 \(V\) 与 \(V\) 乘一个固定的奇二次特征取值。
+由 [V] 式 (6.2)，无穷处的有限标签只能在单位元或复共轭上取值。
+所以对任意 \(\rho\) 该函数正好为
+\(G_+(V,z)^{m_+}G_-(V,z)^{m_-}\)，其中 \(m_\pm=\dim\rho^\pm\)
+为复共轭的两个特征空间维数。
+
+\begin{cor}\label{cor:w-complete}
+若 \(\rho^{I_p^{u_p}}=0\) 对 \(p\in S\) 都成立，则
+\[
+ \mathcal L_\rho(z)=
+ \exp\!\left(\frac{d\log N(\rho)+mB_V}{2}z\right)
+ G_+(V,z)^{m_+}G_-(V,z)^{m_-}L(V\otimes\rho,1+z)
+\]
+从共同定义域延拓为阶至多一的整函数，零点全在虚轴，满足
+\(\mathcal L_\rho(z)=\epsilon_\rho\overline{\mathcal L_\rho(-\bar z)}\)，
+其中 \(|\epsilon_\rho|=1\)。
+\end{cor}
+\begin{proof}
+在旧删点由式 \eqref{eq:w-high}，广义有限处因子恒为一，
+真正的局部不变量也为零。在新增删点用 [V] 引理 33，
+广义因子与真正因子在绝对收敛域相同。
+代入 [III] 定理 14，结论随之成立。
+这里延拓的是整个乘积，各无穷处因子尚只在原半平面上定义。
+\end{proof}
+
+\begin{thm}\label{thm:w-ratio}
+设 \(\rho,\rho'\) 在复共轭上的正、负重数分别相同，
+且对每个 \(p\in S\) 有分解群表示的同构
+\[
+              \rho^{I_p^{u_p}}\simeq {\rho'}^{I_p^{u_p}}.
+\]
+其余分歧部分可任意不同。则
+\[
+ \mathcal R(z)=
+ \left(\frac{N(\rho)}{N(\rho')}\right)^{dz/2}
+ \frac{L(V\otimes\rho,1+z)}{L(V\otimes\rho',1+z)}
+\]
+有全平面单值亚纯延拓，零极点全在虚轴，且
+\(\mathcal R(z)=\epsilon\overline{\mathcal R(-\bar z)}\)，\(|\epsilon|=1\)。
+\end{thm}
+\begin{proof}
+在每个旧删点，式 \eqref{eq:w-conductor} 的局部积分、
+所有 \(b_{p,n}\) 以及实际局部因子都只读 \(I_p^{u_p}\) 的不变量。
+前两项分别由分层不变性和推论 \ref{cor:w-vanish} 得到，
+最后一项由 \(I_p^{u_p}\) 对原局部表示平凡得到，并保留单值算子核的条件。
+故上述数据在两侧相等。无穷处和 \(mB_V\) 也相消。
+于是原定义域内 \(\mathcal R\) 正是 [III] 定理 14 两个整函数之商，
+给出全部结论。
+\end{proof}
+
+特别地，在 \(S\) 处都充分分歧且奇偶性相同的两条本原 Dirichlet 特征，
+即使在旧删点的局部导子指数和局部特征都不同，仍有上述商的反射公式。
+此处不需要把 \(B_V\) 认作零，亦不用事先识别 \(G_+\) 或 \(G_-\)。
+
+
+\section{用向量轨道的维数代替群的维数}\label{sec:ac-orbits}
+
+取紧角群 \(K\) 的固定酉表示 \(V\)，有限标签商 \(\sigma:K\to G\) 可以任意加细。
+本节在每个样本上分别使用[V] 引理 18、
+[V] 定理 28 中的支撑群。
+只考察一个单位向量 \(v\) 的像及有限标签。因稳定子未必正规，
+在右边作群乘法时要同时改变测试向量。
+
+\begin{thm}\label{thm:ac-orbits}
+\begin{enumerate}
+\item 在 \(\Omega_p\) 上，写 \(H=H_p\)，\(g=g_p\)，
+令 \(m=\dim H^\circ v\) 为实轨道维数。
+把 \(\eta_n,\lambda_n\) 经
+\[
+                k\longmapsto (V(k)v,\sigma(k))
+\]
+推出，记所得概率为 \(\eta_{n,v},\lambda_{n,v}\)。
+若 \(m=0\)，则两者相同；若 \(m>0\)，则
+\begin{equation}\label{eq:ac-orbit-finite}
+   (1+p^{-n/m})^{-m}
+    \le\frac{d\eta_{n,v}}{d\lambda_{n,v}}
+    \le(1-p^{-n/m})^{-m}\qquad(n\ge1).
+\end{equation}
+\item 在无穷处取[V] 定理 28 中的
+\(H,H_0,\sigma_\infty=\Xi/c,\lambda\)，置 \(h=1+\dim H_0^\circ v\)。
+将正时间上的 \(\sigma_\infty,\lambda\) 经
+\[
+                (t,k)\longmapsto(t,V(k)v,\sigma(k))
+\]
+推出，记所得测度为 \(\sigma_{\infty,v},\lambda_v\)。则
+\begin{equation}\label{eq:ac-orbit-arch}
+    (1+e^{-t/h})^{-h}
+    \le\frac{d\sigma_{\infty,v}}{d\lambda_v}
+    \le(1-e^{-t/h})^{-h}.
+\end{equation}
+\end{enumerate}
+有限标签的阶不出现在任何常数中。
+\end{thm}
+
+\begin{proof}
+使用如下左不变伪距离，有限处省略时间项，
+\[
+ \rho_v(x,y)^2=
+   (t_x-t_y)^2+\|V(k_x)v-V(k_y)v\|^2+
+                1_{\{\sigma(k_x)\ne\sigma(k_y)\}}.
+\]
+记 \(B_{v,r}(x)\) 为开球。若 \(v_b=V(k_b)^{-1}v\)，则
+\[
+            \rho_{v_b}(xb,yb)=\rho_v(x,y).
+\]
+所以对 \(0<\delta<r\) 有
+\begin{align}
+ B_{v_b,r-\delta}(xb)\,B_{v_b,\delta}(b)^{-1}
+        &\subset B_{v,r}(x),\label{eq:ac-move-a}\\
+ B_{v,r}(x)\,B_{v_b,\delta}(b)
+        &\subset B_{v_b,r+\delta}(xb).\label{eq:ac-move-b}
+\end{align}
+第一式由
+\(\rho_v(ab'^{-1},x)=\rho_{V(k_{b'})^{-1}v}(a,xb')\)
+直接估计也可得到；更具体地，左边的向量差至多为
+\[
+       \|V(k_a)v_b-V(k_x)V(k_b)v_b\|
+                  +\|V(k_{b'})v_b-V(k_b)v_b\|.
+\]
+时间差相加，标签在小球内完全相同。第二式对 \(\delta>0\)
+任意且 \(r+\delta<1\) 也成立。
+
+先证有限处。在 \(g^nH\) 中取任意中心 \(x\)，Haar 球体积记为 \(w(r)\)。
+由左不变性，它只取决于 \(v,r\)，不取决于 \(x,n\)。
+按紧 Lie 群的轨道定理，\(H\) 在单位球面和有限集之积上的轨道
+是光滑紧齐性空间。Haar 概率推前为其光滑不变概率，
+故 \(w(r)\sim c_v r^m\)，其中 \(c_v>0\)。
+若 \(m=0\)，轨道有限，充分小球有相同的正体积。
+小球边界在充分小的正半径下为零测，
+这也可由任一轨道图中弦距平方在球心有非退化极小得到。
+
+取 \(b_j=g^j\)，\(v_j=V(b_j)^{-1}v\)。
+在 \(g^jH\) 和 \(g^{n+j}H\) 中取 \(b_j,xb_j\) 为中心，
+用 \(\rho_{v_j}\) 所得球的 Haar 体积仍为 \(w\)，
+因为右乘 \(b_j\) 将原来的陪集 Haar 送到新陪集 Haar。
+对固定小半径，这些移动球的 \(\eta\) 质量随 \(j\to\infty\) 趋于相应的 \(w\)。
+确实，固定该有限层后，[V] 引理 19 给出对一致 Lipschitz 测试的定性弱收敛。
+球的内外截断有一致的 Lipschitz 常数，且夹层 Haar 体积一致趋零；
+此处使用 \(v_j\) 始终为单位向量。
+由 \eqref{eq:ac-move-a}、\eqref{eq:ac-move-b}
+分别使用 [V] 式 (11.2)、[V] 式 (11.1)，
+令 \(j\to\infty\)，得到
+\begin{align*}
+ \eta_n(B_{v,r}(x))&\ge\min\{w(r-\delta),p^n w(\delta)\},\\
+ w(r+\delta)&\ge\min\{\eta_n(B_{v,r}(x)),p^n w(\delta)\}.
+\end{align*}
+若 \(m=0\)，直接得每个轨道点的质量相同。
+若 \(m>0\)，置 \(a=p^{-n/m}\)，下界取
+\(\delta=ra/(1+a)\)，上界取 \(\delta=br,\ b>a/(1-a)\)。
+上界中 \(p^n w(br)>w((1+b)r)\) 对一切充分小的 \(r\) 成立。
+这样得到所有小球的统一支配，故推出的测度对轨道 Haar 绝对连续。
+具体地，把上界乘任一非负连续测试在球心按 Haar 积分，
+除以 \(w(r)\) 并使 \(r\to0\) 即可。
+同样处理下界，最后让 \(b\downarrow a/(1-a)\)，得 \eqref{eq:ac-orbit-finite}。
+
+在无穷处，商为 \(H\) 除以时间为零、固定 \(v\) 且标签为一的稳定子。
+这个稳定子紧，故商上有不变测度，即 \(\lambda_v\)。
+轨道映射给出光滑嵌入，因保留时间坐标且每个有界闭时间带的原像紧。
+因此小球的体积为 \(w(r)\sim c_v r^h\)。
+现取 \(b_j=(j,g_j)\)，用[V] 式 (14.4) 得到移动球质量的同样收敛。
+在固定正时间 \(t\) 的中心 \(x\) 和 \(r\) 足够小时，
+上述两式分别成为
+\begin{align*}
+ \sigma_\infty(B_{v,r}(x))&\ge
+                \min\{w(r-\delta),e^{t-r}w(\delta)\},\\
+ w(r+\delta)&\ge\min\{\sigma_\infty(B_{v,r}(x)),e^{t-r}w(\delta)\}.
+\end{align*}
+第一式中，两个球心的时间为 \(t+j,j\)，
+第二球反演后带来的最小因子为 \(e^{-j-\delta}\)，
+第一球的最小 \(R\) 是 \(e^{t+j-r+\delta}\)。
+第二式中第一球的最小 \(R\) 为 \(e^{t-r}\)。
+于是取 \(a=e^{-t/h}\)，与有限处相同的选择给出所需密度界。
+作绝对连续性比较时可在任一正时间紧带上用统一的 \(b\)，
+再作逐点微分。这证明 \eqref{eq:ac-orbit-arch}。
+\end{proof}
+
+\begin{cor}\label{cor:ac-orbits}
+设 \(V\) 有一组正交单位基 \(v_i\)，每个 \(K^\circ v_i\) 的实维数不超过 \(M\)。
+令 \(\rho\) 为任一有限标签表示，\(d=\dim V\)。
+若 \(M\ge1\)，则
+\begin{align}
+ b_{p,n}(V\otimes\rho)&=
+  \tr\big((V\otimes\rho)(g_p)^n\mid(V\otimes\rho)^{H_p}\big)
+  +O_M\left(d\,p^{-n/M}
+      \operatorname{Av}_{x\in\sigma(g_p^n H_p)}|\chi_\rho(x)|\right),
+        \label{eq:ac-orbit-error-f}\\
+ \frac{d A_{V\otimes\rho}}{dt}(t)
+   &=h_{V\otimes\rho}(t)
+         +O_M\left(d(\dim\rho)e^{-t/(M+1)}\right)
+                    \qquad(t\ge1\text{ 几乎处处}).\label{eq:ac-orbit-error-a}
+\end{align}
+若 \(M=0\)，有限处余项完全消失，无穷处指数取一。
+\end{cor}
+
+\begin{proof}
+把迹写为基向量矩阵系数的和。第 \(i\) 个系数
+\(\langle V(k)v_i,v_i\rangle\chi_\rho(\sigma(k))\)
+正是上述轨道上的连续测试，绝对值至多为 \(|\chi_\rho|\)。
+对其积分时用定理 \ref{thm:ac-orbits}
+及 \(t\ge1\)、\(p^n\ge2\) 上的中值定理。
+有限处标签在陪集上均匀，故可保留绝对值的平均。
+在无穷处固定有限个基向量对时间作测度比较即可得几乎处处的密度估计。
+最后，各系数的和为类函数，故可使用[V] 定理 22
+及[V] 引理 27。
+\end{proof}
+
+任意 \(d\) 维酉表示均可取 \(M=2d-1\)，因为轨道在实维 \(2d-1\)
+的单位球面内。若 \(V|_{K^\circ}\) 分解为复维数至多 \(b\) 的块，
+每个基向量可在各自的块内选择，故可改取 \(M=2b-1\)。
+例如对 \(A/F\) 作限制纯量后，加入 \(F\) 的正规闭包及几何自同态的定义域标签。
+连通分支保持每个原来嵌入的 \(H^1\) 分量，
+因为它在有限标签上平凡并保持这些分量的投影。
+在几何分解中进一步取各几何单因子的一份，
+同样可由实际自同态代数中的投影得到不变块。
+对一阶上同调的自同态投影，只需用紧群的完全可约性，
+任一不可约分量都已出现在上述某一块中。
+因此 \(b\) 可取几何单因子中最大维数的两倍，
+也可以用由几何自同态矩阵代数给出的更小块。
+这一界不随底域、Artin 扭曲维数或有限标签的阶增加。
+
+在完成因子论证中，\eqref{eq:ac-orbit-error-f} 的余项幂级数
+在 \(|z|<p^{1/M}\) 内全纯，
+\eqref{eq:ac-orbit-error-a} 的余项经 Laplace 变换后在
+\(\Re s>1/2-1/(M+1)\) 内全纯，这里 \(s\) 为算术变量。
+故扣除各处单位圆主项后，共同的开带可以取
+\[
+                  \Re s>\frac12-\frac1{2b}.
+\]
+若整个群维数或已有的局部子群维数更小，仍可保留原来的较强界。
+此处的局部单位圆主项由陪集 Haar 给出，
+没有将它预先等同于阿贝尔簇坏约化的实际局部因子。
+
+
+
+\section*{文献与复核定位}
+\small
+\begin{description}[leftmargin=4em,style=multiline,itemsep=5pt]
+\item[{[III]}] 本组第三稿，\textit{阿贝尔簇 \(L\) 函数的临界线、联合正测度与有限扭曲}，
+第 18--23 页。式 (9.3) 定义广义完成函数，式 (9.10) 给出 Artin 导子的测度。
+\item[{[V]}] 本组第五稿，\textit{阿贝尔簇 \(L\) 函数越过 \(\Re s=\tfrac12\) 的延拓}，
+第 20--31 页为随机测度、有限标签与逐样本中心矩，第 33--40 页为无穷处和延拓。
+\item[{[I]}] OpenAI，
+\href{\saci}{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}，
+2026 年 12 月 25 日。使用固定提交的第 2152--2220 行和第 21035--21196 行。
+\item[{[Sh]}] Romyar Sharifi，
+\href{https://www.math.ucla.edu/~sharifi/notes/algnum-ch09.html}{Algebraic Number Theory, Chapter 9}，
+第 9.6 节，上编号、商相容性及互反律下的单位滤过。
+\item[{[E]}] Wenxuan Chen，
+\href{\ChenE}{The central order of an elliptic curve over a number field}，
+2612.09168v1，第 4--8 节。
+\item[{[T]}] Wenxuan Chen，
+\href{\ChenT}{The strong Tate conjecture for products of abelian varieties of dimension at most three}，
+2612.09165v1，第 14--16 节。
+\end{description}
+\end{document}

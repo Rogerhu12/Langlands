@@ -1,0 +1,46 @@
+\renewcommand{\thechapter}{P7}\renewcommand{\TagNumber}{P7}
+\chapter{辅助点的两套格修正}\label{TP7-78125a59eee3}
+
+\section{幺元求值及有向格}\label{TP7-a74c1c9675b7}
+
+辅助处从初始面到当前 \((x,\rho)\) 的 N6 算子中，将所有根搬回原局部坐标。集合 \[
+ \begin{aligned}
+    \Lambda_x&=\{\theta:\theta(x^{(i)})>0\},\\
+    \Lambda_x^-&=\{\theta\in\Lambda_x:\theta<0\}
+ \end{aligned}
+\] 分别给出 \(D_{\rm all}\) 的根和 \(w_i^x\) 要倒转的根。\(D_{\rm sat}\) 的根为 \(\Lambda_x\cap W_{B'}\Phi_L^-\)。 相较于 \(\Lambda_x^-\) 多出的根在该页均不取 \(1,Q,Q^{-1}\)，见 N6.2。所有集合按原地点的根系计算。
+
+对第一族 (N6.2) 的指数 \(n\ge0\)，将其局部普通交织以后的算子另计，则所需位移为 \[
+  c_x(n)=\sum_{\theta\in\Lambda_x^-}
+           \big(\mathbf1_{\theta(p)=Q}+n\mathbf1_{\theta(p)=1}\big).
+                                                                  \tag{P7.1}
+\] 对第二族 (N6.3) 的指数 \(m_0\ge1\)，为 \[
+ c'_x(m_0)=
+    \sum_{\theta\in\Lambda_x^-}
+        \big(\mathbf1_{\theta(p)=Q}-\mathbf1_{\theta(p)=1}\big)
+        +m_0\sum_{\theta\in\Lambda_x}\mathbf1_{\theta(p)=1}.       \tag{P7.2}
+\] 两式是原整元在特征零完成格的次数计算。第二式须先把整个整元相乘再计算，未在系数格上除以非单位。
+
+证明用 (N6.1) 中的纯 Weyl 元位移零，另两个因子 \(1-Q\theta_{-\alpha}\)、\(1-\theta_{-\alpha}\) 各在普通根值 \(Q,1\) 时有一次，否则零次。保留饱和集合计算时，所有乘积在搬运后的小母 Weyl 群下不变，所以 (P7.1)--(P7.2) 在 \(W_{B'}p\) 上常值。分出这些线性幂后，所有余下单位组成小母中心单位。这一步也可先作环面对数，仍按饱和后的根集取乘积，再在保留页略去非共振根的次数。
+
+对一次 \(\sigma\to\tau\) 用根集差。以每面从原点起的单位乘积更换该面模型，沿途中根集经搬运作不交并，故所有算子都能同时去掉这些单位。它们在固定小母中心内作用，故与垂直算子及面间映射相容。P5 的单位则在最内母的值上起作用，两种更换相互交换。幺元求值是余诱导中取 \(1\) 陪集的坐标，次数零。归诱传递性下对应的余诱导迭代同构是对齐次代数嵌入作 Hom 伴随，也为零次。
+
+在 (P7.1) 或 (P7.2) 给出的整面位移下，P5.2 的普通交织后再施局部算子，增量正是各个目标位移减源位移。转置格也按增量计，因为取矩阵转置不改变齐次映射的次数。这样所有辅助旧处及 P2 球标量同时相加后，(O8.1) 在转置格上为零次。
+
+\section{与面内位移的合并}\label{TP7-392b5bd65d81}
+
+用 P6 的标签，把 \(\theta\) 写成 \(g\gamma\)。对 \(W_C\) 的指定页，\(p\) 可按上一节换成 \(g\eta\)。于是 (P7.1) 的求和条件恰为 \(\gamma(\rho)>0,\ g\gamma<0\)，第二族另有全部 \(\gamma(\rho)>0\) 的一项。用 (P6.6) 有 \[
+\begin{aligned}
+ k_{\rm face}(\rho)+c_x(n)
+     &=k_{\rm full}(\rho)+(n+1)c_g^-(\rho),\\
+ k_{\rm face}(\rho)+c'_x(m_0)
+     &=k_{\rm full}(\rho)+m_0c_g^{\rm all}(\rho),\\
+ c_g^-(\rho)&=\sum_{\substack{\gamma(\rho)>0\\g\gamma<0}}
+                                            \mathbf1_{\eta^\gamma=1},\\
+ c_g^{\rm all}(\rho)&=\sum_{\gamma(\rho)>0}\mathbf1_{\eta^\gamma=1}.
+\end{aligned}                                                     \tag{P7.3}
+\] 以 \(k_{\rm full}(\rho)\) 合并 P5 中的普通交织位移，按该处逐根相减的同一计算得 \[
+ k_{\rm full}(\rho)+b_\rho-k_{\rm full}(0)
+    =\sum_{\substack{\gamma\in I_\rho\\ g\gamma>0}}
+                                      d_Q(\eta^\gamma).          \tag{P7.4}
+\] 右边的正号来自左模余诱导。若 \(\gamma\) 在 \(V\) 上非零，且 \(gV\subset X_*(R)_\mathbb R\)，则 \(g\gamma\) 不在小母内。因此对有贡献的根，其正负是标号的部分旗幺根与反幺根的区别。按开射线合并，得到的正是主卷 (31.7) 的 \(L_{i,\alpha}\)，不含去球因子的局部项。后者已计入 (P2.4)。

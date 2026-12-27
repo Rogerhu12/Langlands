@@ -1,0 +1,95 @@
+# N · Global comparisons and extensions / 整体比较与推广
+
+[Arthur volumes](../) · [All series](../notes/) · 86 numbered research notes
+
+## N001 – N050
+
+- [N001](N001-wild-lifting.md) · 任意有限图作用下的野扭环面提升与满惯性标记
+- [N002](N002-companion-pruning.md) · R336 实际用到的分裂同伴群全是经典型
+- [N003](N003-wild-matrix-probes.md) · 循环矩阵探针允许 $p\mid e$
+- [N004](N004-bounded-wild-interpolation.md) · 用旧层的野惯性界替换 $p\nmid |W|$
+- [N005](N005-local-restriction.md) · 非光滑中心下的地方限制、提升及固定层控制
+- [N006](N006-central-test-transfer.md) · 从下群紧测试到上群紧测试，无需中央开根
+- [N007](N007-wild-parabolic-geometry.md) · 任意外图和底特征的抛物约化，有界性与一般腿上的真性
+- [N008](N008-outer-constant-term.md) · 带外图的正规常数项与全体 Weil excursion 算子
+- [N009](N009-wild-cover-dimension.md) · 野拆覆叠下丛栈的统一维数界
+- [N010](N010-outer-return-bounds.md) · 外图下的返回路径、有限型及有理回路计数
+- [N011](N011-outer-rotation.md) · 带外图的正则中央化环面及旋转迹公式
+- [N012](N012-outer-spherical-support.md) · 任意特征、外图及内型在完全分裂好点的 Arthur 支撑
+- [N013](N013-cyclic-Weil-finiteness.md) · 用迹恒等式控制有限批 Weil 矩阵
+- [N014](N014-integral-empty-Hecke.md) · 任意外型和内型的空腿单处整 Hecke 有限生成
+- [N015](N015-outer-regular-legs.md) · 非分裂正则腿上的全体 Weil 矩阵和共同升元
+- [N016](N016-split-detection-and-weights.md) · 完全分裂检测点、权以及中央附近循环的统一下界
+- [N017](N017-outer-open-quotient.md) · 外型全丛的负权商与共同升元的开限制
+- [N018](N018-global-strict-enhancement.md) · 所有外型及底特征的离散严格 Arthur 增强
+- [N019](N019-outer-analytic-atoms.md) · 外型全丛的真实离散原子与开轨商
+- [N020](N020-actual-frame.md) · 先取真实特征核，再构造严格算术框架
+- [N021](N021-iwahori-traces.md) · 所有特征与外型的分裂处新增 Iwahori 迹公式
+- [N022](N022-unramified-cyclic-origins.md) · 特征整除扩张次数时的未歧循环单位与实际有理轨原点
+- [N023](N023-wild-translations.md) · 任意循环扩张的分歧平移，含 $p\mid d$
+- [N024](N024-adjoint-elimination.md) · 任意野性下用有限个伴随平均消去额外图作用
+- [N025](N025-split-geometric-identity.md) · 无底特征界的分裂普通与循环强正则椭圆公式
+- [N026](N026-cyclic-obstruction.md) · 同时有 $p\mid d$ 和 $p\mid |W|$ 时的强正则循环伙伴
+- [N027](N027-fixed-average-and-central-extension.md) · 先定平均位置和单连中心扩张，分裂模板任意 $p$
+- [N028](N028-central-wild-finite-table.md) · 只要单连群的地方纤维有限即可作 R349 的正测试
+- [N029](N029-uniform-elliptic-characters.md) · 任意剩余特征的超尖特征标在强正则椭圆紧集上一致有界
+- [N030](N030-formal-degree-finiteness.md) · 单连半单群的形式度有界只容纳有限多份超尖
+- [N031](N031-uniform-global-multiplicities.md) · 固定地方半单参数时的全局超尖重数一致界
+- [N032](N032-unipotent-probe.md) · 把幺元极限从有限多个固定层提取出来
+- [N033](N033-good-prime-local-finiteness.md) · 所有好素特征上任意局部群的半单标记纤维有限
+- [N034](N034-building-unipotent-identity.md) · 坏素数也成立的楼上幺幂余不变量恒等式
+- [N035](N035-all-prime-local-finiteness.md) · 全特征的地方半单纤维有限性及逐超尖形式度的固定迹公式
+- [N036](N036-very-cuspidal-Euler.md) · 以法锥角度构造任意特征、任意整深度的非常尖 Euler 测试
+- [N037](N037-two-place-trace.md) · 只留一个超尖点的精确全域公式
+- [N038](N038-pure-unramified.md) · 所有特征、$q&gt;5$ 的纯未歧半单标记判别
+- [N039](N039-elliptic-cyclic-test.md) · 以强正则椭圆片检测超尖的循环限制
+- [N040](N040-unramified-and-tame.md) · 去掉剩余域界，并处理变字后的全部纯标记
+- [N041](N041-outer-rational-frame.md) · 任意外图的有理环面标架，包括野酉群与全试旋
+- [N042](N042-elliptic-outer-fibre.md) · 交叉复核 R374 并推广到任意图作用的椭圆半单点
+- [N043](N043-signs-and-outer-centres.md) · 两处矩阵比较的正负号与外图下的中心条件
+- [N044](N044-generic-block-without-count.md) · 不预设局部包数的泛块识别
+- [N045](N045-inner-pages-and-obstruction.md) · 任意外型的全丛有理轨和与缺失全域页的相消
+- [N046](N046-induced-kernel-accounting.md) · 诱导中心核的下降，几何分母及低端核字
+- [N047](N047-outer-elliptic-translation.md) · 带图树的一处 Iwahori 平移
+- [N048](N048-nonsplit-spherical-projector.md) · 不要求拆域上椭圆的有限球投影
+- [N049](N049-outer-strong-regular-identity.md) · 一般外型及相干内型的强正则椭圆几何公式
+- [N050](N050-adjoint-averaged-vacuum.md) · 以全丛严格限制直接计算伴随平均，任意中心及特征
+
+## N051 – N086
+
+- [N051](N051-finite-lift-saturation.md) · 无限导子扭字群中的有限轨求和
+- [N052](N052-auxiliary-and-shifted-spherical.md) · 辅助平移的谱值与截面额外分歧的球测试
+- [N053](N053-outer-arithmetic-elliptic-ordinary.md) · 一般外型和相干内型的算术椭圆普通公式
+- [N054](N054-outer-Levi-relevance.md) · 一般外型的全域 Levi 相关性和局部判据
+- [N055](N055-ambient-rigid-Levis.md) · 所有有理 Levi 共用原导盖，及与本征刚性资料的比较
+- [N056](N056-outer-elliptic-Levi-grouping.md) · 把参数指标按有理 Levi 及其椭圆返回重组
+- [N057](N057-pages-and-finite-return.md) · 实际有理母的全丛页、有限阶搬运及球线
+- [N058](N058-unramified-outer-scattering.md) · 未歧外图的普通交织球因子，含特征二
+- [N059](N059-duality-and-oriented-divisors.md) · 有理射线上的外根除子及固定部分的 Arthur 号
+- [N060](N060-unramified-outer-absence.md) · 处处未歧外图的正则非椭圆消失，边界只用分裂盘
+- [N061](N061-split-ramification-tower.md) · 额外分歧全在图分裂处的保像清惯性塔
+- [N062](N062-outer-regular-return.md) · 保图保像循环步上的全部孤立返回
+- [N063](N063-outer-cyclic-geometry.md) · 任意外图和循环次数的单连域扭强正则公式
+- [N064](N064-unipotent-cuspidal-obstruction.md) · 有限尖幺幂角色的次数障碍与不同顶点的稳定性
+- [N065](N065-positive-unramified-detection.md) · 所有底特征下正系数稳定行的 Iwahori 检测
+- [N066](N066-regular-absence-all-diagrams.md) · 一般外型、任意底特征的正则非椭圆消失
+- [N067](N067-high-order-regular-inertia.md) · 高阶正则字足够，幂次界与一切野导子无关
+- [N068](N068-outer-determinant-normalization.md) · 外图母上的次数、追加惯性和整个交换投影
+- [N069](N069-fixed-abelian-frames.md) · 固定交换余圈的换框群和外型的精细稳定子
+- [N070](N070-outer-integral-support.md) · 有外图和有限中央投影的算术支撑及统一维数界
+- [N071](N071-outer-derived-bound.md) · 外图的几何变形与相对交的一致零化子
+- [N072](N072-outer-arithmetic-slice.md) · 旧分歧点固定交换投影的算术切片
+- [N073](N073-outer-unramified-tests.md) · 旧点未歧扭的等源、完整测试和普通组成的支撑
+- [N074](N074-outer-refined-Jacquet.md) · 外图有序转移的全 Jacquet 式与环面限制
+- [N075](N075-outer-old-integral-classes.md) · 旧点精细标准行的算术图、整格与共同作用
+- [N076](N076-integral-parameter-index.md) · 指定交换投影的辅助旗、权筛选和同一群环的参数指标
+- [N077](N077-stable-arithmetic-weights.md) · 稳定算术点的次数权只有有限种
+- [N078](N078-outer-Frobenius-normal-form.md) · 固定带图闭轨的 Frobenius 正规形
+- [N079](N079-outer-stable-Euler-index.md) · 从幺幂返回到稳定 Euler 指标
+- [N080](N080-outer-raising-and-localization.md) · 外型的合格升元和逐标记的 Weyl 定位
+- [N081](N081-self-adjoint-Euler-Fourier.md) · 自伴元上的 Euler 积分与分级 Fourier 变换
+- [N082](N082-outer-Aubert-Fourier.md) · 精细有序行的外型 Aubert–Fourier 式
+- [N083](N083-outer-clean-old-row.md) · 固定图的标准矩阵、椭圆旧行与干净性
+- [N084](N084-outer-hyperbolic-flags.md) · 外型的双曲旗、实际几何引理及旧点虚切权
+- [N085](N085-outer-parameter-expansion.md) · 逐严格头的参数指标展开
+- [N086](N086-low-rank-localization-checks.md) · 两个独立的有限检验

@@ -1,0 +1,121 @@
+\setcounter{chapter}{30}
+\chapter{每一条射线的阶数}\label{M31-342aa5d3fd1c}
+
+第二十八章只需切权表在两条相反开射线上的重数差。本章把它写成三部分，分别来自未歧球交织、旧点的秩一 Plancherel 函数及辅助旗。稍后自守侧还须证明这些数是同一个多变量过滤中的次数。只有逐墙的除子等式，尚不足以作多变量比较。
+
+\section{方向约定}\label{M31-bb279f6bf815}
+
+仍固定 \(A,\widehat M,\mathfrak a\)，有 \[
+     b=\tau_b h_e(a^{\deg})\mu(a^{\deg}),\qquad
+            \mu\in\mathfrak a,\quad a=\sqrt q .
+\] 在每条出现的直线上以 \(\alpha(\beta)>0\) 定向，\(\beta\) 先读 \(-\mu\)，再用同一一般扰动。因为实际未歧实指数 \(x\) 用 \(Q^{-x}\) 读数，母上 \(b\) 的额外实指数是 \(-\mu/2\)。记 \[
+   \mathfrak n=\bigoplus_{\zeta\in\mathbf R_{>0}\alpha}\mathfrak d_\zeta,
+           \qquad \mathfrak n^-=\bigoplus_{\zeta\in\mathbf R_{<0}\alpha}
+                                                       \mathfrak d_\zeta .
+\] 下标是 \(A\) 权。二者在不变型下对偶，均为母的表示。对任一虚表 \(D'\)，\(m_{\pm\alpha}\) 始终计整条射线，不另乘格中权的倍数。
+
+\section{旧点有穷惯性与单值}\label{M31-0ff60c545d9e}
+
+在 \(v\) 处记 \(\xi=u|_I\)，\(t=u(F_v)Q^{-x}\)，\(N\) 是实际 Deligne 降元。对所用空间定义 \[
+ h_c(L)=\dim(L^\xi)^{t=c},\qquad
+       h_c^N(L)=\dim(L^\xi\cap\ker{\rm ad}N)^{t=c}.
+\] 第二式只用于稳定于 \(N\) 的空间。保留整个有限惯性像，允许有野惯性。固定 (30.6) 的一份位置，在含 \(A,u,x\) 的 Levi 上取对向幺根 \(\bar{\mathfrak u}'\)，写 \[
+ \begin{aligned}
+   X&=\mathfrak n\cap\mathfrak u',\qquad
+   Y=\mathfrak n\cap\bar{\mathfrak u}',\\
+   L_{v,w,\alpha}&=h_{Q^{-1}}(X)+h_Q(X)-2h_1(X).
+ \end{aligned}
+\]
+
+\textbf{引理 31.1。} 对 (30.8) 的虚权表有 \[
+       m_\alpha-m_{-\alpha}
+         =L_{v,w,\alpha}+h_1^N(\mathfrak n)-h_Q^N(\mathfrak n).    \tag{31.1}
+\]
+
+\textbf{证明。} 因 \(B'\subset\widehat M\)，有 \(\mathfrak n=X\oplus Y\)。负向对应的两项依次是 \(Y^\vee,X^\vee\)，取有限惯性不变仍为完美配对。\(N\) 不必分别保持 \(X,Y\)。对正规补写 \(U_\pm\) 为两射线的部分。由 (30.8) \[
+ \begin{aligned}
+  m_\alpha&=h_1(Y)+h_{Q^{-1}}(X)-h_{Q^{-1}}(\mathfrak n)+\dim U_+,\\
+  m_{-\alpha}&=h_1(X)+h_Q(Y)-h_Q(\mathfrak n)+\dim U_- .
+ \end{aligned}
+\] 因 \(V/U=[\mathfrak h,N]\)，正射线上的映射取核给 \[
+ h_1(\mathfrak n)-h_{Q^{-1}}(\mathfrak n)+\dim U_+
+                                  =h_1^N(\mathfrak n).
+\] 在负射线上取余核的对偶，得到正向 \(t=Q\) 且与 \(N\) 交换的空间，故 \(\dim U_-=h_Q^N(\mathfrak n)\)。相减即证。各项均为切空间维数，不能再取返回元 \(s\) 的不变量。证毕。
+
+\section{实际超尖支撑上的秩一因子}\label{M31-2204eaf3788c}
+
+把旧点的超尖支撑母搬到 \(B'\) 内，记为 \(\widehat C'\)。把幺正超尖件作为原点，实际点的实指数记为 \(\eta\)。在 \(E=X_*(Z(\widehat C')^\circ)_{\mathbf R}\) 的对偶上，取非零限制到 \(\mathfrak a\) 的相对根直线，按该限制在 \(\beta\) 为正定向。以 \(\theta\) 记其中分级反射系的约化根，\(k_\theta>0\) 为实参数。则 \[
+ \begin{split}
+ L_{v,w,\alpha}
+    &=\sum_{\substack{\theta|_{\mathfrak a}\in\mathbf R_{>0}\alpha\\
+                   \theta\ \text{在搬运后的测试旗幺根中}}}
+                \big(\mathbf1_{\theta(\eta)=k_\theta}
+                    +\mathbf1_{\theta(\eta)=-k_\theta}
+                    -2\mathbf1_{\theta(\eta)=0}\big).             \end{split}\tag{31.2}
+\] 求和在每条有实际零墙的相对根直线上只取一次。线内的倍根已全部合计。
+
+确令 \(X_\theta\) 为所取相对开射线的全部权空间之和。测试旗由 \(Z(B')^\circ\) 中的方向确定，且 \(A\) 中央化 \(B'\)，故这些权在旗上一并取舍。将 \(\eta\) 在横截线上复化。以 \(a'\) 遍历 \(t(\eta)\) 在 \(X_\theta^\xi\) 上带重数的特征值，则 \[
+                  \prod_{a'}\frac{(1-Q^{-1}a')(1-Q^{-1}a'^{-1})}
+                                   {(1-a')(1-a'^{-1})}             \tag{31.3}
+\] 在该点的除子阶正为 \(h_{Q^{-1}}(X_\theta)+h_Q(X_\theta)-2h_1(X_\theta)\)，零为正。特征值沿该线均为非零整数幂的单项式乘常数，在特征零上过零时横截。搬运用超尖头的半单部分，归诱保持此头，而整个幺根和 \(A\) 权空间均为商母表示，故用它计算不改变数据。
+
+对一条相对权 \(\zeta\)，令 \(s_0=\zeta(\eta)\)。去掉非一幺相位后，沿超尖 Deligne 群的 \({\rm Sym}^m\) 串，在 (31.3) 中相邻项消去，余 \[
+ \mathbf1_{s_0=(m+2)/2}+\mathbf1_{s_0=-(m+2)/2}
+                 -\mathbf1_{s_0=m/2}-\mathbf1_{s_0=-m/2}.
+\] 这种完整的串分解在 \(\widehat C'\) 的外部表示上可作。由局部卷 (6.4)--(6.5) 的实际内型除子比较，这是秩一 Plancherel 函数的反除子。无零墙时整个实轴无零极；有零墙时原点二阶零，在两点 \(\pm k_\theta\) 各为一阶极。合计即得 (31.2)。这里没有先识别实际扭群乘子与几何乘子。
+
+右模 (7.1) 让参考正室取测试旗反向，故把所取正射线搬回参考根系后，负根条件恰好表示该射线在搬运后的测试旗幺根中。反转这一旗会错换 (31.2) 中的两组位置。
+
+\section{整个曲线的比值}\label{M31-f3f1a0f4a7df}
+
+记 \(\mathfrak n_b^\pm\) 为上述两份系统，省去上标表示正向。以 \(\mathcal D\) 记将单独计算的有限处集。对母上自由次数扭，在所论超平面的横截方向取阶，定义 \[
+  g_\alpha^{\mathcal D}
+      ={\rm ord}\,\frac{L^{\mathcal D}(0,\mathfrak n_b)}
+                         {L^{\mathcal D}(1,\mathfrak n_b)}.         \tag{31.4}
+\] \(L^{\mathcal D}\) 去掉 \(\mathcal D\) 内局部因子。若横截试验同时通过其它根墙，本式仍只算给定直线的系统。由未歧球交织逐处的比值，这就是全域原交织在该集外的球标量阶数，见 T67 及迹公式卷 M 部。只需母球头逐处相合。
+
+\textbf{引理 31.2。} 无须 \(\alpha(\mu)\ne0\)，有 \[
+        g_\alpha^{\mathcal D}
+            =\dim P_{+\alpha}-\dim P_{-\alpha}
+             +\sum_{v\in\mathcal D}
+                \big(h_1^{N_v}(\mathfrak n)-h_{Q_v}^{N_v}(\mathfrak n)\big).
+                                                                  \tag{31.5}
+\]
+
+\textbf{证明。} 先补回全部 Euler 因子。记 \(a_j^\pm(c)=\dim H^j(\bar X,j_*\mathfrak n_b^\pm)_{F_{\rm ss}=c}\)， 其中 \(j_*\) 表开曲线的普通层直像，按移一位的中间延拓作对偶。下标取完整广义特征空间。曲线行列式公式及 Poincaré 对偶给 \[
+ \begin{aligned}
+ g_\alpha^\varnothing
+      &=\sum_{j=0}^2(-1)^{j+1}(a_j^+(1)-a_j^+(q)),&
+        a_j^+(q)&=a_{2-j}^-(1).
+ \end{aligned}
+\] 次数作用在几何不变部上半单，见第二十二章。\(a_0^\pm(1)=\dim\mathfrak c_{\pm\alpha}\)， \(a_0^\pm(q)=\dim E_{\pm\alpha}\)，这里 \(E\) 用 (22.5) 的意义。由 (26.8) \[
+ (a_0^+(1)-a_0^+(q))-(a_0^-(1)-a_0^-(q))
+             =\dim\mathfrak j_{+\alpha}-\dim\mathfrak j_{-\alpha}=0
+\] 因为 \(J=C_e\) 约化。故零次和二次的总和消去。
+
+在 \(\tau_b\) 的权零系统上中间延拓一次群纯权一。在实余标 \(B=h_e+\mu\) 的 \(k\) 权上，扭后特征值的模是 \(q^{(1+k)/2}\)。欲得一，须 \(k=-1\) 且原特征值为 \(a\)。这正是 (22.5) 的 \(P\)，故 \(a_1^\pm(1)=\dim P_{\pm\alpha}\)。最后每处除去的比值为在真实惯性不变部上 \(\det(1-Q_v^{-1}t_v)/\det(1-t_v)\)， 故对阶数的改变量是 (31.5) 的局部项。真实惯性不变部为有限惯性不变与 \(N_v\) 核的交。以上从未要求单个 \(L\) 函数在端点正则。证毕。
+
+\section{辅助处的标记旗}\label{M31-3df04d616978}
+
+对一份可见标记，写 \(p_i=t_i u_i^0\)，在 \(K_i'\) 内用 \(\widehat P_i'\) 记标记抛物，\(\widehat D_i\) 为一份 Levi，\(\widehat{\mathfrak u}'_i\) 为幺根李代数。把 \(A\) 放在这份 Levi 中，它在商母内落在 \(R_i\)。因此该处 (27.8) 中的移动切权为 \[
+   [\mathfrak h_i'/(\mathfrak h_i'\cap\widehat{\mathfrak p}'_i)]
+                +[V_i'\cap\widehat{\mathfrak u}'_i]-[V_i'/U_i].  \tag{31.6}
+\] 第一项来自部分旗，第二项来自关联向量丛的核，母内向量和母完整细化旗无移动权。开条件不改正切，最后一项由正规截面横截得到。以开轨上的齐性纤维计算也得同一式。
+
+依 (22.4) 的根值比较，\(p_i\) 在全体李代数上的 \(1,Q_i^{\pm1}\) 特征空间已在小根群中，中央方向无关。有限惯性平凡，\(N_i\) 保留。将引理 31.1 的证明用于 \(\mathfrak n\cap\mathfrak k'_i\)，得 \[
+ \begin{split}
+ m_\alpha-m_{-\alpha}
+    &= L_{i,\alpha}+h_1^{N_i}(\mathfrak n)-h_{Q_i}^{N_i}(\mathfrak n),\\
+ L_{i,\alpha}
+    &=\sum_{\substack{\theta|_{\mathfrak a}\in\mathbf R_{>0}\alpha\\
+                 \mathfrak d_\theta\subset\widehat{\mathfrak u}'_i}}
+       \left(\mathbf1_{\theta(p_i)=Q_i^{-1}}
+               +\mathbf1_{\theta(p_i)=Q_i}-2\mathbf1_{\theta(p_i)=1}\right).
+                                                                  \end{split}\tag{31.7}
+\] 这里 \(\theta\) 按适应该旗且含 \(A,p_i\) 的共同 Cartan 上的绝对根取。若 \(\alpha(\mu)\ne0\)，(26.7) 使 \(\mu\) 中央化 \(K_i'\)，两部分均为零。
+
+综上，取 \(\mathcal D\) 为全部旧处及辅助处，普通处若使用球线可直接留在曲线比值内。对每份位置和每一方向，以 (27.8)、(30.8) 的合表定义 \(\Delta_\alpha\)，便有 \[
+             \Delta_\alpha
+                =g_\alpha^{\mathcal D}+\sum_{v\ \text{旧}} L_{v,w_v,\alpha}
+                                       +\sum_i L_{i,\alpha}.      \tag{31.8}
+\] 这一步是 (31.1)、(31.5) 和 (31.7) 的直接相加。它把依赖原一次上同调的量写成只用母球头、局部物理位置和实次数的量。相同推导适用于并发的多条墙。是否存在实现全部次数的联合格，是自守侧的另一项证明责任。以上采用 R81--82、L122 及 T69。

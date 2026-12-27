@@ -1,0 +1,6 @@
+*.pdf binary
+*.tex -text
+*.md -text
+*.py -text
+*.txt -text
+SHA256SUMS text eol=lf

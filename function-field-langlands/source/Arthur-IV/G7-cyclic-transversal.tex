@@ -1,0 +1,64 @@
+\renewcommand{\thechapter}{G7}\renewcommand{\TagNumber}{G7}
+\chapter{\texorpdfstring{循环域扭横截，允许次数被 \(p\) 整除}{G7　循环域扭横截，允许次数被 p 整除}}\label{TG7-42d3a26eb593}
+
+设 \(l/k\) 是等正特征局部域的有限循环扩张，生成元 \(\theta\)，次数 \(m\)。设 \(G/k\) 连通约化，\(p>2h\)，令 \(\mathcal G=\operatorname{Res}_{l/k}G_l\)，识别 \(\mathcal G(k)=G(l)\)。在扭空间 \(\mathcal G\theta\) 取 \[
+                   N(x\theta)=(x\theta)^m\in G(l).
+\] 将称 \(s\in\mathcal G(k)\theta\) 为准半单点，若 \(s^m\) 为半单元。这里是本篇所用的明确定义。尤其 \(p\mid m\) 时并不要求 \(s\) 在非连通线性群中半单。称 \(x\theta\) 正则半单，若 \(N(x\theta)\) 正则半单。
+
+\section{幺幂元的标量幂}\label{TG7-f7141fe56160}
+
+给任一扩域上的幺幂元 \(u\)，有一条随共轭、群同构和域作用相容的加性单参数 \(t\mapsto u^t\)，\(u^1=u\)。在伴随表示中有 \[
+                 \operatorname{Ad}(u^t)
+              =\sum_{j=0}^{2h-2}\binom tj(\operatorname{Ad}u-1)^j .
+                                                               \tag{G7.1}
+\] 以下给出所需特征界下的证明。可设群有根。在代数闭包取 \(u\) 所在的幺根群 \(U\) 及一份极大环面。给李代数按根高分级，环面为零次，最低及最高次数在 \([1-h,h-1]\)。\(\operatorname{Ad}u-1\) 升高次数至少一。故 (G7.1) 右侧有意义，且从高度 \(i\) 到 \(j\) 的非零矩阵项为次数至多 \(j-i\) 的多项式。
+
+依次按高度从上述矩阵的环面到各根向量的项读出 \(U\) 中的候选根坐标 \(v_\alpha(t)\)。确按固定次序写出 \(U\) 的根群乘积，从 \(B\in\operatorname{Lie}T\) 到 \(\alpha\) 的项是 \(-d\alpha(B)v_\alpha\) 加更低高度根坐标的多项式，所有单项式的高度和为 \(\operatorname{ht}\alpha\)。选 \(B\) 使 \(d\alpha(B)\ne0\)。由此 \(v_\alpha(t)\) 的次数至多 \(\operatorname{ht}\alpha\)。将这些坐标的群元再作伴随，所得各矩阵项从 \(i\) 到 \(j\) 也只有次数至多 \(j-i\)。它们在 \(t\in\mathbf F_p\) 与 (G7.1) 相同，均为整幂，且所有次数严格小于 \(p\)。故处处相同。
+
+伴随表示在 \(U\) 上单射，由幂级数的二项恒等式得加法性。每个同样的伴随幺幂值只有一个几何幺幂提升到原群，因为伴随核是光滑乘法型中心。映射落在导群内，而 \(G_{\rm der}\to G_{\rm ad}\) 有限 étale，故点值在原定义域上有理，且随一切所述搬运相容。也可在代数闭包用三角坐标乘积法直接读出参数。固定 \(t\) 时，若有理 \(u_i\to1\)，则 \(u_i^t\to1\)。确伴随像趋一，导部到伴随群有限给紧性，任一极限都是中央幺幂元，只能为一。
+
+\section{把任意点搬到准半单点附近}\label{TG7-4d1edb0636db}
+
+因为 \(l/k\) 可分，取 \(\eta\in l\) 使 \(\operatorname{Tr}_{l/k}\eta=1\)。对 \(\delta=x\theta\)，在 \(G(l)\) 作有理 Jordan 分解 \[
+                        \delta^m=y u.
+\]
+
+半单 \(y\) 及幺幂 \(u\) 均与 \(\delta\) 交换。由第一节，\(\delta u^t\delta^{-1}=u^{\theta(t)}\)。令 \[
+                         s=u^{-\eta}\delta .
+\] 即有 \(s^m=y\)，\(u\) 与 \(s\) 交换。这里恰用 \(\sum_{i=0}^{m-1}\theta^i(\eta)=1\)，没有除以 \(m\)。
+
+令 \(L=C_{G_l}(y)^\circ\)。共轭 \(s\) 是 \(L\) 上的半线性作用，在 \(L\) 上迭代 \(m\) 次为幺。记该下降群为 \(M/k\)。则 \[
+                          M=C_\mathcal G(s)^\circ .
+\] 确过可分闭包 \(\mathcal G\) 为 \(m\) 份原群的乘积，\(s\) 经共轭可将其中的 \(m\) 个分量化成只有一个非幺分量，值为相应的 \(y\)；此时固定群经任一适当投影同构到 \(C_G(y)\)。因此 \(M\) 连通约化，具原根系的子根系，且分量群阶素于 \(p\)。特别 \(u\in M(k)\)。按 G4 第一节，取 \(M(k)\) 中使 \(u\) 趋一的共轭。它同时将 \(u^\eta\) 搬到一附近，故将 \(\delta=u^\eta s\) 搬到 \(s\) 附近。
+
+\section{具有精确范数的解析横截}\label{TG7-04361fcca344}
+
+置 \(H=M_{\rm der}\)，\(V=\operatorname{Lie}H(k)\)。取 G3 的中心坐标 \(c(z)\) 和由 \(Q\) 的局部逆给出的 \(b(Y)\)。可令它们都有在 \(l\) 上的延拓，原点的微分取恒等。先在 \(L(l)\) 中取 \[
+                      \Psi_0(z,Y)=c(\eta z)b(\eta Y).
+\]
+
+计算 \((\Psi_0(z,Y)s)^m\) 给出 \(y\) 乘上 \[
+            c'(z)=\prod_i c(\theta^i(\eta)z),\qquad
+            b'(Y)=\prod_i b(\theta^i(\eta)Y).
+\] 其中用 \(L=M_l\) 的下降标识。第一乘积是交换的，第二乘积也交换。确对每个 \(g=b(\theta^i(\eta)Y)\)，由 \(Q\) 等变及 \(Q(g)=\theta^i(\eta)Y\) 有 \(\operatorname{Ad}(g)Y=Y\)。在一共同小球上，\(g\) 接近一，故 \(b\) 对这批共轭同时等变。于是 \(g\) 与其余因子交换。特别 \(c'(z),b'(Y)\) 按该下降均为 \(k\) 有理点。
+
+在原点，\((c^{-1}c')(z)\) 及 \((Q b')(Y)\) 的微分都为恒等。分别取局部逆 \(F_Z,F_V\)，改用 \[
+                 \Psi(z,Y)=c(\eta F_Z(z))b(\eta F_V(Y)).
+\] 则 \[
+         (\Psi(z,Y)s)^m=y\,c(z)b(Y),\qquad
+                         d\Psi_{(0,0)}=\eta\,{\rm id}.           \tag{G7.2}
+\] 并且对 \(M(k)\) 中任何固定紧集，在相应的共同小球上 \(\Psi\) 对共轭等变。此结论由各步的等变性和逆函数的局部唯一性给出。因此在 G3--G4 中用到的单步有理搬运和幂零横截的收缩仍能实施。
+
+\section{下沉和余切}\label{TG7-2d5946f6d933}
+
+断言映射 \[
+             (g,z,Y)\longmapsto g\,\Psi(z,Y)s\,g^{-1},
+                         \qquad g\in\mathcal G(k)               \tag{G7.3}
+\] 在原点附近是下沉。取 \(\operatorname{Lie}G\) 上 \(k\) 定义的不变非退化型 \(B\)，用 \(\operatorname{Tr}_{l/k}B\) 在 \(\operatorname{Lie}\mathcal G\) 上识别余切。
+
+此型仍非退化，因为扩张可分；对 \(s\) 的伴随作用不变。由线性代数，\(s\) 的轨切空间的消去子恰为 \(\mathfrak m=\operatorname{Lie}M(k)\)。而 \(B\) 在 \(\operatorname{Lie}L\) 上非退化，因为 \(y\) 半单且保型；在 \(\mathfrak m\) 中两个向量上的值已属于 \(k\)，给出一份完美的下降型。故 \[
+              \operatorname{Tr}_{l/k} B(v,\eta w)= B(v,w),
+                       \qquad v,w\in\mathfrak m .
+\] 结合 (G7.2)，横截微分恰好与全部轨法余切完美配对。即得所需下沉性。若 \(p\mid m\)，直接用 \(\mathfrak m\) 代替 \(\eta\mathfrak m\) 会在此步失败。
+
+在 \(Y=0\)，小 \(z\) 满足 \(C_G(y c(z))^\circ=L\)，因为原来不取值一的根仍然如此。又 \(\Psi(z,0)\) 中央化 \(L\)。由 (G7.2)，\(\Psi(z,0)s\) 的固定 Lie 代数仍为 \(\mathfrak m\)。横截微分在 \(V\) 方向未变，在中心方向的配对仍可逆，且中心和导部分离。故对 G3 的单位余切紧集，若中心分量不为零或导分量非幂零，拉回到整个 \(\mathcal G\theta\) 的余切仍非幂零。确其在 \(\operatorname{Lie}G(l)\) 中的代表来自 \(\mathfrak m\)，非零中心部分仍半单，导部分只在各几何简单因子上作非零标量变换。由紧性，足小的 \(Y\) 邻域仍有该结论。

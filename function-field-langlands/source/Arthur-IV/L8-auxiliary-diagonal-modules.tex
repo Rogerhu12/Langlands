@@ -1,0 +1,43 @@
+\renewcommand{\thechapter}{L8}\renewcommand{\TagNumber}{L8}
+\chapter{用于消除逐循环核的有限模引理}\label{TL8-6e3c9f3e273b}
+
+从此处起处理分裂模板和它的实际内型，允许有序低端带图作用。即使原图由两个元素生成，也不能从每个循环子群上余边界直接推出共同余边界。下面给出一个保持原模板作为正规子群的扩张，加入若干 \(A\) 型因子，使 L5.1 对新资料成立。本节先证所需的有限模运算。
+
+令 \(R=\mathbf Z/l^a\)，\(l\) 为任一素数。设 \(D_0\subset U\) 是有限 \(R\) 模的子模，置 \[
+  V=U\oplus R^4,\qquad P=D_0\oplus R^4,
+\] 附加坐标基为 \(e_1,\ldots,e_4\)。令 \(\mathcal B\) 为所有 \(\alpha:V\to R\) 中至少一个 \(\alpha(e_1),\alpha(e_2)\) 可逆者。给任一映射 \(d\mapsto u_d\in V\)，不要求可加。若 \[
+     d\longmapsto\alpha(u_d)\quad
+     \text{在 }P\cap\ker\alpha\text{ 上可加}
+                           \quad(\alpha\in\mathcal B),             \tag{L8.1}
+\] 则存在一个 \(R\) 线性映射 \(L:P\to V\) 使 \[
+                        u_d-L(d)\in R d\quad(d\in P).             \tag{L8.2}
+\] 这里不要求 \(P\) 是 \(V\) 的直和项。
+
+\section{将字的条件写成有限差分}\label{TL8-8fafc2118d64}
+
+对每个 \(d\)，在前两自由坐标上取一条本原字 \(\alpha_0\) 杀 \(d\)，若二者皆零则取第一坐标，否则对两数除去共同 \(l\) 幂再交换取负。对任何杀 \(d\) 但不在 \(\mathcal B\) 的字，加 \(\alpha_0\) 即在 \(\mathcal B\) 中。 故所允许的杀 \(d\) 的字生成 \(V/Rd\) 的全体对偶，足以分离该商。以下可随时减去 \(P\to V\) 的一个线性映射或逐个把 \(u_d\) 改以模 \(Rd\) 的代表。
+
+令 \(X=U\oplus R^3,\ Y=D_0\oplus R^3\)，置 \[
+ \begin{split}
+       g(x)&=(u_{x+e_4})_X-x(u_{x+e_4})_4\quad(x\in Y),\\
+       a(v)&=(u_v)_X,\qquad r(v)=(u_v)_4\quad(v\in Y).
+ \end{split}
+\] 对 \(X\) 上杀 \(v\) 的一条前两坐标至少一个可逆的字 \(\beta\)，取 \(\alpha=\beta-\beta(x)e_4^*\)。它同时杀 \(x+e_4,v\)，故 \[
+        \beta(g(x+v)-g(x))=\beta(a(v))-\beta(x)r(v).
+\] 由上段施于 \(X\)， \[
+            g(x+v)-g(x)-a(v)+x r(v)\in Rv .                      \tag{L8.3}
+\]
+
+\section{统一选择线性项}\label{TL8-19e1dc266a7a}
+
+先规定减去的线性项在 \(e_4\) 上的值，使 \(g(0)=0\)。由 (L8.3) 得 \(a(v)\equiv g(v)\pmod{Rv}\)。再规定线性项在 \(e_i\) 上的第四分量及 \(X\) 分量，使 \(r(e_i)=0,\ g(e_i)=0\)，\(1\le i\le3\)。在 \(D_0\) 上，\(a\) 的三个自由坐标和 \(r\) 都可加。确用 (L8.1) 中的 \(e_1^*,e_2^*,e_1^*+e_3^*,e_1^*+e_4^*\) 即得。 故可再减去这四个坐标而不动前述归一，因为 \(D_0\) 是 \(P\) 的直和项，整个论证没有把映射延拓到 \(U\)。
+
+在 (L8.3) 取 \(v=e_i\)，得其余各坐标不随 \(x_i\) 变化。取 \(v\in D_0\)，得三个自由坐标不随 \(D_0\) 变化。因此 \[
+   g(y,x_1,x_2,x_3)=
+            \big(h(y),p_1(x_1),p_2(x_2),p_3(x_3)\big),
+           \qquad p_i(0)=p_i(1)=0 .
+\] 令 \(v=e_1+e_2\) 并变动 \(x_3\)，(L8.3) 迫 \(r(v)=0\)。因 \(a(v)\equiv g(v)=0\bmod Rv\)，前两自由坐标的一步差相等，两个变量可独立变化，且零处一步差均零，故 \(p_1=p_2=0\)。同理用 \(e_1+e_3\) 得 \(p_3=0\)。
+
+再取 \(v=y+e_1,\ y\in D_0\)，变动 \(x_2\) 得 \(r(v)=0\)。于是 \(h(z+y)-h(z)-h(y)\in Rv\cap U=0\)，故 \(h\) 可加。减去其线性项后 \(g=0\)，(L8.3) 使 \(a(v)\in Rv,\ x r(v)\in Rv\) 对所有 \(x,v\in Y\) 成立。取前两坐标上杀 \(v\) 的本原字即可知 \(r(v)=0\)。所以 \(u_v\in Rv\) 且 \(u_{x+e_4}\in R(x+e_4)\)。
+
+最后对每条 \(\alpha\in\mathcal B\)，有 \(x\in Y\) 使 \(\alpha(x+e_4)=0\)，因 \(\alpha\) 在前两坐标至少一个可逆。\(P\cap\ker\alpha\) 由 \(Y\cap\ker\alpha\) 和该 \(x+e_4\) 生成，故 (L8.1) 使 \(\alpha(u_d)=0\) 遍及整个核。再用有限对偶分离，得 \(u_d\in R d\) 对任意 \(d\)。补回减去的线性项得 (L8.2)。证明包括 \(l=2\)。

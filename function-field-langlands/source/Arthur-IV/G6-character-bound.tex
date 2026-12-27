@@ -1,0 +1,63 @@
+\renewcommand{\thechapter}{G6}\renewcommand{\TagNumber}{G6}
+\chapter{\texorpdfstring{判别乘积局部有界与有限齐次展开，\(p>2h\)}{G6　判别乘积局部有界与有限齐次展开，p\textgreater2h}}\label{TG6-28295246df02}
+
+沿 G2--G4，\(\Theta\) 为一份有限普通虚特征标。记 \[
+     D_G(x)=\det(1-\operatorname{Ad}x\mid\mathfrak g/\mathfrak g_x)
+\] 为正则半单判别式。则在 \(G(k)\) 的任意紧集上 \[
+                       |D_G(x)|^{1/2}|\Theta(x)|\ll 1           \tag{G6.1}
+\] 对正则半单点一致成立。下面先证明这个界，再给出局部展开的分布形式。这里不要求预先知道幂零轨 Fourier 变换的可积性。
+
+\section{整球的算子无 Jordan 项}\label{TG6-667c65e582fb}
+
+在 G3 的 \(n>0\) 情形，记 \(r=\operatorname{rk}_{\bar k}H\)，\(\mathscr D\) 为 \(V\) 中各幂零轨维数组成的集合。均有 \(d\le n-r\)，因为所有几何幂零元落在某 Borel 的幺根代数中，而旗簇与其中幺根代数维数之和为 \(n-r\)。
+
+在 G3 第四节对 \(C_c^\infty(\mathcal N)\) 作过滤时，按\textbf{每一轨维数}只取一层。同一层的各个轨都是相对开闭的。在这些轨的余不变直和上 \(R\) 就是同一标量 \(q^{-d}\)。故 (G3.3) 可取 \[
+                       P(t)=\prod_{d\in\mathscr D}(t-q^{-2n+d})
+\] 且无重根。特别地，适当增大 \(j_0\) 后，在整个 \(Z_0\times\Omega\) 上， \[
+                 D_j=\sum_{d\in\mathscr D} q^{(-2n+d)j}D^{(d)} .
+                                                               \tag{G6.2}
+\] 每一 \(D^{(d)}\) 是有限个开头 \(D_j\) 的固定线性组合。这是常系数递推的 Vandermonde 反演。
+
+\section{判别式的尺度}\label{TG6-fdbe5c720ef9}
+
+在 \(V\) 中对正则半单 \(Y\) 置 \[
+           d_V(Y)=|\det(\operatorname{ad}Y\mid V/V_Y)|^{1/2}.
+\] 适当缩小 \(Z_0\) 并增大 \(j_0\)，有 \[
+     |D_G(s c(z)b(\varpi^{2j}Y))|^{1/2}
+                     =c_s q^{-(n-r)j}d_V(Y),\qquad c_s>0.      \tag{G6.3}
+\] 说明该等式在正则集深处也一致，不受某些根值额外接近零的影响。在 \(H\) 的几何极大环面上，\(Q\) 落在其李代数。对每一绝对根 \(\alpha\)，\(d\alpha(Q(t))\) 在 \(\alpha(t)=1\) 时为零，因 \(Q(t)\) 受相应反射固定。根可除度素于 \(p\)，故在幺点附近它被 \(\alpha(t)-1\) 整除。由 \(dQ_1=1\)，商在幺点取值一。于是在一个共同邻域内 \[
+                  |d\alpha(Q(t))|=|\alpha(t)-1|.
+\] 对接近幺元的 \(g\in H(k)\)，其几何半单部分在此环面内的所有代表都一致接近幺元。确选忠实表示，特征值和逆特征值都接近一，限制于环面的权生成字格。用商在一附近的收敛或正则表达式，在任意代数扩域上绝对值等式一致成立。任一 Borel 的环面投影与 \(Q\) 相容，由严格优势余标的极限即可见。故在 \(g=b(\varpi^{2j}Y)\) 时，若 \(Y\) 正则半单，则 \(g\) 亦然，内根判别积正如 (G6.3)；在 \(\mathfrak m^\perp\) 上判别值始终为一个固定非零绝对值。得到 (G6.3)。
+
+\section{从有限环壳传到全部层}\label{TG6-d56849e70f55}
+
+按 G4 的两层归纳，先证正则半单开集，其上由局部常值性成立。设 \(n>0\)，记 \(F_j(z,Y)\) 为 \(D_j\) 在 \(Y\) 正则半单处以固定加法测度计的局部常值密度，由 (G3.1) 在该处的定义，它是 \[
+           q^{-2nj}\Theta\big(s c(z)b(\varpi^{2j}Y)\big)
+\] 乘一个与 \(j\) 无关的常数。为证 (G6.1)，据 (G6.3) 只须对每一固定 \(j\ge j_0\) 证明 \(d_V(Y)F_j(z,Y)\) 在 \(Z_0\times\Omega\) 的正则半单集有局部界。
+
+在 \(Y\) 非幂零的点由 G4 第一节及较小 \(n\) 的归纳成立。现取一幂零 \(e\)，用 G4 的横截 (G4.2)，并按轨维从大到小归纳。在紧环壳 \[
+                  Z_0\times(e+ (W_0\setminus b_W W_0))
+\] 上，各 \(d_V F_j\) 已有界。确其每点的前述归纳给邻域中正则半单部分的一致界。由有限个起始项和 (G6.2)，在这一环壳上有 \[
+      d_V(Y)|F_{j+m}(z,Y)|\ll_j q^{-(n+r)m},\qquad m\ge0.       \tag{G6.4}
+\] 这里等式和递推在所有正则半单点都成立，因为在开集上是局部常值的密度。
+
+对 G4 的 \(A=\varpi^2\operatorname{Ad}(\lambda(\varpi)^{-1})\)，在该横截上 \(A(e+v)=e+b_Wv\)。加大 \(j\) 令 G4 中单步共轭均可行，逐步迭代有 \[
+   F_j(z,A^mY)=q^{2nm}F_{j+m}(z,Y),\qquad
+   d_V(A^mY)=q^{-(n-r)m}d_V(Y).
+\] 与 (G6.4) 相乘，\(m\) 的幂恰抵消，给横截全部环壳上的共同界。局部共轭不变性将界推广至 (G4.2) 的开图，先前的 \(j\) 仍可用递推倒推。轨维归纳及 \(n\) 的归纳完成。
+
+\section{完整的 Fourier 展开}\label{TG6-2a59e9980c40}
+
+以下另采用 \href{https://arxiv.org/pdf/math/0209151\#page=23}{McNinch，定理 45} 的幂零轨积分收敛性。对 \(H(k)\) 在 \(V\) 中的每一有理幂零轨 \(\mathcal O\) 取一非零不变正测度 \(\mu_\mathcal O\)。它们在 \(\mathcal N\) 上的取值给余不变空间的全部对偶基。确由维数过滤其上界是轨数，而各轨测度独立，因为在任一非零组合中可先取所涉最大维的轨，在不遇其它所涉轨的邻域检测。
+
+取 \(u_\mathcal O\in C_c^\infty(V)\) 使 \(\mu_{\mathcal O'}(u_\mathcal O)=\delta_{\mathcal O,\mathcal O'}\)。对 G3 有限表 \(\mathscr X\) 上的 \(u=\mathbf1_{X+\Lambda}\)，有 \[
+    B_j(\zeta,u)=
+       \sum_\mathcal O B_j(\zeta,u_\mathcal O)\mu_\mathcal O(u)
+\] 当 \(j\) 大时对所有 \(\zeta\) 成立。确两侧的测试之差在幂零锥余不变中为零，用 G3 第四节。两侧又满足 (G2.3)、(G2.4)，所以在同一 \(j\) 后对全部 \(X\) 都成立。
+
+取固定的这种 \(j\)，因 \(u_\mathcal O\) 固定，\(B_j(\zeta,u_\mathcal O)\) 在 \(\zeta\) 足大时为零，由 (G3.2) 对纯中心相位即得，须先使 \(R^j\widehat u_\mathcal O\) 落在相应的小球内。故在中心上作有限 Fourier 反演，在 \(Z_0\times\Omega\) 上得 \[
+        D_j=\sum_\mathcal O c_{\mathcal O,j}(z)\,dz
+                                  \otimes\check\mu_\mathcal O ,
+\] 其中 \(c_{\mathcal O,j}\) 局部常值，\(\check\mu_\mathcal O\) 按 \(\check\mu_\mathcal O(\widehat u)=\mu_\mathcal O(u)\) 定义。因各 \(\check\mu_\mathcal O\) 齐次，撤去 \(j\) 的伸缩给 \(D\) 在原点小球上同形式的展开。进一步缩小中心变量可取常系数。
+
+(G6.1) 和本展开是在 G4 以外的加强。G4 的可积性、G5 的完整普通转移升级都不需要本节引用的幂零测度收敛定理。
