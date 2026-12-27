@@ -7,7 +7,7 @@ Research manuscripts on L-functions over number fields and the discrete automorp
 | Project | Start here | Collection |
 | --- | --- | --- |
 | **[Hasse–Weil L-functions](hasse-weil/)** · 数域上阿贝尔簇的 L 函数 | [The reduction, XII](hasse-weil/HW-Reduction.pdf) · [Order bound (M)](hasse-weil/supplements/HW-Order-Bound.pdf) | [12 main drafts, 3 related manuscripts and 5 supplements](hasse-weil/) |
-| **[Arthur multiplicities](function-field-langlands/)** · 函数域上的 Arthur 重数公式 | [Volume I, Chapter 1](function-field-langlands/Arthur-I.pdf) · [Outer forms and small characteristic](function-field-langlands/outer-and-small-characteristic/) | [4 volumes, 1,301 pages](function-field-langlands/) · [Index of 1,947 notes](function-field-langlands/notes/) |
+| **[Arthur multiplicities](function-field-langlands/)** · 函数域上的 Arthur 重数公式 | [Volume I, Chapter 1](function-field-langlands/Arthur-I.pdf) · [Outer forms and small characteristic](function-field-langlands/outer-and-small-characteristic/) | [4 volumes, 1,301 pages](function-field-langlands/) · [Index of 1,954 notes](function-field-langlands/notes/) |
 
 ## Number fields
 
@@ -27,4 +27,4 @@ Both collections include PDFs, TeX sources and selected computational checks. Fo
 
 本仓库收录两项研究的阶段稿。各篇保留原文，证明及所用的外部结果仍待独立核查。函数域分篇稿可按[系列和编号](function-field-langlands/notes/)检索。
 
-Snapshot · 27 December 2026, 16:02 UTC
+Snapshot · 27 December 2026, 16:06 UTC

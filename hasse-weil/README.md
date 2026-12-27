@@ -29,7 +29,7 @@ These research drafts examine analytic continuation and the location of zeros fo
 | --- | --- | ---: | --- |
 | RM | Real multiplication and inverse images of Frobenius data | [8 pp.](RM-Probes.pdf) | [TeX](RM-Probes.tex) |
 | QM | Potential automorphy of quaternionic abelian fourfolds | [22 pp.](QM-Fourfolds.pdf) | [TeX](QM-Fourfolds.tex) |
-| CM | Which powers admit CM lifts over a fixed local field? (English) | [8 pp.](CM-Powers.pdf) | [TeX](CM-Powers.tex) |
+| CM | Which powers admit CM lifts over a fixed local field? (English) | [12 pp.](CM-Powers.pdf) | [TeX](CM-Powers.tex) |
 
 ## Working supplements
 
@@ -37,7 +37,7 @@ The first supplement addresses the inequality used in XII. The other texts colle
 
 | Draft | Topic | PDF | Source |
 | --- | --- | ---: | --- |
-| (M) | A proposed bound for each real embedding in XII | [28 pp.](supplements/HW-Order-Bound.pdf) | [TeX](supplements/HW-Order-Bound.tex) |
+| (M) | A proposed bound for each real embedding in XII | [30 pp.](supplements/HW-Order-Bound.pdf) | [TeX](supplements/HW-Order-Bound.tex) |
 | Local | Archimedean and local comparisons, CM models and divisors | [50 pp.](supplements/Local-CM.pdf) | [TeX](supplements/Local-CM.tex) |
 | Tensors | Further comparisons for mixed tensors, overlapping VII and VIII | [79 pp.](supplements/Tensor-Comparisons.pdf) | [TeX](supplements/Tensor-Comparisons.tex) |
 | Cubic | Triple tensor products of abelian surfaces and symmetric cubes | [35 pp.](supplements/Cubic-Tensors.pdf) | [TeX](supplements/Cubic-Tensors.tex) |

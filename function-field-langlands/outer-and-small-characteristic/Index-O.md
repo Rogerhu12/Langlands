@@ -1,6 +1,6 @@
 # O · Outer forms / 外型
 
-[Arthur volumes](../) · [All series](../notes/) · 83 numbered research notes
+[Arthur volumes](../) · [All series](../notes/) · 87 numbered research notes
 
 ## O001 – O050
 
@@ -55,7 +55,7 @@
 - [O049](O049-relative-rigid-characters.md) · 保留高端刚性带时的角色性、共同不动母和平方和判据
 - [O050](O050-central-product-with-GL.md) · 一般中心下与分裂 $GL$ 因子同时出现的局部约化
 
-## O051 – O083
+## O051 – O087
 
 - [O051](O051-unitary-frequency-characters.md) · 外 $A$ 频率、全部一次字及单项判据
 - [O052](O052-type-A1-all-centres.md) · 任意中心的 $A_1$ 地方相位
@@ -90,3 +90,7 @@
 - [O081](O081-E6-paired-three-detector.md) · 两份三维正交块检测 (80.7)
 - [O082](O082-E6-dihedral-graph-detector.md) · 外 $E_6$ 第 II 型的二面体图与最后一个乘积
 - [O083](O083-E6-elliptic-normal.md) · 外 $E_6$ 正规补全的全部椭圆头
+- [O084](O084-positive-rank-pairs.md) · 正规补全取母，及无共同不动方向的交换二元
+- [O085](O085-outer-D-normal-orthogonal.md) · 二次外 $D_n$ 的正交行列式检测，正规补全准裂幺荷
+- [O086](O086-outer-D-normal-all.md) · 二次外 $D_n$ 正规补全的全部准裂幺荷有界行
+- [O087](O087-E6-positive-D4-Levi.md) · 外 $E_6$ 正维真升的秩一 $D_4$ 母

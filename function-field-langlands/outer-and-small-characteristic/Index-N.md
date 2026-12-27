@@ -1,6 +1,6 @@
 # N · Global comparisons and extensions / 整体比较与推广
 
-[Arthur volumes](../) · [All series](../notes/) · 86 numbered research notes
+[Arthur volumes](../) · [All series](../notes/) · 87 numbered research notes
 
 ## N001 – N050
 
@@ -55,7 +55,7 @@
 - [N049](N049-outer-strong-regular-identity.md) · 一般外型及相干内型的强正则椭圆几何公式
 - [N050](N050-adjoint-averaged-vacuum.md) · 以全丛严格限制直接计算伴随平均，任意中心及特征
 
-## N051 – N086
+## N051 – N087
 
 - [N051](N051-finite-lift-saturation.md) · 无限导子扭字群中的有限轨求和
 - [N052](N052-auxiliary-and-shifted-spherical.md) · 辅助平移的谱值与截面额外分歧的球测试
@@ -93,3 +93,4 @@
 - [N084](N084-outer-hyperbolic-flags.md) · 外型的双曲旗、实际几何引理及旧点虚切权
 - [N085](N085-outer-parameter-expansion.md) · 逐严格头的参数指标展开
 - [N086](N086-low-rank-localization-checks.md) · 两个独立的有限检验
+- [N087](N087-integral-outer-words.md) · 外图上的有限整字、实际转置及有理次数

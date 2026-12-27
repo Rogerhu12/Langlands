@@ -1,6 +1,6 @@
 # Arthur multiplicities over global function fields
 
-[Repository home](../) · [Index of all 1,947 notes](notes/) · [Outer forms and small characteristic](outer-and-small-characteristic/)
+[Repository home](../) · [Index of all 1,954 notes](notes/) · [Outer forms and small characteristic](outer-and-small-characteristic/)
 
 **函数域上的 Arthur 重数公式** · Four Chinese research volumes. The starting point is a split connected reductive group over a global function field, together with coherent inner forms, in sufficiently large characteristic. The drafts study the multiplicities in the discrete spectrum, including the residual spectrum, and their distribution among strict parameters.
 
@@ -23,10 +23,10 @@ Begin with Chapter 1 of [Volume I](Arthur-I.pdf) for the statement, conventions 
 | [L](notes/local_packets/README.md) | Local packets · 局部参数包 | 441 |
 | [SG](notes/spectral_geometry/README.md) | Spectral geometry · 谱几何 | 427 |
 | [T](notes/trace_stabilization/README.md) | Trace stabilization · 迹公式稳定化 | 360 |
-| [N](outer-and-small-characteristic/Index-N.md) | Global comparisons and extensions · 整体比较与推广 | 86 |
-| [O](outer-and-small-characteristic/Index-O.md) | Outer forms · 外型 | 83 |
+| [N](outer-and-small-characteristic/Index-N.md) | Global comparisons and extensions · 整体比较与推广 | 87 |
+| [O](outer-and-small-characteristic/Index-O.md) | Outer forms · 外型 | 87 |
 | [P](outer-and-small-characteristic/Index-P.md) | Small characteristic · 小特征 | 93 |
-| [S](outer-and-small-characteristic/Index-S.md) | Strict parameters · 严格参数 | 79 |
+| [S](outer-and-small-characteristic/Index-S.md) | Strict parameters · 严格参数 | 81 |
 
 ## Sources
 

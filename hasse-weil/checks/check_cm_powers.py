@@ -6,7 +6,7 @@ This does not check the CM lifting or algebraization arguments.
 """
 from collections import Counter, deque
 from itertools import combinations
-from math import gcd, prod
+from math import gcd
 
 if not __debug__:
     raise RuntimeError("Please use Python without -O.")
@@ -197,7 +197,90 @@ def sign_test():
     return 8
 
 
+
+def field_tables(p, r):
+    # Find a monic primitive polynomial over F_p by full multiplicative orbit.
+    t = p**r
+    def digits(x):
+        return [(x//(p**k)) % p for k in range(r)]
+    def value(ds):
+        return sum((x % p)*p**i for i, x in enumerate(ds))
+    for c in range(1, t):
+        if c % p == 0:
+            continue
+        a, powers = 1, []
+        low = digits(c)
+        for i in range(t-1):
+            powers.append(a)
+            raw = [0]+digits(a)
+            a = value([raw[j]-low[j]*raw[-1] for j in range(r)])
+        if a == 1 and set(powers) == set(range(1, t)):
+            break
+    else:
+        raise AssertionError("no primitive polynomial")
+    trans = [[value([a+b for a, b in zip(digits(x), digits(p**j))])
+              for x in range(t)] for j in range(r)]
+    return powers, trans
+
+
+def aff_orbits(p, r, m, size, paired):
+    t = p**r
+    powers, translations = field_tables(p, r)
+    assert (t-1) % m == 0 and all(pow(p, k, m) != 1 for k in range(1, r))
+    full = (1 << t)-1
+    u = [0]*t
+    for j, v in enumerate(powers):
+        u[v] = powers[(j+(t-1)//m) % (t-1)]
+    def key(x):
+        return full ^ x if paired and not (x & 1) else x
+    generators = translations + [u]
+    sets = {key(sum(1 << i for i in a)) for a in combinations(range(t), size)}
+    count, sizes = len(sets), set()
+    while sets:
+        nxt = [sets.pop()]
+        n = 0
+        while nxt:
+            z = nxt.pop()
+            n += 1
+            indices_z = list(bits(z))
+            for row in generators:
+                im = key(sum(1 << row[i] for i in indices_z))
+                if im in sets:
+                    sets.remove(im)
+                    nxt.append(im)
+        sizes.add(n)
+    return count, sizes
+
+
+def fixed_variety():
+    for m, r in [(3, 2), (5, 4), (7, 3), (15, 4)]:
+        n, sizes = aff_orbits(2, r, m, 2**(r-1), True)
+        assert minimal_gens(sizes) == [m]
+        print(f"Fixed F2 surface m={m}: {n} unordered partitions, generator {m}")
+    for p, j, m, r in [(2,2,7,3), (2,2,5,4), (2,2,15,4), (2,3,31,5),
+                       (3,1,8,2), (3,1,4,2), (3,2,26,3), (5,1,24,2)]:
+        h, t = p**j, p**r
+        # Coefficients of D_h+p, constant term first.
+        a, b = [2], [0, 1]
+        for i in range(2, h+1):
+            c = [0] + b
+            for k, val in enumerate(a):
+                c[k] -= p*val
+            a, b = b, c
+        b[0] += p
+        assert b[-1] == 1 and all(x % p == 0 for x in b[:-1]) and b[0] % (p*p)
+        # Direct polynomial identity at more than 2h points.
+        for x in range(1, 2*h+3):
+            assert sum(b[k]*(x*x+p)**k*x**(h-k) for k in range(h+1)) == (
+                x**(2*h) + p*x**h + p**h)
+        n, sizes = aff_orbits(p, r, m, t//h, False)
+        expect = h*m//gcd(m, h-1)
+        assert minimal_gens(sizes) == [expect]
+        print(f"Fixed F{p} dimension {h}, m={m}: {n} subsets, generator {expect}")
+
+
 def main():
+    fixed_variety()
     for r in (2, 3, 4):
         t, f = 1 << r, (1 << r)-1
         assert residue_summand(r) == t
@@ -230,4 +313,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

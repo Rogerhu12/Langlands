@@ -2,7 +2,7 @@
 
 [Four volumes](../) · [Outer forms and small characteristic](../outer-and-small-characteristic/)
 
-The 1,947 numbered notes below document successive arguments. Individual notes can overlap, depend on earlier drafts, or be superseded by the books. Numbers follow the manuscripts, with gaps where the source series skips a number or uses it for an editorial checklist.
+The 1,954 numbered notes below document successive arguments. Individual notes can overlap, depend on earlier drafts, or be superseded by the books. Numbers follow the manuscripts, with gaps where the source series skips a number or uses it for an editorial checklist.
 
 | Series | Topic | Notes |
 | --- | --- | ---: |
@@ -10,9 +10,9 @@ The 1,947 numbered notes below document successive arguments. Individual notes c
 | [L](../notes/local_packets/README.md) | Local packets · 局部参数包 | 441 |
 | [SG](../notes/spectral_geometry/README.md) | Spectral geometry · 谱几何 | 427 |
 | [T](../notes/trace_stabilization/README.md) | Trace stabilization · 迹公式稳定化 | 360 |
-| [N](../outer-and-small-characteristic/Index-N.md) | Global comparisons and extensions · 整体比较与推广 | 86 |
-| [O](../outer-and-small-characteristic/Index-O.md) | Outer forms · 外型 | 83 |
+| [N](../outer-and-small-characteristic/Index-N.md) | Global comparisons and extensions · 整体比较与推广 | 87 |
+| [O](../outer-and-small-characteristic/Index-O.md) | Outer forms · 外型 | 87 |
 | [P](../outer-and-small-characteristic/Index-P.md) | Small characteristic · 小特征 | 93 |
-| [S](../outer-and-small-characteristic/Index-S.md) | Strict parameters · 严格参数 | 79 |
+| [S](../outer-and-small-characteristic/Index-S.md) | Strict parameters · 严格参数 | 81 |
 
 每一行的系列代号都可点击，进入按编号排列的中文题名目录。早期论证可能已由后来的章节修订。书中沿用的早期研究稿编号有一部分来自本次收录范围之外。
