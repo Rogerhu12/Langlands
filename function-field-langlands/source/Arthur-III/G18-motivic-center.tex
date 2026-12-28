@@ -1,0 +1,94 @@
+\ctexset{chapter={name={,},number=\TagNumber}}\renewcommand{\thechapter}{G18}\renewcommand{\TagNumber}{G18}
+\chapter{基本层、中心格与同时扭字}\label{SG18-050ab11c6277}
+
+\section{紧源的三步}\label{SG18-cd38d99bbb16}
+
+令 \(\mathcal C=\mathcal B(\operatorname{Bun}_G)\)。对局部紧全不连通群 \(H\)，写 \(D_{\rm sm}(H,L)\) 为光滑表示的导出范畴。用紧开诱导作投射生成元。按 \href{https://arxiv.org/pdf/2501.07944\#page=11}{MG 定理 3.1(ii)--(iii)}，未换底前的 \(\operatorname{Bun}_G\) 动机范畴紧生成，在每一 Newton 层有 \[
+   D_{\rm mot}(\operatorname{Bun}_G^b)
+       \simeq \mathcal M\otimes_{D(R_0)} D_{\rm sm}(J_b,R_0).
+ \tag{G18.1}
+\] 确切地说，在一般层先沿 \([*/\widetilde J_b]\to[*/J_b]\) 拉回，定理说明这是等价。紧对象恰为仅有限多个层上非零、各层的星号限制紧的对象。该定理说明紧性可逐层检查，没有把全栈上紧与可对偶等同。对于基本层，右方的群就是本书所用的实际内型群。另参见 \href{https://math.mit.edu/~sdlh/papers/hp.pdf\#page=61}{HP 命题 B.2 及推论 B.4} 对来自凝聚空间的分类栈和光滑表示的计算。
+
+换底到 \(\mathcal B\) 后，(G18.1) 右方为 \[
+               \mathcal B\otimes_{D(L)}D_{\rm sm}(J_b,L).
+ \tag{G18.2}
+\] 扩标与取光滑表示相容可用足够小的开紧 pro-\(p\) 子群 \(K\) 检查。紧诱导 \(R_0[J_b/K]\) 的映射复形集中在零次，由有限支撑的双陪集给出，扩标后正是 \(L\) 上的映射复形。自由模的遗忘保守且保余极限，所得自由像仍生成。于是下列三步均保紧。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  中性基本层开，\(i_{1,!}\) 的右伴随 \(i_1^*\) 保余极限。
+\item
+  几何 Hecke \(T_W\) 用 \textcolor{link}{G17.3} 节的对偶表伴随。
+\item
+  \(i_b^*\) 用 (G18.1) 的紧性必要条件，再在两步系数扩张的自由模生成元上检验。具体地，若换底前某个紧生成元为 \(P\)，则其自由像的限制即 \(i_b^*P\) 的自由像，仍紧。
+\end{enumerate}
+
+在上述范畴中，来自普通表示的对象均先张系数单位。普通表示若本来紧，这一操作仍保紧。
+
+\section{自由中心格}\label{SG18-3a40b976d5c5}
+
+设 \(\Xi\subset Z(G)(E)\) 在赋值格中单射，可取平凡子群。令 \(A_0=L[\Xi]\)。格元在每个丛上给出中心自同构。其相干性可在丛本身看出。将一个 \(\Xi\) 扭子经中心扩张后张到丛上，逐个张若干扭子与先按加法把它们合并有规范识别，并适合任意结合和置换。修改图的两脚同时作此变换，局部盘的相对位置及 Satake 核均不变。故各层、几何 Hecke、合腿、(G17.8) 和上述相应伴随都与这份相干作用交换。
+
+具体地，由拉回的函子性给每个对象 \(X\) 相干的 \(A_0\) 作用。置 \[
+   M\star X=M\otimes_{A_0}^{\mathbf L} X,\qquad
+   \mathcal C_\Xi=\operatorname{Mod}_{L}(\mathcal C),\qquad
+   q_\Xi X=L\star X ,
+ \tag{G18.3}
+\] 其中 \(M\in D(A_0)\)，中式的 \(L\) 是 \(D(A_0)\) 中的增广代数。第一式用相对张量的单纯解消。叠用两式相对张量时，外层的格作用在内层解消的 \(X\) 因子，与内层格作用合起来由 \(\Xi^2\) 的加法给出。可将结合约束明确写出。对 \(M_1,\ldots,M_r\) 取 \(M_1\otimes_L\cdots\otimes_L M_r\otimes_L X\)，让 \[
+ K_r=\ker\big(\Xi^{r+1}\xrightarrow{\ \sum\ }\Xi\big)
+\] 按各自作用，再取同伦余不变。对两个相邻块作相对张量正是先取这两个块的反对角余不变。块内的核积为 \(K_r\) 的子群，商为各块之和再映到 \(\Xi\) 的核。按子群再按商取同伦余不变，等同于一次按全核取，因为都是沿分类群胚到点的左 Kan 延拓。对任一层层并块，左 Kan 延拓的复合相容给同一个识别。剩余 \(\Xi\) 可由 \(X\) 上的末因子作用，恰与各个解消中的所述作用相合。由此同时得到所有结合约束。这给出所用的 \(D(A_0)\) 线性结构。它与系数 \(\mathcal B\) 线性相容。对各个交换格作用且保余极限的函子 \(F\)，换底满足 \(F_\Xi q_\Xi=q_\Xi F\)。遗忘保守且保余极限，所以各个 \(q_\Xi\) 保紧，紧生成元的像仍为紧生成元，G18.1 节的三步在商上仍保紧。
+
+在 (G18.2) 上取商，令 \(H=J_b/\Xi\)。所得范畴为 \[
+   \mathcal R_H=\mathcal B\otimes_{D(L)}D_{\rm sm}(H,L).
+ \tag{G18.4}
+\] 为验证这一点，先去掉共同的 \(\mathcal B\) 因子。每个充分小的紧开 \(K\subset J_b\) 与 \(\Xi\) 交平凡。格在 \(J_b/K\) 上自由，故遗忘 \(q_\Xi L[J_b/K]\) 的模结构后得到 \(L[J_b/\Xi K]\)，没有较高 Tor。自由伴随给出 \[
+  \operatorname{RHom}\big(q_\Xi L[J_b/K],q_\Xi L[J_b/K']\big)
+                   \simeq L[J_b/\Xi K']^K .
+\] 复合为商群上的通常复合，这是将商群模膨胀并赋以平凡格作用的函子在紧生成元上的等价。张回 \(\mathcal B\) 即得 (G18.4)。各式也和 (G16.6) 交换。
+
+\textbf{输入约定。} 已在 \(H\) 上的 \(\Pi\) 直接取 \(\mathbf1\boxtimes\Pi\in\mathcal R_H\)。若先膨胀再施 \(q_\Xi\)，增广的 Koszul 复形在平凡格作用上微分为零，会多出整份外代数。在若干地方的乘积上允许只在一处除格。
+
+\section{修改的两脚}\label{SG18-b5089cea85f2}
+
+令 \(P=G/G_{\rm der}\)，是分裂环面。设 \(y:W_E\to\widehat P(L)=Z(D)^\circ(L)\) 是有限阶字。以几何互反得 \(P(E)\) 上的字 \(\chi_y\)，其在 \(G(E)\) 和各基本内型上的拉回仍记 \(\chi_y\)。若取了中心格，要求 \(\chi_y|_\Xi=1\)。对于同时使用的有限群中所有 \(y\)，以下一次作出相乘的选择。
+
+在 \(\operatorname{Bun}_P\) 的每个分支用 \(\lambda(\varpi)\) 作代表，\(\lambda\in X_*(P)\)，在对应分类栈放同一条光滑线 \(\chi_y\) 并用 (G18.2) 张系数单位。代表相乘时余标相加，故这些线合成带单位刚化的乘法线 \(\mathcal A_y\)，也与 \(y\) 的相乘相容。拉回到 \(\operatorname{Bun}_G\)，在每个基本层就是普通的 \(\chi_y\) 扭。格作用平凡使它在 (G18.3) 上定义相同的扭函子。
+
+取 \(V_i\) 在对偶中心上齐次。将其中心权经 \[
+             X^*(Z(D))=\pi_1(G)\longrightarrow X_*(P)
+\] 投影，记为 \(\omega_i\)。这允许导群非单连。对单次修改，用 \href{https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf\#page=193}{FS 定义 VI.1.6}、\href{https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf\#page=198}{命题 VI.2.4} 的源丛到靶丛的有理同构坐标。在 \(P\) 上取任一字 \(\lambda\)，该同构将输入格送到 \(\xi^{\langle\lambda,\omega_i\rangle}\) 倍输出格，\(\xi\) 为腿的局部方程。确可先提升除子到未除 Frobenius 的盘，在固定位置上取 \(\mu(\xi)\) 的 \(v\) 局部坐标，此时 \(\mu\) 在交换商的像恰为 \(\omega_i\)。各位置的闭包中像不变，因为根格投到零。为在整个族上得到同构，可直接对修改取交换商。\href{https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf\#page=236}{FS 定理 VI.11.1 的证明，第 236 页} 表明，单腿环面的仿射 Grassmann 簇在这里是由余标编号的离散份，故交换商修改全在同一份标准除子上。相应线丛的同构由盘外已给出的同构唯一确定。于是交换化后的源丛为 \[
+                    E_{P,1}\simeq E_{P,2}
+                         \otimes\bigotimes_i\mathcal O(-\omega_i x_i).
+ \tag{G18.5}
+\] 多腿用卷积空间逐次相乘，相撞时指数相加，由盘外的唯一性知与并腿相容。按 \href{https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf\#page=61}{FS §II.2} 的记法 \(\mathcal O(1)\) 对应 \(\varpi^{-1}\sigma\)。故从中性层到 \(b\) 的交换商权为 \(-\kappa(b)\) 在 \(X_*(P)\) 中的像。要读有限中心上的全部权，还须保留原来的 \(\pi_1(G)\) 标记。
+
+这也可从 \(\mathbf G_m\) 直接校准。输入平凡丛，格坐标为 \(\xi\) 的修改给出输出 \(\mathcal O(x)\)，其基本数为 \(-1\)。若按从 \(b\) 到中性的反向修改记局部簇的位置为 \(\mu\)，则从中性到 \(b\) 的算子用对偶表，标为 \(\mu^{-1}\) 的占优代表。可对照 \href{https://arxiv.org/pdf/2109.01210\#page=26}{Hamann，第 26--27 页} 的微小余标例。此处的符号由两个丛脚和格坐标固定，不依赖该局部簇的上同调计算。
+
+由 (G18.5) 和投影公式，在分开的腿上有 \[
+ \begin{aligned}
+ T_{\boxtimes V_i}(A\otimes\mathcal A_y)
+    &\simeq T_{\boxtimes V_i}(A)\otimes\mathcal A_y
+                          \otimes\boxtimes_i \mathcal L_{\omega_i,y},\\
+ \mathcal L_{\omega,y}(x)&=\mathcal A_y\bigl(\mathcal O(-\omega x)\bigr).
+ \end{aligned}
+ \tag{G18.6}
+\] 线本身来自单腿。上式可逐次在单腿对应上作，取其复合即为 G17.3 节外积像中的箭头。
+
+在取几何腿时，要同时去掉 (G18.6) 所带的一维线。按 \href{https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf\#page=61}{FS 推论 II.2.4}，\(\mathcal O(1)\) 的非零截面到 \(\operatorname{Div}^1\) 是 \(E^\times\) 扭子。固定的几何点 \(x_0\) 上可选一份提升，例如将该证明中的 Lubin--Tate 扩张嵌入 \(C\)。由此得 \(\mathcal O(-x_0)\) 到 \(\varpi\) 代表的一份同构。按每个余标推出，并对所有字用同一框。在 \(\operatorname{Spa} C\) 上这是实际的平凡化，故 (G17.2) 保持它。由此可在 \(\mathcal B\) 中把 (G18.6) 化为两端同扭的比较。此论证在实现以前已选出一条同构，不能仅用各实现在这个点维数为一来代替。
+
+对各实现，\(\mathcal L_{\omega,y}\) 的 Weil 字是 \(\omega(y)\)。由余标可化到 \(\mathbf G_m\)，用标准及对偶两腿，第二腿放单位元。这条线在第一腿上给出的标量就是 \href{https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf\#page=333}{FS 命题 IX.6.5} 证明中的两腿游程。其值是几何互反所规定的字。这里该命题只用于识别一维作用。也可直接在上面的 \(E^\times\) 扭子上按 \(\ker\chi_y\) 取有限商，以 FS 推论 II.2.4 之后的互反计算核对。这一有限商的线与实现相容，因为它是有限覆盖推前的一个特征零直和项，连同群作用都沿换底保留。
+
+若先在某一母上平移一份未歧字，可简单地将平移及其逆吸收进普通输入和矩阵表达式。需要在腿上保留这一比较时，(G18.6) 也可用于任意 \(L^\times\) 值的未歧字。确将上述扭子模去 \(\mathcal O_E^\times\)，由 FS 推论 II.2.4 的证明所得是 \(\operatorname{Spd}\breve E\to\operatorname{Div}^1\) 的整次覆盖。对应线在该覆盖上平凡，下降由一个固定非零标量给出，(G17.1) 中就是沿 \({\rm WD}_E\to\mathbf Z\) 的作用。次数的方向与有限阶情形一致，因一个整数由全部有限循环商的像确定。因此平移只需固定一份复数值，且同样要求所用字在指定格上平凡。
+
+\section{乘字以后矩阵的方向}\label{SG18-1bad9f7d1ec9}
+
+给 \(J_y:I\to I'\otimes\chi_y\)，记 \(U_y:T_W i_{1,!}I\to (T_W i_{1,!}I')\otimes\mathcal A_y\) 为先施 \(J_y\) 后用已经刚化的 (G18.6) 所得的箭头。设 \(\mathcal F(f)\) 表示 (G17.8) 中 \(V=W\) 的算子。对每个实现都有 \[
+  U_y\,\mathcal F(f)_I
+       =\bigl(\mathcal F(f(y\mathbf d))_{I'}\otimes 1\bigr) U_y,
+        \qquad (y\mathbf d)_i=y(\gamma_i)d_i .
+ \tag{G18.7}
+\] 确在 (G17.9) 中逐个辅助腿取中央齐次项。原腿上用单位 Weil 元，辅助腿在 (G18.6) 中多出 \(\omega_i(y(\gamma_i))\)，相乘正是把 \(\mathbf d\) 换成 \(y\mathbf d\)。两端的对角交织保持总中心权，故刚化的因子两两消去。这个推导对未归一的普通 \(L\) 线性扭箭头也成立。
+
+若外部重数空间给定 \(P_y\)，并取 \(f(y\mathbf d)=P_y^{-1}f(\mathbf d)P_y\)，则 \(P_yU_y\) 搬运同一矩阵算子。可用一份对称的 Peter--Weyl 表达式验证这点。将 \(f\) 的有限个矩阵元空间按分腿中心权分齐次，中央平移在每项上都是标量，\(P_y\) 只共轭 \(b\) 的输入输出重数因子，故 (G17.9) 的构造对这两个运算线性相容。此为局 (21.6)--(21.7) 的方向。实施之间的乘法律保持原有的射影标量，因为乘法线、刚化及余标推出同时相乘。在 G19 只需各个实现中的广义分量受保持。在 \(\mathcal B\) 上先构造的是普通箭头及其合成，不对它们预作广义分量的分解。

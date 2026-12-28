@@ -1,0 +1,10 @@
+{
+  "source": "local_packets/book/check-relative.py",
+  "sha256": "a5336c87fe8276fd3490e211a1a2a8474734ccf60ce84806a6a1849907ff8e12",
+  "output": "check-relative.txt",
+  "exit": 0,
+  "seconds": 33.781,
+  "python": "3.12.9",
+  "numpy": "2.1.2",
+  "sympy": "1.13.3"
+}

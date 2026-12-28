@@ -1,0 +1,73 @@
+\setcounter{chapter}{127}
+\chapter{一处未歧环面上的指定权}\label{L128-a5705661b121}
+
+本章和以下两章用于指定系数位的比较。这里不取第三十七章的自守重数等式为输入。要比较各个严格标签，先留一个中性盘的变量。由局部计算，这个变量的一个权空间也可在一个非基本层上读取。后一种读法只要求球弱类上的比较。
+
+\section{附带变量的等式}\label{L128-94bc71a2dbe3}
+
+取分裂 \(G/k\)，\(B=T U\) 为一个 Borel，\(D=\widehat G\)，\(L=\overline{\mathbf Q}_\ell\)，\(\ell\ne p\)。依几何互反取记号 \[
+ \Lambda=L[T(k)/T(\mathcal O)]=L[\widehat T],
+ \qquad I=i_B^G\Lambda,\qquad K_0=G(\mathcal O).
+\] 环面在群环上的作用是左乘，商 \(L_t=\Lambda/\mathfrak m_t\) 在 \(\mu(\varpi)\) 的值是 \(\mu(t)\)。给定 \(t\in\widehat T(L)\)，\(C_D(t)=\widehat T\)。取 \(\lambda\in Q^\vee(G)\) 严格占优，记 \[
+    b=\lambda(\varpi),\qquad G_b=T,\qquad
+    d_\lambda=\langle2\rho_B,\lambda\rangle.
+\] \(d_\lambda\) 偶，因为 \(2\rho_B\) 在简单余根上取二。取 \(D\) 表 \(W\)，使 \(W^\vee\) 不可约且最高权为 \(\lambda\)。其中央权为零，且 \(W_{-\lambda}\) 是一条线。
+
+给 \(\widehat T\) 线性投影 \(p_{-\lambda}:W\to W_{-\lambda}\subset W\)。因共轭轨 \(D/\widehat T\) 在 \(D\) 中闭，沿轨给定的矩阵函数 \(gtg^{-1}\mapsto W(g)p_{-\lambda}W(g)^{-1}\) 有等变正则延拓 \(f:D\to{\rm End}(W)\)。这是仿射坐标环的满射及特征零取不变正合。令 \[
+ F={\cal F}(f,{\rm Fr}):\ T_W i_{1,!}I\to T_W i_{1,!}I
+\] 为原有腿上的矩阵插入，依 (40.4) 的局部版。其构造用一份 \(f\) 的有限矩阵系数展开。\(F\) 与 \(\Lambda\) 交换。在 \(\widehat T\) 上 \(f\) 保各权空间，限制记作 \(f_\eta\in\Lambda\otimes{\rm End}(W_\eta)\)。
+
+仍写 HHS 为 \href{https://arxiv.org/pdf/2409.07363\#page=12}{Hamann--Hansen--Scholze，§2}。为免该文定义 2.2.3 第一式的右端重写归一符号造成误解，明确写下本章所用的一对伴随。按其第二式取 \[
+ \begin{split}
+ i_b^{{\rm ren},*}A &=(i_b^* A\otimes\delta_b^{1/2})[d_\lambda],\\
+ i^{\rm ren}_{b,\sharp}P
+          &= i_{b,\sharp}(P\otimes\delta_b^{-1/2})[-d_\lambda].
+ \end{split}                                                       \tag{128.1}
+\] \(\delta_b\) 就是 HHS 定义的字。第二行必是第一行的左伴随。此处不以 \(\delta_B\) 代入。
+
+\textbf{引理 128.1。} 令 \[
+ a=f_{-\lambda}\in\Lambda,\quad
+ D_0(X)=\prod_{\eta\ne-\lambda}\det(X-f_\eta),\quad h=D_0(a).
+\] 有 \(h(t)=1\)。在 \(\Lambda[1/h]\) 上，\(e=D_0(F)/h\) 是幂等元，且在整丛叠上 \[
+ e\,T_W i_{1,!}(i_B^G\Lambda[1/h])
+     \simeq i^{\rm ren}_{b,\sharp}\Lambda[1/h]\otimes W_{-\lambda}.
+                                                                    \tag{128.2}
+\] 对任一目标 \(\mathcal Q\)，先用原来的 \(I\) 取 Hom，再在上同调上作代数局部化，有 \[
+ \begin{aligned}
+ &\big(H^j R{\rm Hom}(T_W i_{1,!} I,\mathcal Q)\big)_{(\mathfrak m_t,F-1)}
+     \\&\hspace{7mm}\simeq
+     \big((H^j i_b^{{\rm ren},*}\mathcal Q)^{T(\mathcal O)}
+                                    \big)_{\mathfrak m_t}
+                                  \otimes (W_{-\lambda})^{\vee}.     \end{aligned}\tag{128.3}
+\] 两边均可再取其它盘的测试或与本盘交换的球局部化。左侧的变量及 \(F\) 均按预合成。若两边在球局部化后有限维，局部化就是取相应广义特征分量。
+
+\textbf{证明。} 由 HHS 推论 2.2.1(1)，\(i_{1,!} I={\rm Eis}_{B,!}\,i^T_{1,!}\Lambda\)。主卷引理 11.2 及 (11.5) 的环面情形给原对象的有限过滤，分次及其自同态是 \[
+       {\rm Eis}_{B,!}\,i^T_{-\eta,!}\Lambda\otimes W_\eta,
+                       \qquad f_\eta.                             \tag{128.4}
+\] 这里 \(i^T_{-\eta}\) 表示环面丛叠上由 \((-\eta)(\varpi)\) 给出的分支。说明这个公式在所用方向及系数上为何成立。取靶框，源到靶的格位置为 \(\eta\)。由 (43.1) 所得靶环面次数为 \(-\eta\)。主卷 (11.3) 的相对移位 \([-\langle2\rho_B,\eta\rangle]\) 由 HHS 命题 2.1.2、定义 2.1.4 和 2.1.7 恰是此分支的归一移位。中性源的 \(\delta_B^{1/2}\) 随修改搬到输出的同一乘法线，见 (43.2)。故没有再添的移位或模量。对环面输出的评价，选一份几何除子刚化，分腿用它的各个乘幂，使张量、对偶、并腿均相容。过滤的矩阵在环面 Hecke 之后、作 \({\rm Eis}_{B,!}\) 之前已经定义。其系数属于 \({\rm End}_{T(k)}(\Lambda)=\Lambda\)。
+
+每一有限阶未歧字商 \(L_u\) 上，由环面游程及主卷 (11.5) 的扭抵消，值为 \(f_\eta(u)\)。事实上扭抵消只须在 \(u=1\) 上确定。两端参数若相差固定余标在 \(\sqrt q\) 上的未歧值，则标量游程在归一归诱上迫此值与幺共轭，必为幺。有限阶字在 \(\widehat T\) 中稠密，即得 (128.4) 的整矩阵。局部化后的版本也成立，因各个运算保直和与望远镜。
+
+由 Cayley--Hamilton，每一分次被其相应特征多项式杀去。三角中若两端各被一个兼容自同态杀去，则复合杀中项。确右端的零性使中项上的该自同态经左端分解。沿过滤得 \((F-a)D_0(F)=0\)。又 \(a(t)=1\)，其它权上 \(f_\eta(t)=0\)，故 \(h(t)=1\)。因 \(D_0(X)-h\) 被 \(X-a\) 整除，得 \(e^2=e\)。各段取 \(e\) 的望远镜只保留 \(-\lambda\) 的分次。在此分次 \(b\) 对 \(B\) 占优，\(G_b=T\)，\href{https://arxiv.org/pdf/2409.07363\#page=16}{HHS 推论 2.2.14} 右端的归诱是恒等，故给 (128.2)。
+
+为证 (128.3)，直接从未局部化的 (128.4) 对 \(\mathcal Q\) 取 Hom，各过滤段的长正合列在 \(\Lambda[F]\) 上局部化。除 \(-\lambda\) 外各相应特征多项式在 \((t,1)\) 的值是一，故这些项都消失。余项 \(F=a\) 只须取 \(\mathfrak m_t\)。用上述 HHS 推论及 (128.1) 的伴随，再用从 \(\Lambda=L[T(k)/T(\mathcal O)]\) 取 Hom 正是取 \(T(\mathcal O)\) 不变，得所求。这个论证没有把从已局部化的源作导出 Hom 和在导出 Hom 上局部化互换。证毕。
+
+\section{在另一端取球线}\label{L128-1a384324c71e}
+
+设 \(t\) 幺正且 \(C_D(t)=\widehat T\)。用 \(P_K=L[G(k)/K_0]\) 表示球投射模。\(\iota:P_K\to I\) 将单位陪集送到在幺点取值 \(1\in\Lambda\) 的普适球向量。按归一 Satake，\(\mathcal H_{K_0}=\Lambda^{W_G}\)，记 \(\mathfrak n_{[t]}\) 为 \([t]\) 的理想。
+
+\textbf{引理 128.2。} 对任一光滑可容模 \(H\)，将 \(\mathfrak m_t\) 广义分量作为直和项嵌入，再用 \(\iota\) 预合成，自然地给 \[
+           {\rm Hom}_{G(k)}(I,H)_{\mathfrak m_t}
+                     \simeq(H^{K_0})_{\mathfrak n_{[t]}}.          \tag{128.5}
+\] 对逐次可容的复形，这也是导出 Hom 上逐次同构。
+
+\textbf{证明。} 经所定复系数识同理解幺正。由第二伴随和紧开取不变正合， \[
+ {\rm Hom}_{G(k)}(I,H)
+                   =(r_{\bar B}H)^{T(\mathcal O)} .
+\] 此处用 \href{https://arxiv.org/pdf/2203.04929}{Dat--Helm--Kurinczuk--Moss，推论 1.3}，亦见 HHS 推论 2.2.1 的证明。由归诱与 Jacquet 交换直和，\(I\) 是紧投射，即有限多个紧开诱导的直和项。在等式中 \(\Lambda\) 按实际 \(T(k)\) 作用。确取 Hom 的元素在 \(1\) 代值，按 \([\mu(\varpi)]\) 预合成即是用 \(\mu(\varpi)\) 平移，故所读的特征值为 \(t\)，没有取逆。普适球向量给出的箭头与 Satake 代数相容，在 \(\Lambda\) 上可逐个幺正未歧字代值检验。
+
+在 \(t\) 特化，幺正主系列 \(i_B^G L_t\) 完全可约，归一 Jacquet 的 Bruhat 过滤给互异的 \(w t\) 各一次。由第一伴随其自同态只有标量，故不可约。给不可约 \(\pi\) 如左端非零，取一个真 \(t\) 本征向量。对应 \(I\to\pi\) 的箭头通过 \(i_B^G L_t\)，故 \(\pi\) 就是此主系列。反之在此主系列上左端维一，由特化箭头张成。 右端也恰在此主系列上维一。确 \(P_K\otimes_{\mathcal H_{K_0}} L_{[t]}\) 的球不变是一维且生成该模，每个真子模的球不变必为零。因此全体真子模之和仍为真子模，此模有唯一简单商。它只能是以上主系列。预合成把特化箭头送到非零球向量，得不可约情形。
+
+一般可容 \(H\) 上取足小 \(K'\subset K_0\)，使 \(I\) 是若干个 \(L[G(k)/K']\) 的直和项。两端有限维、正合，且在 \(H^{K'}=0\) 时都零。取一个非零 \(K'\) 不变向量生成的循环子模和后者的简单商。该商上此向量仍非零，故两个正合列中余下的核及余商的 \(K'\) 不变维数均严格下降。依此归纳得到 (128.5)。投射性给上同调的断言。证毕。
+
+特别地，(128.5) 从左端的单个有序 \(t\) 映到无序球点，次数是一。若把左侧改为整个 \(W_G t\) 的和，就会多出一份 Weyl 重数。下一章只取 (128.5)。

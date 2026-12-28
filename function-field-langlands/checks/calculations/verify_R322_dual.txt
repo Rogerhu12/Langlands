@@ -1,0 +1,9 @@
+6 480 108
+classes 27 allowed 7
+Counter({(False, 1, True): 10, (False, 1, False): 8, (True, 1, True): 6, (False, 3, True): 2, (True, 3, True): 1})
+survivors [(3, 0, 4)]
+7 315 9216
+classes 90 allowed 34
+Counter({(False, 1, True): 39, (True, 1, True): 27, (False, 2, True): 13, (True, 2, True): 7, (False, 1, False): 4})
+survivors [(2, 0, 3), (2, 1, 36), (4, 0, 36), (4, 0, 72), (4, 1, 144), (6, 0, 96), (8, 0, 288)]
+certificate verified

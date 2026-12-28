@@ -12,7 +12,13 @@
    \ker\left(\bigoplus_v\pi_1(B)_{\rm tors}
                             \xrightarrow{\sum}\pi_1(B)_{\rm tors}\right).
  \end{aligned}                                                     \tag{Q8.1}
-\] 这里是带基点集合的双射，局部化为相应坐标，映射对群同态自然。用 \href{https://arxiv.org/pdf/2303.04120\#page=61}{Borovoi--Kaletha，§§4.3、5.5，特别是推论 5.5.7(3)、定理 5.5.10}。在其格的说明中可用 \(E=F\) 计算，因为在 \(\pi_1(B)\) 上作用已平凡，且函数域无实点条件。故有限支撑条件为各坐标的不加权和为零。尤其分裂模板内型的全域一次类没有局部处处平凡的非平凡余项。
+\] 这里是带基点集合的双射，局部化为相应坐标，映射对群同态自然。下面同时记录非平凡图作用时的定位式，供 L12 使用。记 \(U=\pi_1(B)\)，取一个极大环面及其在单连盖中的逆像，形成两项复形 \([T_{\rm sc}\to T]\)。设 \(E/F\) 是分裂这两个环面的有限 Galois 扩张，\(\Gamma=\operatorname{Gal}(E/F)\)，\(\mathcal V_E\) 为所有地方。对每个 \(v\) 固定一处 \(w\mid v\)，\(\Gamma_w\) 为其分解群。此段先不要求 \(\Gamma\) 作用平凡。
+
+按 \href{https://arxiv.org/pdf/2303.04120\#page=60}{Borovoi--Kaletha，定理 5.5.1(1)、5.5.2(1)}，函数域及其有限地方的交换化均为双射。交换化从交叉模 \([B_{\rm sc}\to B]\) 定义，借中心的两项复形与极大环面的两项复形作比较。将余圈沿一份 \(F^{\rm sep}\to F_v^{\rm sep}\) 限制，在这些复形及其比较箭头上与标量推广交换，因而原一次类的局部化可在两项环面复形上算。由\href{https://arxiv.org/pdf/2303.04120\#page=62}{推论 5.5.7(1)、(3)} 及\href{https://arxiv.org/pdf/2303.04120\#page=64}{命题 5.5.13}，全域坐标为 \((U[\mathcal V_E]_0)_{\Gamma,{\rm tors}}\)。由\href{https://arxiv.org/pdf/2303.04120\#page=50}{引理 4.6.1、命题 4.6.2}，在局部坐标 \(U_{\Gamma_w,{\rm tors}}\) 上，取 \(v\) 上各处系数，搬到 \(w\)，求和后模分解群。即 \(w'\mid v\) 的 \(u_{w'}\) 贡献 \(\sigma u_{w'}\)，其中 \(\sigma w'=w\)。这是陪集范数后在 \(w\) 取值。该文 §5.7 的数域假设在这里用不到。
+
+回到作用平凡的情形。由 \(U[\mathcal V_E]\to U\) 取余不变量的长正合列，余不变的核项来自 \[
+       \bigoplus_v H_1(\Gamma_w,U)\longrightarrow H_1(\Gamma,U).
+\] 这是 \(\bigoplus_v\Gamma_w^{\rm ab}\to\Gamma^{\rm ab}\) 张上 \(U\)，由 Chebotarev 满射。因此 \((U[\mathcal V_E]_0)_\Gamma\) 是 \(\bigoplus_v U\) 中各坐标不加权和为零的子群。再取挠即 (Q8.1)。这同时说明分裂模板内型的全域一次类没有局部处处平凡的非平凡余项。
 
 设 \(M\) 是标准模板母，\(R=M/Z(G)\)， \[
       K'_M=\kappa^{-1}\widehat M,\qquad

@@ -1,0 +1,74 @@
+\setcounter{chapter}{115}
+\chapter{最高二幂的三组带标号环面}\label{L116-9487e1bde4d1}
+
+令 \(m=2^a\ge2\)，现以 \(m\) 为矩阵次数。取同一特征的 \(k=\mathbf F_Q((\varpi))\)，使 \(Q\equiv1\bmod 2m^2\) 且充分大。我们计算 (115.5)。下文只用三个循环方向上的普通有序转移，不用矩阵群内型的联合相位公式。三组环面的选择取自 cc9/R151 §1--3，限于其中 \(t=1\)。联合乘法在第一百一十九章证出。
+
+\section{矩阵与字}\label{L116-5a7a8bb80a8b}
+
+为免与内荷混淆，写 \(h_0=Q-1\)。令 \(L/k\) 为未歧 \(m\) 次域，\(\zeta\) 为剩余乘法群生成元的 Teichmüller 升。取 \[
+   \eta={\rm Nm}_{L/k}(\zeta),\quad
+   a_0=\zeta^{(Q^m-1)/(mh_0)},\quad
+   b^m=\varpi,\quad c=a_0 b,\quad
+   \epsilon=a_0^{h_0}.
+\] 有 \(a_0^m=\eta\)，\(\epsilon\) 为本原 \(m\) 次根，\(a_0^Q=\epsilon a_0\)。记 \[
+ E_A=k(a_0)=L,\qquad E_B=k(b),\qquad E_C=k(c),\qquad K'=L(b).
+\] 前三个域都是 \(m\) 次循环域。最后的 \(K'\) 是前两者的合成域，次数 \(m^2\)。 用 \(\sigma_i\) 表 \(E_i\) 的生成元，将相应的 \(a_0,b,c\) 乘以 \(\epsilon\)。在系数中把 \(\epsilon\) 识别为 \(e^{2\pi i/m}\)。在同一认定下令 \(\xi\) 对应于 \(a_0^{-1}\)。
+
+取算术 Frobenius \(F\) 固定相容的素元根，驯生成元 \(\delta\) 在 \(\varpi^{1/(mh_0)}\) 上的作用为乘 \(a_0\)，其中这根的 \(h_0\) 次幂取 \(b\)。在指标模 \(m\) 的基上置 \[
+ Z_1 e_j=\epsilon^j e_j,\quad X e_j=e_{j+1},\qquad
+                  r(\delta)=\xi Z_1,\quad r(F)=X.
+\] 因 \(\xi^{h_0}=\epsilon^{-1}\) 且 \(X Z_1 X^{-1}=\epsilon^{-1}Z_1\)，这给出有限像 Weil 头。其 \(m\) 份惯性本征线被 \(F\) 传递置换，故不可约。令 \[
+ \lambda=-e^{-\pi i/m},\qquad
+ S_A=\lambda Z_1,\quad S_B=\lambda X^{-1},\quad S_C=S_A S_B,
+             \qquad T_i=\lambda^{-1}S_i .
+\] 由 \(\lambda^m=-1\)，三个 \(S_i\) 行列式一，\(S_i^m=-1\)。第三个用 \((Z_1 X^{-1})^m=-1\)。记 \(y_i=[S_i,r]\)。它们满足 \[
+ \begin{array}{c|cc}
+           &F&\delta\\ \hline
+       y_A&\epsilon&1\\
+       y_B&1&\epsilon\\
+       y_C&\epsilon&\epsilon
+ \end{array}
+\] 所以各自的核在 \(W_k\) 中为 \(W_{E_i}\)，在 \(\sigma_i\) 上取值 \(\epsilon\)。特别 \(y_C=y_Ay_B\)。要读出的有序元在原槽是 \(t_i=S_i^{-1}\)，实施为 \(B_r(S_i)\)。这些头满足 (114.2)，同时单项式化按第一百一十四章 §2，\(T_C\) 的置换也是整循环。
+
+以 \(T_i=1\) 的线为零号线，在其上读 \(W_{E_i}\) 的字 \(\theta_{i,W}\)。则 \(r={\rm Ind}_{W_{E_i}}^{W_k}\theta_{i,W}\)。 在 \(w_i\) 提升 \(\sigma_i\) 时，\(r(w_i)^j\) 送零号线至 \(T_i=\epsilon^j\) 的线。该线上的 \(W_{E_i}\) 字按 \(w_i^{-j}(\cdot)w_i^j\) 搬运，故对应真正的嵌入 \(\sigma_i^j\)。在这一顺序中 \(S_i\) 的坐标是 \(\lambda\epsilon^j\)。按 (113.2) 和环面互反，零号线给普通字 \[
+                  \theta_i=\theta_{i,W}\circ{\rm Art}^{\rm geom}_{E_i}.
+\]
+
+\section{内型及相配点}\label{L116-4c3815272d0d}
+
+在分裂矩阵中写 \[
+     J e_j=e_{j+1}\ (0\le j<m-1),\qquad
+     J e_{m-1}=\varpi e_0 .
+\] 用 \({\rm Ad}(J)F\) 下降。因 \(J^m=\varpi I\)，在 \({\rm PGL}_m\) 的未歧余圈对标准中心字的二次边界不变量为 \(1/m\)。这给一份度数 \(m\) 的除代数 \(\mathcal D\)。 也可直接以 \(L,J\) 作生成元，非零和 \(\sum_{i=0}^{m-1} d_i J^i\) 中 \(v_L(d_i)+i/m\) 的最小项唯一，给乘法赋值，故无零因子。按迹公式卷 (H1.1)--(H1.2)，余标是行列式赋值 \(1\) 在 \(\mathbf Z/m\) 中的类，故 \(h(z)=z\)，取 \(\omega=-1\)。这里用算术提升和 (43.1)，不按除代数的相反代数重新编号。
+
+写 \[
+     \gamma_A=\operatorname{diag}(\zeta^{Q^j})_{j=0}^{m-1},\quad
+            \gamma_B=J,\qquad\gamma_C=\gamma_AJ .
+\] 它们属于 \(\mathcal D^\times\)，且 \(\gamma_C^m=\eta\varpi\)。在 \(E_i\) 中记 \(x_A=\zeta,\ x_B=b,\ x_C=c\)，则 \(x_i\mapsto\gamma_i\) 决定嵌入。在 \(A\) 上它把 \(a_0\) 送到 \(a_0\operatorname{diag}(\epsilon^j)\)。在分裂群取 \(E_i\) 上乘法矩阵，基为 \(1,d_i,\ldots,d_i^{m-1}\)，依次 \(d_i=a_0,b,c\)，记为 \(j_i\)。我们测试\textbf{逆点} \[
+             (\gamma_i^{-1},j_i(x_i^{-1}))\in
+         \{(g,l):{\rm Nrd}(g)=\det l\}
+                     \subset\mathcal D^\times\times{\rm GL}_m(k).
+\] 倒点仍保留同一嵌入和同一零号线。每个非幺绝对根值的剩余都异于一，因 \(A\) 的剩余轨为 \(m\)，另两者的共轭比为 \(\epsilon\) 的非零次幂。所以所有判别平方根皆一。
+
+\section{三个普通字值}\label{L116-f65957d3fcf4}
+
+算术互反记 \({\rm Art}^{\rm ar}\)。若 \(D\mid q'-1\)，\(q'\) 为当前剩余域阶，写 \((u,v)_D={\rm Art}^{\rm ar}(u)(v^{1/D})/v^{1/D}\)。 单位 \(u\) 和素元 \(d\) 给 \[
+      (u,d)_D=\bar u^{-(q'-1)/D},\qquad
+                    (d,d)_D=(-1)^{(q'-1)/D}.
+\] 确算术 Frobenius 在单位根式上给 \((d,u)_D=\bar u^{(q'-1)/D}\)，而 \((-v,v)_D=1\) 源于 \(-v\) 是 \(A[T]/(T^D-v)\) 中 \(-T\) 的范数，这里 \(A\) 为当前局部域。该代数的各域因子相同，故可用互反的范数核。双乘性给反对称性，遂得两式。
+
+对 \(x_i\) 作算术互反，与对 \(x_i^{-1}\) 作几何互反相同。在本头所见的驯商上，这三个值分别是 \[
+           \delta^{-1},\qquad
+           \delta^{mh_0/2}F,\qquad
+           \delta^{mh_0/2-1}F .                                  \tag{116.1}
+\] 确第一项在 \(\varpi^{1/(mh_0)}\) 上乘 \(\zeta^{-(Q^m-1)/(mh_0)}=a_0^{-1}\)，在常数上平凡。第二项在 \(b^{1/h_0}\) 上乘 \(-1\)，在常数上作 \(F\)。第三项在 \(c^{1/h_0}=a_0^{1/h_0}b^{1/h_0}\) 上同样乘 \(-1\)，而 \(F(a_0^{1/h_0})/a_0^{1/h_0}=a_0\)。 由于 \(\delta\) 在 \(r\) 中的阶整除 \(mh_0\)，这些已足以定值。
+
+把 (116.1) 分别代入零号线。在 \(A\) 上取 \(\xi^{-1}\)。在 \(B\) 上 \(X\) 取一且 \((\xi Z_1)^{mh_0/2}=-1\)。在 \(C\) 上 \(T_C=\lambda Z_1 X^{-1}\)，所以 \(X Z_1^{-1}\) 在零号线上取 \(\lambda\)，而 \(Z_1^{-1}X=\epsilon^{-1}XZ_1^{-1}\)。从而 \[
+ \left(\theta_i(x_i^{-1})\right)_{i=A,B,C}
+     =(\xi^{-1},-1,-\xi^{-1}\epsilon^{-1}\lambda),\qquad
+ \frac{\theta_A(x_A^{-1})\theta_B(x_B^{-1})}
+      {\theta_C(x_C^{-1})}=\frac{\epsilon}{\lambda}.              \tag{116.2}
+\] 还得到 \[
+             \theta_i(\sigma_i^j x_i^{-1})
+                            =\epsilon^j\theta_i(x_i^{-1}).          \tag{116.3}
+\] 对 \(A\) 用 \(\xi^{-h_0}=\epsilon\)。对 \(B,C\) 用 \(\theta_i(\epsilon)=\epsilon^{-1}\)。最后的等式可直接以 \(D=h_0\) 计算，\({\rm Art}^{\rm ar}_{E_i}(\epsilon)\) 在相应素元的 \(h_0\) 次根上乘 \(\epsilon^{-1}=a_0^{-h_0}\)，在常数上平凡，故在头上为 \(r(\delta^{-h_0})=\epsilon\)。

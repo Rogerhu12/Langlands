@@ -1,6 +1,6 @@
 # N · Global comparisons and extensions / 整体比较与推广
 
-[Arthur volumes](../) · [All series](../notes/) · 87 numbered research notes
+[Arthur volumes](../) · [All series](../notes/) · 140 numbered research notes
 
 ## N001 – N050
 
@@ -55,7 +55,7 @@
 - [N049](N049-outer-strong-regular-identity.md) · 一般外型及相干内型的强正则椭圆几何公式
 - [N050](N050-adjoint-averaged-vacuum.md) · 以全丛严格限制直接计算伴随平均，任意中心及特征
 
-## N051 – N087
+## N051 – N100
 
 - [N051](N051-finite-lift-saturation.md) · 无限导子扭字群中的有限轨求和
 - [N052](N052-auxiliary-and-shifted-spherical.md) · 辅助平移的谱值与截面额外分歧的球测试
@@ -94,3 +94,59 @@
 - [N085](N085-outer-parameter-expansion.md) · 逐严格头的参数指标展开
 - [N086](N086-low-rank-localization-checks.md) · 两个独立的有限检验
 - [N087](N087-integral-outer-words.md) · 外图上的有限整字、实际转置及有理次数
+- [N088](N088-rational-Laurent-support.md) · 实际层格的有理 Laurent 支撑
+- [N089](N089-leading-constant-term.md) · 有理优势锥上的剩余常数项同构
+- [N090](N090-integral-rational-fan.md) · 外图实际支撑的整常数项复形
+- [N091](N091-unitary-jets-and-real-CT.md) · 外型全部有限阶的实增长、幺正导数与严格元组
+- [N092](N092-real-marked-positions.md) · 实增长的唯一性和有序的实际母位置
+- [N093](N093-outer-horizontal-scattering.md) · 实扭上的普通散射及横向常数项
+- [N094](N094-outer-fixed-directions.md) · 截到不动方向后的有限性与孤立返回
+- [N095](N095-old-graded-walls.md) · 外图旧处的共同分次与真实墙差
+- [N096](N096-actual-outer-index.md) · 实际恒等项的有向系数与整钻石迹
+- [N097](N097-total-head-finiteness.md) · 带图总母参数的有限性与算术性
+- [N098](N098-joint-outer-index.md) · 同一严格剩余块上的两份整迹
+- [N099](N099-denominators-and-Frobenius.md) · 逐项赋值与整批的 Frobenius 判别式
+- [N100](N100-outer-return-interpolation.md) · 带图的全体返回、前缀插值及撤辅助
+
+## N101 – N140
+
+- [N101](N101-high-inertia-to-Arthur-returns.md) · 由一个纯零端到任意系数位全部 Arthur 返回
+- [N102](N102-basic-tower-with-regular-disk.md) · 一个正则盘和任意基本盘的普通塔
+- [N103](N103-calibration-of-elliptic-directions.md) · 任意图、任意中心作用下逐个实现局部椭圆方向
+- [N104](N104-regular-disk-local-Euler.md) · 用一个分裂正则盘逐点标定局部 Euler 作用
+- [N105](N105-all-Levi-weights-and-charges.md) · 任意图上母权的消失与零权标定
+- [N106](N106-ordered-tempered-transform.md) · 整族 Euler 矩阵在全部有序列上的值
+- [N107](N107-central-companions-strict-ordinary.md) · 中心扭同伴的逐严格公式，含外 $D$ 的全部附加中心
+- [N108](N108-one-diamond-elliptic-integral.md) · 例外槽的单点整迹入口及其自由边界
+- [N109](N109-preseparated-all-slots.md) · 所有绝对简单返回槽的预分离严格公式
+- [N110](N110-elliptic-ordinary-assembly.md) · 椭圆严格块的合并及非椭圆消失所需的最小范围
+- [N111](N111-positive-root-and-toral-reduction.md) · 外型的连通反射、保室平均和纯环面障碍
+- [N112](N112-local-Gram-by-one-frequency.md) · 从单槽循环自扭的普通正交到任意联立中心
+- [N113](N113-split-cyclic-companion.md) · 分裂循环中心的非分裂辅助环面由一个分裂矩阵槽处理
+- [N114](N114-classical-and-cyclic-Gram.md) · 经典图的任意内荷及一般中心温表
+- [N115](N115-integral-Gram-ratio-and-triality.md) · 整 Gram 的谱界及包括特征二交换差的试旋
+- [N116](N116-outer-E6-all-frequencies.md) · 二次外 $E_6$ 的全部有界温表，包括非幺三次自扭
+- [N117](N117-tempered-labels-and-transport.md) · 所有图和联立中心的温标号及其实际 Weyl 搬运
+- [N118](N118-outer-cuspidal-support-and-walls.md) · 外型的超尖准支撑与两套实根参数
+- [N119](N119-outer-IC-and-Morse.md) · 有序标准茎的 IC 公式、两轴 Morse 模与椭圆重数
+- [N120](N120-outer-A-and-vector-D.md) · 外 $A$ 全部内型及外 $D$ 向量中心荷的非椭圆消失
+- [N121](N121-natural-orthogonal-return.md) · 非连通物理中心下的返回，外偶正交自然模型
+- [N122](N122-all-graph-local-unitarity.md) · 所有图的局部载体幺化及特征二、三的单点算术轴
+- [N123](N123-outer-D-simultaneous-flips.md) · 外偶正交的同时反转和二维余部
+- [N124](N124-orthogonal-temperature-on-fixed-curve.md) · 保留外二次域和相似字的温逼近
+- [N125](N125-outer-D-paired-phases.md) · 外正交一面墙的相对相位与全部二次外 $D$
+- [N126](N126-permuted-A-mother.md) · 极小母为置换的 $A$ 型时的返回检验
+- [N127](N127-triality-nonelliptic.md) · 真试旋的非椭圆离散消失
+- [N128](N128-small-rank-calibration.md) · 相对秩三的校准和外 $E_6$ 的准裂置换母
+- [N129](N129-E6-nonneutral-permuted-mothers.md) · 外 $E_6$ 的两份 $A_2$、非中性荷及三阶旋转
+- [N130](N130-E6-inert-zero-orbits.md) · 外 $E_6$ 惰性处的二次惯性及零轨读数
+- [N131](N131-inert-twist-return.md) · 用严格头的有限迹值传回二次变字
+- [N132](N132-E6-three-Levis.md) · 外 $E_6$ 的两个酉母及正交母的反固定分支
+- [N133](N133-E6-common-D5.md) · 正交母的比较群及共同实施
+- [N134](N134-E6-thermal-axes.md) · 外 $E_6$ 比较中的局部温底及不动轴
+- [N135](N135-pinned-dense-globalization.md) · 保留整个温头的辅助全域化，不用大底特征
+- [N136](N136-outer-Whittaker-flags.md) · 外 $E_6$ 与外 $D_5$ 的旗积分常数
+- [N137](N137-thermal-phase-calibration.md) · 两份温原点的绝对相位
+- [N138](N138-E6-mixed-axes.md) · 正交母的两轴比较
+- [N139](N139-E6-scalar-return.md) · 外 $E_6$ 正交母标量分支的全域消失
+- [N140](N140-outer-candidate-theorem.md) · 一般外型的逐严格 Arthur 重数式及其条件

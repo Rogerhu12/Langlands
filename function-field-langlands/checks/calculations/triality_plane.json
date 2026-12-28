@@ -1,0 +1,10 @@
+{
+  "source": "local_packets/triality_plane.py",
+  "sha256": "2f81945d23b93d3c1deec5a139337d458e7e29de95a1184534f94b2e0f909e0d",
+  "output": "triality_plane.txt",
+  "exit": 0,
+  "seconds": 2.812,
+  "python": "3.12.9",
+  "numpy": "2.1.2",
+  "sympy": "1.13.3"
+}

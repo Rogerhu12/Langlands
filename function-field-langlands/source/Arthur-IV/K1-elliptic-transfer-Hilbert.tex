@@ -57,7 +57,11 @@
 \item
   \(C\mapsto U_C\) 反线性地将 \(\mathscr E(Y)\) 同构至固定中心的普通几何尖空间，所有向量都代表一份实际的光滑模中心紧支测试，且其全部非椭圆正则轨积分为零。这是 LCR §4 (I3) 及普通虚特征标的直和分次。若 \(C=\sum_\pi c_\pi\Theta_\pi\) 按不同普通不可约分解，则 \[
                      \sum_\pi |c_\pi|^2\le\|U_C\|^2 .             \tag{K1.3}
-  \] 确由 Arthur \href{https://www.claymath.org/library/cw/arthur/pdf/40.pdf}{On elliptic tempered characters} 推论 6.2--6.3，不同离散诱导资料正交，同一资料的 Gram 为有限群特征标内积在 \(r\) 处乘权 \(|d(r)|\)。 若 \(\pi_\rho\) 为同一资料内的普通组成，则 \(\tau_r\) 的系数为 \({\rm tr}\rho^\vee(r)\)。按有限群列正交，\(r'\mapsto\sum_\rho c_{\pi_\rho}{\rm tr}\rho(r')\) 支在 \(d\ne0\) 上。若采用对偶惯例则同时对偶。非零时 \(|d|\) 为正整数，去掉这个权所得的正是系数平方和，故 (K1.3)。此不等式限于 \(\mathscr E\)，不能用于任意有限温虚行。
+  \] 确由 Arthur \href{https://www.claymath.org/library/cw/arthur/pdf/40.pdf}{On elliptic tempered characters} 推论 6.2--6.3，不同离散诱导资料正交，同一资料的 Gram 为有限群特征标内积在 \(r\) 处乘权 \(|d(r)|\)。 为写清全部普通组成的系数，令 \(\bar R_\sigma\) 表示除去有限中央扩张核的群，对每个 \(\bar r\in\bar R_\sigma\) 选一升 \(r\)。若 \(\pi_\rho\) 为同一资料内的普通组成，按令 \(\tau_r\) 的系数为 \({\rm tr}\rho^\vee(r)\) 的约定，有限特征标表反演及上述推论给出 \[
+   \left(U_{\pi_\rho},U_{\pi_{\rho'}}\right)
+  =\frac{1}{|\bar R_\sigma|}\sum_{\bar r\in\bar R_\sigma}
+    |d(r)|\,\overline{{\rm tr}\rho(r)}\,{\rm tr}\rho'(r).        \tag{K1.3a}
+  \] 两项的固定中央字相同，故与升无关。这里允许 \(\pi_\rho\) 或 \(\pi_{\rho'}\) 在椭圆集上恒为零。事实上先以 \(r\) 全表反演，\(d(r)=0\) 项在椭圆集的点值因真抛物归诱而为零，其余由推论 6.2 配对，正是推论 6.3 的证明。不同资料的任意两项同样先反演再配对，均给零。按有限群列正交，\(r'\mapsto\sum_\rho c_{\pi_\rho}{\rm tr}\rho(r')\) 支在 \(d\ne0\) 上。若采用对偶惯例则同时对偶。非零时 \(|d|\) 为正整数，去掉这个权所得的正是系数平方和，故 (K1.3)。此不等式限于 \(\mathscr E\)，不能用于任意有限温虚行。
 \item
   对高 \(C\in\mathscr E(J)\)，存在 \(\widetilde C\in\mathscr E(J)\) 和\textbf{稳定且外不变}的 \(Y\in\mathscr E(B)\) 满足 \[
    U_{\widetilde C}=P_{\mathfrak e}U_C,\quad U_Y=\iota\mathcal T U_C,

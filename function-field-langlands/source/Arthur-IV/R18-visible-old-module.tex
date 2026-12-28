@@ -1,0 +1,45 @@
+\renewcommand{\thechapter}{R18}\renewcommand{\TagNumber}{R18}
+\chapter{可见等型和旧处的作用像}\label{TR18-3343733b337f}
+
+仍取 R17 的固定有限集 \(T\)，固定一次 \(y\) 及旧层。在所有 \(T'\subseteq T\) 上比较时，\(v\in T-T'\) 取超特殊球投影。令 \(\mathcal H^T\) 为 \(T\) 外共同的原层 Hecke 代数。记 \(\widetilde A=\mathcal S/S^\circ\)。这是有限群，并有 \[
+               1\longrightarrow A_S\longrightarrow
+                  \widetilde A\longrightarrow\Delta\longrightarrow1 .
+\] 下文 \(\mathcal H^T\) 允许含在 \(y\) 的球作用。除 \(T\) 外，尚未选作检测点的好位置可以任意保留球算子。
+
+\textbf{定理 R18.1。} 存在一个有限维 \(\mathcal H^T\) 模 \(B_*\)，带 \(\widetilde A\) 搬运。\(A_S\) 与 \(\mathcal H^T\) 交换，搬运在原层代数上按 \(\Delta\) 的实际作用。对全部 \(T'\subseteq T\)，有相容同构 \[
+       \mathscr H_{T',\sigma}\simeq
+          \left(B_*\otimes\bigotimes_{v\in T'}V_v\right)^{A_S}.
+                                                               \tag{R18.1}
+\] 保留原层、新层和 \(\Delta\) 联合作用。此处只要求同构存在。新层用 R17 的左模，保留球线字。各处满足 Q1.2 时该字为一。\(B_*\) 可取到使 \(\mathcal H^T\) 在它和在 \(\mathscr H_{T,\sigma}\) 上有同一核。特别，\(B_*\) 上原层每个简单组成都在实际的这一层出现。
+
+\section{先只取有限维等型}\label{TR18-0b2f223d4b1b}
+
+用几何卷 (48.1) 的构造。置 \[
+          D=\mathscr B^{S^\circ}[\mathfrak m_y^\infty],
+            \qquad P_T^0=\bigotimes_{v\in T}P_v^0 .
+\] 由 (R16.2) 和 (R17.3)，在保留变系数矩阵时，有 \[
+                  \mathscr H_{T,\sigma}
+                    \simeq(D\otimes P_T^0)^{A_S}.               \tag{R18.2}
+\] 这一步只用有限张量与取幂挠子交换。幂挠子在算子意义下由 (R14.1) 识别为实际离散部分。即使 \(D\) 本身的有限性未知，右边也已经有限维。
+
+设 \(\mathscr E\) 为 \(P_T^0\) 中全部 \(A_S\) 等型的对偶。因 \(P_T^0\) 自身有 \(\widetilde A\) 作用，\(\mathscr E\) 在此群下稳定。保留每个球投影给一条 \(A_S\) 平凡线，故 \(P_{T'}^0\) 检测到的等型也都在 \(\mathscr E\)。写 \[
+     \begin{aligned}
+       D_\rho&={\rm Hom}_{A_S}(\rho,D),&
+       E_{\rho,T}&={\rm Hom}_{A_S}(\rho^\vee,P_T^0),\\
+       B_*&=\bigoplus_{\rho\in\mathscr E}\rho\otimes D_\rho,&
+      (D\otimes P_T^0)^{A_S}
+         &=\bigoplus_{\rho\in\mathscr E} D_\rho\otimes E_{\rho,T}.
+     \end{aligned}                                              \tag{R18.3}
+\] 每个 \(E_{\rho,T}\ne0\)，故 \(D_\rho\) 有限维。只看原层代数时，(R18.2)--(R18.3) 不含任何变系数，立即得到同一核的断言。尤其是在旧处换旗积分中，一个矩阵系数若在该实际层上恒等于零，它在 \(B_*\) 上也为零。
+
+\section{去掉新增算子的幂零系数}\label{TR18-fb29dc7b1820}
+
+\(B_*\) 不必对 \(\widehat R_0\) 稳定。置 \(B=\widehat R_0 B_*\subset D\)。几何卷 46.4 所证的拓扑等价使 \(\widehat R_0\) 的极大理想 \(\mathfrak n_0\) 的一个统一幂杀掉 \(B_*\)，故 \(B\) 有限维。按该卷 (47.6)，新增 Hecke 的各系数在 \(\widehat R_0\) 中，故可先把 (R18.2) 的 \(D\) 换成 \(B\)。这是带全部作用的同构，因为 \(B\) 含有全部可见等型。对 \(B\) 取 \(\mathfrak n_0\) 的幂过滤。取 \(A_S\) 不变量正合，因此在表示类中，先将所有新增矩阵专化到单位再将各层加回，结果不变。在此专化以后，新增作用只在各局部张量因子中，故 \(B\) 可再换回 \(B_*\)。在每一因子按几何卷 (47.4) 用 \(V_v\) 替代 \(P_v^0\)，所得联合表示类仍相同。这里用同一对角搬运，因而等式包括图扭迹，也包括一切球投影。
+
+现证明可同时取为同构。实际层的有限维原层 Hecke 像对 Hilbert 伴随封闭，故半单，由 (R18.3) 同核，\(B_*\) 对原层亦半单。局部 \(V_v\) 对各自的 Iwahori 代数半单，见几何卷定理 19.2 的完整交换子等式 (19.3)。于是专化后的张量对各 Hecke 代数之积半单，其 \(A_S\) 不变部分仍然如此。实际侧对同一积半单。加上有限搬运，两边的半单性均保持，确子模的 Hecke 等变投影对有限群取平均即得同时等变投影。因此表示类相同给一个联合同构。此论证只需取两边有限维作用像的共同商，在复实现中进行后可沿代数闭域识同。
+
+\section{同一批子集}\label{TR18-abdf1e4b77b7}
+
+对所取 \(T\) 的同构压以 \(T-T'\) 的各球幂等元。实际层在压缩下回到 \(\mathscr H_{T',\sigma}\)。为说明严格标号也相同，先在 \(U-T\) 的元组上比较，层的自然箭头与这些元组交换，见 R15。对球投影像，作用经 \(W_{U-T'}\)，且其元组可逐个从满射 \(W_{U-T}\to W_{U-T'}\) 提升。故两端给同一严格主分量，未遗漏任何对该严格标号的扩张。新层一端，球投影像按指定截面是带平凡搬运的单位线，\(v\in T-T'\) 的球代数在此线仍按 \(\chi_v\) 作用。因不同投影交换，全部压缩相容，得 (R18.1)。\(\square\)
+
+同一 \(B_*\) 并不只由 \(T'=\varnothing\) 的实际层确定。若 \(\rho\) 首次在一次非空改层后可见，则它的原层重数空间依旧是 (R18.3) 中的一个真实空间。后面要用的是同一有限批中的全部压缩，无须先给所有可能改层选出一个统一的严格参数表。

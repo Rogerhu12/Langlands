@@ -1,0 +1,89 @@
+\setcounter{chapter}{140}
+\chapter{循环图的分裂 Levi 模型}\label{M141-c0f4bb42cf10}
+
+第一百四十章给出了算术闭包 \(\mathcal A\) 的共同模型。现在要在每一坏处，用同一个 \(\mathcal A^\circ\) 元同时对齐两份地方 Weil 映射及单值。仅在好点有逐元素的共轭并不足够。本章至第一百四十四章证明所需的局部结论。所加的自守输入只用分裂群的存在定理、地方整体半单相容及地方半单参数的系数独立性。
+
+以下暂以 \(K\) 表 \(\mathcal A^\circ\) 单连盖的一个简单因子，以 \(D\) 表为该因子另造的分裂对偶群。\(T\) 将是一个母的中心，极大环面写作 \(T_D\)。
+
+\section{保留中心交换差}\label{M141-8170e1c31f43}
+
+设 \(\Omega=\langle c\rangle\) 为非平凡循环图群，阶 \(e\) 等于二或三。固定钉扎，\(c\) 作用为钉扎自同构。下面在分裂单连单群 \(D_0\) 中取一份标准 Levi \(M_0\)，使
+
+\[
+   (M_0)_{\rm der}=K,\quad A=Z(M_0)^\circ,\quad
+   \dot c\in N_{D_0}(M_0),\quad
+   \operatorname{Ad}(\dot c)|_K=c,\qquad
+   A^c\text{ 有限}.
+\]
+
+\(\dot c\) 取有限阶，其在 \(N_{D_0}(M_0)/M_0\) 的像有阶 \(e\)。本构造还满足
+
+\[
+              A\cap K\ \subseteq\ (1-c)Z(K).
+                                                      \tag{141.1}
+\] 写 \((1-c)t=t\,c(t)^{-1}\)。这是以下能保留单连群中同时共轭的重要条件。 取分裂正规补全 \[
+                  D=(D_0\times C)/Z(D_0)
+\] 其中 \(C\) 为分裂环面，沿一个中心闭嵌入以反对角取商。\(D\) 的中心连通，导群单连，其对偶物理模板也有这两性质。记 \(M=M_0C\)， \[
+       T=Z(M)=A\, Z(D),\qquad (1-c)T=A,\qquad
+                (1-c)T\cap K\subseteq(1-c)Z(K).             \tag{141.2}
+\] 确 \(M/Z(D)\) 为伴随群中的 Levi，中心连通，其在 \(M\) 的原像正是中心。最后这点因两元素的交换差若在 \(Z(D)\)，又在导群，则在有限交中，固定一个元素后在连通群上恒幺。于是 \(T\) 连通且等于 \(A\,Z(D)\)。其余断言由 \(A^c\) 有限和 (141.1) 立得。特别 \(Z(K)\subset T\)，虽未必包含于 \(A\)。
+
+四个选择如下，根按 Bourbaki 编号。最后一列给在 \(A[p]\) 内取一点使其在 \(D\) 内的中央化群恰为 \(M\) 的余标 \(\xi\)，取值在任一原始 \(p\) 次单位根上，假定 \(p>3\)。表中的 \(\varpi_i^\vee\) 为 \(D_0\) 的基本余权。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(K\) 型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(D_0\) 型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+保留的简单根
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\dim A\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\xi\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(A_{n-1},\,n\ge3\) & \(B_n\) & \(1,\ldots,n-1\) & 1 & \(2(1,\ldots,1)\) \\
+\(D_n,\,n\ge4,\ e=2\) & \(D_{n+1}\) & \(2,\ldots,n+1\) & 1 & \(2e_1\) \\
+\(E_6\) & \(E_7\) & \(1,\ldots,6\) & 1 & \(2\varpi_7^\vee\) \\
+\(D_4,\ e=3\) & \(E_6\) & \(2,3,4,5\) & 2 & \(3(\varpi_1^\vee+\varpi_6^\vee)\) \\
+\end{longtable}
+}
+
+在 \(D_4\) 的二阶情形，先用图同构将给定对合搬成两个叉端的交换。各型 \(\xi\) 在所留节点上取值零，母外各正根上分别取值于 \(\{2,4\},\{2\},\{2\},\{3,6\}\)。E 型两行用最高根在所删各节点上的系数均为一，且相应基本余权乘二或三属于余根格。故在每一行，\(p>3\) 时取出的半单元的中央化群单位部正为 \(M\)。中央化群连通可用导群单连的半单元中央化定理。也可直接看 \(D_0\) 的仿射 Weyl 群。平移格为余根格，\(\xi/p\) 的稳定子由经过此点的仿射根墙反射生成，它们所对应的根恰为母根。因此有限 Weyl 群中所取半单元的稳定子恰为母 Weyl 群。\(D_0\to D\) 单射而 \(D=D_0 Z(D)\)，故 \(D\) 中中央化群仍是 \(M\)。
+
+\section{两类经典根}\label{M141-1b2b14360c64}
+
+在 \(B_n\) 中取标准正交坐标 \(e_i\)，\(K\) 的根为 \(e_i-e_j\)。令 Weyl 元 \(w\) 送 \(e_i\) 到 \(-e_{n+1-i}\)，则在 \(K\) 上给所求翻图，在 \(A\) 上为反号。 单连 \(B_n\) 的余格是整数和为偶数的格 \(Y\)。\(K\) 的余格为和零格，\(A\) 为对角方向，余格生成元为 \(\frac{2}{\gcd(2,n)}(1,\ldots,1)\)。 两格和在 \(Y\) 内指数 \(n/\gcd(2,n)\)，即 \(K\cap A\) 阶。\(Z(K)=\mu_n\)，翻图取逆，故 \((1-c)Z(K)\) 正为这一阶的唯一子群，得 (141.1)。
+
+在 \(D_{n+1}\) 中，\(K\) 用第二至末坐标。\(w\) 翻首末两个坐标的号，属 Weyl 群，在 \(K\) 上给交换叉端，在 \(A\) 上取逆。余格仍为和偶格，\(A\) 的余格由 \(2e_1\) 生成。两格和的指数为二。向量表示下，\(A\) 只动第一正交二平面，\(K\) 只动其正交补，故交点的像恒等，\(K\cap A\) 恰为向量核 \(\langle\epsilon\rangle\)。图对合由行列式负一的正交元诱导，在 Spin 中保持 \(\epsilon\) 且交换另外两个非幺中心元。因此 \((1-c)Z(K)=\langle\epsilon\rangle\)，包括中心为四阶循环群的情形。
+
+\section{两类例外环境}\label{M141-1251526d22d8}
+
+在 \(E_7\) 用 \(w=w_0^{E_7}w_0^{E_6}\)。第一项为负单位，第二项在 \(E_6\) 上为负的图对合，在正交补上为恒等。于是 \(w\) 在 \(A\) 上为反号，在 \(K\) 上为图对合。由于 \(Z(K)=\mu_3\) 且图对合取逆，(141.1) 自动成立。
+
+在 \(E_6\) 用两份 \(D_5\)，分别给 \(D_4\) 邻加节点 \(1,6\)。记 \[
+   w_L=w_0^{D_5(1)}w_0^{D_4},\qquad
+   w_R=w_0^{D_5(6)}w_0^{D_4}.
+\] 因为 \(D_4\) 的最长元是负单位，\(D_5\) 的最长元为负的叉端交换，故 \(w_L\) 和 \(w_R\) 都保留 \(D_4\) 简单根集，并在其上分别交换 \(2,5\) 和 \(2,3\)。在正交补 \(\mathfrak a_{\mathbf Q}=\mathbf Q\varpi_1^\vee+\mathbf Q\varpi_6^\vee\) 上，\(w_L\) 为固定 \(\varpi_6^\vee\) 的反射，\(w_R\) 为固定 \(\varpi_1^\vee\) 的反射。确每个 \(w\) 是对合，若在补上恒等，则其 \(D_5\) 图对合固定新加的节点而给正号在补上，违反最长元在 \(D_5\) 上为负的图对合；也可直接用 \(D_5\) 内垂直于 \(D_4\) 的一维余标计算。该二元基的 Gram 阵由逆 Cartan 为 \(\frac13\left(\begin{smallmatrix}4&2\\2&4\end{smallmatrix}\right)\)。 所以两反射乘积在该平面有阶三且无不动向量。它在 \(K\) 上是三次试旋，取所需方向或其逆即得 \(w\)。因三循环置换 \(Z(K)\simeq(\mathbf Z/2)^2\) 的全部非幺元，\(1-c\) 在此中心可逆，得 (141.1)。
+
+\section{钉扎提升}\label{M141-faaecf9ac432}
+
+各行 \(w\) 保 \(K\) 的简单根，取其 Tits 升。简单根向量上的系数为符号，可再乘 \(K\) 的极大环面内一份挠点使各系数为一，因简单根给该环面到相应坐标环面的等源。由钉扎唯一性，所获 \(\dot c\) 在 \(K\) 上正是 \(c\)。它的 \(e\) 次幂在极大环面，且与 \(K\) 交换，故属于 \(Z(M_0)\subset T\)；它有限阶，因为完整 Tits 群有限，所加有限挠点的 Weyl 轨生成一个有限群。因此取逐次幂截面 \(n:\Omega\to N_D(M)\)，\(n(1)=1\)，有 \[
+                  n(d)n(d')=\alpha(d,d') n(dd'),\qquad
+                       \alpha(d,d')\in T_{\rm tor}.
+\] \(\alpha\) 是经 \(\Omega\) 作用的二余圈。所取截面及中心图、挠点均可在数域模型中固定。\(n\) 在 \(N_D(M)/M\) 的像有阶 \(e\)，因为非幺幂在 \(K\) 上给真外图。
+
+整个群论构造就有限字的使用只加 \(p>3\)，连通中心补全可直接以 \(C\) 秩不超过二取成。较大分裂物理群的自守输入及其底特征界另列在第一百四十四章。
+
+本章采用 T333。

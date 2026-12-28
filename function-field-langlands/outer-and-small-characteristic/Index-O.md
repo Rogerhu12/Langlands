@@ -1,6 +1,6 @@
 # O · Outer forms / 外型
 
-[Arthur volumes](../) · [All series](../notes/) · 87 numbered research notes
+[Arthur volumes](../) · [All series](../notes/) · 89 numbered research notes
 
 ## O001 – O050
 
@@ -55,7 +55,7 @@
 - [O049](O049-relative-rigid-characters.md) · 保留高端刚性带时的角色性、共同不动母和平方和判据
 - [O050](O050-central-product-with-GL.md) · 一般中心下与分裂 $GL$ 因子同时出现的局部约化
 
-## O051 – O087
+## O051 – O089
 
 - [O051](O051-unitary-frequency-characters.md) · 外 $A$ 频率、全部一次字及单项判据
 - [O052](O052-type-A1-all-centres.md) · 任意中心的 $A_1$ 地方相位
@@ -94,3 +94,5 @@
 - [O085](O085-outer-D-normal-orthogonal.md) · 二次外 $D_n$ 的正交行列式检测，正规补全准裂幺荷
 - [O086](O086-outer-D-normal-all.md) · 二次外 $D_n$ 正规补全的全部准裂幺荷有界行
 - [O087](O087-E6-positive-D4-Levi.md) · 外 $E_6$ 正维真升的秩一 $D_4$ 母
+- [O088](O088-E6-root-orbits.md) · 外 $E_6$ 的正交根轨道与非椭圆秩下降
+- [O089](O089-E6-all-normal.md) · 外 $E_6$ 正维头含三阶元时只有一项六元群检验

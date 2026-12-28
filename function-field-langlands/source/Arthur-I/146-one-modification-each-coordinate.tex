@@ -1,0 +1,53 @@
+\setcounter{chapter}{145}
+\chapter{在一个好点测出每个扭坐标}\label{M146-08472fcfcf3b}
+
+\textbf{定理 146.1。} 在 (144.1) 的识别下，对任意两份系数实现及任意 \(u\in S\)，有 \[
+         {\rm tr}(s^{-1}u\mid M_\ell)
+                          ={\rm tr}(s^{-1}u\mid M_{\ell'}).         \tag{146.1}
+\] 两边的虚表示用同一组普通源、中心格和有限实施。在两份实现中可以分别选择几何腿的检测矩阵。
+
+\section{一份有序球值}\label{M146-9a3bf33a2751}
+
+取 \(z\notin Y\) 为好点，要求 \(F_z\) 在 \(Q\) 的投影为一，且其像正则，Weyl 稳定子平凡。确预选惯性元有此性质且属于 \(T\subset H\)。在其逆像中取一开陪集，再取 Frobenius 命中相应有限商即可。在 \(H\) 内共轭得 \(t=\beta(F_z)\in T\)。正则性使返回的幺幂部为一。由 (144.1) 及好处的 \(\mathcal A^\circ\) 共轭相容，两边可用同一 \(t\)。对每个 \(\beta'=\delta\beta\) 也用同一有序值。这里 \(\nu_z=\delta_z=1\)，纯性给 \(\alpha(t)\ne Q_z^{\pm1}\)。
+
+固定 \(\chi\in\widehat{S/Z}\)，以 \(T_G\) 表 \(T\) 对偶的分裂环面，取 \[
+ \lambda\in Q^\vee(G)=X^*(T/Z(D)),\quad
+     \lambda|_S=\chi^{-1},\qquad
+     \langle w\varpi_i,\lambda\rangle\ne0\quad(w,i\text{ 任意}).  \tag{146.2}
+\] 要求 \(\lambda\) 严格占优，\(\varpi_i\) 为有理基本权。因 \(S\cap Z(D)=Z\)，字符限制满。在限制核中取严格占优且避开有限个超平面的格点，加给一份原像以它的足够大倍数即可。记 \(b_z=\lambda(\varpi_z)\)，其中 \(\varpi_z\) 为一致化元。此时 \(J_{b_z}=T_G\)，\(d=\langle2\rho,\lambda\rangle\) 偶。以下只用正半单秩的情形。
+
+\section{先跨系数比较一个总迹}\label{M146-cfade2d65592}
+
+在 \(z\) 用上面的唯一非基本修改，其余均为整同构盘。记 \(V_{b_z}^k\) 为几何卷第八十六至八十八章的紧支上同调，在 \(z\) 取 \(T_G(\mathcal O_z)\) 级。以 \(\mathfrak p\) 为远处的球理想，令 \[
+ U^j_{\ell,\lambda}
+     =\big(V_{b_z}^{j+d}\otimes\delta_{b_z}^{1/2}\big)
+                                      _{\mathfrak p,\mathfrak m_t}.
+\] \(\delta_{b_z}\) 为局部卷 (128.1) 的归一字，故原环面变量处取的是 \(t\delta_{b_z}^{-1/2}\)。在 \[
+         {\rm Ext}^i_{H_Y}(I_A,U^j_{\ell,\lambda})_{\boldsymbol1}
+                                                  ^{\mathcal Q_0}
+\] 上，以 \(L\mapsto M_\nu L J_y^{-1}\) 的迹乘 \((-1)^{i+j}\) 求和，记为 \(\mathscr T_\ell(\lambda)\)。
+
+由几何卷定理 86.1、87.1 和 88.1， \[
+                     \mathscr T_\ell(\lambda)
+                              =\mathscr T_{\ell'}(\lambda).         \tag{146.3}
+\] 说明三项的分工。(146.2) 使每一典范极大抛物的回返赋值非零，排除任意大的 Harder--Narasimhan 间隙。模中心格、逐给定级得到有限型。第二项以高次 Frobenius 的不动点数比较普通级、环面平移及有限乘字的有序复合，再借可逆 Frobenius 的递推回到零次。第三项把共同有限投射模型接入，用最终有限谱的并实现两边同一个球投影、幺点投影及清分母后的逆。只有在这些有限维上才用算子多项式。无需在每一投射项上严格交换全部箭头，也没有在有限型空间上取一份跨系数的严格投影。
+
+\section{在每一素位拆开}\label{M146-57518e5aa201}
+
+对偶腿 \(W^\vee\) 取最高权为 \(\lambda\) 的不可约表。在 \(z\) 的普适主系列 \(I=i_B^G\Lambda\) 上，\(\Lambda=\overline{\mathbf Q}_\ell[T]\)。在 \(t\) 上以矩阵函数给投到 \(W_{-\lambda}\) 的投影，按闭轨等变延拓成 \(f\)，相应矩阵游程记为 \(F\)。记各个其它权的块为 \(f_\eta\)，在特殊权线上记 \(f_{-\lambda}=a\)。令 \[
+       D_0(X)=\prod_{\eta\ne-\lambda}\det(X-f_\eta),\qquad
+                             h=D_0(a).
+\] 因 \(h(t)=1\)，局部卷引理 128.1 使 \(D_0(F)/h\) 在相应开部只保留 \(i_{b_z,\sharp}^{\rm ren}\Lambda\otimes W_{-\lambda}\) 的局部化。这里使用 \(i_{b_z}^*\) 的左伴随。对给定靶，先从原源取 Hom，再对上同调取 \((\mathfrak m_t,F-1)\) 的局部化。
+
+在另一端按局部卷 (128.5)、命题 129.1，这一份有序分支在球级只计一次。转置在腿上给 \(W^\vee_\lambda\)，即权为 \(\chi^{-1}\) 的一条线。因此取 \(S\) 不变留下 \(\chi\) 坐标。由 (145.1) 线上的乘字因子为 \(\lambda(s^{-1})\)，因 \(\lambda\) 在余根格中，交换商修改为幺，不另生刚化比例。由局部卷 (129.4)， \[
+ \begin{aligned}
+ \mathscr T_\ell(\lambda)
+     &=\lambda(s^{-1})\sum_{[\beta']\in\mathscr E}
+              {\rm tr}\big(s^{-1}\mid M_\ell(\beta';\beta)[\chi]\big)\\
+     &=d_Y\,\lambda(s^{-1})\,{\rm tr}\big(s^{-1}\mid M_\ell[\chi]\big).
+ \end{aligned}                                                     \tag{146.4}
+\] 第二式用引理 145.1 及 (140.2)；求和按严格类去重。若某一候选没有出现，相应模取零，同构仍成立。由于 \(d\) 偶，式中交错号与几何次数的交错号相同。
+
+由 (144.1) 及共同有序值，两边在 (146.4) 的系数相同且非零。代入 (146.3)，逐 \(\chi\) 除去这个系数，乘 \(\chi(u)\) 后相加。\(Z\) 在虚模上作用平凡，故得 (146.1)。证毕。
+
+本章采用 R335、几何卷推论 88.2 和局部卷第一百二十八至一百三十章。

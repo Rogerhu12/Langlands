@@ -1,0 +1,72 @@
+\setcounter{chapter}{94}
+\chapter{一根反射上的两个 Euler 类}\label{L95-e22f93454518}
+
+本章求 (94.5) 随底变量变化的因子。记 \(\doteq\) 为差一个与全部变量 \((\xi,r)\) 无关的非零常数。先用 (92.3) 的几何坐标。虽然实际比较只需要某些正规化子，计算 (94.1)--(94.5) 本身在整个幂零锥上进行，无须事先给定两根轴。
+
+\section{秩一与两份旗位置}\label{L95-d0384163674b}
+
+取 \(A_c\) 的一根不可再除的相对简单根 \(\gamma\)。本章的高群取 \[
+          R=Z_{R_{\rm orig}}((\ker\gamma)^\circ),
+              \qquad D=D_c=Z_R(A_c).
+\] 本章 \(D\) 专指此最底准母。用 \(s\) 记反射或其在 \(R^\circ\) 内的代表，\(P=D U^+\) 为正旗，\(P^-=DU^-\) 为反旗。则 \(sPs^{-1}=P^-\)，可在 \(D\) 内再调 \(s\) 使之保持底三元组。记 \[
+ \begin{gathered}
+     \mathcal C={\rm IC}(\mathcal O,\mathcal E),\qquad
+     K=I_P\mathcal C,\qquad
+     \mathcal D=D_P K={\sf H}_{-\lambda}K[2d],\\
+     \mathfrak n_\pm=\operatorname{Lie} U^\pm,\qquad
+                  d=\dim\mathfrak n_- .
+ \end{gathered}
+\] 因 \(R\) 逐点固定 \((\ker\gamma)^\circ\)，\(N_R(A_c)/D\) 忠实作用于 \(\mathfrak a_c\)，逐点固定余维一子空间，故至多二阶。确已有连通反射 \(s\)，故该群及保支撑的 \(W\) 均为二阶。
+
+用 \(P^-\) 在 \(R/P\) 上的轨道过滤 \(\mathcal D\)。除了开位置 \(P^-P/P\) 和闭位置 \(sP\)，其它位置的贡献全零。为见此点，用 \href{https://arxiv.org/pdf/2308.11752\#page=15}{Dillery--Schwein，引理 2.3.1 及定理 2.5.1 证明中的逐层图}。给每个位置取代表 \(g\) 使 \(D\) 与 \({}^gD\) 含共同极大环面。若 \(P^-\cap{}^gD\) 在 \({}^gD^\circ\) 内给真旗，则先限制搬运后的底超尖系统即得零。否则 \({}^gD^\circ\) 的全部根均在 \(P^-\) 中，因正负根同时出现，只能在 \(D^\circ\) 中。维数相等迫使 \({}^gD^\circ=D^\circ\)。因此 \(g\) 正规化 \(A_c\)，仅有上述两种位置。即使 \(R\ne R^\circ D\)，这个论证也包含在其它开闭分量上的全部旗。
+
+\section{两份位置的映射}\label{L95-9dbb00defd75}
+
+在 \(x_0\in\mathcal N_D\) 处，省略统一移位和底系数，所求纤维为 \[
+     \{(x,gP):\ x\in x_0+\mathfrak n_-,
+              \ \operatorname{Ad}(g^{-1})x\in\mathcal O+\mathfrak n_+\}.
+\] 开位置写 \(g=k\in U^-\)。共轭后仍在 \(x_0+\mathfrak n_-\)，故条件等价于 \[
+                    x_0\in\mathcal O,\qquad x=\operatorname{Ad}(k)x_0.
+\] 因而纤维为 \(U^-\)，底系数为 \(\mathcal E_{x_0}\)。闭位置 \(gP=sP\)，条件等价于 \(x_0\in\mathcal O\)，此时整个 \(x_0+\mathfrak n_-\) 都允许。
+
+闭位置的系数由 \(s\) 搬运，选一份底系数同构识别。两份均为 \(D\) 等变的向量丛计算，开位置用指数坐标。幺根方向紧推前的移位都由 \([2d]\) 抵消，幺根的复取向给平凡取向系数；底超尖系数为干净延拓。由开闭三角和中间层消失，得到 perverse 短正合列 \[
+         0\longrightarrow\mathcal C
+            \xrightarrow{u_o}\mathcal D
+            \xrightarrow{p_c}\mathcal C\longrightarrow0.           \tag{95.1}
+\] 开位置的幺根坐标来自旗，附加缩放群不作用于它。闭位置的坐标来自 \(x-x_0\)，故有额外的缩放 \(a^{-2}\)。
+
+在开位置上，最底投影始终为 \(x_0\)，相应的底等变丛与低群原丛同构。确 \(kP\) 的代表 \(k\) 在 \(D\) 下作共轭变化，留下的右 \(P\) 因子正是同一个 \(D\) 作用。因此 \(u_o\) 上底多项式的左、右作用相同。按 (94.3)，\({\rm Hom}^0(\mathcal C,\mathcal D)\) 的两条基矢为伴随单位 \(u\) 和 \((D_PN_s)u\)。在 \(1,N_s\) 中比较多项式主项，满足两边多项式作用相同的仅有 \(1\) 的直线。故 \[
+           u_o\doteq u,\qquad p_c (D_P N_s)u\doteq 1_{\mathcal C}.    \tag{95.2}
+\] 第二式由 (95.1) 可见，因为投到闭位置为零的零次箭头仅有开位置那一条线。
+
+\section{零截面比较}\label{L95-cea41c2bec19}
+
+在 (94.1) 之后分别限制到旗 \(P,sP\)，得到两份到 \(\mathcal C[2d]\) 的箭头。对第一份，开位置的值为 \[
+                   e_o=\det(\operatorname{ad}b\mid\mathfrak n_-),
+                          \qquad b=\xi+r h_0 .
+\] 对第二份，开位置的值为零，整个箭头先经 \(p_c\) 再乘 \[
+                   e_c=\det(\operatorname{ad}b-2r\mid\mathfrak n_-).
+\] 确先限制 \(x=x_0\) 再限某一份旗，与一次限制到相应点相同。开位置中该点为 \(k=1\)，闭位置中为 \(x-x_0=0\)。将等变向量丛的紧支撑 Thom 类限制到零截面就是最高 Chern 类。第 2 节所述两种缩放恰给两个不同的行列式。闭位置是闭投影，故第二份确实先经 \(p_c\)，而非选定某一分裂再投影。这两项可在底开轨上检验，因第九十一章第 2 节已把底对象的全部端同态识别为该轨上的等变多项式。
+
+把单位 \(u\) 按 (94.2) 经 \(s\) 搬运后，在第二份旗的读数为 \(e_o(s\xi,r)\) 乘一非零常数。另一方面，在 (94.5) \[
+            a_s=J_s c_s=N_s c_s-(k_s r/\gamma)c_s
+\] 中，第二项在闭位置贡献零，第一项由 (95.2) 贡献 \(e_c c_s\) 乘一非零常数。由此得 \[
+               c_s(\xi,r)\doteq
+           \frac{\det(\operatorname{ad}b\mid\mathfrak n_+)}
+                {\det(\operatorname{ad}b-2r\mid\mathfrak n_-)} .     \tag{95.3}
+\]
+
+写 \(A_c\) 权 \(j\gamma\)，\(j>0\) 的各份底 \(\mathfrak{sl}_2\) 串为 \({\rm Sym}^m\) 重 \(a_{j,m}\)。负权上有相同的串。设 \(x=\gamma(\xi)\)。对每份串，(95.3) 的相应因子为 \[
+         \prod_{\ell=-m,-m+2,\ldots,m}
+              \frac{jx+\ell r}{-jx+(\ell-2)r}
+                  =(-1)^{m+1}\frac{jx-mr}{jx+(m+2)r}.
+\] 故可把 \(c_s\) 的首项系数归一为一，写成 \[
+             C_s(\xi,r)=
+              \prod_{j,m}\left(\frac{jx-mr}{jx+(m+2)r}\right)^{a_{j,m}} .
+                                                                    \tag{95.4}
+\] 反射的两次搬运之积只差一个常数，因为 \(s^2\) 在底群中，而底系数不可约。按 (94.5) 及纯元平方关系， \[
+                 C_s(\xi,r)C_s(s\xi,r)
+                         =\frac{x^2}{x^2-k_s^2r^2}.                  \tag{95.5}
+\] 两边之比是常数，令 \(x\) 趋于无穷便知常数为一。特别在 \(r\ne0\) 时，(95.4) 在 \(x=0\) 恰有一阶零，故 \(J_s C_s\) 在零点的右 PBW 系数均有限，取该点时只余一非零纯量项。对广义权空间的作用仍须按矩阵代入。这里的检验只使用几何端代数，并不规定实际自交织的单向常数。
+
+本章对应 R103。

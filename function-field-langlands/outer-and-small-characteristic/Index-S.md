@@ -1,6 +1,6 @@
 # S · Strict parameters / 严格参数
 
-[Arthur volumes](../) · [All series](../notes/) · 81 numbered research notes
+[Arthur volumes](../) · [All series](../notes/) · 82 numbered research notes
 
 ## S001 – S050
 
@@ -55,7 +55,7 @@
 - [S049](S049-outer-Igusa-highest-Hecke.md) · 任意野拆群上 Igusa 移动腿的单处球有限生成
 - [S050](S050-outer-Igusa-parameters.md) · 任意固定 Igusa 资料下的扭球值及其 Weil 参数
 
-## S051 – S081
+## S051 – S082
 
 - [S051](S051-outer-elliptic-Igusa-finiteness.md) · 任意图上的算术椭圆收缩与盘外真空有限性
 - [S052](S052-rigid-basic-alignment.md) · 任意图下基本层与刚性内扭的逐处对齐
@@ -88,3 +88,4 @@
 - [S079](S079-weighted-stabilization.md) · 正则盘上带字符的平移与稳定化
 - [S080](S080-regular-HP-spectrum.md) · 同一正则盘在几何矩阵中的迹及其全部中心
 - [S081](S081-neutral-strict-factor.md) · 正则盘、有效乘字和严格公共因子的一维性
+- [S082](S082-rigid-regular-Igusa.md) · 正则盘与任意基本盘并存的刚性权重

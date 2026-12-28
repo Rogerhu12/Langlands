@@ -1,0 +1,10 @@
+{
+  "source": "root/R363-check-pdet.py",
+  "sha256": "14a8e8f04eb0c9bf5e0bbb21034ee421ecd3b24aa878f49e99fcff323c61acf0",
+  "output": "R363-check-pdet.txt",
+  "exit": 0,
+  "seconds": 3.953,
+  "python": "3.12.9",
+  "numpy": "2.1.2",
+  "sympy": "1.13.3"
+}

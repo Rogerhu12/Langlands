@@ -1,0 +1,10 @@
+{
+  "source": "local_packets/bridge_cert.py",
+  "sha256": "9e542eb07a01a33424755e4458fd80d1a922f1f70f2b3e35b8ea4d7c55bfe8f2",
+  "output": "bridge_cert.txt",
+  "exit": 0,
+  "seconds": 0.078,
+  "python": "3.12.9",
+  "numpy": "2.5.5",
+  "sympy": "1.13.3"
+}

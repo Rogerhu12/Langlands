@@ -1,0 +1,1511 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr,booktabs}
+\usepackage{mathpazo}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,BoldFont=*-bold,BoldItalicFont=*-bolditalic]
+\usepackage[unicode=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183148}\definecolor{sea}{HTML}{00665A}\definecolor{slate}{HTML}{455E6B}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={A converse theorem for GL(2) over number fields with variable root numbers and conductors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}A converse theorem for $\mathrm{GL}_2$ over number fields}
+\fancyhead[R]{\footnotesize\color{slate}Root numbers and conductors}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \enspace $\cdot$ \enspace 28 December 2026}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\linespread{1.045}\raggedbottom
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=1.8em,itemsep=3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}\newcommand{\A}{\mathbb A}
+\newcommand{\Oo}{\mathcal O}\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ad}{\operatorname{Ad}}\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\rad}{\operatorname{rad}}\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\eps}{\varepsilon}
+\newcommand{\ca}{\mathcal A}\newcommand{\cb}{\mathcal B}\newcommand{\cd}{\mathcal D}
+\newcommand{\ce}{\mathcal E}\newcommand{\cf}{\mathcal F}\newcommand{\cg}{\mathcal G}
+\newcommand{\ch}{\mathcal H}\newcommand{\ci}{\mathcal I}\newcommand{\cj}{\mathcal J}
+\newcommand{\ck}{\mathcal K}\newcommand{\cl}{\mathcal L}\newcommand{\cm}{\mathcal M}
+\newcommand{\cp}{\mathcal P}\newcommand{\cq}{\mathcal Q}\newcommand{\crr}{\mathcal R}
+\newcommand{\cs}{\mathcal S}\newcommand{\ct}{\mathcal T}\newcommand{\cu}{\mathcal U}
+\newcommand{\cv}{\mathcal V}\newcommand{\cw}{\mathcal W}
+\newcommand{\one}{\mathbf1}\newcommand{\tf}{\mathrm{fin}}
+\newcommand{\T}{\mathbb T}\newcommand{\ph}{\varphi}
+\newcommand{\vpi}{\varpi}\newcommand{\wh}{\widehat}
+\newcommand{\vv}{\widetilde}
+\newcommand{\matt}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\textsc{Automorphic forms \quad Research draft \quad 28 December 2026}\par}
+\vspace{12pt}
+{\LARGE\bfseries\color{ink}A converse theorem for $\mathbf{GL}_2$ over number fields\\[4pt]
+with variable root numbers and conductors\par}
+\vspace{8pt}
+{\small\itshape AI-generated manuscript. The proposed proof awaits independent review.\par}
+\end{center}
+\begin{abstract}
+We propose a converse theorem over arbitrary number fields for unitary
+generic data. We allow an independent root number for every Hecke twist
+unramified on a fixed finite set, and a divisibility condition on the
+conductors up to an unknown common positive real factor. The main step is a
+support theorem for a Whittaker distribution at infinity. Two families of
+norm levels, related by the Weyl transform, force rational support with
+exponential decay in the denominators. They also force the common scale to
+be rational. Fourier analysis on the id\`ele class group then gives a single
+translation per finite unit character. A matrix identity makes these
+translations and their scalar multipliers constant on a smaller family.
+We deduce weak automorphy by gluing two Whittaker sums.
+\end{abstract}
+\section{The question and the proposed theorem}\label{s:intro}
+Let $F$ be a number field, $\A$ its ad\`ele ring, and $\psi$ a standard nontrivial
+additive character of $\A/F$, obtained by the trace from $\Q$. Let
+$\pi=\bigotimes'_v\pi_v$ be a restricted tensor product of irreducible, unitary, generic
+representations of $\GL_2(F_v)$, spherical almost everywhere. Its central character
+$\omega$ is assumed trivial on $F^\times$. Write
+\[
+ \Lambda(s,\pi\otimes\chi)=\prod_v L(s,\pi_v\otimes\chi_v),\qquad
+ \eps(s,\pi\otimes\chi)=\prod_v\eps(s,\pi_v\otimes\chi_v,\psi_v)
+\]
+in the usual unitary convention, including all archimedean factors in $\Lambda$.
+A twist of a representation is by the indicated character of the determinant.
+The standard conductor, including the contribution of the different, is encoded in
+the $s$-dependence of $\eps$.
+
+Fix a finite set $S$ of finite places. Write $U_S=\prod_{v\in S}\Oo_v^\times$,
+embedded in the finite id\`eles with ones elsewhere.
+An \emph{allowed} character is a unitary id\`ele class character trivial on $U_S$.
+
+\begin{theorem}\label{th:main}
+For each allowed $\chi$ suppose that the completed $L$-functions for
+$\pi\otimes\chi$ and $\vv\pi\otimes\chi^{-1}$ converge absolutely in a
+right half-plane, are entire of finite order and satisfy
+\begin{equation}\label{e:fe}
+ \Lambda(s,\pi\otimes\chi)=
+ c_\chi \lambda_\chi^{s-1/2}\eps(s,\pi\otimes\chi)
+                \Lambda(1-s,\vv\pi\otimes\chi^{-1})
+\end{equation}
+with $c_\chi\ne0$, $\lambda_\chi>0$. Suppose there is an $a_*>0$ such that
+\begin{equation}\label{e:lattice}
+                 \lambda_\chi\in a_*\Z_{>0}\qquad\text{for every allowed }\chi .
+\end{equation}
+No compatibility of the root numbers is assumed.
+Then $a_*$ is rational. There is a unique isobaric automorphic representation
+$\Pi$ of $\GL_2(\A)$ equal to $\pi$ at all archimedean and almost all finite
+places. At every finite place $v$ we have
+\[
+ L(s,\Pi_v\otimes\nu)=L(s,\pi_v\otimes\nu)
+\]
+for every quasicharacter $\nu$ if $v\notin S$ and for every unramified $\nu$
+if $v\in S$. In particular there is local isomorphism wherever $\pi_v$ is
+spherical, and at each non-supercuspidal place outside $S$.
+All completed functions for the allowed twists agree. If $S$ is empty
+then $\Pi$ is cuspidal.
+\end{theorem}
+
+In the standard convention $\eps(s)=\eps(1/2)N^{1/2-s}$ the
+conductor occurring in \eqref{e:fe} is $N/\lambda_\chi$. Thus
+\eqref{e:lattice} includes an arbitrary common positive rescaling of
+the standard conductors. It also allows conductors dividing a fixed
+multiple of $\Nm(\mathfrak f_\chi)^2$, where $\mathfrak f_\chi$ is the
+conductor of the character. Indeed the expected exponent is exactly
+$2\ord_v(\mathfrak f_\chi)$ at spherical places, apart from the fixed
+different term, and at any remaining place the same formula holds
+for sufficiently high conductor by the ramification filtration.
+The finitely many possible discrepancies cost a fixed denominator.
+
+Booker \cite{Booker} treats arbitrary root numbers in a classical setting
+over $\Q$. For global fields Agarwal and Krishnamurthy
+\cite[Theorem 1.1]{AK} take $S$ to be the ramification set of $\pi$,
+$\lambda_\chi=1$, and require the extra multiplier to be unchanged by
+every twist unramified at all finite places in the number field case.
+This includes characters nontrivial on the archimedean norm-one group.
+Our result is restricted to number fields and assumes local unitarity.
+Li and Zhang \cite{LZ} reduce the set of twists in a different direction,
+using the precise functional equations for unramified twists over number
+fields other than $\Q$ and imaginary quadratic fields.
+We still require the allowed characters with general infinity type.
+
+\paragraph{Organisation.}
+We extract a family of distributions from the functional equations
+in Section~\ref{s:fourier}. The main analytic step,
+Sections~\ref{s:lie}--\ref{s:grid}, takes place in $E=F\otimes_\Q\R$.
+To indicate the point, take $F$ imaginary quadratic.
+The distribution is then supported on circles. After additive periodisation,
+an arc can meet many translates of other circles. For fixed rational scale, the possible translates at an
+irrational point are constrained by a linear equation. In higher degree this
+equation is replaced by a polynomial whose leading part is a derivative of the
+field norm. The differential operator attached to it imposes an incompatible
+constraint on the transformed distribution. We need a quantitative argument,
+since infinitely many translates occur in a periodisation.
+
+Section~\ref{s:monomial} uses the resulting decay to show that the phase, on each
+fixed character of the finite units, acts by translation and a scalar. Section~\ref{s:finite}
+uses a rational matrix relation to make these translations and scalars
+the same on a smaller family of unit characters. This step works even if
+the first spherical coefficients vanish on entire ray classes.
+Section~\ref{s:finish} constructs the automorphic representation and
+compares its local factors.
+
+\section{Mellin inversion and two support conditions}\label{s:fourier}
+Put $Y=E^\times$ and $Y^1=\{y\in Y:|N(y)|=1\}$, where $N$ is the signed
+norm polynomial, the product of all $d=[F:\Q]$ embeddings with both members of
+each complex pair. Let $U=\prod_{v<\infty}\Oo_v^\times$, and let
+\[
+ \mathcal C=F^\times\backslash\A^\times,\quad
+ K=\ker(|\cdot|\colon\mathcal C\to\R_{>0}),\quad
+ s(r)=(r^{1/d},1_f).
+\]
+The compact group $K$ has probability Haar measure. We extend its characters to
+$\mathcal C$ by setting $\chi(s(r))=1$. Write
+\[
+   a(y)=\matt y001,\qquad n(b)=\matt 1b01,\qquad
+   w=\matt 01{-1}0 .
+\]
+In the Kirillov model $a(y)$ acts by $g(x)\mapsto g(xy)$,
+and $n(b)$ by multiplication by $\psi(bx)$. We use smooth vectors at infinity,
+in the smooth Fr\'echet globalisation, and the smooth restricted tensor product
+at finite places. We refer to \cite{JL}, \cite[Section 3.2]{MV} and
+\cite[Sections 2--3]{AK} for the local models and zeta integrals. We regard
+vectors as their functions on the diagonal in the Whittaker model.
+For an archimedean vector $v$ and a finite vector $f$, define
+\begin{equation}\label{e:D}
+ D_y(v,f)=\sum_{\alpha\in F^\times} v(\alpha y_\infty) f(\alpha y_f),
+ \qquad D=D_1,\qquad R=D\circ\pi(w),\qquad T_f(v)=R(v,f).
+\end{equation}
+The same notation is used on finite sums of simple tensors.
+We use the distribution $T_f$ only for $f$ fixed by $a(U_S)$.
+In this section and up to the end of Section~\ref{s:monomial},
+$f$ will always satisfy this condition.
+The functional $D$ is invariant by the rational upper triangular group, by
+reindexing and the triviality on rational points of $\omega$ and $\psi$.
+
+\subsection{Convergence and the multiplier}
+The finite functions occurring here vanish unless the fractional ideal $(y_f)$
+has a bounded denominator. We use the convention $(y_f)=\prod_v\mathfrak p_v^{\ord_v y_v}$.
+For a fixed $f$ there is an integral ideal $\mathfrak d$ and an open subgroup
+$J\subset U$ such that $f$ is $J$-invariant,
+\begin{equation}\label{e:finbound}
+ f(z)\ne0\ \Longrightarrow\ \mathfrak a=\mathfrak d(z)\text{ is integral},
+ \qquad |f(z)|\ll (1+\Nm\mathfrak a)^C
+ \quad\text{on this support}.
+\end{equation}
+At the finitely many exceptional places the support property follows from smoothness
+under the upper unipotent group. The polynomial bound in the ideal norm follows
+either from the local zeta integral with the finitely many unit characters, or from
+the usual asymptotic expansion of a Kirillov function at zero. At a spherical place
+with unramified additive character, the vector with value one at one has values
+$q_v^{-j/2}\sum_{r=0}^j\alpha_v^r\beta_v^{j-r}$ at $\vpi_v^j$ for $j\ge0$
+and vanishes for $j<0$. Here $\alpha_v,\beta_v$ are the Satake parameters.
+Their absolute values are less than $q_v^{1/2}$ by generic unitarity, which gives
+\eqref{e:finbound} on the restricted product.
+
+On a compact set of representatives for $y\in K$ the indices $\alpha$ in
+\eqref{e:D} belong to a finite union of fractional ideals. On these indices
+$\Nm\mathfrak a\ll(1+\max_i|\alpha_i|)^d$.
+The archimedean function and all its invariant derivatives decrease to arbitrary
+order in $1+\max_i|\alpha_i|$, as follows also from \eqref{e:rapid} below.
+Thus $D_\bullet(v,f)$ is smooth on $K/J$ and depends continuously there on
+$v$. By the unit theorem the quotient is a finite union of compact real tori.
+
+\begin{lemma}\label{l:mult}
+For $\lambda\in a_*\Z_{>0}$ define functionals on smooth tests on $K/U_S$
+invariant under some open subgroup of $U$ by
+\[
+      \cu_\lambda(\chi^{-1})=c_\chi^{-1}\one_{\lambda_\chi=\lambda}
+             \qquad(\chi\in\wh{K/U_S}).
+\]
+Each is bounded by the sum of the absolute Fourier coefficients of the test.
+We have
+\begin{equation}\label{e:allscales}
+           T_f(v)=\sum_{\lambda\in a_*\Z_{>0}}
+           \cu_\lambda\big(t\longmapsto D_{s(\lambda)t}(v,f)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Twisting by $|\cdot|^{\ii t}$ shifts $s$ and leaves $\lambda_\chi$
+unchanged. We use the character trivial on the real splitting for each
+$\chi\in\wh{K/U_S}$. Since $\pi$ is unitary the dual completed function
+at $\bar s$ is the complex conjugate of the original one at $s$.
+At a nonzero value on the critical line \eqref{e:fe} gives $|c_\chi|=1$.
+This proves the bound and defines the functionals consistently.
+
+For a Whittaker vector $W$ with restrictions $v,f$ put
+$\vv W(g)=W(w\,{}^t g^{-1})$. Consider on $\mathcal C$ the two sums
+\[
+       A(y)=\sum_{\alpha\in F^\times} W(a(\alpha y)),\qquad
+       B(y)=\sum_{\alpha\in F^\times}\vv W(a(\alpha y^{-1})).
+\]
+Thus $A(t)=D_t(v,f)$ and $B(1)=R(v,f)$. Both functions are $U_S$-invariant.
+For $B$ use the identity $\vv W(g)=\omega(\det g)^{-1}W(gw)$ and
+the commutation rule $wa(z)=z a(z^{-1})w$. The Mellin transforms with
+kernel $\chi(y)|y|^{s-1/2}$ unfold in a right and a left half-plane,
+respectively, to the products of local zeta integrals at
+$(s,\chi)$ and $(1-s,\chi^{-1})$.
+In the normalisation
+\[
+ \Phi_v(s,W_v,\chi_v)=
+ \frac{\int_{F_v^\times}W_v(a(x))\chi_v(x)|x|_v^{s-1/2}\,\dd^\times x}
+ {L(s,\pi_v\otimes\chi_v)}
+\]
+the local functional equation reads
+\[
+ \Phi_v(1-s,\vv W_v,\chi_v^{-1})=
+ \eps(s,\pi_v\otimes\chi_v,\psi_v)\Phi_v(s,W_v,\chi_v).
+\]
+Any signs caused by choosing the other representative of the Weyl element
+cancel in the global product by the product formula for characters at $-1$.
+We use \cite[Theorems 2.18, 5.15 and 6.4]{JL}, using also the proof of
+Theorem 5.15, Lemma 5.15.1 and the complex Tate integral for the real
+discrete series, and \cite[(2.5)]{AK}. The normalised
+integrals are entire and almost all equal to one. Consequently the transform
+of $A$ equals $c_\chi\lambda_\chi^{s-1/2}$ times that of $B$.
+
+Here is the contour argument. First use maximal compact finite vectors at infinity.
+The archimedean normalised integrals have finite order in every finite strip
+by the local formulas (finite sums of shifted gamma products divided by the
+local gamma product). The finite quotients are Laurent polynomials in $q_v^s$.
+On a sufficiently far right line the unfolded integrals for $A$ have rapid
+vertical decay by invariant differentiation. On a far left line use $B$.
+Absolute convergence on the two lines follows from \eqref{e:finbound} and
+the local archimedean asymptotics, or directly from the convergence domains
+of the zeta integrals. Phragm\'en--Lindel\"of applied also after multiplication
+by any polynomial gives rapid vertical decay throughout. Mellin inversion
+in the norm variable at $\lambda_\chi$ on the first side and at one
+on the second gives
+\[
+ \int_K A(s(\lambda_\chi)t)\chi(t)\,\dd t
+                =c_\chi\int_K B(t)\chi(t)\,\dd t .
+\]
+Both functions have absolutely convergent Fourier series on a common
+quotient by a sufficiently small open subgroup of $U$ containing $U_S$.
+Sum the coefficients of $B$ to evaluate it at one, grouping them by
+$\lambda_\chi$. This proves \eqref{e:allscales} for maximal compact
+finite vectors at infinity. The estimates in the next lemma show absolute
+convergence of the right hand side and its continuity on all smooth
+vectors, independently of this identity. Density completes the proof.
+\end{proof}
+
+
+\subsection{Estimates on the norm levels}
+For $a>0$ denote by $\cs_a$ the set $\{y\in Y: |N(y)|=a\}$. We call these
+sets norm levels. Tangential derivatives are taken in log and angle
+coordinates on the $Y^1$-torsor $\cs_a$. Let $X(y)=1+\max_i|y_i|$.
+For an integer $m\ge0$ put
+\[
+ \|h\|_{m,c}=
+ \sup_{|N(y)|\ge c}X(y)^m\max_{|\nu|\le m}|L^\nu h(y)| ,
+\]
+where $L$ are invariant coordinate derivatives on $Y$. On a fixed compact
+coordinate patch of $Y^1$ we use the Fourier algebra norm
+$\|g\|_{\mathrm A}=\|\wh g\|_{L^1(\wh{Y^1})}$ for the extension by zero.
+The Fourier transform is in the multiplicative coordinates.
+
+\begin{lemma}\label{l:levels}
+Fix $f$ as in \eqref{e:finbound}. With $B=\Nm\mathfrak d$,
+\[
+ T_f(h)=\sum_{j\ge1} T_{f,j}(h|_{\cs_{a_*j/B}})
+\]
+on all smooth vectors, with absolute convergence. In particular there are
+no normal derivatives or additional functionals at coordinate hyperplanes.
+Take a sufficiently small fixed relatively compact neighbourhood $Q$ of one
+in $Y^1$. Uniformly for $x\in\cs_{a_*j/B}$ and $g$ supported in $xQ$,
+\begin{equation}\label{e:wien}
+ |T_{f,j}(g)|\ll_f (1+j)^C\|g(x\,\cdot)\|_{\mathrm A}.
+\end{equation}
+Also $|T_f(h)|\ll_f\|h\|_{m,a_*/B}$ for some $m$. When $\mathfrak d$
+and the bound on the values in \eqref{e:finbound} are fixed, these estimates
+hold with a further factor at most $[U:J]$ and constants independent of $J$.
+\end{lemma}
+\begin{proof}
+In the right side of \eqref{e:allscales} group terms by the scale
+$\lambda=a_* n$ and $\mathfrak a=\mathfrak d(\alpha t_f)$. When
+$n\Nm\mathfrak a=j$, the argument of the archimedean factor has
+absolute norm $a_*j/B$. There are at most $j$ possible positive integers $n$.
+Choose $z_f$ with $\mathfrak d(z_f)=\mathfrak a$ and shrink $Q$ until
+$Q^{-1}Q\cap\Oo_F^\times=\{1\}$. Then the map
+\[
+   (u,z)\longmapsto [(xu,z_f z)]/s(\lambda)\in K,\qquad (u,z)\in Q\times U
+\]
+is injective. Indeed an identification must come from a global unit.
+For input supported on $xQ$ in this level, the contribution of this ideal to
+the sum is precisely $g(xu)f(z_f z)$ in this coordinate patch, extended by
+zero. The Fourier integral for a character of $K$ is therefore a product of
+the two Fourier integrals, times a fixed Haar constant and a number of modulus
+one.
+
+There are at most $[U:J]$ finite unit characters to consider. For each one,
+the possible archimedean restrictions to $Y^1$ lie in a translate of the
+annihilator of $\Oo_F^\times$, a discrete subgroup $\Gamma$ of $\wh{Y^1}$.
+Each occurs at most the class number of $F$ times. To sum the absolute values
+over any translate of $\Gamma$, multiply the test on $Y^1$ by a fixed smooth
+compact cutoff $\beta$ equal to one on $\overline Q$. Fourier convolution bounds
+this sum by
+\[
+  \|g(x\,\cdot)\|_{\mathrm A}
+   \sup_{\xi\in\wh{Y^1}}\sum_{\gamma\in\Gamma}|\wh\beta(\xi\gamma)|
+   \ll_Q\|g(x\,\cdot)\|_{\mathrm A}.
+\]
+The last bound follows from rapid decay and uniform separation. The number of
+ideals of norm at most $j$ is polynomially bounded, proving \eqref{e:wien}.
+
+A fixed number of derivatives bounds the Fourier algebra norm on this chart.
+On $\cs_{a_*j/B}\cap\{X\le T\}$, all inverse coordinates have size at most
+$BT^{d-1}/a_*$. The number of translates of $Q$ required there is
+$O_B((1+\log T)^d)$ by log coordinates, with bounded overlap and a partition
+of unity of uniformly bounded derivatives. Also $j\le BT^d/a_*$. Summing dyadically
+in $X$ proves the bound by $\|h\|_{m,a_*/B}$ for $m$ sufficiently large.
+The same estimates give convergence in the absolute Fourier norm before
+applying $\cu$, so the formula applies to the full vector, including its
+behaviour near the axes.
+\end{proof}
+
+\subsection{A second family of norm levels}
+Choose a coset $b_0+\cb$ of a fractional ideal in $F$, not containing
+zero, with the following local requirements.
+\begin{itemize}
+\item Outside $S$, $\pi_v(n(-b))$ fixes the local factors of $f$
+for every $b$ in the coset.
+\item At $v\in S$, $\ord_v b$ is a fixed sufficiently negative integer
+that $\pi_v(\bar n(-1/b))$ fixes the local factors of $f$, where
+$\bar n(c)=\matt 10c1$.
+\end{itemize}
+Only finitely many conditions differ from integrality. Additive approximation
+gives the coset, choosing an extra congruence at a good place if $S$ is empty.
+Let $\Lambda$ be the trace-dual of $\cb$. For $u\in C^\infty(E/\Lambda)$ put
+\begin{equation}\label{e:G}
+     G(u,h)=T_f\big(\psi_\infty(b_0\,\cdot)\,u\,Hh\big),
+                    \qquad H=\pi_\infty(w).
+\end{equation}
+This product is well defined on smooth vectors. Expand $u$ in its Fourier
+series. After the modulation, each term acts by an upper unipotent and its
+smooth seminorms grow at most polynomially with $|b|_*=\max_i|b_i|$.
+
+\begin{lemma}\label{l:other}
+There are integers $B',m,s\ge1$ such that $G(u,h)$ depends only on the
+restrictions of $h$ to $\cs_{a_*j/B'}$ for $j\ge1$ and
+\begin{equation}\label{e:Gbound}
+                |G(u,h)|\le C\|u\|_{C^s(E/\Lambda)}\|h\|_{m,a_*/B'} .
+\end{equation}
+These assertions hold on all smooth vectors.
+\end{lemma}
+\begin{proof}
+For $b\in b_0+\cb$, put $u_b(y)=\psi_\infty((b-b_0)y)$. Write
+\[
+ n(b)w=L_b n(-1/b),\qquad L_b=\bar n(1/b)\diag(-b,-b^{-1}).
+\]
+Since $R$ is invariant under lower triangular rational matrices,
+\[
+ G(u_b,h)=T_{\pi_f(L_b^{-1})f}\big(\psi_\infty(-\,\cdot\,/b)h\big).
+\]
+At $S$ the finite vector on the right is the action of a diagonal on $f$
+since $\bar n(-1/b)$ fixes it. Its unit type there is trivial, and its
+support bound is independent of $b$ by the prescribed valuations and
+unitarity of the central character. Outside $S$ we have
+$L_b^{-1}=n(-1/b)w^{-1}n(-b)$, so the effect is a fixed Weyl operator
+followed by multiplication by an additive character. This preserves a
+fixed lower bound for valuations and a fixed polynomial bound for values
+after the Weyl action. Thus the same $B'$ works for every $b$.
+
+The extra unit index in Lemma~\ref{l:levels} is polynomial in $1+|b|_*$.
+Indeed the multiplier outside $S$ on this support is fixed by units
+congruent to one modulo the product of a fixed integral ideal and the
+integral numerator ideal of $(b)$. The latter has norm
+$O((1+|b|_*)^d)$. Also $|N(b)|$ is bounded below on this coset, so the
+inverse archimedean coordinates of $b$ have polynomial growth.
+Differentiating the archimedean multiplier costs only a polynomial in
+$X(y)$ and $1+|b|_*$. Summation against the rapidly decreasing Fourier
+coefficients of $u$ proves the assertion.
+\end{proof}
+
+\section{Differential operators and decay at infinity}\label{s:lie}
+Write $d=[F:\Q]$. On the real algebra $E$ use the $d$ embedding coordinates
+$y_1,\ldots,y_d$, with conjugate pairs at complex places. Their differentials are
+independent after complexification. In particular the derivatives in a conjugate
+pair are the two Wirtinger derivatives. Write
+\[
+ |y|_*=\max_i |y_i|,\quad N(y)=\prod_i y_i,\quad
+ Q_M=\{y\in E^\times: M^{-1}\le |y_i|\le M\text{ for every }i\}.
+\]
+The signed polynomial $N$ is defined over $\Q$ on the rational vector space $F$.
+The representation and the ground field are fixed.
+
+\subsection{The symbol}
+We work on the smooth vectors in the archimedean Kirillov model, with
+$H=\pi_\infty(w)$. For unitary generic representations its Hilbert norm can be
+normalised as the $L^2(E^\times,\dd^\times y)$ norm. The model contains
+$C_c^\infty(E^\times)$ and the smooth topology is given by the norms of words in
+the Lie algebra. We use the standard properties of
+\cite[Section 3.2, especially (3.8) and Section 3.2.5]{MV} and \cite{JL}. They apply also at a real place
+with discrete series, using the two components of $\R^\times$ for the full group.
+Let $M_i$ denote multiplication by $y_i$ on smooth vectors and set
+\[
+                      D_i=H^{-1} M_i H.
+\]
+The $D_i$ commute. Their principal symbols in the convention
+$\partial_{y_i}\mapsto\eta_i$ are
+\begin{equation}\label{e:symbol}
+                      \sigma_2(D_i)=\kappa^{-2} y_i\eta_i^2,
+                \qquad \psi_\infty(y)=\exp\big(\kappa\sum_i y_i\big),
+                \qquad \kappa=\pm 2\pi\ii .
+\end{equation}
+Indeed in the $i$th copy of the complexified $\mathfrak{sl}_2$, the upper
+generator $e_i$ acts by $\kappa M_i$ and the coroot $h_i$ acts by
+$2y_i\partial_{y_i}$ plus a scalar. The Casimir $h_i^2-2h_i+4 e_i f_i$
+acts by a scalar. Solving for the lower generator $f_i$ gives principal part
+$-\kappa^{-1}y_i\partial_{y_i}^2$ on $E^\times$. Conjugating $e_i$ by $w$ gives
+$-f_i$. Each fixed Lie generator is a sum of Laurent monomials times invariant
+derivatives of order at most two.
+
+\subsection{Quantitative test functions}
+Write $p_k$ for the maximum of the Hilbert norms of words of length at most $k$
+in a fixed basis of the Lie algebra, including the identity. Let $L$ range over
+the invariant coordinate derivatives of the multiplicative Lie group $E^\times$.
+For fixed $j$, Sobolev embedding in log and angle coordinates gives
+\begin{equation}\label{e:sob}
+ \max_{|a|\le j}\|L^a v\|_\infty\le C_j p_{j+d+2}(v).
+\end{equation}
+Apply this to $M_i^k v$ and use the product rule for moving $L$ past $M_i^k$.
+After increasing $C_j$ we obtain
+\begin{equation}\label{e:rapid}
+ \sup_{y\in E^\times}(1+|y|_*)^k\max_{|a|\le j}|L^a v(y)|
+ \le C_j^{k+1}(1+k)^j p_{k+j+d+2}(v).
+\end{equation}
+
+In real linear coordinates we use compact cutoffs of Gevrey order two.
+Their derivatives of order $k$ are bounded by $C^{k+1}(k!)^2$. For example
+start with $\exp(-1/t)$ on $t>0$, extended by zero, take a product with its
+reflection, integrate and rescale. The derivative bound follows by Cauchy's
+estimate on a disc of radius $t/3$ and maximisation of $t^{-k}\exp(-c/t)$.
+We obtain cutoffs on boxes by products.
+
+\begin{lemma}\label{l:gevrey}
+Suppose $h$ is a smooth compact test supported on $Q_{C M^C}$, $M\ge2$, with
+\begin{equation}\label{e:test}
+ \max_{|a|\le k}\|\partial^a h\|_\infty
+ \le B(C M)^{C(k+1)}(k!)^C\quad(k\ge0).
+\end{equation}
+For either $H$ or $H^{-1}$, any fixed $j$, and suitable $C_1,C_2>0$, we have
+\[
+ \max_{|a|\le j}|L^a (H^{\pm 1}h)(y)|
+ \le B(C_1 M)^{C_1}
+ \exp\left(-\left(\frac{|y|_*}{(C_1 M)^{C_1}}\right)^{1/C_2}\right).
+\]
+For a fixed compactly supported Gevrey test $h_0$, the function $H^{\pm1}h_0$
+satisfies the derivative bound \eqref{e:test} on $Q_M$, with $B=1$ after
+increasing $C$.
+\end{lemma}
+\begin{proof}
+Every Lie word of length $k$ expands into at most $C^{k+1}(k!)^C$ terms
+with coefficients bounded by the same expression, each a Laurent monomial of
+total absolute exponent at most $Ck$ times an invariant derivative of order
+at most $2k$. Indeed, moving the invariant derivatives past the monomials
+one generator at a time, each of the at most two derivatives at a step
+introduces at most a linear factor in the length. Conversion between linear
+and invariant derivatives on the box has the same bounds, with a further
+factor $(CM)^{C(k+1)}$. Integration over the box in multiplicative measure
+therefore gives
+\[
+ p_k(h)\le B(C' M)^{C'(k+1)}(k!)^{C'}.
+\]
+This remains true after $H$ or $H^{-1}$ since $w$ is a fixed unitary operator
+and acts by a fixed change of generators. Apply \eqref{e:rapid}, choosing $k$
+to be the integer part of a small positive power of $|y|_* /(C'M)^{C'}$
+with $C'$ increased if necessary. For the last assertion, bound the invariant
+derivatives by the same argument with a fixed number of additional derivatives
+for Sobolev embedding. Then convert to linear derivatives on $Q_M$.
+\end{proof}
+
+We will apply \eqref{e:test} with $M=R^\tau$ and with $B$ a fixed power of
+$R$. Products with a fixed number of Laurent polynomials of bounded degrees
+and coefficients polynomial in $R$ change $B$ by at most a fixed power of
+$R$. We may also take fixed order derivatives and multiply by
+$\rho(N(\xi)-a)$ for a fixed compact Gevrey cutoff $\rho$, uniformly in
+$a\in\R$. For the latter claim the product and chain rules use only derivatives
+of a fixed polynomial on the box. The exponent $C$ can be chosen for the entire
+finite list of operations before $\tau$ is chosen.
+
+\section{The norm polynomial and the two alternatives}\label{s:norm}
+We now prove the following support statement for the fixed finite vector $f$.
+For $y\in F$ write $\operatorname{den}(y)$ for the least positive integer
+$q$ such that $qy\in\Oo_F$.
+
+\begin{theorem}\label{th:atomic}
+The common scale $a_*$ is rational. On every relatively compact open
+subset of $Y$, the distribution $T_f$ is an
+absolutely convergent sum of point masses at elements of $F^\times$. On
+compact subsets, its coefficients satisfy
+\begin{equation}\label{e:decay}
+                       |b_y|\le C\exp(-c\operatorname{den}(y)^\beta)
+\end{equation}
+for some $c,\beta>0$. In particular there are no derivatives of point masses.
+\end{theorem}
+
+We allow $d=1$ in the scale argument.
+Work in an open bounded box in $E$ with closure in $Y$, on which the
+projection to $E/\Lambda$ is injective even on a slightly larger box. We
+use a fixed $\Z$-basis of $\Lambda$ for linear coordinates in this section.
+These coordinates are rational with respect to $F$. For $y\in E$ put
+\[
+  (y^\#)_i=\prod_{j\ne i} y_j,\qquad
+  \tr(cy^\#)=\sum_i c_i\prod_{j\ne i}y_j .
+\]
+This polynomial is rational for $c\in F$, as is seen by differentiating
+$N(y)$ in direction $c$. We write $\|\cdot\|$ for a fixed Euclidean norm on
+$E$, equivalent to $|\cdot|_*$.
+
+\subsection{Which translates can contribute?}
+Fix $R\ge 2$ and a small box $I$ of diameter at most $\delta$ and centre $x_0$
+in the given coordinate box. Mark every $a\in\Lambda$ with $\|a\|\le R$
+for which
+\begin{equation}\label{e:mark}
+        N(x+a)\in a_* B^{-1}\Z\quad\text{for some }x\in\overline I .
+\end{equation}
+The integer $B$ is as in Lemma~\ref{l:levels}. We allow zero in this test.
+Including additional marked translates does not affect the argument.
+
+\begin{lemma}\label{l:alt}
+There exists $C_0$ independent of $R,\delta,I$ with the following property.
+One of the following alternatives holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The pair $(x_0,a_*)$ lies within $\delta R^{C_0}$ of a point
+$(q,r)\in F\times\Q$ whose two denominators are at most $R^{C_0}$.
+\item There is a polynomial $P(y,x)$ for which $P(y,x)=0$ whenever
+$x\in I$, $y=x+a$, $\|a\|\le R$, $a\in\Lambda$ and $N(y)\in a_*B^{-1}\Z$.
+Its leading part in $y$ is independent of $x$. It has one of two forms
+\begin{align}
+  &P(y,x)=N(y)+P_1(y-x),\qquad \deg P_1\le d-1, \label{e:full}\\
+  &P(y,x)=\tr(c(y-x)^\#)+P_0(y-x),\qquad
+                 0\ne c\in\Oo_F,\qquad \deg P_0\le d-2 . \label{e:poly}
+\end{align}
+The coefficients and, in the second case, all $|c_i|^{-1}$ are at most
+$R^{C_0}$ in absolute value. A negative degree bound means the zero polynomial.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By increasing $C_0$ we may assume $\delta\le c R^{1-d}$ for any sufficiently
+small fixed $c>0$. Otherwise (i) holds by rounding in a fixed basis.
+By bounded first derivatives on the translated boxes, each marked $a$
+has a unique integer $j_a$ for which the value $a_*j_a/B$ occurs.
+Then
+\begin{equation}\label{e:linear}
+ \tr(x_0 a^\#)+\sum_{|\nu|\le d-2} b_\nu(x_0)a^\nu
+       -a_* j_a/B=-N(a)+O(\delta R^{d-1}).
+\end{equation}
+Here $a^\nu$ uses the lattice coordinates. This follows by expanding
+$N(x_0+a)-N(a)$ and applying the mean value estimate.
+Treat $x_0$, all $b_\nu$ and $a_*$ as independent unknowns.
+The rational matrix has a fixed number of columns and entries in a fixed
+fractional lattice in $\Q$, with size $O(R^d)$. The same is true of the
+exact right hand side before the error.
+
+If the projection of the kernel onto the $x_0$ and $a_*$ coordinates is
+zero, choose a maximal independent set of rows and an invertible minor
+of that size. Set the free variables to zero in solving these rows.
+The indicated coordinates agree in every solution for these rows,
+since the kernel did not change. Cramer's rule and a fixed lower bound on
+nonzero minors now give (i), by comparison with the perturbed solution.
+
+Otherwise use the same minors to obtain a rational kernel vector with
+nonzero projection. Clear denominators, including fixed denominators
+from the lattice basis. Thus there are $c\in\Oo_F$, a polynomial $P_0$
+of degree at most $d-2$ and $e\in\Z$, with $(c,e)\ne(0,0)$, such that
+\[
+        \tr(ca^\#)+P_0(a)-e j_a/B=0
+\]
+for every marked $a$. All coefficients are polynomially bounded in $R$.
+When $e=0$ this gives \eqref{e:poly}, with the inverse bounds from
+$|N(c)|\ge1$. When $e\ne0$ put
+$P_1(z)=-(a_*/e)(\tr(cz^\#)+P_0(z))$. On the specified incidence set
+$N(y)=a_*j_a/B$ by uniqueness, giving \eqref{e:full}.
+This includes an empty matrix. In degree one the second form can only
+occur with no marked translates.
+\end{proof}
+
+\subsection{An algebraic identity for the symbols}
+For \eqref{e:full} the principal symbol of the corresponding operator
+in the second variable of $G$ is
+\[
+     \sigma_{\rm full}(\xi,\eta)=\kappa^{-2d}\prod_i\xi_i\eta_i^2,
+     \qquad
+     \sigma_{\rm full}(\xi,\dd N)=\kappa^{-2d}N(\xi)^{2d-1}.
+\]
+The latter is a Laurent unit. For \eqref{e:poly} write $m_0=2(d-1)$ and
+\[
+        L_c(\xi)=\sum_i c_i\xi_i,\qquad
+        \sigma(\xi,\eta)=
+        \kappa^{-2(d-1)}\sum_i c_i\prod_{j\ne i}\xi_j\eta_j^2 .
+\]
+This is the principal symbol of $P(D,x)$ in the variable $\xi$. The parameter
+$x$ will act on the first test in $G$, and has no effect on the symbol.
+
+\begin{lemma}\label{l:algebra}
+On $Y$ one has
+\begin{align}
+ \sigma(\xi,\dd N)&=\kappa^{-2(d-1)} N^{2d-3} L_c(\xi),\label{e:s1}\\
+ 1&=\sum_{s=0}^{m_0} A_s(\xi,c)\,
+                      \sigma(\xi,\dd N+s\,\dd L_c),\label{e:unit}
+\end{align}
+where $N=N(\xi)$ and the $A_s$ are fixed Laurent polynomials in the $\xi_i$
+and the $c_i$, with coefficients depending only on $d,\kappa$.
+\end{lemma}
+\begin{proof}
+Since $\partial_i N=N/\xi_i$, the first formula follows at once.
+Put $h_i=c_i\xi_i/N$. The second family of symbols equals
+$\kappa^{-2(d-1)}N^{2d-2}$ times
+\[
+                  Q_s(h)=\sum_i h_i\prod_{j\ne i}(1+s h_j)^2 .
+\]
+For $h\in(\C^\times)^d$, vanishing at $s=0,1,\ldots,m_0$ would give the zero
+polynomial in $s$. After division by $\prod_j(1+s h_j)^2$ this would give
+$\sum_i h_i/(1+s h_i)^2=0$. At each distinct $h_i$ the corresponding pole
+has a nonzero coefficient, since repetitions add. Thus the fixed $Q_s$ have
+no common zero on the algebraic torus. By the weak Nullstellensatz in its
+Laurent polynomial ring they generate the unit ideal. Substitution gives
+\eqref{e:unit}.
+\end{proof}
+
+The use of a Laurent identity allows polynomial dependence on $R$ in all
+subsequent tests. In particular nearly coincident values of $c_i\xi_i$ do
+not require any separation estimate.
+
+\section{Exponential bounds off the rational grid}\label{s:localize}
+We show that in alternative (ii) of Lemma~\ref{l:alt} very little of $T_f$
+can be detected. Use nested fixed boxes as above and take the supports of our
+tests in the smaller one. Choose a fixed compact Gevrey cutoff
+$\phi$ equal to one near the smaller box, supported in the larger one.
+For $u$ supported in the small box $I$ we also write $u$ for its extension
+by zero to $E/\Lambda$ via this chart. A polynomial in $x$ multiplying $u$
+is applied in this chart before passing to the quotient.
+
+\begin{prop}\label{p:bad}
+Assume alternative \textup{(ii)}. For every smooth $u$ supported in $I$,
+\[
+                  |T_f(u\phi)|\le C\exp(-cR^\beta)\|u\|_{C^s}
+\]
+with constants independent of the small box and its diameter. In this formula
+$u\phi$ on $E$ is the original, unperiodised test. The constants $s,\beta>0$
+can be chosen before choosing a power of $R$ for $\delta^{-1}$.
+\end{prop}
+
+\begin{proof}
+We use $G(u,h)$ from \eqref{e:G}. In this proof, a \emph{small} quantity has absolute value
+at most $C\exp(-cR^\beta)\|u\|_{C^s}$. We allow the positive constants to change
+a fixed number of times. Take $M=R^\tau$ with a sufficiently small fixed
+$\tau>0$. The tests $h$ in the second variable are supported in $Q_{CM^C}$
+and satisfy \eqref{e:test} with $B\le R^C$. Below we use a fixed
+finite set of operations on these tests. The constants in all their derivative
+bounds are fixed before choosing $\tau$, as explained after Lemma~\ref{l:gevrey}.
+Polynomial losses in $R$ and sums of polynomial length preserve smallness.
+
+\paragraph{Transforming the incidence equation.}
+Expand $P(y,x)=\sum_{\alpha,\nu}p_{\alpha\nu}x^\alpha y^\nu$ in embedding
+coordinates. Put
+\[
+               \cl G(u,h)=
+   \sum_{\alpha,\nu}p_{\alpha\nu} G(x^\alpha u,D^\nu h).
+\]
+Every coefficient is polynomially bounded in $R$. Using $HD_i=M_iH$ we have
+\begin{equation}\label{e:LG}
+ \cl G(u,h)=T_f\left(\psi_\infty(b_0y)
+  \sum_{\alpha,\nu}p_{\alpha\nu}(x^\alpha u)_{\rm per}(y)\,y^\nu (Hh)(y)
+                    \right).
+\end{equation}
+At a point $y=x+a$ in the support of a translated test the multiplier before
+$Hh$ is $\psi_\infty(b_0y)u(x)P(y,x)$. Up to $\|a\|\le R$ this
+vanishes on the norm levels of $T_f$ by construction. This is an identity of restrictions
+to the levels. It holds for their tangential derivatives as well.
+
+It follows that \eqref{e:LG} is small. To see this directly, multiply its test
+by a smooth cutoff in $|y|_*$ that is zero for $|y|_*\le c_1 R$ and one for
+$|y|_*\ge2c_1 R$, with $c_1$ a sufficiently small fixed constant. One can
+use product cutoffs to avoid differentiating a maximum, with the cutoff in
+$1+C_c^\infty(E)$. Multiplication by any $a\in C_c^\infty(E)$ preserves
+the smooth Kirillov space even when the support meets an axis.
+Indeed integrate the upper unipotent action against the inverse Fourier
+transform of $a$, which is Schwartz, using polynomial growth of the
+smooth seminorms. The value is unchanged
+by Lemma~\ref{l:levels}. A fixed number of invariant derivatives of the multiplier
+on the right of \eqref{e:LG} costs at most $R^{C'}X(y)^{C'}\|u\|_{C^s}$.
+By Lemma~\ref{l:gevrey} the remaining factor and its derivatives have exponential
+decay in a positive power of $|y|_* /(C'M)^{C'}$. Taking $\tau<1/(2C')$
+and applying Lemma~\ref{l:levels} gives the claimed estimate.
+
+\paragraph{Using the transformed norm constraint.}
+First take $h$ supported in
+\[
+    |t|<a_*/(3B'),\qquad t=N(\xi)-a_*j/B',\quad 0\ne j\in\Z .
+\]
+We have $G(u,t h)=0$ by Lemma~\ref{l:other}. This holds also with any
+$x^\alpha u$ in place of $u$. For \eqref{e:full}, apply \eqref{e:LG} to $t^{2d}h$.
+By the product rule the terms not containing $t$ give precisely
+$(2d)!\,G(u,\sigma_{\rm full}(\xi,\dd N)h)$, since every factor $t$
+must receive at least one derivative. The symbol is a Laurent unit at
+$\dd N$, so we obtain smallness of $G(u,h)$ by applying the same result
+with $h$ multiplied by its inverse.
+
+Now consider \eqref{e:poly}. Apply \eqref{e:LG} to $t^{m_0}h$.
+Distributing the derivatives, the only contributions without a factor $t$
+come from the principal part, taking one derivative on every one of the
+$m_0$ factors. The principal coefficients are independent of $x$. Thus
+\[
+       \cl G(u,t^{m_0}h)=m_0!\,G(u,\sigma(\xi,\dd N)h).
+\]
+By \eqref{e:s1}, applying this to a Laurent multiple of $h$ gives
+\begin{equation}\label{e:lgsmall}
+                         G(u,L_c h)\ \text{is small}.
+\end{equation}
+The statement holds for every test of the indicated kind, also after a bounded
+number of additional derivatives or Laurent multiplications. It holds with
+$x^\alpha u$ in the first variable, at the same cost up to a constant.
+
+For $s_0=0,\ldots,m_0$ now put $b=t+s_0L_c$ and apply \eqref{e:LG} to
+$b^{m_0}h$. Each term in the product rule with at least one undifferentiated
+$b$ is small by $tG=0$ on this patch and \eqref{e:lgsmall}. What remains is
+$m_0!\,G(u,\sigma(\xi,\dd N+s_0\dd L_c)h)$. All these expressions are small.
+Substitute $A_{s_0}h$ for $h$ in the corresponding estimate and sum using
+\eqref{e:unit}. This proves smallness of $G(u,h)$. The heights of $c_i$ and
+$c_i^{-1}$ occur only in Laurent polynomials of fixed degree.
+
+For a general $h$ in the box multiply by a Gevrey cutoff in each such norm
+window which equals one near its centre. There are polynomially many
+windows meeting the support. Their sum agrees with one at every level
+on which $G$ is evaluated. The bound for $G(u,h)$ therefore holds
+on the entire box. The differentiations just used are of bounded order
+depending only on $d$, independently of the number of windows.
+
+\paragraph{Returning to the first variable.}
+Take $h_0=H^{-1}(\psi_\infty(-b_0\,\cdot)\phi)$, and multiply it by a smooth Gevrey cutoff $\beta_M$
+equal to one on $Q_M$ and supported on $Q_{2M}$. It can be obtained by
+scaling fixed one-variable or planar cutoffs at the two radii in each factor.
+The test $\beta_M h_0$ satisfies \eqref{e:test} by Lemma~\ref{l:gevrey}.
+On $|N(\xi)|\ge a_*/B'$ outside $Q_M$, some coordinate has magnitude at
+least $c_2 M^{1/\max(1,d-1)}$. Indeed this is clear for an excessively
+large coordinate and follows by multiplying the other coordinates if one
+is too small. In degree one a small coordinate is excluded for large $M$. Hence Lemma~\ref{l:gevrey} for the fixed modulated test and
+\eqref{e:Gbound} show that $G(u,(1-\beta_M)h_0)$ is small too.
+The use of \eqref{e:Gbound} on the entire smooth vector is essential here.
+Finally,
+\[
+              T_f(u\phi)=G(u,h_0).
+\]
+This proves the proposition.
+\end{proof}
+
+\section{Passage from the grid to point masses}\label{s:grid}
+\begin{proof}[Proof of Theorem~\ref{th:atomic}]
+First we prove rationality of the common scale. Choose a finite vector
+$f$ fixed by $a(U_S)$ for which $T_f$ is nonzero on a smooth vector.
+Indeed take $\pi_f(w)f$ equal to $\omega_v\one_{\Oo_v^\times}$ at
+$S$, to the indicator of the units at the remaining nongood primes,
+and to the spherical function of value one at one elsewhere.
+Here a good prime means that both $\pi_v$ and $\psi_v$ are unramified.
+The diagonal commutation law gives the required invariance of $f$.
+Take $Hv$ compactly supported and equal to one at one, with support so
+small that it isolates the rational summand one in $D(Hv,\pi_f(w)f)$.
+By Lemma~\ref{l:levels}, there is then a compact test $g$ with $T_f(g)\ne0$,
+since the functional is a convergent sum of local distributions in $Y$
+(obtain compact approximations also by \eqref{e:rapid} on $|N|\ge a_*/B$).
+Use a partition of unity to take such a $g$ supported in one of the nested
+boxes above.
+
+Let $R$ be dyadic and take $\delta=R^{-A}$ with $A>10(d+2)(C_0+1)$.
+If no rational $r$ of denominator at most $R^{C_0}$ lies within
+$\delta R^{C_0}$ of $a_*$, all small boxes of diameter $\delta$ in the
+chosen region satisfy (ii). A smooth partition of unity into these boxes
+with bounded overlap and derivatives of order $j$ bounded by
+$O_j(\delta^{-j})$ would give $|T_f(g)|\ll\exp(-cR^\beta)$ by
+Proposition~\ref{p:bad}. Hence a rational approximation exists at every
+sufficiently large dyadic scale. At two consecutive scales distinct
+approximants would be separated by at least $(2R^2)^{-C_0}$.
+Consequently the approximants are eventually equal and $a_*$ is rational.
+
+We now return to arbitrary $f$. Continue with the fixed nested boxes. All tests below have support in a compact
+subset of the inner box, and the estimates are made on a slightly larger
+compact subset. For dyadic $R$ put
+\[
+ \mathcal D_R=\{q\in F:\operatorname{den}(q)\le R^{C_0}\},\qquad
+ \delta_R=R^{-A},\qquad r_R=R^{-A/2},
+\]
+where $C_0$ is as in Lemma~\ref{l:alt}. In any fixed bounded box the grid
+has $O(R^{(d+1)C_0})$ points, with pairwise distances $\gg R^{-2C_0}$,
+by using an integral basis of $\Oo_F$. If $q$ in this grid is off all the
+norm levels of $T_f$, its distance to those levels on the compact subset
+is $\gg R^{-dC_0}$. This follows by clearing denominators in $N(q)$ and in $a_*/B$ and
+using bounded first derivatives of $N$ there. Take
+$A>10(d+2)(C_0+1)$.
+
+Any test supported outside the $3\delta_R R^{C_0}$ neighbourhoods of the
+grid, with a fixed number of derivatives bounded polynomially in $R$, has
+$T_f$-value $O(\exp(-cR^\beta))$. Indeed, use a partition of unity by
+boxes of diameter $\delta_R$, with bounded overlap and derivatives of order
+$j$ bounded by $O_j(\delta_R^{-j})$. Every box meeting that support falls
+under (ii), since (i) is excluded. The number of boxes and all losses from
+the partition are polynomial. We refer to this estimate as the complement
+bound.
+
+Fix a smooth cutoff $\rho$ on $E$, equal to one on the unit ball and
+supported in the ball of radius two. For grid points in the compact region put
+\[
+    \rho_{q,R}(y)=\rho((y-q)/r_R),\qquad b_{q,R}=T_f(\rho_{q,R}).
+\]
+When $R$ is large their supports are disjoint, including with respect to the
+finer grid $\mathcal D_{2R}$ except at identical centres. The complement
+bound at scale $2R$ applied to $\rho_{q,R}-\rho_{q,2R}$ gives
+\[
+                  |b_{q,R}-b_{q,2R}|\ll \exp(-cR^\beta)
+                      \quad(q\in\mathcal D_R).
+\]
+For $q\in\mathcal D_{2R}\setminus\mathcal D_R$ the complement bound at
+scale $R$ gives $|b_{q,2R}|\ll \exp(-cR^\beta)$. The implicit constants
+are uniform away from the edge of the larger box. Consequently $b_{q,R}$
+has a limit $b_q$ satisfying \eqref{e:decay}, after decreasing $\beta$.
+Terms centred off the norm levels vanish for all sufficiently large $R$.
+
+We verify that no higher order distribution remains at the limiting points.
+For a fixed smooth test $g$ on the compact region we have
+\begin{equation}\label{e:scaled}
+   |T_f(\rho_{q,R})|\ll 1,\qquad
+   |T_f((g-g(q))\rho_{q,R})|\ll_g r_R .
+\end{equation}
+Indeed, only the level through $q$ can contribute, and only finitely many
+levels meet the compact region. On the level use local log and angle
+coordinates of dimension $d-1$ centred at $q$. On rescaling these by
+$r_R$, the cutoffs have bounded derivatives of each fixed order and
+fixed bounded support. The second rescaled test divided by $r_R$ has
+the same bounds, by Taylor's formula. The Fourier algebra norm before
+rescaling is uniformly bounded in either case. Explicitly, for a test of
+this form its Fourier transform at a continuous and discrete frequency
+pair $\zeta$ is bounded by
+$C_L r_R^{d-1}(1+r_R\|\zeta\|)^{-L}$ by integration by parts. Integrating
+and summing for $L>d$ proves the assertion via \eqref{e:wien}.
+
+Apply the complement bound to $g(1-\sum_q\rho_{q,R})$. Using \eqref{e:scaled}
+and the grid count we obtain
+\[
+ T_f(g)=\sum_{q\in\mathcal D_R} b_{q,R}g(q)+
+ O_g(R^{(d+1)C_0}r_R)+O_g(\exp(-cR^\beta)).
+\]
+Here and throughout, only points near the support need be retained.
+The first error tends to zero. The tail in replacing each $b_{q,R}$ by
+$b_q$ is exponentially small even after summation. This proves the stated
+formula on the box, hence on compact subsets of $Y$ by a finite cover.
+\end{proof}
+
+\section{One translation for each finite unit character}\label{s:monomial}
+A fractional ideal $\mathfrak a$ is allowed to have both positive and negative
+exponents. Put
+\[
+ \ci^1=\{\mathfrak a:\Nm\mathfrak a=1\},\qquad
+ \mathfrak h(\mathfrak a)=\prod_{v<\infty}q_v^{|\ord_v\mathfrak a|}.
+\]
+Fix a uniformiser at every finite place and write $t(\mathfrak a)$ for the
+finite id\`ele with just these uniformiser powers. Its archimedean component
+is understood to be one. Then $t$ is a homomorphism, mapping $\ci^1$ into $K$.
+The resulting map $\ci^1\to K/U$ is injective, since a rational element
+that is one at infinity is one.
+
+For $\lambda\in a_*\Z_{>0}$ write $\mathcal C_\lambda$ for the fibre
+of modulus $\lambda$ in $\mathcal C$, and $\ci_\lambda$ for the fractional
+ideals of norm $\lambda^{-1}$. Denote by $\cu_\lambda^\circ$ the functional
+on $\mathcal C_\lambda$ given by
+$\cu_\lambda^\circ(g)=\cu_\lambda(t\mapsto g(s(\lambda)t))$.
+A character $\theta$ of $U$ trivial on $U_S$ will be called an allowed
+type. Consider smooth functions on $\mathcal C_\lambda$ with
+$g(yu)=\theta(u)g(y)$. Such functions exist for every $\theta$ since $U$
+embeds as a compact subgroup of $K$ and its characters extend to $K$.
+We write $\pi_f(a(t))f$ also for the function $z\mapsto f(zt)$.
+
+\begin{lemma}\label{l:lift}
+For each $\lambda$ and each allowed $\theta$ there are coefficients $b_\theta(\mathfrak a)$ with
+\begin{equation}\label{e:heights}
+ |b_\theta(\mathfrak a)|\le C\exp(-c\mathfrak h(\mathfrak a)^\beta)
+\end{equation}
+such that on the above functions
+\[
+               \cu_\lambda^\circ(g)=\sum_{\mathfrak a\in\ci_\lambda}
+                              b_\theta(\mathfrak a)g(t(\mathfrak a)).
+\]
+\end{lemma}
+\begin{proof}
+For each ideal class choose an integral representative $\mathfrak b$ with
+norm $b$, and write $z=t(\mathfrak b)$. The patch
+\[
+         (x,u)\longmapsto [(x,zu)],\qquad x\in\cs_{\lambda b},\quad u\in U
+\]
+covers the corresponding component of $\mathcal C_\lambda$ indexed by the ideal class.
+The identifications are precisely simultaneous multiplications by global
+units. Use a finite cover of $\cs_{\lambda b}/\Oo_F^\times$ by injective patches with
+compact closures upstairs and a smooth partition of unity there. This is
+possible by the unit theorem, including the finite group of roots of unity
+in the quotient.
+
+We explain why the values of $\cu_\lambda^\circ$ on each patch can be tested with
+\eqref{e:D}, despite using a restricted tensor product. At all finite places of residue norm at most $\lambda/a_*$,
+at the primes in $\mathfrak b$, and at all remaining exceptional places
+(including $S$ and the ramification of $\pi,\psi,\theta$), prescribe the
+exact valuation of $z$. On each prescribed annulus take
+$f_v(z_v u_v)=\theta_v(u_v)$, zero elsewhere. These are compactly supported
+local Kirillov functions. At all other places take the spherical function
+of value one at one. The resulting $f$ is fixed by $a(U_S)$.
+
+In \eqref{e:allscales} a contribution of scale $\lambda'$ to a term of
+finite ideal $\mathfrak b\mathfrak c$ occurs at archimedean absolute norm
+$\lambda' b\Nm\mathfrak c$, with $\mathfrak c$ integral and supported
+outside the prescribed set. To reach the level $\lambda b$ we must have
+$\Nm\mathfrak c=\lambda/\lambda'\le\lambda/a_*$. If this norm exceeded
+one it would have a prime divisor of residue norm at most $\lambda/a_*$,
+which we excluded. Thus $\mathfrak c=(1)$ and $\lambda'=\lambda$.
+All possible levels are separated by at least $a_*b$.
+Take $v$ supported in a sufficiently small radial neighbourhood of
+$\lambda b$, with prescribed restriction to the chosen patch and zero on
+the rest of that level. Every patch test has such a compact extension.
+The sum on $\mathcal C_\lambda$ is then exactly the test
+$v(x)\theta(u)$ extended by zero, since each representative contributing
+to it is unique.
+
+By Theorem~\ref{th:atomic}, the resulting functional is a sum of evaluations
+at rational archimedean representatives $x\in F^\times$. The class of
+$(x,z)$ is represented by $(1,z/x)$, a finite id\`ele of norm $\lambda$. Its unit
+part contributes a factor of modulus one on the chosen type.
+For $q=\operatorname{den}(x)$, the integral ideal $(qx)$ has norm $\lambda bq^d$.
+Consequently
+\[
+       \mathfrak h(\mathfrak b/(x))\le \lambda b^2 q^{2d}.
+\]
+A given fractional ideal determines $x$ up to a global unit, hence at most
+once in each chosen patch. There are only finitely many patches. This proves
+\eqref{e:heights} on grouping the evaluations. Absolute convergence follows
+also from the polynomial bound for the number of ideals with
+$\mathfrak h\le T$ by writing them as quotients of two integral ideals.
+\end{proof}
+
+\begin{lemma}\label{l:mono}
+Suppose a series $\sum_{\mathfrak a\in\ci^1}c_{\mathfrak a}\zeta(\mathfrak a)$
+has coefficients satisfying \eqref{e:heights} and has modulus one on the full
+compact dual of the discrete group $\ci^1$. Exactly one coefficient is nonzero,
+and it has modulus one.
+\end{lemma}
+\begin{proof}
+The group is the direct sum, over rational primes $p$, of the free lattices
+\[
+           \{(n_v)_{v\mid p}:\sum_{v\mid p} f_v n_v=0\},
+                 \qquad q_v=p^{f_v}.
+\]
+Choose a basis separately in each lattice. Fix all but one coordinate in
+the resulting product of circles. The Laurent series in the remaining
+variable $z$ has coefficients $\alpha_n$ satisfying
+\[
+          |\alpha_n|\le C_1\exp(-c_1\exp(c_2|n|)).
+\]
+Indeed $\log\mathfrak h(\mathfrak a)$ dominates a positive multiple of
+the absolute value of the chosen coordinate, and half the bound in
+\eqref{e:heights} is summable over the full group. Thus the series defines
+a holomorphic function $P(z)$ on $\C^\times$. The same holds for
+$P^*(z)=\overline{P(1/\bar z)}$. The identity $P P^*=1$ follows from
+the unit circle.
+
+For completeness set $t=|\log|z||$. Both $\log |P(z)|$ and its negative
+are bounded above by $C(1+t)\log(2+t)$. To see this, sum first over
+$|n|\le C'\log(2+t)$ and then use
+$c_1\exp(c_2 |n|)\ge 2|n|t$ on the tail with sufficiently large $C'$.
+On writing $z=\exp(u+\ii v)$, the periodic harmonic function $\log|P|$
+therefore has no nonconstant Fourier modes in $v$. Each such mode would
+grow exponentially in one of the two directions in $u$. The mean is linear
+in $u$ with zero value at zero. The holomorphic function $zP'(z)/P(z)$
+is consequently a real constant, an integer by the winding number.
+Hence $P$ is a monomial times a constant of modulus one.
+
+The winding number of this one-variable loop is locally constant in the
+remaining parameters by continuity in the uniform norm, and hence constant
+by connectedness of their product. For all but finitely many coordinates
+the winding number is zero. Indeed a single finite subsum uniformly within
+$1/2$ omits all but finitely many variables, and gives a homotopy through
+nonzero loops. Divide out the monomial in these finitely many variables.
+The quotient is unchanged upon varying any one coordinate, so it is
+constant by density of the finite-coordinate changes.
+\end{proof}
+
+\begin{prop}\label{p:A}
+There is a linear operator $A$ on the subspace of finite vectors
+fixed by $a(U_S)$,
+commuting with every finite diagonal, such that
+\begin{equation}\label{e:translation}
+    R(v,f)=D(v,Af),\qquad
+    A f=d_\theta\,\pi_f(a(t_\theta)) f
+       \quad\text{if } f(zu)=\theta(u)f(z).
+\end{equation}
+Here $|d_\theta|=1$ and $t_\theta=t(\mathfrak a_\theta)$ for a fractional
+ideal $\mathfrak a_\theta$ with $\Nm(\mathfrak a_\theta)^{-1}\in a_*\Z_{>0}$.
+In particular $A$ is invertible.
+\end{prop}
+\begin{proof}
+Fix an extension $\xi$ of $\theta$ to $K$. Apply the preceding formula
+on each scale $\lambda$ to $g(s(\lambda)t)=(\xi\mu)(t)$ as
+$\mu$ ranges over $\wh{K/U}$. For these characters
+$\cu_\lambda^\circ(g)$ has modulus zero or one, by Lemma~\ref{l:mult}.
+If $\ci_\lambda$ is empty this is always zero. Otherwise choose a fixed
+$\mathfrak a_0$ in it. Divide by the unit-modulus number
+$(\xi\mu)(t(\mathfrak a_0)/s(\lambda))$. The resulting series is
+\[
+     \sum_{\mathfrak b\in\ci^1}
+       b_\theta(\mathfrak a_0\mathfrak b)\xi(t(\mathfrak b))\mu(t(\mathfrak b)).
+\]
+Here $b_\theta$ depends on $\lambda$. The coefficients satisfy
+\eqref{e:heights} in $\mathfrak b$ since the base ideal is fixed.
+The restrictions of $\mu$ to $\ci^1$ are dense in its compact dual.
+Indeed an element of the discrete group annihilated by all such
+restrictions is trivial by injectivity into $K/U$ and separation by
+characters. The displayed series is continuous on the compact dual.
+Its modulus is therefore in $\{0,1\}$ everywhere, hence constant by
+connectedness. Evaluating at $\mu=1$ shows that exactly one scale for
+the type $\theta$ has modulus one. The other functionals vanish on this
+type. Apply Lemma~\ref{l:mono} on the unique remaining scale.
+We find $\cu_\lambda^\circ(g)=d_\theta g(t_\theta)$ for functions of
+type $\theta$ there. Finally $D_\bullet(v,f)$ has the same type as $f$,
+and finite translation acts only on the finite vector. Every finite vector
+is a sum of finitely many types. This proves \eqref{e:translation}.
+\end{proof}
+
+\section{A common translation outside a fixed set}\label{s:finite}
+Write $\cv_f$ for the space of all finite Kirillov vectors,
+$\cv_f^S$ for its subspace fixed by $a(U_S)$, and put
+\[
+  J_D=\{f\in\cv_f: D(v,f)=0\text{ for every smooth }v\}.
+\]
+Equivalently $f(\alpha)=0$ at every $\alpha\in F^\times$. Indeed the only
+possible rational arguments in its support lie in a fixed fractional ideal,
+so each one can be isolated by a compact archimedean test. We allow $J_D$ to
+be nonzero. This point matters when the spherical coefficients vanish in a
+family of ray classes.
+
+\subsection{A projection that respects the kernel}
+Call a finite prime $\mathfrak q$ good if both $\pi_{\mathfrak q}$ and
+$\psi_{\mathfrak q}$ are unramified. At such a prime write $W_{0,\mathfrak q}$
+for the spherical function of value one at one. An unramified local central
+character is trivial on the local units.
+
+Call a good prime separated if its residue characteristic is not under any
+prime in $S$.
+
+\begin{lemma}\label{l:self}
+Let $\rho$ be a finite order Hecke character trivial at infinity,
+unramified on $S$, with
+$\pi_v\simeq\pi_v\otimes\rho_v$ at almost all finite $v$. Then $\rho$
+is unramified at every separated good prime.
+\end{lemma}
+\begin{proof}
+Suppose it is ramified at a separated good prime $\mathfrak q$. Choose a unitary
+Hecke character $\chi$ unramified there and on $S$ and sufficiently ramified at every
+other finite place outside $S$ where the above isomorphism fails, so that both local
+$L$-factors and their duals are one at these other places. This uses the
+inclusion $U\subset K$ and extension of characters. For the local
+vanishing of the Euler polynomials' nonconstant coefficients one can
+equivalently restrict the two Weil--Deligne parameters to inertia and take
+a character nontrivial on an open subgroup in their common kernel.
+
+Compare \eqref{e:fe} at $\chi$ and $\chi\rho$. The local factors outside
+$S\cup\{\mathfrak q\}$ cancel on each side. The quotient of the epsilon terms,
+including the unknown constants and conductor corrections, is a nonvanishing exponential.
+At $\mathfrak q$ the ramified twist of the spherical representation has
+local factor one, whereas the unramified twist has a degree two inverse
+Euler polynomial. Its poles all have real part less than $1/2$ by the
+classification of generic unitarisable spherical representations. Those of
+the reflected dual are all to the right of $1/2$. The poles on the left
+repeat on a vertical line with period $2\pi\ii/\log q_{\mathfrak q}$.
+Each of the finitely many arithmetic progressions of singularities from
+$S$ meets this progression at most once, by distinct residue
+characteristics. Cancellation is impossible.
+\end{proof}
+
+\begin{lemma}\label{l:projection}
+At every separated good prime $\mathfrak q$, $J_D\cap\cv_f^S$ is stable under local units acting
+by $a(u_{\mathfrak q})$. In particular it is stable under their average
+$P_{\mathfrak q}$.
+\end{lemma}
+\begin{proof}
+Fix $f\in J_D\cap\cv_f^S$. Suppose $f(\alpha u_{\mathfrak q})\ne0$ for some
+$\alpha\in F^\times$ and $u_{\mathfrak q}\in\Oo_{\mathfrak q}^\times$,
+viewed as a finite id\`ele. Take a finite set $B\supseteq S$ to contain
+$\mathfrak q$, all nongood primes, every prime in the divisor of $\alpha$,
+and all primes where $f$ has not been factored off as the spherical vector.
+There is then a locally constant function of the $B$-coordinates whose value
+at $\alpha u_{\mathfrak q}$ is nonzero, tensored with the spherical vectors
+elsewhere. Fix an open congruence subgroup $J_B$ of the $B$-units on
+which this value remains unchanged under multiplication. At the members of
+$S$ take the full unit groups, as is possible by $a(U_S)$-invariance.
+
+Use the finite wide ray class group
+\[
+       G=F^\times\backslash\A_f^\times/
+             \left(J_B\prod_{v\notin B}\Oo_v^\times\right).
+\]
+For each $j=1,2$ retain all the classes of $\mathfrak p^j$ obtained at
+infinitely many distinct $\mathfrak p\notin B$ with
+$W_{0,\mathfrak p}(\vpi_\mathfrak p^j)\ne0$. Let $G_0$ be the subgroup
+they generate. The quotient $G/G_0$ has exponent dividing two. In fact each
+ray class is represented by infinitely many primes, and at a spherical
+prime the coefficients at exponents one and two cannot both vanish, by
+the degree two Euler polynomial with nonzero constant determinant.
+Moreover, apart from finitely many $\mathfrak p$, a nonzero first coefficient
+implies $[\mathfrak p]\in G_0$.
+
+Every character of $G/G_0$ therefore gives a quadratic or trivial weak
+self-twist of $\pi$, unramified on $S$. At a prime with zero first coefficient the two Satake
+parameters are negatives of each other, so that multiplication by $-1$
+preserves their multiset. By Lemma~\ref{l:self}, all these characters are
+trivial on $u_{\mathfrak q}$. Thus $[u_{\mathfrak q}]\in G_0$.
+Represent its inverse by a product of the retained classes, using only
+positive powers of the generators, possible since $G$ is finite. For each
+occurrence choose a different prime realising the indicated nonzero
+coefficient. The definition of $G$ gives $\delta\in F^\times$ whose
+$B$-components are in $u_{\mathfrak q}J_B$ and whose divisor outside $B$
+is exactly the chosen product. It follows that $f(\alpha\delta)\ne0$,
+a contradiction. Averaging over units is a finite sum on each smooth vector.
+\end{proof}
+
+\subsection{One rational matrix identity}
+Let $d_1,t_1$ be the scalar and translation for the trivial type and set
+$A_1=d_1\pi_f(a(t_1))$. Fix a nonempty finite set $T$ containing $S$,
+the support of $t_1$ and all primes which are not separated good primes.
+Put $h(u)=\diag(u,u^{-1})$.
+
+\begin{prop}\label{p:common}
+For every character $\theta$ of $U$ trivial on $U_T$ one has
+$t_\theta=t_1$ and $d_\theta=d_1$.
+\end{prop}
+\begin{proof}
+Fix such a $\theta$. Write $r_v$ for its conductor exponents.
+At $v\in T$ take the local vector
+\[
+                 f_v(x)=\one_{\ord_v x=\ord_v t_1}.
+\]
+Choose $N$ large enough that all $\bar n(z)$ for $z\in\mathfrak p_v^N$
+and $h(y)$ for $y\in 1+\mathfrak p_v^N$ fix this vector there.
+We give a comparison with an optional extra prime $\mathfrak q$.
+When used, $\mathfrak q$ is outside $T$ and the supports of
+$\theta$ and $t_\theta$.
+
+Choose an integral $m\ne0$ congruent to one modulo $\mathfrak p_v^N$
+for all $v\in T$ and modulo $\mathfrak q$ when used, with
+\begin{equation}\label{e:m}
+       (m)=\mathfrak p\prod_{v\notin T}\mathfrak p_v^{r_v}.
+\end{equation}
+Here $\mathfrak p$ is a fresh prime avoiding all the specified places
+and the supports of $\theta$ and $t_\theta$.
+Indeed take a prime in the inverse wide ray class of the conductor ideal
+for the indicated modulus. This is possible both with and without the
+extra congruence.
+
+For $v\notin T$ take
+\[
+      f_v(x)=W_{0,v}(\vpi_v^{k_v}x),\qquad
+      k_v=\ord_v m-\one_{\{v=\mathfrak q\}},
+\]
+omitting the indicator when $\mathfrak q$ is absent.
+The resulting pure tensor $f$ has trivial unit type. Put
+$u=1/m$, $c=u-1$, and write $n^T$ for the finite action of $n(1)$
+outside $T$ and the identity at $T$. We use
+\begin{equation}\label{e:gauss}
+       n(1)\bar n(c)=\bar n(c/u)\,h(u)\,n(m).
+\end{equation}
+We record all the fixed-vector conditions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\pi_f(\bar n(c))f=f$. This holds by choice at $T$.
+Elsewhere $c\vpi_v^{k_v}$ is integral, using $m\equiv1\bmod\mathfrak q$
+at the optional prime. Now commute the diagonal through the lower unipotent
+and use sphericity.
+\item The vector $A_1 f$ is fixed by $\pi_f(n(m))$. At $T$ its support
+is on units and $m$ is integral. Elsewhere $m\vpi_v^{-k_v}$ is integral.
+For the same reason $\pi_f(n(1)) A_1 f=A_1 n^T f$.
+\item $\pi_f(\bar n(c/u)h(u))f=n^T f$. Outside $T$ this follows from
+\eqref{e:gauss}, (a) and invariance of $f$ under $n(m)$ there. At $T$
+it follows from $c/u=1-m$ and the choice of $N$.
+\end{enumerate}
+
+For a rational upper triangular matrix $g$ we have
+$D(\pi_\infty(g^{-1})v,X)=D(v,\pi_f(g)X)$.
+For a rational lower triangular matrix $l$, whenever both $Y$ and
+$\pi_f(l)Y$ are in $\cv_f^S$, we have
+\[
+        D(\pi_\infty(l^{-1})v,AY)=D(v,A\pi_f(l)Y)
+\]
+by the lower triangular invariance of $R$ and \eqref{e:translation}.
+Apply these rules to the two expressions for $g$ in \eqref{e:gauss},
+starting with $D(\pi_\infty(g^{-1})v,A_1 f)$.
+On the left (a) and $Af=A_1f$ give $D(v,A_1n^T f)$.
+On the right use (b), then the lower triangular matrix $\bar n(c/u)h(u)$
+and (c), to obtain $D(v,A n^T f)$. All uses of $A$ were on vectors
+trivial on $U_S$. Thus
+\begin{equation}\label{e:modkernel}
+                    (A-A_1)n^T f\in J_D\cap\cv_f^S .
+\end{equation}
+
+Project to the type $\theta$ outside $T$ using Lemma~\ref{l:projection}.
+Only the primes of $(m)$ require a projection. The operators $A,A_1$
+commute with projection. If $Y$ denotes this projection of $n^T f$ then
+\begin{equation}\label{e:compare}
+   d_\theta Y(\alpha t_\theta)=d_1Y(\alpha t_1)
+                 \qquad(\alpha\in F^\times).
+\end{equation}
+The least valuations in the support of $Y$ are
+\[
+       b_v=
+       \begin{cases}
+          \ord_v t_1,&v\in T,\\
+          -\ord_v m+\one_{\{v=\mathfrak q\}},&v\notin T .
+       \end{cases}
+\]
+Moreover $Y$ is nonzero on the product of these minimal annuli.
+At a prime with $r_v>0$ this is the nonvanishing of a primitive Gauss
+sum on the units modulo $\mathfrak p_v^{r_v}$. Indeed extend the primitive
+character by zero to the finite ring. Its additive Fourier transform
+vanishes at nonprimitive frequencies and has constant modulus at primitive
+frequencies. At $\mathfrak p$ the average of a nontrivial additive
+character over the nonzero residue classes is $-1/(q_{\mathfrak p}-1)$.
+At the optional prime the shifted factor is nonzero at valuation one,
+and $n(1)$ fixes it.
+
+First omit $\mathfrak q$ and evaluate \eqref{e:compare} at $\alpha=1/m$.
+The right side is nonzero, so $\ord_v t_\theta\ge\ord_v t_1$ for every $v$.
+The norms of the two translations need not yet be equal.
+For the opposite inequality choose an extra prime $\mathfrak q$ for which
+\[
+                (\delta)=(t_1)(t_\theta)^{-1}\mathfrak q
+\]
+is principal, using primes in an ordinary ideal class. Choose $m$ anew
+as in \eqref{e:m}, now including the extra congruence.
+At $\alpha=\delta/m$ the left side of \eqref{e:compare} is nonzero:
+the valuations of $\alpha t_\theta$ are exactly the $b_v$.
+This implies $\ord_v t_1\ge\ord_v t_\theta$ for every $v$.
+Since the representatives are pure uniformiser powers, the translations
+are identical. Either nonzero evaluation now gives $d_\theta=d_1$.
+\end{proof}
+
+\section{Automorphy and local comparison}\label{s:finish}
+\subsection{Absorbing the common translation}
+We give the short gluing argument, since the two fixed local tests in
+\eqref{e:translation} need not coincide. Write $B=T$,
+$G^B=\GL_2(\A^B)$, $G_B=\prod_{v\in B}\GL_2(F_v)$.
+In the Kirillov model at $B$ put
+\[
+       e_0=\one_{U_B},\qquad e=\pi_B(a(t_1))^{-1}e_0,\qquad
+       e'=\pi_B(w)e .
+\]
+Both $e$ and $e_0$ are $a(U_B)$-invariant compactly supported vectors.
+For a vector $\xi$ outside $B$, with the evident ordering of the tensor
+factors in $D$, Proposition~\ref{p:common} gives
+\begin{equation}\label{e:glue}
+  P_\xi(g):=D(\pi^B(g)\xi,e_0)
+       =d_1^{-1}D(\pi^B(wg)\xi,e'),\qquad g\in G^B .
+\end{equation}
+The first expression is left invariant under $n(b)$ for $b\in F$ integral
+at $B$, and under $a(x)$ for $x\in F^\times$ a unit at $B$.
+The second is left invariant under $\bar n(c)$ for $c\in F$ sufficiently
+divisible at $B$, since $w\bar n(c)=n(-c)w$ and the smooth $e'$ is fixed
+by all sufficiently small upper unipotents.
+Rational scalars sufficiently close to one at $B$ act trivially because
+$\omega$ is automorphic.
+For a sufficiently deep principal congruence subgroup $K_B\subset G_B$,
+these facts give invariance under
+$\Gamma=\{\gamma\in\GL_2(F):\gamma_B\in K_B\}$:
+use the decomposition into lower unipotent, diagonal and upper unipotent
+with top left entry a unit at $B$.
+
+For $g\in\GL_2(\A)$ choose $\gamma\in\GL_2(F)$ with
+$\gamma_B g_B\in K_B$ by weak approximation. Define
+\[
+                   \Phi_\xi(g)=P_\xi(\gamma^B g^B).
+\]
+The preceding invariance gives independence of the choice, left
+$\GL_2(F)$-invariance and right $K_B$-invariance. The central character
+is $\omega$. Indeed for a scalar $z_B$ choose an additional rational scalar
+$a$ with $a z_B\in K_B$, so $\omega^B(a)=\omega_B(z_B)$.
+The construction intertwines the actions outside $B$. It is nonzero
+by isolating $\alpha=1$ with compact archimedean tests and taking
+spherical factors outside $B$ at finite places. By continuity this
+remains nonzero for some maximal compact finite vector at infinity.
+
+For clarity we check moderate growth. Use the height
+\[
+  \|g\|=\prod_v\max\big(1,\max_{i,j}|g_{ij}|_v,
+                                    \max_{i,j}|(g^{-1})_{ij}|_v\big).
+\]
+We can choose $\|\gamma\|\ll\|g\|^C$. Indeed clear denominators of
+$g_B^{-1}$ by a positive rational integer $D\ll\|g\|^C$ and approximate
+$Dg_B^{-1}$ by an integral matrix $J$ entrywise modulo an ideal supported
+at $B$. The required precisions to ensure $D^{-1}Jg_B\in K_B$ are at most
+the valuations of $D$ plus the local logarithmic heights and a fixed
+constant, so the modulus has norm $\ll\|g\|^C$.
+Choose representatives of these residue classes with polynomially bounded
+integral basis coefficients by reducing modulo the absolute norm of the
+ideal. The matrix $J$ is invertible by the local condition at $B$.
+The product formula applied to $\det J$ bounds the height of the inverse.
+
+For a spherical finite vector outside $B$, finite Iwasawa decomposition
+of $\gamma^B g^B$ gives, up to factors of modulus one, the spherical
+functions evaluated at $\alpha y$. Here
+\[
+   \prod_{v\notin B,\ v<\infty}\max(|y_v|_v,|y_v|_v^{-1})\ll\|g\|^C.
+\]
+This follows by reading the lower diagonal entry from the maximum norm
+of the bottom row and the other from the determinant. The summation
+indices therefore belong to a fractional ideal with denominator of norm
+$\ll\|g\|^C$, hence to $D'^{-1}\Oo_F$ for some positive integer
+$D'\ll\|g\|^C$. The finite coefficients are bounded polynomially in
+$\|g\|$ and $1+|\alpha|_*$ by \eqref{e:finbound}. The seminorms of
+the translated archimedean vector grow polynomially by the adjoint
+action. Equation \eqref{e:rapid} and lattice summation give the required
+bound, also for fixed derivatives. Arbitrary smooth finite vectors are
+finite linear combinations of translates of the spherical product.
+For maximal compact finite vectors at infinity, finiteness under the
+centre of the enveloping algebra follows from the archimedean module.
+
+We can now conclude as in \cite[Section 2]{CKPS}.
+More explicitly, restrict to the Harish-Chandra module at infinity.
+The map into automorphic forms is an injection of the irreducible module
+outside $B$. Its $G_B$-translates span a sum of copies of this same simple
+module, hence an isotypic semisimple module for the action outside $B$.
+By Schur's lemma it is the tensor product of that module with a cyclic
+smooth multiplicity module for $G_B$, generated by the original injection.
+Take an irreducible quotient of the latter, which exists by cyclicity.
+This gives an irreducible automorphic subquotient matching $\pi$ at all
+places outside $B$.
+
+As in \cite[Lemma 3.5]{BK}, pass to the isobaric representation of the
+cuspidal support. If the subquotient is not cuspidal, its cuspidal support consists of two
+Hecke quasi-characters $\mu_1|\cdot|^a,\mu_2|\cdot|^{-a}$ with $\mu_i$
+unitary and $a\ge0$. Generic unitarity almost everywhere gives $a<1/2$,
+and if $a>0$ it gives $\mu_1=\mu_2$ by the local complementary series
+criterion and strong multiplicity one. Thus in either case the normalised
+induction is irreducible and unitary at every place, including infinity,
+and gives the isobaric representation with this support. In the cuspidal
+case unitarity follows from the central character. We have obtained the
+desired $\Pi$, unique by strong multiplicity one, with central character
+$\omega$.
+
+\subsection{Local comparison and the conductor}
+Fix an allowed character $\chi$. In the finite product
+\[
+             \frac{\Lambda(s,\pi\otimes\chi)}
+                       {\Lambda(s,\Pi\otimes\chi)}
+       =\prod_{v\in B}\frac{L(s,\pi_v\otimes\chi_v)}
+                                 {L(s,\Pi_v\otimes\chi_v)}
+\]
+all poles and zeros lie strictly to the left of $\Re s=1/2$.
+Indeed, for generic unitary data, tempered factors have no poles with
+$\Re s>0$, and complementary series have real shifts of absolute value
+less than $1/2$. By the two functional equations the quotient is also a
+nonvanishing exponential times the corresponding dual quotient at $1-s$.
+Thus its divisor is empty.
+
+To separate even primes over the same rational prime, prescribe independently
+the restrictions of $\chi$ to the units at $B$, trivial at $S$.
+The remaining values on the uniformisers are dense in the product of
+unit circles. To see this, extend the chosen unit type to a global character,
+then vary by characters trivial on all finite units. The direct sum of the
+valuation groups at $B$ embeds into $\mathcal C/U$ via the chosen finite
+uniformisers: a rational element with every archimedean component equal
+to one must be one. The density assertion follows by separation of characters.
+This uses the real norm characters as well.
+Choose the values so that the local zeros and poles from different primes
+do not coincide. This excludes only finitely many closed sets with empty
+interior: in a fundamental vertical period for the rational prime, the
+positions are rotated by the independent phases. For distinct rational
+primes two vertical progressions intersect at most once, so one need impose
+this condition only for primes over the same rational prime.
+A nonconstant local quotient, rational in $q_v^{-s}$ with value one at
+zero in that variable, would leave infinitely many uncancelled points in
+its divisor. Thus all local quotients equal one. Vary the prescribed unit
+types and shift $s$ to prove the asserted local identities.
+
+At a spherical place the inverse Euler polynomial has degree two,
+forcing the other representation to be spherical with the same Satake
+parameters. Where all local twists are available, precisely the
+supercuspidal representations have trivial factors for every twist.
+A unitary twist of Steinberg has its nontrivial twisted factors, for
+unitary twisting, with poles on $\Re s=-1/2$. In a unitary principal
+series these poles have real parts strictly between $-1/2$ and $1/2$.
+This distinguishes the two types and recovers the inducing characters:
+twist away the restriction of one character to the units and read its
+value at the uniformiser from the factor. The central character already
+agrees.
+
+If $S=\varnothing$, a noncuspidal sum as above would give a pole after
+twisting by $\mu_2^{-1}$ at $s=1+a$. The other factor does not vanish,
+by nonvanishing of unitary Hecke functions on $\Re s\ge1$.
+This contradicts entireness. Theorem~\ref{th:main} follows.
+\hfill$\square$
+
+\begin{cor}\label{c:defect}
+Suppose all twists are used and the $\lambda_\chi$ are one common
+positive real number. Then that number is one.
+\end{cor}
+\begin{proof}
+The theorem gives equality of the completed functions, including the duals.
+The quotient of the two epsilon factors therefore determines
+$c_\chi\lambda_\chi^{s-1/2}$. At almost all places the data already agree.
+Take a character sufficiently ramified at all exceptional finite places,
+possible by extension from $U$. The two conductor exponents at each such
+place are both twice the character conductor, with the same correction
+for the different. This follows by restricting the two parameters to the
+upper ramification groups: beyond both largest breaks the character is
+still nontrivial up to its last break, so there are no invariant vectors
+at any preceding step. The monodromy correction is then zero. The two
+global conductors are equal for this twist. Thus $\lambda_\chi=1$ for
+this twist, proving the assertion.
+\end{proof}
+
+\begin{remark}
+In the example of a normalised two-dimensional elliptic curve parameter,
+a common excess $B$ in the logarithmic conductor would give
+$\lambda_\chi=e^{-B}$ in \eqref{e:fe}. The corollary removes such a
+common error once the analytic hypotheses for all unitary twists have
+been verified. The argument makes no assertion that finite-order twists
+alone supply these hypotheses.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{AK}
+S. Agarwal and M. Krishnamurthy,
+\href{https://arxiv.org/abs/2611.02217}{\emph{A converse theorem for
+$\mathrm{GL}(2)$ over global fields without root numbers}},
+arXiv:2611.02217v1 (2026).
+\bibitem{Booker}
+A. R. Booker,
+\href{https://arxiv.org/abs/1703.01834}{\emph{A converse theorem without root numbers}},
+Mathematika \textbf{65} (2019), 862--873.
+\bibitem{BK}
+A. R. Booker and M. Krishnamurthy,
+\emph{A converse theorem for $\mathrm{GL}(n)$},
+Adv. Math. \textbf{296} (2016), 154--180.
+\bibitem{CKPS}
+J. W. Cogdell, H. H. Kim, I. I. Piatetski-Shapiro and F. Shahidi,
+\href{https://www.numdam.org/item/PMIHES_2001__93__5_0/}{\emph{On lifting
+from classical groups to $\mathrm{GL}_N$}},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{93} (2001), 5--30.
+\bibitem{JL}
+H. Jacquet and R. P. Langlands,
+\href{https://publications.ias.edu/sites/default/files/automorphic-forms-on-gl2_rpl.pdf}{\emph{Automorphic Forms on $\mathrm{GL}(2)$}},
+Lecture Notes in Mathematics \textbf{114}, Springer, 1970.
+\bibitem{LZ}
+S. Li and P. Zhang,
+\href{https://arxiv.org/abs/2612.25674}{\emph{A converse theorem for
+$\mathrm{GL}(2)$ with unramified twists}}, arXiv:2612.25674v1 (2026).
+\bibitem{MV}
+P. Michel and A. Venkatesh,
+\href{https://arxiv.org/abs/0903.3591}{\emph{The subconvexity problem
+for $\mathrm{GL}_2$}},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{111} (2010), 171--271.
+\end{thebibliography}
+\end{document}

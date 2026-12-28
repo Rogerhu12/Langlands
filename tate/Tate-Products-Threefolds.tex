@@ -1,0 +1,894 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr,booktabs}
+\usepackage{mathpazo}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,BoldFont=*-bold,BoldItalicFont=*-bolditalic]
+\usepackage[unicode=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183148}\definecolor{sea}{HTML}{00665A}\definecolor{slate}{HTML}{455E6B}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Tate cycles on products of abelian threefolds in characteristic p}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}Tate cycles on products of abelian varieties}
+\fancyhead[R]{\footnotesize\color{slate}Positive characteristic}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \enspace $\cdot$ \enspace 28 December 2026}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\linespread{1.045}\raggedbottom
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=1.8em,itemsep=3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}\newcommand{\A}{\mathbb A}
+\newcommand{\Oo}{\mathcal O}\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ad}{\operatorname{Ad}}\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\rad}{\operatorname{rad}}\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\eps}{\varepsilon}
+\newcommand{\Lbar}{\overline{\Q}_{\ell}}
+\newcommand{\ch}{\operatorname{CH}}
+\newcommand{\tc}{\mathcal T}
+\newcommand{\Hh}{\mathrm H}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\std}{\mathrm{Std}}
+\newcommand{\ssig}{\mathrm{ss}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\pp}{\overline{\F}_p}
+\newcommand{\ordn}{\mathrm{ord}}
+\newcommand{\tate}{\mathrm{Tate}}
+\newcommand{\biga}{\bigwedge}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\kbar}{\bar K}
+\newcommand{\statustext}{AI-generated research draft. The proofs have not been independently verified.}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\definecolor{mist}{HTML}{E7F4F3}
+\newcommand{\boxnote}[1]{\par\smallskip{\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-20pt}{#1}}}\par\medskip}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{plain}
+
+
+\begin{center}
+{\small\color{sea}\textsc{Arithmetic geometry \quad Research draft \quad 28 December 2026}\par}
+\vspace{11pt}
+{\LARGE\bfseries\color{ink}Tate cycles on products of abelian threefolds\\[3pt]
+in positive characteristic\par}
+\vspace{8pt}
+{\small\itshape \statustext\par}
+\end{center}
+\begin{abstract}
+We give a proof of the rational Tate conjecture in every codimension on arbitrary
+products of abelian varieties of dimension at most three over finitely generated
+fields of positive characteristic. One can adjoin any constant abelian variety
+using the finite-field theorem. If the constant part is a product of elliptic
+curves, the proof uses only the elliptic case of that theorem. In this case
+the geometric Tate algebra is generated in codimensions at most three.
+We compute its spaces of indecomposables and exhibit a square on which
+two generators of codimension three are necessary.
+The two steps are independence of the derived groups, proved using
+denominators of Newton slopes, and the realization of each exceptional
+determinant by a correspondence from a constant elliptic curve.
+\end{abstract}
+\section{Statements and inputs}\label{sec:statements}
+Let $K$ be finitely generated over $\F_p$, fix a prime $\ell\ne p$, and let
+$\Gamma=\Gal(\bar K/K)$. An abelian variety is called constant up to isogeny
+if over $\bar K$ it is isogenous to one defined over a finite field.
+All simple factors and isogenies in the hypotheses below are geometric.
+The constant part is the product, with multiplicities, of all the factors
+which are constant up to isogeny. We use
+\[
+ \tc^r(X)=\bigcup_{[K':K]<\infty}
+     \Hh^{2r}_{\et}(X_{\bar K},\Q_\ell(r))^{\Gamma_{K'}},
+ \qquad \tc(X)=\bigoplus_{r\ge0}\tc^r(X).
+\]
+The union is over finite extensions in $\bar K$.
+The word algebraic means in the linear span of cycle classes, over the
+coefficient field being used. We sometimes extend coefficients to $\Lbar$.
+\begin{theorem}\label{thm:products}
+Let $X/K$ be an abelian variety all of whose simple factors outside the
+constant part have dimension at most three.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If the constant part is a product of elliptic curves up to isogeny,
+all classes in $\tc(X)$ are algebraic. This ring is generated in
+codimensions $1,2,3$, and the bound $3$ is optimal.
+\item For arbitrary constant part, assume the rational Tate conjecture
+for abelian varieties over finite fields. Then all classes in $\tc(X)$
+are algebraic.
+\end{enumerate}
+In either case the assertion includes every power. Over the given field
+the map
+\[
+ \ch^r(X)\otimes\Q_\ell\longrightarrow
+       \Hh^{2r}_{\et}(X_{\bar K},\Q_\ell(r))^{\Gamma}
+\]
+is surjective for all $r$.
+\end{theorem}
+
+There is no restriction on the number of nonisogenous factors or their
+multiplicities. The generation bound concerns $\tc$, before taking
+invariants for the finite group of components. The dimensions of the
+new generators are given in Theorem~\ref{thm:indecomp} below.
+The same method allows additional factors with full symplectic
+monodromy, as in Corollary~\ref{cor:symplectic}.
+
+\paragraph{Prior work and scope.}
+Broe and Jiang \cite[Theorems 1.1, 9.4]{BJ} treat total dimension at most four
+and determine the groups of simple threefolds. In the exotic case of
+type IV, the divisor statement on a single threefold does not extend to
+its square. They treat the product of such a threefold with an elliptic
+curve in the proof of their Theorem 9.1. S.~Chen \cite[Theorem 1.1 and
+Section 4]{Chen} studies simple factors of odd prime dimension, including
+the determinant obstruction on the square. We use the same
+classification in small dimensions, giving a short proof with
+closed-fiber slopes below. We use the field-action lifting result
+\cite[Proposition 6.3]{BJ} and the Hodge theorem in dimension four
+\cite[Corollary 1.6.1]{Markman}. In place of selecting a Tate
+class on each product separately, we construct a single correspondence
+for each threefold with imaginary quadratic multiplication. We keep
+the entire determinant representation, including the cases in which
+its two lines are distinct.
+
+For part (i) the only finite-field input on higher cycles needed is
+the theorem of Spiess on products of elliptic curves
+\cite[Theorem 4.1(c)]{Mil22}. We also give a proof of that particular
+input from the elliptic isogeny theorem. For (ii) we state the finite-field
+input explicitly to isolate the dependence on the recent CM Hodge result
+and Milne's deduction \cite[Theorem 3.1]{Mil26}. This paper does not
+verify those independent works.
+
+\paragraph{Reduction and notation.}
+All isogenies, endomorphisms and finitely many cycles used at any one time
+descend to a finite extension of $K$. Purely inseparable extensions cause
+no problem for rational cycle classes, by pullback and pushforward.
+Choose a finite extension over which the monodromy on the direct sum
+of all the $\Hh^1$ used in an argument is connected. This does not
+change $\tc$. An invariant class over the original field that is a linear
+combination of classes over a finite extension descends by normalized
+pushforward. Algebraicity and generation can be tested after scalar extension
+because in each degree we compare finite-dimensional vector spaces.
+Thus, until descent, we work over $L=\Lbar$ and write
+$V(B)=\Hh^1_{\et}(B_{\bar K},L)$. Write $G$ for the connected algebraic
+monodromy group and $D=G^{\der}$, with $G_B,D_B$ for their images
+on $V(B)$. The Tate isogeny and semisimplicity theorems of
+Tate, Zarhin and Mori \cite{TM,MB} give reductivity and identify the commutants
+with geometric endomorphisms, using Rosati to account for contravariance.
+Put $\LL=L(-1)$ and let $\mu$ be its character.
+The polarization pairs each $V(B)$ into $\LL$.
+No independent choice of a square root of $\mu$ is needed.
+
+
+\section{An odd-rank test for scalar twists}\label{sec:pr}
+Spread the varieties, polarizations and a basis of endomorphisms over a
+smooth geometrically connected variety $S$ over the full finite field
+of constants. We shrink $S$ as needed. At a closed point $x$ use geometric
+Frobenius and write $q_x=p^{f_x}$. In any $p$-adic embedding the slope
+of an eigenvalue $\alpha$ is $v_p(\alpha)/f_x$, where $v_p(p)=1$.
+The eigenvalues on $\Hh^1$ are integral Weil numbers of weight one,
+units away from $p$, with slopes in $[0,1]$. A slope of denominator
+$b$ in lowest terms has multiplicity divisible by $b$, by
+Dieudonné--Manin theory. This applies also to direct summands cut out by
+rational idempotents in the $p$-adic endomorphism algebra commuting
+with absolute Frobenius.
+
+Let $B$ have dimension $h$ and admit an imaginary quadratic action $E$
+on which Rosati induces conjugation. Write
+\[
+                 V(B)=W\oplus W',\qquad W'=W^\vee\otimes\LL
+\]
+for the two eigenspaces. They have dimension $h$. The two Frobenius
+polynomials are conjugate over $E$. Indeed the traces of $a\Fr_x^j$
+on first cohomology for $a\in E$ are rational and are the same in the
+étale and crystalline realizations. This follows by clearing denominators
+and evaluating the characteristic polynomial of an endomorphism at
+integers, where it computes degrees of isogenies. Nondegeneracy of
+the trace form of $E$ recovers the $E$-linear traces. Use Newton's
+identities for the polynomials. In particular the slope multiset for
+one of the blocks in a $p$-adic embedding is defined without identifying
+coefficient-field embeddings at other places.
+
+Call a Frobenius on a block scalar up to powers if a positive power is
+scalar there. For these tests the order of every root of unity which
+can occur as an eigenvalue ratio is bounded in terms of the dimensions
+alone. Indeed all roots belong to a splitting field of a rational
+polynomial of bounded degree. Frobenius acts semisimply on each closed
+fiber. On a block with nontrivial projective action of the connected
+group, the points which are not scalar up to powers form a Zariski-dense
+set of Frobenius conjugacy classes. To see this, exclude the closed
+condition that one fixed common power is scalar, then use Chebotarev.
+A connected algebraic group in characteristic zero cannot have a
+nontrivial image of bounded exponent. We can impose finitely many such
+open conditions at once.
+
+\begin{lemma}\label{lem:denoms}
+At any point where $W$ is not scalar up to powers, its slopes are
+nonconstant at every $p$-adic embedding. Their sum $s$ satisfies
+\[
+        s\in\{1,\ldots,h-1\}\quad\text{if $p$ splits in $E$},
+        \qquad s=h/2\quad\text{otherwise}.
+\]
+For $h$ an odd prime no slope on $W$ has denominator divisible by $h$.
+\end{lemma}
+\begin{proof}
+If the slopes of $W$ were all equal, the same would hold for $W'$ by
+duality. Every conjugate of a ratio of two roots on $W$ is a ratio
+within one of the blocks. Each such ratio would then be a unit at
+every place over $p$. It is a unit away from $p$ and has absolute value
+one at every infinite place. Kronecker's theorem would make all
+these ratios roots of unity, a contradiction.
+
+When $p$ splits the two idempotents of $E\otimes\Q_p$ cut out
+subisocrystals. The slope sum is integral, and the endpoints $0,h$
+are excluded. A denominator divisible by $h$ would force at least
+$h$ copies of the same slope. When $p$ does not split, the two
+determinants are conjugate in a field with a single place over $p$.
+Their product is $q_x^h$, giving the sum in the statement.
+If an odd prime $h$ divides a slope denominator, the slope and its
+distinct complement occur at least $h$ times each on the entire
+$2h$-space. There are no other slopes. To obtain sum $h/2$ on a
+single block, their counts on it would be equal, which is impossible.
+\end{proof}
+
+\begin{prop}\label{prop:indodd}
+Consider two blocks $W_1,W_2$ as above of the same odd prime dimension
+$h$, possibly on a single variety and possibly for different fields $E$.
+Assume they are irreducible and nontrivial on $D$.
+If they are isomorphic as $D$-modules, they are isomorphic as $G$-modules.
+\end{prop}
+\begin{proof}
+By Schur's lemma $\Hom_D(W_1,W_2)$ is a $G$-stable line, of character
+$\eta$. At a point as in Lemma~\ref{lem:denoms} for both blocks, their
+Frobenius spectra differ by the scalar $\eta(\Fr_x)$. It is a ratio
+of two algebraic eigenvalues. Thus in any $p$-adic embedding the slope
+lists are translates by a common $d$, with
+\[
+                      hd=s_2-s_1\in\tfrac12\Z .
+\]
+The denominator of $d$ is prime to $h$, being the difference of two
+slopes with this property. It follows that $2d$ is an integer. Both
+sums lie in $[1,h-1]$. If $p$ splits in both quadratic fields, $hd$ is integral, so $d$ is integral and $|d|<1$.
+If one of the fields is nonsplit at $p$, $|s_2-s_1|<h/2$, whence again
+$d=0$.
+
+Consequently $\eta(\Fr_x)$ is a unit also at every place over $p$,
+and Kronecker's theorem applies to this ratio. The orders are bounded
+uniformly. Density and connectedness imply $\eta=1$.
+\end{proof}
+
+\begin{remark}
+The half-integer test only uses the two slope sums and the
+multiplicity divisibility. In particular it does not require the
+geometric monodromy groups of the different factors to have independent
+centers. Such independence would fail, for example, for two
+threefolds whose determinant lines realize the same ordinary elliptic
+curve after a Tate twist.
+\end{remark}
+
+
+\section{The small monodromy groups}\label{sec:monodromy}
+We give the part of \cite[Theorem 9.4]{BJ} used here.
+The argument for tensor products in dimension six only uses the
+multiplicities on the whole Frobenius polynomial.
+
+\begin{prop}\label{prop:smallder}
+Let $B$ be simple, nonconstant up to isogeny, of dimension at most three.
+On the simply connected cover, the action of $D_B$ on $V(B)$ has one
+of the following forms.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item It is a sum of standard symplectic representations with
+multiplicities, with a different simple group for each isomorphism
+class of constituent. On every constituent the connected center
+acts by a character whose square is $\mu$.
+\item $B$ is a threefold with imaginary quadratic endomorphism field
+$E$. Its two blocks are the standard and dual of $\SL_3$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Write $\Delta=\End^0(B_{\bar K})$, $e=[Z(\Delta):\Q]$,
+$d^2=[\Delta:Z(\Delta)]$. The commutant theorem gives $e$ distinct
+irreducible $G$-modules $W_\tau$, each repeated $d$ times.
+Their common dimension is $n=2\dim B/(ed)$, since a primitive
+element of the center has rational characteristic polynomial.
+Each stays irreducible on $D$, since $G=Z(G)^\circ D$.
+The case $n=1$ is excluded by the CM criterion of Oort \cite{Oort}, since
+a maximal commutative subfield of $\Delta$ would have degree $2\dim B$.
+The center is totally real or CM by the Albert classification.
+
+\paragraph{Blocks of dimension two.}
+Each derived image is $\SL_2$. With real center the polarization pairs
+each isotypic space perfectly with itself, giving the square assertion.
+If the center is CM, then $ed=\dim B$ forces $\dim B=2$,
+$e=2$, $d=1$. The blocks are dual up to $\LL$.
+When $p$ is nonsplit their determinants have equal valuations over $p$.
+For split $p$ the two slope sums are both one on the dense set of
+Lemma~\ref{lem:denoms}. Thus in both cases the determinant ratio
+is a root of unity of bounded order there, and is trivial on $G$.
+The two blocks are isomorphic on $D$, and their central characters
+agree because their squares agree on a connected torus.
+This contradicts their distinctness.
+
+\paragraph{Blocks of dimension three.}
+Here $\dim B=3$, $ed=2$. For $e=2$ the field must be imaginary
+quadratic, since an odd-dimensional single block admits no
+nondegenerate alternating form. The two constituents are different on
+$D$ by Proposition~\ref{prop:indodd}. Thus the action is not self-dual
+on either. The only irreducible non-self-dual action of a semisimple
+group in dimension three is the standard of $\SL_3$ or its dual.
+
+For $d=2$ the quaternion division algebra over $\Q$ is split at every
+finite prime other than $p$, since a module over a quaternion division
+algebra over $\Q_v$ has dimension divisible by four, whereas $2\dim B=6$.
+By reciprocity the algebra is ramified at $p$ and infinity.
+The module $W$ of dimension three occurs twice. The polarization
+makes $W$ self-dual up to $\LL$, so its three slopes have the form
+$1/2-a,1/2,1/2+a$ with $0\le a\le1/2$.
+If $a=0$ then all six slopes are $1/2$ and all eigenvalue ratios are
+roots of unity. Choose a point avoiding this condition.
+Then the smallest slope occurs twice on the whole space, so it is zero.
+The closed fiber has $p$-rank two. But the specialized quaternion action
+would make its rational étale $p$-adic Tate module, of dimension two
+over $\Q_p$, a unital module over the division quaternion algebra.
+This is impossible.
+
+\paragraph{A single block of dimension four or six.}
+It is an irreducible symplectic module. The simple group possibilities
+are the defining symplectic representation and
+$\sym^{n-1}\std_2$. With more than one simple factor the only
+additional possibility is $\std_2\boxtimes\sym^2\std_2$ for $n=6$.
+For clarity, the rank is at most three. In that range the nontrivial
+simple modules of dimension at most six, apart from type $A_1$, are
+the $3,\bar3,6,\bar6$ of $A_2$, the $4,5$ of $C_2$, the
+$4,\bar4,\biga^2 4$ of $A_3$, and the $6$ of $C_3$, by the Weyl
+dimension formula. Only the symplectic standards are alternating, as follows also from \cite{FH}.
+A tensor of two alternating standards is orthogonal.
+For the symmetric power the slopes are an arithmetic progression.
+Either they all coincide, or all have multiplicity one and hence
+are integers in $[0,1]$. The second alternative is impossible and
+the first cannot hold on a dense set.
+
+For the remaining tensor representation take a Frobenius element with
+no ratio of distinct weight values a root of unity. This is possible because
+the six weights are distinct, the orders of possible roots of unity
+are bounded, and regularity of a fixed power with simple spectrum
+is a nonempty Zariski-open condition. Diagonalizing in a torus, its
+eigenvalues have the form
+\[
+              c\, u^{\pm1}v^j,\qquad -1\le j\le1,\qquad c^2=q_x .
+\]
+Here $u,v$ may be taken algebraic, by taking roots of eigenvalue
+ratios. In a $p$-adic embedding write $a,b\ge0$ for the absolute
+normalized valuations of $u,v$. If $ab>0$, the extreme slopes
+are simple, so $a+b=1/2$. The second smallest slope is
+$\min(2a,b)\le 1/3$, positive with multiplicity at most two.
+This contradicts denominator divisibility.
+Thus $ab=0$ at every embedding. The case $a=b=0$ at a single
+embedding is impossible, since then all slopes are $1/2$.
+When $a=0$ the slope $1/2$ occurs, whereas when $b=0$ it does
+not. The whole multiset of slopes is independent of the embedding
+by rationality. Hence either $a$ vanishes everywhere or $b$
+vanishes everywhere. In the first case $u^2$, in the second $v$,
+is a root of unity by Kronecker, a contradiction.
+This leaves only the symplectic standard.
+Finally, two different symplectic blocks cannot be paired diagonally
+by the derived group, as detailed in the next lemma.
+\end{proof}
+
+
+\begin{lemma}\label{lem:ind}
+Choose one representative of each simple nonconstant isogeny class
+occurring in Theorem~\ref{thm:products}. The image of $D$ on their
+product is the product of the groups described above. This remains true
+after adding constant factors.
+\end{lemma}
+\begin{proof}
+On constant factors the connected derived group acts trivially.
+The Lie algebra of its image on the nonconstant part is a subdirect
+product of simple Lie algebras. Any diagonal relation identifies a
+pair of simple Lie algebras. Indeed each simple ideal of the source
+maps either to zero or isomorphically onto a target it meets, and
+different ideals commute. The symplectic factors are of types $A_1,C_2,C_3$.
+An identification of two of them would identify their standard modules
+on $D$. Their central characters have the same square $\mu$, and
+therefore coincide on $Z(G)^\circ$. The two modules would agree on
+$G$, contrary to the commutant description for distinct blocks, or
+to the isogeny theorem for distinct simple varieties.
+In the $\SL_3$ case an identification matches the standard of one
+with the standard or dual of the other. Both choices occur as blocks.
+By Proposition~\ref{prop:indodd} the match extends to $G$, again
+impossible. No Lie algebra on the first list is of type $A_2$.
+Since the groups are connected, equality of Lie algebras gives equality
+of the images.
+\end{proof}
+
+\section{Passing through a constant abelian variety}\label{sec:transport}
+In the next statements a correspondence may be a linear combination
+of algebraic correspondences over $\bar K$ with coefficients in $L$.
+We use the grading on cohomology, Tate twists, and the usual signs
+for permuting cohomology factors. All direct summands of tensor
+powers specified by permutations and endomorphisms in what follows
+use algebraic operators. The Künneth degree projectors on an abelian
+variety are polynomials in pullback by multiplication by $2$, whose
+eigenvalues on the various degrees are distinct.
+
+\begin{lemma}\label{lem:const}
+Suppose $B_i$ have independent connected derived groups, and $C$ is a
+constant abelian variety. Suppose that for each $i,n$ the space
+$(V(B_i)^{\otimes n})^{D_{B_i}}$ is spanned by images of maps
+\begin{equation}\label{eq:const}
+       \Hh^{m}(C_i^a,L)(-b)\longrightarrow V(B_i)^{\otimes n},
+                 \qquad m+2b=n ,
+\end{equation}
+given by correspondences, for constant abelian varieties $C_i$
+which may depend on the map. The source is allowed to be a point
+with a Tate twist. If the Tate conjecture holds on all the required
+products of constants, then it holds on all powers of
+$C\times\prod_i B_i$.
+\end{lemma}
+\begin{proof}
+For a specified tensor take finitely many such maps. They are
+equivariant after a finite extension, which can also make the joint
+monodromy connected. The image assumption for derived groups
+persists, since extending the connected monodromy group by adding
+a further factor still gives a surjection onto the old group,
+also on derived groups. Constants have commutative monodromy.
+Take products of the maps and the identity on the constant slots.
+By independence they span the full space fixed by $D$ on the
+target tensor. For a tensor of degree $2r$ twist by $r$. Taking
+$G$-invariants is exact by reductivity, so each invariant comes
+from invariant classes of the appropriate degree and twist on
+products of the constants. For constants the image of the absolute
+Galois group of the ground field in the Galois group of the finite
+field is open. Thus these are finite-field Tate classes. By assumption
+they are algebraic, and correspondences preserve algebraicity.
+The alternating projectors give the assertion for cohomology.
+\end{proof}
+
+
+
+\begin{lemma}\label{lem:ell}
+For a product of constant elliptic curves the invariant tensors in
+degree $2r$ and twist $r$ are spanned by products of invariant pairs.
+A pair between different simple isogeny types is zero.
+\end{lemma}
+\begin{proof}
+This is the tensor version of \cite[Theorem 4.1(c)]{Mil22}.
+Here is a proof. Put the curves over a common finite field $\F_q$ and
+extend that field until all endomorphisms are rational, the joint
+monodromy is connected and all supersingular Frobenius eigenvalues
+are $\sqrt q$. Over $L$ diagonalize Frobenius and divide every
+eigenvalue by $\sqrt q$. The two normalized eigenvalues for each
+ordinary factor are $u,u^{-1}$ and lie in an imaginary quadratic
+field in which $p$ splits. We take $q$ to be a square.
+Different ordinary isogeny types have different quadratic fields,
+since in a common field we can orient their ordinary slopes alike.
+The two resulting Weil numbers then differ by a unit at every finite
+place and their ratio is a root of unity, giving an isogeny over a
+finite extension by Tate's theorem.
+
+The normalized eigenvalues $u$ for distinct ordinary types are
+multiplicatively independent modulo roots of unity. On the Galois
+group of the compositum of their quadratic fields the functions
+$\sigma\mapsto v_p(\sigma u)$ are nonzero multiples of the distinct
+quadratic characters, hence linearly independent. An invariant pure
+tensor therefore uses both signs in equal numbers for each ordinary
+type, and has an even number of supersingular slots. Pair opposite
+signs and pair the remaining slots arbitrarily.
+All pairs are algebraic by the isogeny theorem and the polarizations.
+\end{proof}
+
+
+
+\section{A constant elliptic curve for each determinant}\label{sec:vol}
+Let $B$ be as in Proposition~\ref{prop:smallder}(b).
+Write $W_+,W_-$ for its blocks, and $U_{\pm}=\biga^3 W_\pm$.
+Choose a CM elliptic curve in characteristic zero with multiplication by
+$E=\End^0(B_{\bar K})$, and let $C_B$ be its reduction at a place
+over $p$ of good reduction, after a finite extension. Its geometric
+isogeny class depends only on $E,p$. It is ordinary with endomorphism
+field $E$ when $p$ splits, and supersingular otherwise, by Deuring's
+criterion. The independence in the ordinary case also follows from
+the proof of Lemma~\ref{lem:ell}.
+
+\begin{lemma}\label{lem:lift}
+Up to isogeny $B_{\bar K}$ has a characteristic-zero lift carrying the
+$E$-action with signature $(1,2)$ or $(2,1)$.
+\end{lemma}
+\begin{proof}
+This follows from \cite[Proposition 6.3]{BJ}. We include the local
+construction for this case, using the lifting formalism of \cite{CCO}. Work over $\Omega=\bar K$ with rational
+$p$-divisible groups, equivalently up to isogeny, and transport a
+polarization. Its adjoint acts as conjugation on $E_p=E\otimes\Q_p$.
+In the split case the group is a height-three group and its dual,
+paired hyperbolically. The two idempotents give the action and the
+pairing identifies the second summand with the dual of the first.
+The first group lifts up to isogeny by Dieudonné--Manin and
+Lubin--Tate theory. Each simple factor of height at most three is
+étale, multiplicative, one-dimensional connected or dual to one of
+these. Lift the dual and pairing at the same time.
+
+If $E_p$ is a field, take a Frobenius as in Lemma~\ref{lem:denoms}
+on the open Newton stratum of a spread of $B$.
+For an odd rank three block the denominator argument there excludes
+denominator three. A slope different from $1/2$ has multiplicity
+at most three in the full space, since its dual has the same
+multiplicity. Thus only $0,1/2,1$ occur. Each block has sum
+$3/2$ and is nonconstant, so the full slopes are
+$0^2,(1/2)^2,1^2$. These are the slopes at the geometric generic point.
+The slope-zero group and its dual lift with their $E_p$-action by
+lifting the étale group and using the dual with conjugate action.
+The slope-$1/2$ group has height two. It is rationally isomorphic,
+with its $E_p$-action, to the $p$-divisible group of $C_B$. Indeed the isocrystals are isomorphic, and the two embeddings in the local
+quaternion division algebra are conjugate by Skolem--Noether.
+Rational alternating pairings with the prescribed Tate target on
+this height-two group form a line over $\Q_p$, by the top exterior
+power. The CM elliptic lift therefore gives the required lift of the
+action and of the pairing, the latter up to a rational $p$-adic scalar.
+
+For precision about isogenies, take these lifts over a common complete
+discrete valuation ring with residue field $\Omega$, allowing a finite
+ramified extension of its Witt ring. Multiply the chosen quasi-isogeny
+from $B[p^\infty]$ to the special fiber by a power of $p$ and divide
+$B$ by the resulting finite kernel. Transport the polarization by
+the inverse rational isogeny. After clearing denominators, an order in
+$E$ and an ample multiple of the rational polarization are actual
+maps on this quotient whose $p$-divisible group maps lift. Here a
+scalar in $\Q_p$ on a lifted group becomes an actual endomorphism
+after multiplication by a power of $p$, since its endomorphism ring
+is a $\Z_p$-algebra. Serre--Tate deformation theory and algebraization
+by the polarization yield the required abelian scheme.
+Specialization injects endomorphism algebras. A definite signature
+on the complex fiber would make it isogenous to three copies of a
+CM elliptic curve, since every $E$-linear endomorphism of its
+rational first homology would be Hodge. This contradicts simplicity
+of the special fiber.
+\end{proof}
+
+\begin{prop}\label{prop:vol}
+After finite extension there is an algebraic correspondence inducing
+an isomorphism onto the indicated subspace
+\begin{equation}\label{eq:corr}
+         V(C_B)(-1)\ \xrightarrow{\ \sim\ }\ U_+\oplus U_-
+                        \ \subset\ \Hh^3(B_{\bar K},L).
+\end{equation}
+Each line separately is an image of an algebraic correspondence.
+\end{prop}
+\begin{proof}
+On the product of the lift with the CM elliptic curve, orient the
+quadratic action on the elliptic curve so that the signature becomes
+$(2,2)$. A compatible polarization exists by the construction, with
+no condition on the discriminant. Let $T_\pm$ be the two eigenspaces
+of the elliptic curve. On this complex abelian fourfold the two
+determinant lines in degree four are
+\[
+         \biga^4 (W_+\oplus T_+)=U_+\otimes T_+,\qquad
+         \biga^4 (W_-\oplus T_-)=U_-\otimes T_- ,
+\]
+using comparison notation. They form the two summands of the rational Weil subspace after
+extending coefficients, with Hodge bidegree $(2,2)$.
+By \cite[Corollary 1.6.1]{Markman} its rational form is algebraic.
+Take a common extension for the two lifts and compare over $\C$.
+Cycle classes with algebraically closed coefficient base can be moved
+back to the algebraic closure of the fraction field by spreading out
+and specializing on a connected parameter space. Indeed the cohomology
+of the fixed variety is constant on that space and a relative cycle
+has locally constant class. Specialize at the valuation, using smooth
+proper base change and compatibility with endomorphisms.
+The lines displayed above are consequently algebraic after twist by two
+on $B\times C_B$. A choice of nonzero tensor on each line is allowed
+over $L$, or the two lines may be separated by endomorphisms of the
+elliptic factor alone. The elliptic pairing identifies the two maps
+with isomorphisms $T_\mp(-1)\to U_\pm$. Their sum proves
+\eqref{eq:corr}.
+\end{proof}
+
+
+\begin{proof}[Proof of the algebraicity and generation in Theorem~\ref{thm:products}]
+Expand all powers into tensor slots in degree one, including
+multiplicity labels. By Lemma~\ref{lem:ind}, derived invariants can
+be computed one simple group at a time. For a symplectic standard
+the first fundamental theorem gives pairings. These are maps from
+$\LL$ induced by divisors, including the projections to individual
+multiplicity labels and blocks obtained through endomorphisms.
+For $\SL_3$ on the standard and dual, the first fundamental theorem gives
+mixed pairings and the two volume tensors, with arbitrary permutations
+of the slots. Here the mixed pairing carries the Tate factor $\LL$.
+For the volume tensors use Proposition~\ref{prop:vol}, followed by
+the antisymmetrizer inclusion into the three tensor slots. This
+inclusion is algebraic, for instance by taking the multidegree
+$(1,1,1)$ part of pullback by addition on $B^3$.
+No volume tensor is asserted to be a Tate class on its own.
+
+Apply Lemma~\ref{lem:const}. For (ii) all required source tensors
+are covered by the stated finite-field input. For (i) apply
+Lemma~\ref{lem:ell} to the auxiliary and actual elliptic slots.
+Each pair links two slots of lengths $1$ or $3$, so all the resulting
+classes have degrees $2,4,6$. Taking the product of such tensors
+and alternating is exactly cup product on the exterior algebra,
+up to the fixed permutation sign and normalization. This proves the
+bound, also when some of the labels coincide. The final descent
+was described in Section~\ref{sec:statements}.
+\end{proof}
+
+\begin{cor}\label{cor:symplectic}
+One may add any number of pairwise nonisogenous nonconstant simple
+factors of arbitrary dimension, with any multiplicities, provided
+their connected derived images are products of symplectic groups
+acting by sums of standards, with the connected center acting on
+each block by a character of square $\mu$. The conclusions of
+Theorem~\ref{thm:products} and the generator formulas below are
+unchanged for the enlarged product.
+\end{cor}
+\begin{proof}
+The added standards are covered by the argument of Lemma~\ref{lem:ind},
+since automorphisms of a simple symplectic group preserve its standard
+module. They contribute only pairs. One takes just one representative
+if an added factor repeats an original isogeny type.
+\end{proof}
+
+
+\section{Counting the generators}\label{sec:generators}
+Work under part (i) of Theorem~\ref{thm:products}. Group the
+constant elliptic factors into isogeny classes $a$ with multiplicity
+$n_a$, allowing $n_a=0$ for missing types. Index the distinct
+nonconstant threefolds of case (b) by $i$, let $m_i$ be their
+multiplicities and $a_i$ the type of their elliptic curve $C_i$ in
+Proposition~\ref{prop:vol}. Put
+\[
+ c_i=\binom{m_i+2}3,\qquad h_i=\frac{m_i^2(m_i+1)^2(m_i+2)(m_i-1)}{144},
+ \qquad
+ \beta_a=\begin{cases}
+ 2 &\text{ordinary},\\
+ 4 &\text{supersingular}.
+ \end{cases}
+\]
+Define $Q^r=\tc^r/\sum_{0<s<r}\tc^s\tc^{r-s}$, the space of
+indecomposable generators in codimension $r$.
+\begin{theorem}\label{thm:indecomp}
+With dimensions over $\Q_\ell$,
+\begin{align}
+ \dim Q^2 &=\sum_i \beta_{a_i} n_{a_i} c_i,\label{eq:new2}\\
+ \dim Q^3 &=\sum_{\substack{i<j\\ a_i=a_j}}\beta_{a_i}c_i c_j
+                  +2\sum_{\text{$i$ with $a_i$ supersingular}} h_i ,
+                 \label{eq:new3}\\
+ Q^r&=0\qquad(r>3).
+\end{align}
+In particular the ring is generated by divisors exactly when
+no auxiliary type occurs in the constant part, no two distinct
+threefolds on the list have the same auxiliary type, and every
+threefold of supersingular auxiliary type occurs at most once.
+\end{theorem}
+\begin{proof}
+Extend coefficients to $L$. For each $i$ keep separate the two
+exterior degrees $d_{i,+},d_{i,-}$ from the spaces
+$W_{i,\pm}\otimes L^{m_i}$. The multigrading also records the
+constant slots and the other isogeny types. Invariants are sums of
+multihomogeneous invariants, since all projections commute with $G$.
+Every divisor has zero differences $d_{i,+}-d_{i,-}$ by the
+standard and dual description. If all differences vanish, the
+derived invariants on the threefold slots are already general linear
+invariants after accounting for the Tate factors. Indeed the
+extra scalar torus acts trivially. They are products of mixed
+pairings. Equivalently one can contract a volume against an opposite
+volume by the determinant identity.
+
+In exterior degree three of a single sign the invariant space is
+the determinant tensored with $\sym^3 L^{m_i}$, of multiplicity $c_i$.
+This follows by alternating the exterior slots, since the volume is
+alternating on the standard slots. In degree four the only additional
+possibility is a volume and an actual constant slot.
+By \eqref{eq:corr} and Lemma~\ref{lem:ell}, for ordinary $a_i$ there
+is one matching elliptic line per sign per elliptic copy. For
+supersingular $a_i$ both elliptic lines match each sign. This gives
+\eqref{eq:new2}. These classes are indecomposable by their nonzero
+degree differences.
+
+In degree six one need only count two volume tensors. A product
+of classes of degrees two and four can have a nonzero difference
+at at most one $i$, and there only $\pm3$. Thus for distinct $i,j$
+every matching pair of volumes survives. The same elliptic
+calculation gives $\beta_{a_i}$ matching pairs of signs when
+$a_i=a_j$ and none otherwise. The two multiplicity spaces are
+independent. On the same threefold, opposite signs give mixed
+pairings, while equal signs can only match for supersingular $a_i$.
+The difference then equals $\pm6$, again indecomposable.
+It remains to count the surviving equal-sign classes on repeated
+copies. The exterior Cauchy formula gives
+\[
+ \left(\biga^6(W_{i,\pm}\otimes L^{m_i})\right)^{\SL_3}
+        \simeq (\det W_{i,\pm})^2\otimes
+                         \mathbb S_{(3,3)}L^{m_i}.
+\]
+Indeed only the partition $(2,2,2)$ on the three-dimensional
+standard or dual is trivial on $\SL_3$, and its transpose is $(3,3)$.
+The hook formula gives dimension $h_i$, including zero for $m_i=1$.
+These are all cases by the generation argument. The separate
+multidegrees prevent any double counting.
+\end{proof}
+
+
+
+\begin{example}[Two necessary classes on a square]\label{ex:sharp}
+Take $p=5$ and the generic Jacobian $B$ of a component of the
+labeled trielliptic family of genus three and signature $(2,1)$,
+over the function field of a finite-field model. One may use
+a finite level cover carrying the family. The five branch
+points have cubic inertia labels $(1,1,1,1,2)$ up to exchange.
+The cover has genus three by Riemann--Hurwitz.
+By Achter--Pries \cite[Theorem 3.9 and Corollary 3.10]{AP}, for
+$\ell=7$ the connected geometric monodromy over $L$ is $\SL_3$
+on a standard and a dual. Passing to a dominating finite level
+cover preserves the connected image. The commutant has dimension
+two, and $\Q(\zeta_3)$ acts by deck transformations. Hence the
+geometric endomorphism algebra is exactly $\Q(\zeta_3)$ and $B$
+is simple. It cannot be constant up to isogeny because its connected
+geometric monodromy is nontrivial.
+The prime $5$ is inert in this quadratic field, so the auxiliary
+elliptic curve is supersingular. On $B^2$ one has $m_1=2$, $h_1=1$
+and no constant factor. Theorem~\ref{thm:indecomp} gives
+\[
+                     Q^2=0,\qquad \dim Q^3=2.
+\]
+In particular this example establishes optimality for every
+$\ell\ne5$ once the geometric endomorphism algebra is known from
+the one auxiliary prime. Over $L$ the two classes are the products
+of equal-sign volumes in the two copies. Concretely one takes two
+copies of the correspondence \eqref{eq:corr} and applies them to
+divisor classes on the square of the supersingular elliptic curve.
+The resulting cycles are of codimension three.
+\end{example}
+
+\paragraph{Limits.}
+The method needs two separate statements in higher dimensions.
+The derived groups must act independently, or their mixed invariant
+tensors must be accounted for. One must also realize the remaining
+invariant spaces by actual correspondences. Neither follows from
+the Tate conjecture on each individual factor. In particular this
+argument makes no assertion about arbitrary powers of a fourfold
+with derived action $\std_2\boxtimes\std_2\boxtimes\std_2$.
+
+
+
+\section{Numerical classes and poles over the original field}\label{sec:poles}
+Here are some consequences of the theorem. The passage from classes to
+poles in positive characteristic is the usual one by the trace formula.
+For comparison, the number-field problem for products of threefolds is
+addressed in \cite{WChen}.
+
+Write $N^r$ for cycles with rational coefficients modulo numerical
+equivalence, and $g=\dim X$. Work over the original $K$, without
+assuming connected monodromy. Then there are isomorphisms
+\[
+       N^r(X_{\bar K})\otimes_\Q L
+          \simeq\tc^r(X)\otimes_{\Q_\ell}L,\qquad
+       N^r(X)\otimes_\Q L
+          \simeq\Hh^{2r}(X_{\bar K},L(r))^\Gamma .
+\]
+Indeed the two complementary degrees are dual and semisimple.
+Their invariant subspaces, for either the full group or its identity
+component, are therefore in perfect duality. Both are spanned by
+cycles by Theorem~\ref{thm:products}. A numerically zero cycle
+pairs trivially with all of the complementary invariant space and
+hence is homologically zero. Choose bases among the cycles on
+both sides. The intersection matrix is invertible over $\Q$, so
+every rational cycle has rational coordinates in the selected basis.
+This proves the assertions, including finite dimensionality over $\Q$.
+
+Let $\rho$ be a continuous finite-image representation of $\Gamma$
+over $L$. On a smooth geometrically connected model $S/\F_q$ of
+dimension $d=\operatorname{trdeg}_{\F_p}K$ where the data are
+unramified, put
+\[
+ V=\Hh^{2r}(X_{\bar K},L(r))\otimes\rho,\qquad
+ L_S(V,T)=\prod_{x\in|S|}\det(1-\Fr_x T^{\deg x}\mid V)^{-1}.
+\]
+Here $\F_q$ is the full finite field of constants.
+Denote the geometric invariants by $V_{\rm geom}$
+and geometric Frobenius on them by $F$.
+\begin{cor}\label{cor:poles}
+Under either hypothesis of Theorem~\ref{thm:products}, $L_S(V,T)$
+is rational and its pole order at $T=q^{-d}$ is
+\[
+       \dim_L\Hom_{\Gamma}\bigl(\rho^\vee,
+                    N^r(X_{\bar K})\otimes_\Q L\bigr).
+\]
+For $d\ge1$, after a choice of complex embedding,
+\[
+ \sum_{\substack{x\in|S|\\\deg x=n}}\tr(\Fr_x\mid V)
+     =\frac{q^{nd}}{n}\tr(F^n\mid V_{\rm geom})
+            +O_{S,V}\!\left(\frac{q^{n(d-1/2)}}{n}\right).
+\]
+\end{cor}
+\begin{proof}
+The arithmetic representation remains semisimple after tensoring
+with a finite-image representation, by restriction to a finite-index
+normal subgroup and averaging. It is pure of weight zero.
+The trace formula expresses $L_S$ as the alternating product of
+Frobenius determinants on compactly supported cohomology.
+By \cite[Théorème 3.3.1]{Deligne}, eigenvalues below the top degree
+have absolute value at most $q^{d-1/2}$. Top cohomology is the space
+of geometric coinvariants twisted by $-d$, hence identifies with
+$V_{\rm geom}(-d)$ by semisimplicity of geometric monodromy.
+Indeed its algebraic group is a normal subgroup of the reductive
+arithmetic group, so its unipotent radical is trivial.
+It contributes in the denominator. Frobenius is semisimple there
+because $V_{\rm geom}$ is a semisimple representation of a procyclic
+group. Its eigenvalue one before twisting has multiplicity $\dim V^\Gamma$.
+Any image of $\rho^\vee$ in $\Hh^{2r}(X_{\bar K},L(r))$
+lies in the union of the finite-extension invariants. The displayed
+isomorphism with numerical cycles gives the pole formula.
+For the trace estimate apply the same calculation over $\F_{q^n}$.
+Proper divisors $j\mid n$ contribute in total
+$O_{S,V}(\sum_{j\le n/2}q^{jd})=O_{S,V}(q^{nd/2})$
+before dividing by $n$. The leading trace must keep all geometric
+invariants, including those on which $F$ acts nontrivially.
+\end{proof}
+
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{AP} J.~D. Achter and R. Pries,
+\href{https://arxiv.org/pdf/math/0608038\#page=17}{The integral monodromy of hyperelliptic
+and trielliptic curves}, Math. Ann. \textbf{338} (2007), 187--206.
+\bibitem{BJ} M. Broe and R. Jiang,
+\href{https://arxiv.org/abs/2611.30237}{The Tate conjecture for abelian fourfolds},
+arXiv:2611.30237 (2026). See in particular
+\href{https://arxiv.org/pdf/2611.30237\#page=24}{Proposition 6.3}
+and \href{https://arxiv.org/pdf/2611.30237\#page=41}{Theorem 9.4}.
+\bibitem{CCO} C.-L. Chai, B. Conrad and F. Oort,
+\emph{Complex Multiplication and Lifting Problems}, Mathematical
+Surveys and Monographs \textbf{195}, AMS, 2014.
+\bibitem{Chen} S. Chen, \href{https://hexagonmath.org/pdf/2611.01107v1}{Tate classes
+on simple abelian varieties of prime dimension in positive characteristic},
+Hexagon 2611.01107v1 (2026).
+\bibitem{WChen} W. Chen,
+\href{https://hexagonmath.org/pdf/2612.09165v1}{The strong Tate conjecture
+for products of abelian varieties of dimension at most three},
+Hexagon 2612.09165v1 (2026).
+\bibitem{Deligne} P. Deligne,
+\href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture
+de Weil. II}, Publ. Math. IHES \textbf{52} (1980), 137--252.
+\bibitem{FH} W. Fulton and J. Harris,
+\emph{Representation Theory. A First Course}, Graduate Texts in
+Mathematics \textbf{129}, Springer, 1991.
+\bibitem{Markman} E. Markman,
+\href{https://arxiv.org/pdf/2502.03415\#page=9}{Cycles on abelian $2n$-folds of Weil
+type from secant sheaves on abelian $n$-folds}, arXiv:2502.03415v2 (2025).
+\bibitem{Mil22} J.~S. Milne,
+\href{https://arxiv.org/abs/2112.12815}{The Tate and standard conjectures for
+certain abelian varieties}, arXiv:2112.12815.
+\bibitem{Mil26} J.~S. Milne,
+\href{https://hexagonmath.org/pdf/2611.00244v3}{On the Hodge, Tate, and standard
+conjectures for abelian varieties}, Hexagon 2611.00244v3 (2026).
+See also OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-September-30-2026}{The rational Hodge conjecture for CM abelian varieties}.
+\bibitem{MB} L. Moret-Bailly, \emph{Pinceaux de vari\'et\'es ab\'eliennes},
+Ast\'erisque \textbf{129} (1985), Th\'eor\`eme XII.2.5.
+\bibitem{Oort} F. Oort, The isogeny class of a CM-type abelian variety
+is defined over a finite extension of the prime field, J. Pure Appl. Algebra
+\textbf{3} (1973), 399--408.
+\bibitem{TM} J. Tate, Endomorphisms of abelian varieties over finite fields,
+Invent. Math. \textbf{2} (1966), 134--144.
+Yu.~G. Zarhin, Abelian varieties in characteristic $p$, Mat. Zametki
+\textbf{19} (1976), 393--400.
+\end{thebibliography}
+\end{document}

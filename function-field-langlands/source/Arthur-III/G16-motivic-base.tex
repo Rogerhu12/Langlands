@@ -1,0 +1,72 @@
+\ctexset{chapter={name={,},number=\TagNumber}}\renewcommand{\thechapter}{G16}\renewcommand{\TagNumber}{G16}
+\chapter{两份系数实现的共同基点}\label{SG16-2101143857b4}
+
+G16 至 G19 证明一个地方结论。令 \(E=\mathbf F_Q((\varpi))\)，\(G/E\) 分裂连通约化，\(D=\widehat G\)。取基本类 \(b\in B(G)\)，写 \(J_b\) 为相应内型的 \(E\) 点群。对主卷第十二、十三章及局部卷第二十一、四十九、一百三十至一百三十三章所用的源和靶，比较 \[
+ \operatorname{RHom}_{J_b/\Xi}
+ \bigl(i_b^*T_Wi_{1,!}I,\Pi\bigr)
+ \tag{G16.1}
+\] 上的交错迹。这里 \(i_1\) 是局部丛叠上中性基本开层，\(\Xi\) 是可省的自由中心格，\(I\) 可为普遍未歧扭的归诱。\(T_W\) 用固定几何腿，还允许在辅助腿上代入一组 Weil 元。靶 \(\Pi\) 是普通光滑表示或有界可容复形。具体结论在 \textcolor{link}{G19}。
+
+有三点范围约定。第一，两边的普通表示、代数表示、刚化、归一交织都从\textbf{相同}的复数资料出发。第二，允许 Deligne 轴非零，取迹时无需假设对轴的稳定子为环面。第三，式 (G16.1) 已在基本层上。将一个全域目标化到这层、计算该目标的几何实现、证明某个虚系数矩阵可逆各有另外的证明义务。以下不使用这些结论。
+
+\section{系数约定}\label{SG16-c84d7f2dd75e}
+
+写 \(k=\overline{\mathbf F}_Q\)，赋离散拓扑及平凡绝对值。取一次 \(k^\times\simeq\mathbf Q/\mathbf Z[1/p]\)，在 \(E\) 的一个分离闭包中取 \(\varpi\) 的全部素于 \(p\) 阶相容根，取保持这些根的一个几何 Frobenius 升。所有地方的同时比较用对这些选择相容的一组框。令 \(L=\mathbf C\)。选任意素数 \(\ell\ne p\) 和域同构 \(\iota_\ell:\overline{\mathbf Q}_\ell\to L\)。平方根在 \(L\) 中取 \(Q^{1/2}>0\)，在每个系数域用其逆像。
+
+用 \href{https://arxiv.org/pdf/2412.03382\#page=57}{Scholze，Berkovich motives，§§10--12} 的动机范畴，以下记 BM。对 \(k\) 上小 \(v\) 栈 \(X\)，按 \href{https://math.mit.edu/~sdlh/papers/hp.pdf\#page=61}{Li-Huerta，附录 B.3--B.4} 先经 \(a'{}^*\) 转到弧层，所得范畴记作 \(D_{\rm mot}(X)\)。沿用主卷简记 HP。\(D(R)\) 表示普通 \(R\) 模的无界导出范畴。所有范畴张量在稳定可呈示范畴及保余极限函子中取，保留映射复形。
+
+令 \(\mathcal M=D_{\rm mot}(k)\)，\(R_0=\mathbf Z[1/p]\)。按 BM 命题 11.6，记 \[
+ \mathcal T=D_{\rm qc}({\rm MG}_k)\hookrightarrow\mathcal M,
+ \qquad
+ \mathcal B=\mathcal M\otimes_{\mathcal T}D(L),\qquad
+ \mathcal B(X)=D_{\rm mot}(X)\otimes_{\mathcal M}\mathcal B.
+ \tag{G16.2}
+\] 从 \(\mathcal T\) 到 \(D(L)\) 用下述点及随后的标量扩张。栈 \({\rm MG}_k\) 记录一条线和它的各素于 \(p\) 的模 \(n\) 平凡化，平凡化的目标取 \(\mu_n(k)\)。所选根的编号将平凡线给成一个 \(R_0\) 点，参见 \href{https://arxiv.org/pdf/2501.07944\#page=15}{Scholze，Geometrization，§4.1}，下记 MG。根的编号确定各 \(\ell\) 的 Tate 模生成元。这里不对 \(\iota_\ell\) 加任何拓扑相容要求。
+
+\section{单位的全部自同态}\label{SG16-96d6728d1079}
+
+\textbf{引理 G16.1。} \(\mathcal B\) 紧生成，单位紧，每个紧对象可对偶，且作为 \(L\) 上复形有 \[
+               \operatorname{RHom}_{\mathcal B}(\mathbf1,\mathbf1)
+                           \simeq L[0].
+ \tag{G16.3}
+\]
+
+\textbf{证明。} BM 定理 11.1 适用于代数闭离散域。其生成元是光滑射影簇动机及其整 Tate 扭，均紧且可对偶，包含点的单位。这给出 \(\mathcal M\) 的结论，因为全体紧对象由这些元在有限锥、平移及取直和项下生成。此处的可对偶性只在基点使用。
+
+先作普通扩标 \(\mathcal M_L=\mathcal M\otimes_{D(R_0)} D(L)\)，即在 \(\mathcal M\) 中取 \(L\) 模。遗忘函子保守且保余极限，故上述生成元的自由模生成，仍紧且可对偶。记 \(\mathbf1(n)\) 为第 \(n\) 个 Tate 幂及其自由像。\href{https://arxiv.org/pdf/2412.03382\#page=59}{BM 命题 11.5--11.6} 说明 \[
+ \operatorname{RHom}_{\mathcal M_L}(\mathbf1(a),\mathbf1(b))
+   \simeq
+   \begin{cases}L[0],&a=b,\\0,&a\ne b.\end{cases}
+ \tag{G16.4}
+\] 确实，先取有理系数，\(K(k)_{\mathbf Q}=\mathbf Q[0]\)，只有 Adams 权零。再扩标到 \(L\) 时，映射复形按标量扩张，首变量紧保证可将有理化的过滤余极限及向量空间的直和移出。等价地，\(\mathcal T\) 扩标为 \(D_{\rm qc}(B\mathbf G_{m,L})\)，由各整权生成，(G16.4) 逐对说明它在 \(\mathcal M_L\) 中仍全忠实。
+
+接着沿 \(\operatorname{Spec} L\to B\mathbf G_{m,L}\) 忘分次。这一仿射箭头的正则代数在各整权各有一条线，其在 \(\mathcal M_L\) 中的像为 \[
+                 B=\bigoplus_{n\in\mathbf Z}\mathbf1(n),
+                 \qquad \mathcal B\simeq
+                              \operatorname{Mod}_{B}(\mathcal M_L).
+ \tag{G16.5}
+\] 乘法由权相加给出。为见范畴等价，先在分次 \(L\) 复形中取该正则代数的模，乘权 \(n\) 的可逆基元把零权同构到 \(n\) 权，因此取零权给出 \(D(L)\)。这一自由、遗忘伴随沿 \(\mathcal M_L\) 张量后仍由同一代数给出。具体地，每个模由自由模的标准增广单纯解消取几何实现得到，解消各项只用代数张量幂，结合和单位与换底交换。由此得到 (G16.5)。
+
+再用一次自由模生成元，知 \(\mathcal B\) 中单位和紧对象有指定性质。最后用自由伴随及首变量紧得 \[
+ \operatorname{RHom}_{\mathcal B}(\mathbf1,\mathbf1)
+   \simeq \bigoplus_{n\in\mathbf Z}
+       \operatorname{RHom}_{\mathcal M_L}(\mathbf1,\mathbf1(n)).
+\] (G16.4) 给出 (G16.3)。证毕。
+
+这里需要所有整权的计算。仅知道扩标以前的单位自同态环并不足以排除平凡化后从其它权出现的自同态。也未要求任一动机由 Tate 线生成。
+
+\section{哪些实现可用}\label{SG16-907569959f88}
+
+HP B.3 先在点上把模 \(\ell^n\) 实现取极限。BM 定理 11.1 给出紧动机所得到的完美 \(\mathbf Z_\ell\) 复形，随后作 \({\rm Ind}\) 延拓，记为 \(r_{\ell,*}:\mathcal M\to D(\mathbf Z_\ell)\)。 在紧生成元上的对称幺半相容性随这个延拓保留。\href{https://math.mit.edu/~sdlh/papers/hp.pdf\#page=65}{HP B.10 证明中的交换方块} 说明它在 \(\mathcal T\) 上的限制正是 (G16.2) 所取的 \(R_0\) 点再扩标到 \(\mathbf Z_\ell\)。因此沿 \(\iota_\ell\) 有保余极限的 \(L\) 线性对称幺半函子 \[
+ \begin{aligned}
+ r_\ell&:\mathcal B\longrightarrow D(L),\\
+ \mathcal B(X)\otimes_{\mathcal B,r_\ell}D(L)
+ &\simeq D_{\rm mot}(X)\otimes_{\mathcal M,r_{\ell,*}} D(L)
+     =D_{\rm HP,\ell}(X,L).
+ \end{aligned}
+ \tag{G16.6}
+\] 最后一式的 \(D(L)\) 带上述 \(\mathbf Z_\ell\) 代数结构。HP B.4 的定义允许任意 \(\mathbf Z_\ell\) 代数。每次实现对 (G16.3) 都诱导 \(L\) 的恒等映射。
+
+右端是 HP B.4 在小 \(v\) 栈上使用的六函子理论。\href{https://arxiv.org/pdf/2409.07363\#page=8}{Hamann--Hansen--Scholze，第 8 页 Notation} 的局部丛叠也使用这种基变换。对 \(\operatorname{Spa}\widehat{\bar E}\) 上几何腿的取值，还要用 HP B.11 的增广，见 G17.1 节。HP B.5 以下关于有限型分离概形的比较在这里没有应用到 \(\operatorname{Bun}_G\)。也不将 (G16.6) 右方再对全体对象取导出 \(\ell\) 进完备化。尤其不能先把 \(L\) 模当作 \(\ell\) 进完备对象再使用这一式。
+
+基点构造只要求 \(p\ne\ell\)。即使 \(\ell=2\)，平方根的约定也在特征零作。由此尚无任何跨系数的矩阵比较，仍须给出各个箭头在 \(\mathcal B\) 上的同一个来源。

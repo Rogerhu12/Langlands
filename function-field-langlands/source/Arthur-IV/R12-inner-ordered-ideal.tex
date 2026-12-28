@@ -1,0 +1,76 @@
+\renewcommand{\thechapter}{R12}\renewcommand{\TagNumber}{R12}
+\chapter{球点上负向投影的像}\label{TR12-82495af3afc8}
+
+本章至 R14 给主卷命题 3.1、推论 3.2 的详证。取 R1 的 \(J,\Xi\)，固定一处分裂好点 \(x\)，\(Q=q_x\)。在 \(x\) 取超特殊群 \(K_x\) 或相容的正 Iwahori \(I\)，异处层固定。记 \[
+ \begin{aligned}
+ C&=C_c(J(F)\backslash J(\mathbb A)/\Xi K),\qquad
+ C_I=C_c(J(F)\backslash J(\mathbb A)/\Xi K^x I),\\
+ \mathscr H&=L^2(J(F)\backslash J(\mathbb A)/\Xi K),\\
+ H&=\mathcal H(J(F_x),I),\qquad \epsilon=e_{K_x},\\
+ A&=\mathbf C[T],\qquad R=A^W=Z(H)=\epsilon H\epsilon .
+ \end{aligned}                                                    \tag{R12.1}
+\] \(T\) 在本章起指对偶群 \(L\) 的 Cartan，\(A\) 使用正 Bernstein 嵌入，最后一个等号经 \(r\mapsto r\epsilon\)。体积取 \({\rm vol}(I)=1\)。\(C\) 对 \(R\) 有限生成，由定理 R3.1 的空腿情形和 R6.1 给出。也可用几何卷第八十九章的无腿证明。这里只须 \(C\) 有限，不假设 \(C_I\) 对这个 \(R\) 有限。
+
+由 R11.3，球谱含于以下不交紧集的并， \[
+      B_{\mathcal O}
+         =\{[c h(\sqrt Q)]:
+                  c\in Z_L(\phi)\text{ 紧半单}\}
+          \subset T/W .
+\] 三元组 \(\phi\) 的升元属于 \(\mathcal O\)。记 \(E_{\mathcal O}\) 为相应的 Hilbert 谱投影。轨道按闭包排序，置 \[
+      C_{\le\mathcal O}=C\cap
+            \bigoplus_{\mathcal O'\le\mathcal O} E_{\mathcal O'}\mathscr H ,
+   \qquad A_{\mathcal O}=C_{\le\mathcal O}/C_{<\mathcal O}.
+\] 严格不等式同样定义。以下所有完成均在固定 \(t\in B_{\mathcal O}\) 的理想 \(\mathfrak m\subset R\) 上作。
+
+\section{球简单模的有序权}\label{TR12-ccc613c07f58}
+
+固定对偶正 Borel，其幺根李代数为 \(\mathfrak n\)。定义 \[
+   \mathcal D_{\mathcal O}=
+    \{a\in T:\exists e\in\mathfrak n\cap\mathcal O,\
+                                     {\rm Ad}(a)e=Qe\},\qquad
+   Z_{\mathcal O}=p(\mathcal D_{\mathcal O}),
+                    \qquad p:T\to T/W .
+\] \(\mathcal D_{\mathcal O}\) 闭，因为只需枚举在 \(\mathfrak n\cap\mathcal O\) 确可出现的正根非零坐标集 \(D\)，对每份取方程 \(\alpha(a)=Q\)（\(\alpha\in D\)）。有限映射 \(p\) 保持闭。取使 \(h\) 优势的坐标可见 \(B_{\mathcal O}\subset Z_{\mathcal O}\)。
+
+对有序值 \(a\) 称其为负向，若存在某个优势字符 \(\lambda\in X^*(T)\) 使 \(|a^\lambda|<1\)。这里 \(\lambda\) 不要求严格优势。若 \(p(a)\in B_{\mathcal O}\)，则 \[
+ \begin{aligned}
+ a\text{ 在球简单 }H\text{ 模上出现}
+   &\Longrightarrow a\in\mathcal D_{\mathcal O}\\
+   &\Longrightarrow a\text{ 不是负向}.                          \end{aligned}\tag{R12.2}
+\]
+
+证明第一步。取与该三元组相配的开轨旗模，几何卷 (19.1)、(19.3) 和命题 16.1 给一份中心值 \(p(a)\) 的模，球角秩一。该中心值的球简单模唯一。确给定一维球角，用 \(H\epsilon\) 诱来后，所有真子模都被 \(\epsilon\) 消去，故其和仍为真，得到唯一简单商。任一同心的球简单模都从这里满出。因此旗模的一份组成是它。按该卷 19.4--5，有序广义权分支由含半单头及升元的旗给出，所用一次有限 Hecke 共轭不改出现与否。把旗搬至正旗，在 Borel 内把半单元共轭至其 Cartan 值，就给出了 \(\mathcal D_{\mathcal O}\) 的条件。
+
+证明第二步。写 \(a=c h(\sqrt Q)\)，根据实部将 \(h,c\) 同时置于 \(T\)。记 \(\mathfrak l_j\) 为 \(h\) 权空间。则 \[
+     \mathfrak l_{{\rm Ad}(a)=Q}=\mathfrak l_2^c,\qquad
+                          {\rm Lie}\,Z_L(a)=\mathfrak l_0^c .
+\] 对 \(e\in\mathfrak n\cap\mathcal O\cap\mathfrak l_2^c\) 有 \[
+             D_h(e)=\prod_{j>0}
+         \det(({\rm ad}\, e)^j:\mathfrak l_{-j}\to\mathfrak l_j)^j
+                                \ne0 .                          \tag{R12.3}
+\] 对原三元组的升元，这由每一条 \(\mathfrak{sl}_2\) 串直接可见。更一般地，在各块 \(\mathfrak l_i\to\mathfrak l_{i+2j}\) 上原升元的 \(j\) 次幂均达到最大可能秩。确同一奇偶的权串区间相互嵌套。对当前 \(e\) 总秩因共轭相同，而各块秩不可能更大，故每块仍满至同样的秩。
+
+此多项式的环面权为 \[
+                       \gamma=\sum_{\alpha\in\Phi}
+                                         \langle\alpha,h\rangle\alpha .
+\] 取在该 \(e\) 上非零的一项，知 \(\gamma\) 为正根之和。以 Weyl 不变型 \(\sum_\alpha\alpha\otimes\alpha\) 识别导群的权与余权，正根的逆像是相应正余根的正倍，且 \(\gamma\) 的逆像恰为 \(h\)，因 \(h\) 的中央部为零。故 \(h\) 在正余根锥内。乘紧 \(c\) 不改绝对值，得到 (R12.2)。
+
+\section{Hilbert 投影与完成}\label{TR12-293717586125}
+
+若 \(t\in Z_{\mathcal O'}\cap B_{\mathcal O}\)，则 \(\mathcal O'\le\mathcal O\)。确对任一有序提升，升元括号 \(\mathfrak l_0^c\to\mathfrak l_2^c\) 满，由权串及半单取不变即得。故升元的 \(Z_L(a)^\circ\) 轨道在 \(\mathfrak l_2^c\) 内开稠密，整个空间在 \(\overline{\mathcal O}\) 内。于是存在 \(P_0\in R\)，在 \(t\) 非零且消去所有 \(\mathcal O'\not\le\mathcal O\) 的 \(Z_{\mathcal O'}\)。故 \[
+    P_0C\subseteq C_{\le\mathcal O},\qquad
+      \widehat C=\widehat{C_{\le\mathcal O}},\qquad
+    A_{\mathcal O}\hookrightarrow E_{\mathcal O}\mathscr H
+                            \text{ 稠密}.                         \tag{R12.4}
+\] 最后一个箭头为 \(E_{\mathcal O}\)。核由定义给出，稠密性用紧性取有限个 \(P_0\) 使其在 \(B_{\mathcal O}\) 无公共零点，它们乘法的像在该 Hilbert 子空间上张成整个空间，而 \(C\) 在总空间中稠密。
+
+记 \(p_a\) 为 \(A\otimes_R\widehat R\) 的有序分支幂等元，定义 \[
+        N_t=\sum_{a\ \text{负向},\,p(a)=t}
+                      \epsilon\widehat H p_a C_I
+                 \subseteq \widehat C,\qquad U_t=\widehat C/N_t .
+                                                               \tag{R12.5}
+\] 左边按生成子模理解。即写 \(\epsilon\widehat H\) 元为普通 \(\epsilon H\) 元乘完成标量的有限和，先施普通算子再乘标量。\(N_t\) 为有限模的子模，自动闭。
+
+有 \(N_t\subseteq\widehat{C_{<\mathcal O}}\)。取 \(a\notin\mathcal D_{\mathcal O}\) 且 \(p(a)=t\)，选 \(P_a\in A\) 在 \(a\) 非零而在 \(\mathcal D_{\mathcal O}\) 上全零。任一球简单模维数至多 \(|W|\)，因为取一共同 Bernstein 特征向量即得从 \(H\otimes_A\mathbf C_b\) 的满射，由 Bernstein 基知后者维数。因此 \(P_a^{|W|}\) 在一切中心属于 \(B_{\mathcal O}\) 的球简单模上为零。对 \(h,h'\in H\)，令 \[
+                     r=\epsilon h P_a^{|W|} h' .
+\] 球元 \(rr^*\) 在该紧谱上全零，故 \(E_{\mathcal O}rr^* E_{\mathcal O}=0\)，从而 \(E_{\mathcal O}r=0\)。此处仅用球层的 Hilbert 谱定理，\(r^*\) 取卷积的 Hilbert 伴随。故 \(P_0r C_I\subset C_{<\mathcal O}\)。完成后 \(P_0\) 可逆，在 \(a\) 分支上 \(P_a\) 可逆，\(h'\) 可取任意再作完成标量线性组合。由 (R12.2) 得所需包含。实际上此包含允许把和扩大到全部 \(a\notin\mathcal D_{\mathcal O}\)。

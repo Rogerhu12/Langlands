@@ -1,0 +1,97 @@
+\ctexset{chapter={name={,},number=\TagNumber}}\renewcommand{\thechapter}{G3}\renewcommand{\TagNumber}{G3}
+\chapter{反转一条中央方向的根数和局部符号}\label{SG03-a3d99345caa4}
+
+本章的反转代表可以有高于二的阶。只要求它交换相反的两份权空间。分裂的接触母是一个应用。比较两个高群时，将本章的两个公式相除，得到局部卷 (101.5) 的形式。
+
+\section{局部条件}\label{SG03-4861b5aba697}
+
+取对偶群 \(L\)，中间母 \(M=Z_L(T)\)。\(T\) 是一维环面，可在共同环境中心取商后作此约定。按给定正向，记 \(\mathfrak l\) 的非零 \(T\) 权空间为 \(V_i\)，\(i\in\mathbf Z\smallsetminus\{0\}\)。局部头在母内，写成 \[
+              (u,\iota_D,\iota_A),\qquad
+              H=h_D+h_A,\quad X=d\iota_D(e),\quad
+              \lambda=u\nu^{H/2}.
+\] 设 \(n\) 与这三份资料都交换且反转 \(T\)。它可与另一份给定的反转相差一个母元。以 \(D_a,A_b\) 表示最高权分别为 \(a,b\) 的两个 \({\rm SL}_2\) 表示。取 \[
+ \begin{split}
+   V_i^u&=\bigoplus_{a,b\ge0} D_a\otimes A_b\otimes E_{i,a,b},\\
+   p_v&=\sum_{i>0}\sum_{\substack{b>a\\b\equiv a\pmod{2}}}
+                                         \dim E_{i,a,b}.
+ \end{split}                                                       \tag{G3.1}
+\] \(V_i^u\) 取整个有界 Weil 部的不变量，含紧 Frobenius。置 \[
+ \begin{gathered}
+   \mathfrak r=\mathfrak l^u,\quad V=\mathfrak r_{H=2},\quad
+   U=[\mathfrak r_{H=0},X],\\
+   V_M=V\cap\mathfrak m,\quad U_M=U\cap\mathfrak m,\quad
+   m_v=\dim V^+,\quad u_v^{\rm tan}=\dim U^+ .
+ \end{gathered}
+\] 上标 \(+\) 为全部正 \(T\) 权。为免与有界 Weil 部混淆，用 \(u_v^{\rm tan}\) 记切空间维数。
+
+\textbf{引理 G3.1。} 有 \[
+ \begin{split}
+                p_v &= m_v-u_v^{\rm tan},\\
+      \frac{\det(n\mid V)}{\det(n\mid V_M)}
+          &=(-1)^{m_v},\qquad
+      \frac{\det(n\mid U)}{\det(n\mid U_M)}
+          =(-1)^{u_v^{\rm tan}} .
+ \end{split}                                                       \tag{G3.2}
+\] 对于 \(n^{-1}\) 或 \(n^{-1}t_A\) 两个比值不变，\(t_A=\iota_A(-1)\)。
+
+\textbf{证明。} 对偶于权二空间中升算子的余核的是权负二空间中升算子的核。对每条 \(D_a\otimes A_b\) 取后者，只有 \(D\) 权 \(a\)、\(A\) 权 \(-a-2\) 一项可能。它存在当且仅当 \(b\ge a+2\) 且同奇偶。正、负 \(T\) 权的重数在 \(n\) 下相同，得维数差。
+
+同步 \({\rm SL}_2\) 的降元平方和一个不变对称型给 \(V\) 上非退化对称型。\(U\) 上的非退化型也可逐双串说明。底代数的不变对称型在各 \(D_a\otimes A_b\) 等型上分解成两份标准型与重数型。出现权二必有 \(a+b\) 偶，重数型因而对称。在串内，\(U\) 由所有 \(H\) 权二且 \(D\) 权不是最低者张成。对每项的这一维系数线任取一个非退化对称型，再与重数型张量即可。共同稳定群只作用在重数型上，故所得型为其不变型。正、负 \(T\) 权两半完全迷向而互相对偶。反转元在这两半上写成反对角矩阵，两个块互为逆转置，于是行列式是负一的半维数次幂。\(T\) 零权恰为低群部分。该证明也适用于 \(n^{-1}t_A\)，因其仍在共同稳定群并反转 \(T\)。\(\square\)
+
+\section{半单局部因子的极限}\label{SG03-c44d7a1112fb}
+
+未歧外扭 \(z\) 在 \(V_i\) 上取 \(\nu^{iz}\)，其中 \(i\) 表正整数权。沿用 (G2.2) 中半单的 \(L\)，记 \(V(z)=\bigoplus_{i>0}(V_i\circ\lambda)\nu^{iz}\)。有 \[
+    \left.\frac{L_v(1,V(z)^\vee)}{L_v(1,V(z))}\right|_{z=0}
+                                  =(-1)^{m_v}.                        \tag{G3.3}
+\] 确用 \(n\) 及不变型，\(V_i\circ\lambda\) 自对偶，分子是分母改 \(z\mapsto-z\)。局部极阶为紧部不变且 \(H\) 权为 \(-2\) 的所有正 \(T\) 权维数。两条轴的 Weyl 元在母内反转 \(H\)，故正好是 \(m_v\)。这里\textbf{不}取 \(\ker X\)。若改用完整 WD 局部因子，惯性不变量中还需取 \(\ker X\)，从 \(D_a\) 只留最高权 \(a\)，所得极阶为 (G3.1) 的 \(p_v\)。
+
+局 (90.3) 在全 Morse 取值中比正规 Morse 多一条 \(\det U\) 线。在低、高两端按 \(n^{-1}t_A\) 取迹，换回正规 Morse 的相对因子是 \((-1)^{u_v^{\rm tan}}\)。同时恢复 (G2.2) 从实际 \(\gamma\) 中取掉的 \(\mathscr D_w\)，两项相乘恰为 \((-1)^{p_v}\)。例如两份 \({\rm GL}_2\) 的平凡表示作 \({\rm GL}_4\) 母归诱，外正根部分为 \(A_1\otimes A_1^\vee\)，\(m_v=p_v=1\)。若两份都改成 Steinberg，外正根部分改为 \(D_1\otimes D_1^\vee\)，\(m_v=1,p_v=0\)，此时切向行列式消掉另一个负号。
+
+\section{全域乘积}\label{SG03-ea82eea86f06}
+
+设 \(F\) 为曲线 \(X/\mathbf F_q\) 的函数域，全域纯零的 \(\tau\) 和 Arthur 轴 \(\iota_A\) 落在 \(M\)。令 \(\psi=(\tau,\iota_A)\)，\(\lambda=\tau\nu^{h_A/2}\)。假定 \(n\) 中央化 \(\psi\) 并反转 \(T\)。在所有 \(i>0\) 上假定 \[
+                          V_i^{\tau,\iota_A}=0 .
+\] 例如 \(Z_L(\psi)^\circ\) 位于 \(M\) 时即满足。全域有理旗的正向用实际积分的源正根。若在 (G2.1) 中采用目标几何正根，则只改用 \(n\) 把两半认同，\(m_v,u_v^{\rm tan},p_v\) 相同。先取实际侧一般外扭，再令 \(z\to0\)。
+
+低端可在 \(M\) 之外带一份辅助矩阵参数，记其合成的低参数为 \(\psi_{\rm low}\)。所需条件如下。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  两份参数在母导代数上的伴随作用相同。取一个低端代表 \(s\)，其在母导代数上的作用为 \(n\) 的限制。
+\item
+  低端多出的中心、矩阵探测因子等在 \(h_A\) 权 \(-1\) 的部分为零。例如矩阵参数的 Arthur 轴平凡时成立。
+\end{enumerate}
+
+取非空光滑开嵌入 \(j:X^0\hookrightarrow X\)。记 \[
+       P_i=H^1(\bar X,j_*((V_i)_{h_A=-1}\circ\tau))
+                              _{{\rm Fr}_{\rm ss}=\sqrt q}.
+\] 这里取通常层的 \(j_*\)，下标为广义特征空间。主 (2.2) 给 \[
+          \frac{\epsilon_\psi(n)}{\epsilon_{\psi_{\rm low}}(s)}
+                                  =(-1)^{\sum_{i>0}\dim P_i}.          \tag{G3.4}
+\] 确零 \(T\) 权上的两份行列式按前述条件相等，非零相反两权上的正交空间完全互配。用 G3.1 节的反对角计算即可。
+
+设 \(S\) 含全部坏处、额外选择的有限处和全域加法字导数的支撑。在每个 \(v\in S\) 把原积分写成 \(C_{w,v}J_{\dot w,v}\) 除以 \(C_{w,v}\)，在 \(S\) 外用标准球向量。令 \(a_S\) 为这样抽去各 \(v\in S\) 的归一算子后所余的全域标量。作用在母件上的既定自扭实施另保留在算子中。
+
+\textbf{命题 G3.2。} 提取标量在原点正则非零，并且 \[
+                  a_S(0)=
+               \frac{\epsilon_\psi(n)}{\epsilon_{\psi_{\rm low}}(s)}
+                       \prod_{v\in S}(-1)^{p_v}.                       \tag{G3.5}
+\]
+
+\textbf{证明。} 令 \(L_i(s')=L(s',V_i\circ\lambda)\)。在坏点用局部化的完整 WD 数据。由未歧球积分及局 (101.2) 的函数方程，分别有 \[
+ \begin{split}
+   \prod_{v\notin S}J_{\dot w,v}\big|_{\rm sph}
+              &=\prod_{i>0}\frac{L_i^S(iz)}{L_i^S(1+iz)},\\
+   \prod_{v\in S} C_{w,v}
+              &=\prod_{i>0}\frac{L_i^S(iz)}{L_i^S(1-iz)} .
+ \end{split}
+\] 这里用 \(n\) 识别每份外权对应表示与其对偶，分裂代表只在前一行的球线上使用。局部 \(\gamma\) 可按 G1.3 节忘单值。两行相除，得 \[
+                       a_S(z)=\prod_{i>0}
+                      \frac{L_i^S(1-iz)}{L_i^S(1+iz)} .               \tag{G3.6}
+\] 因此 \(a_S(0)=(-1)^{\sum_{i>0}\operatorname{ord}_1 L_i^S}\)，与各自首项系数无关。
+
+按 Arthur 权 \(l\) 分解，\(L_i(s')\) 为 \(L(s'+l/2,(V_i)_{h_A=l}\circ\tau)\) 的积。中间延拓的纯性和曲线迹公式表明，\(s'=1\) 的一次上同调零点只来自 \(l=-1\)，重数为 \(\dim P_i\)。零次极要求 \(l=-2\) 且几何不变量上 Frobenius 本征值为一，二次极要求 \(l=0\) 上相同的条件。半单头的几何闭包正规于约化的算术闭包，故其幺根亦正规于后者而为平凡。于是几何不变量和余不变量相同。几何不变量空间上的算术作用是半单循环作用，故极阶之和为两权上的算术不变量维数之和。逐个 Arthur 串计数，模二等于 \(V_i^{\tau,\iota_A}\) 的维数，按假设为零。去掉 \(S\) 中的完整局部 \(L\) 因子时，每处加回 G3.2 节的 \(p_v\)，从而 (G3.4) 给 (G3.5)。\(\square\)
+
+若把不同环境的 (G3.5) 相除，只需对它们额外的正权逐项检查不变量消失。共同部分的极在相除时已消去。纯性、局部化与主 (2.2) 的前提不变。本章不使用有关野惯性阶的界。

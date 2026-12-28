@@ -1,0 +1,64 @@
+\setcounter{chapter}{91}
+\chapter{由伴随单位得到的全分级归诱}\label{L92-b091f5b52ef6}
+
+沿第九十一章，固定 \(T,\lambda\) 及最底准超尖支撑 \(c\)。把 \(I_P,D_P\) 简记为 \(I,D_P\)，\(\mathbb H_c\) 简记为 \(\mathbb H\)。本章构造低群到高群的归诱坐标，特别保持全部正次数作用。
+
+\section{中间位置}\label{L92-06319aa13d1f}
+
+取 \(R_T\) 中所有送到 \(R\) 后属于 \(c\) 的准超尖资料的 \(R_T\) 共轭类，各取一个代表，记作 \(c_\alpha\)。它们与下列有限集一一对应。 \[
+ W\backslash\{\lambda'\in X_*(A_c):
+                        \lambda'\sim_R\lambda\}.                    \tag{92.1}
+\] 确实，\(T\subset Z(R_T^\circ)^\circ\) 在任一低准母的单位部的连通中心内。因此该低准母正是一份高准母，因若它是 \(Z_{R_T}(A')\)，且 \(T\subset A'\)，则也等于 \(Z_R(A')\)。将低资料搬到 \(c\) 后，\(\lambda\) 被送进 \(A_c\)，搬运差给 \(W\)。反过来，\(\lambda'\) 决定了含 \(D_c\) 的中央化母及搬回后的 \(c_\alpha\)，任两次搬运差 \(R_T\) 的一个元素。有限性来自一份极大环面中的扩充 Weyl 轨道有限。
+
+给每个位置将 \(\lambda'\) 取在 \(W_0\) 的闭正室，记 \(\lambda_\alpha\)。搬运将 \(T\) 嵌入 \(A_c\)，其微分记作 \(\nu_\alpha:\mathfrak t\hookrightarrow\mathfrak a_c\)。 在 \(Z_R(\lambda_\alpha)\) 内取相容的相对正室。低群的旗与 \(P\) 合并时，先用 \(\lambda_\alpha\) 分出非零根，再以原正室分出零权上的正负。
+
+这样 \(c_\alpha\) 的低诱导 \(K_\alpha\)、低代数 \(\mathbb H_\alpha\)、低群 \(W_\alpha\) 满足 \[
+            I K_\alpha\simeq K_c,\qquad
+   W_\alpha=W_{\lambda_\alpha}
+                 =(W_0)_{\lambda_\alpha}\rtimes\Omega_{\lambda_\alpha}.
+                                                                    \tag{92.2}
+\] 第一式为合旗同构，末式用 \(W_0\) 的每个轨道有唯一闭室点。低群的底多项式变量全部保留。\(W_\alpha\) 也就是逐点固定 \(\nu_\alpha(\mathfrak t)\) 的子群，因为 \(\lambda\) 的中央化群已经等于 \(R_T\)。
+
+\section{端代数嵌入}\label{L92-321fa3830129}
+
+记 \(j_\alpha:\mathbb H_\alpha\to\mathbb H\) 为 \(I\) 在态射上经 (92.2) 的映射。则 \(j_\alpha\) 正是分级抛物子代数的嵌入，其中扭图群基允许按每条线重标。
+
+首先多项式 \(\mathbf C[\mathfrak a_c,r]\) 由 (91.3) 的底轨等变乘法产生，沿两次归诱合旗不变，故在两边是同一个多项式，不另加仿射平移。对一根低简单反射 \(s\)，它也是高简单反射，并有相同的交叉关系参数，因为秩一准母及底资料相同。用几何坐标写 \[
+    N_s f-{}^s f N_s=k_s r(f-{}^s f)/\gamma_s ,
+                                  \qquad k_s\ne0 .                  \tag{92.3}
+\] \(\gamma_s\) 为所取根的线性坐标。于是 \(a=j_\alpha(N_s)-N_s\) 为零次元，且 \(a f={}^s f a\)。在 \(r=0\) 的多项式半直积里，\(W\) 在 \(\mathfrak a_c\) 上作用忠实，故 \(a\) 只能是 \(N_s\) 的常数倍。
+
+令 \(r=0\) 不改变零次空间，代回 (92.3) 即知 \(a=0\)。对低图元有纯交换关系，同样推得其像是高端对应基元的一常数倍，且由可逆性该常数非零。这一比较证明了低图乘数由高图乘数限制而得，容许改上同调代表。这里讨论的是两份几何代数的乘数。与实际代数的乘数比较仍须第十一章或第八十八章。
+
+由 PBW，\(\mathbb H\) 对 \(\mathbb H_\alpha\) 右自由，一组基为 \(N_w\)，其中 \(w\) 取 \(W/W_\alpha\) 的任意一组代表。确有限群基的右乘仅产生非零常数，故在将多项式放在右端的 PBW 分解中，每个右子模恰张成相应陪集。
+
+\section{作用于任意分次取值}\label{L92-4684b5d3f05f}
+
+取 \[
+             u_\alpha:K_\alpha\longrightarrow D_P K_c
+\] 为 (92.2) 第一式在伴随下的像。令 \(F\) 为从低群导出范畴到分次模的加法函子，要求与移位相容，分次态射按对应次数作用。可以在取值后合并全部次数。则有 \(\mathbb H\) 模同构 \[
+ \begin{split}
+ \bigoplus_\alpha \mathbb H\otimes_{\mathbb H_\alpha} F(K_\alpha)
+             &\longrightarrow F(D_P K_c),\\
+                    a\otimes v&\longmapsto F(D_Pa) F(u_\alpha)v.
+ \end{split}                                                       \tag{92.4}
+\] 若 (92.1) 为空，则右边为零。此同构对 \(F\) 的自然变换相容。
+
+\textbf{证明。} 伴随单位自然性给 \[
+                    (D_P j_\alpha(b))u_\alpha=u_\alpha b
+                                 \qquad(b\in\mathbb H_\alpha)
+\] 对所有次数成立，故 (92.4) 有意义。
+
+考虑零次态射 \[
+ \bigoplus_{\alpha,\ w\in W/W_\alpha} K_\alpha
+   \longrightarrow D_P K_c,\qquad
+    \text{在 }(\alpha,w)\text{ 份为 }(D_P N_w)u_\alpha .             \tag{92.5}
+\] 两侧均半单 perverse。右侧的每份单纯直和项都属于某个 \(K_\alpha\)。确先在低群中取它的准超尖支撑及该支撑的归诱，于是有非零态射由后者到 \(D_P K_c\)。按伴随及旗传递性，在高群中从同一底的归诱到 \(K_c\) 有非零态射。由支撑唯一性，底必在 (92.1) 的表中。不同 \(K_\alpha\) 无共同单纯直和项，故施加 \({\rm Hom}(K_\alpha,-)\) 对所有 \(\alpha\) 足以检验 (92.5) 为同构。由伴随，所得映射为 \[
+       \bigoplus_{w\in W/W_\alpha}\mathbb H_\alpha^0
+               \longrightarrow\mathbb H^0,\qquad
+            (b_w)\longmapsto\sum_w N_w j_\alpha(b_w).
+\] 这是 PBW 的零次自由基分解。故 (92.5) 是同构，再施加 \(F\)，借助所有次数的同一个自由基得 (92.4)。证毕。\(\square\)
+
+有两点用途。第一，由 (92.5) 每份 \(u_\alpha\) 都是分裂单射。第二，(92.4) 的参数完成可在全部态射作用之后做，它不要求先把某一个几何分次丢掉。后面作单参换旗时，所需的各次轨道间扩张正是由这份全分级作用控制。
+
+本章对应 R98 的归诱分解。

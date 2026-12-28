@@ -1,0 +1,6 @@
+weights, planes 27 45
+disjoint pairs with rotation 720
+levi Counter({Fraction(2, 3): 18, Fraction(2, 1): 6})
+projections Counter({(0, -1): 3, (-1, 1): 3, (1, -2): 3, (-1, 2): 3, (1, -1): 3, (0, 1): 3, (-1, 0): 1, (1, -3): 1, (-2, 3): 1, (2, -3): 1, (-1, 3): 1, (1, 0): 1})
+off-levi Counter({Fraction(2, 3): 36, Fraction(0, 1): 12})
+projections Counter({(0, 0): 12, (0, -1): 6, (-1, 1): 6, (1, -2): 6, (-1, 2): 6, (1, -1): 6, (0, 1): 6})
