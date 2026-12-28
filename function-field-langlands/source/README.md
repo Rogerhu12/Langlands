@@ -11,4 +11,4 @@ Each volume has a cover, a main TeX file and individual chapters. Run XeLaTeX th
 | III | [Arthur-III/volume.tex](Arthur-III/volume.tex) | [Spectral geometry](Arthur-III/00-readme.tex), including G1–G19 |
 | IV | [Arthur-IV/volume.tex](Arthur-IV/volume.tex) | [Trace formulas](Arthur-IV/foreword.tex), with independent lettered numbering |
 
-The [outer-form synthesis](../outer-and-small-characteristic/N140.tex) has a separate source. Links in that paper point to the numbered arguments on GitHub.
+The two syntheses have separate sources. [N140](../outer-and-small-characteristic/N140.tex) treats outer forms in sufficiently large characteristic. [N222](../outer-and-small-characteristic/N222.tex) treats every positive characteristic under the hypotheses in §3. Compile either file with XeLaTeX twice. The PDF links lead to the numbered arguments on GitHub.

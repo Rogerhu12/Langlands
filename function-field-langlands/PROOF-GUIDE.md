@@ -3,7 +3,7 @@
 
 [四卷合订稿](Arthur-complete.pdf)　·　[离线检索](Arthur-index.html)　·　[四元数例](Arthur-quaternion.pdf)
 
-**本稿的结论。** 设 $F$ 为有限域上光滑、射影、几何连通曲线的函数域，$G$ 为分裂连通约化群，$J$ 为它的一份相干内型。允许不连通中心。模去中心幺类群中的余紧格并固定相容的中心字。若 $p>p_0(\mathscr D)$，对每个预先指定的系数素数 $\ell\ne p$，本稿以严格全域参数的广义特征空间为单位，给出尖点谱与剩余谱合计的离散重数。取界程序见[主卷 (158.1)](Arthur-complete.pdf#page=539)。一般外型的大特征证明另见 [N140](outer-and-small-characteristic/N140-outer-candidate-theorem.md)。此处四卷及 N140 均未涵盖任意小底特征。
+**本稿的结论。** 设 $F$ 为有限域上光滑、射影、几何连通曲线的函数域，$G$ 为分裂连通约化群，$J$ 为它的一份相干内型。允许不连通中心。模去中心幺类群中的余紧格并固定相容的中心字。若 $p>p_0(\mathscr D)$，对每个预先指定的系数素数 $\ell\ne p$，本稿以严格全域参数的广义特征空间为单位，给出尖点谱与剩余谱合计的离散重数。取界程序见[主卷 (158.1)](Arthur-complete.pdf#page=539)。一般外型的大特征证明另见 [N140](outer-and-small-characteristic/N140-outer-candidate-theorem.md)。任意正特征的证明另见 [N222 合成稿](outer-and-small-characteristic/N222.pdf)，所用前提及各型的证明见 [N222](outer-and-small-characteristic/N222-general-strict-Arthur-formula.md) 第三节。
 
 **四卷在上述范围内给出从各项输入到主公式的完整推导。** 无需把旧稿中的更强主张一并接受。应使用正文所列的修正、分卷中的新证明、有限计算和引用的外部结果。四卷由 AI 撰写，尚未通过独立的逐项数学审查。下文区分最后一步能否推出、上游证明是否确实成立两个问题。
 

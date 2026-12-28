@@ -1,6 +1,10 @@
 # Arthur multiplicities over global function fields
 
-[Repository](../) · [Combined PDF](Arthur-complete.pdf) · [English guide](README-EN.md) · [中文证明导读](PROOF-GUIDE.md) · [Outer forms](outer-and-small-characteristic/)
+[Repository](../) · [Combined PDF](Arthur-complete.pdf) · [English guide](README-EN.md) · [中文证明导读](PROOF-GUIDE.md) · [All characteristics](outer-and-small-characteristic/)
+
+**For the formula in every positive characteristic, start with [N222 (PDF)](outer-and-small-characteristic/N222.pdf).** The [Chinese text](outer-and-small-characteristic/N222-general-strict-Arthur-formula.md) gives the hypotheses, the three multiplicity and trace formulas in (222.2), and the separation of the cuspidal and residual parts in (222.3). The [English guide](outer-and-small-characteristic/README.md) links the proof by step and by root system.
+
+[全特征证明 N222](outer-and-small-characteristic/N222.pdf) 处理任意图作用及相干内型。第二节给出重数公式，第三节列出证明及所需前提，第四节说明复核重点。
 
 The four volumes give proofs of the discrete multiplicity formula for **split connected reductive groups and their coherent inner forms** in sufficiently large characteristic. The spectrum includes cuspidal and residual representations. The [separate proof for general outer forms](outer-and-small-characteristic/N140-outer-candidate-theorem.md) uses the common characteristic range of its inputs.
 
@@ -21,15 +25,15 @@ Start with the [main formulas](Arthur-I.pdf#page=25), the [bound on the characte
 
 To search offline, download the HTML index and put it beside the combined PDF and the four individual PDFs. Open the HTML file locally.
 
-## General outer forms
+## Outer forms in sufficiently large characteristic
 
-[N140](outer-and-small-characteristic/N140.pdf) covers quasi-split groups and coherent inner forms, including triality and outer E₆. The formula distinguishes a strict parameter on the full space from its orbit on an ordinary component. [Read the proof by case](outer-and-small-characteristic/) for the inputs and the induction. The four volumes and N140 have separate hypotheses.
+[N140](outer-and-small-characteristic/N140.pdf) covers quasi-split groups and coherent inner forms, including triality and outer E₆. The formula distinguishes a strict parameter on the full space from its orbit on an ordinary component. [Read the proof by case](outer-and-small-characteristic/README.md#large-characteristic) for the inputs and the induction. The four volumes and N140 have separate hypotheses.
 
-四卷收录分裂群及其相干内型的证明。充分大特征下的一般外型另见 [N140](outer-and-small-characteristic/N140-outer-candidate-theorem.md) 及其第三节的输入条件。四卷与外型合并稿均未声称覆盖任意小特征。
+四卷收录分裂群及其相干内型的证明。充分大特征下的一般外型另见 [N140](outer-and-small-characteristic/N140-outer-candidate-theorem.md) 及其第三节的输入条件。去掉底特征下界所用的新论证列在 N222 第三节。
 
 ## Reference notes
 
-The [2,010 numbered papers](notes/) preserve the original reference labels. For corrections to working arguments, follow the four volumes and the [Chinese proof guide](PROOF-GUIDE.md). References to nonpublic notes retain the citation labels without private links.
+The [2,344 numbered papers](notes/) preserve the original reference labels. For corrections to working arguments, follow the four volumes and the [Chinese proof guide](PROOF-GUIDE.md). References to nonpublic notes retain the citation labels without private links.
 
 | Series | Topic | Notes |
 | --- | --- | ---: |
@@ -37,7 +41,7 @@ The [2,010 numbered papers](notes/) preserve the original reference labels. For 
 | [L](notes/local_packets/README.md) | Local packets · 局部参数包 | 441 |
 | [SG](notes/spectral_geometry/README.md) | Spectral geometry · 谱几何 | 427 |
 | [T](notes/trace_stabilization/README.md) | Trace stabilization · 迹公式稳定化 | 360 |
-| [N](outer-and-small-characteristic/Index-N.md) | Global comparisons and extensions · 整体比较与推广 | 140 |
+| [N](outer-and-small-characteristic/Index-N.md) | Global comparisons and extensions · 整体比较与推广 | 256 |
 | [O](outer-and-small-characteristic/Index-O.md) | Outer forms · 外型 | 89 |
-| [P](outer-and-small-characteristic/Index-P.md) | Small characteristic · 小特征 | 93 |
+| [P](outer-and-small-characteristic/Index-P.md) | Small characteristic · 小特征 | 311 |
 | [S](outer-and-small-characteristic/Index-S.md) | Strict parameters · 严格参数 | 82 |

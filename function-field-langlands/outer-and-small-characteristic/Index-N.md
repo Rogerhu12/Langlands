@@ -1,6 +1,8 @@
 # N · Global comparisons and extensions / 整体比较与推广
 
-[Arthur volumes](../) · [All series](../notes/) · 140 numbered research notes
+[Arthur volumes](../) · [All series](../notes/) · 256 numbered research notes
+
+[All characteristics · N222](N222-general-strict-Arthur-formula.md) · [Proof guide](README.md)
 
 ## N001 – N050
 
@@ -108,7 +110,7 @@
 - [N099](N099-denominators-and-Frobenius.md) · 逐项赋值与整批的 Frobenius 判别式
 - [N100](N100-outer-return-interpolation.md) · 带图的全体返回、前缀插值及撤辅助
 
-## N101 – N140
+## N101 – N150
 
 - [N101](N101-high-inertia-to-Arthur-returns.md) · 由一个纯零端到任意系数位全部 Arthur 返回
 - [N102](N102-basic-tower-with-regular-disk.md) · 一个正则盘和任意基本盘的普通塔
@@ -150,3 +152,128 @@
 - [N138](N138-E6-mixed-axes.md) · 正交母的两轴比较
 - [N139](N139-E6-scalar-return.md) · 外 $E_6$ 正交母标量分支的全域消失
 - [N140](N140-outer-candidate-theorem.md) · 一般外型的逐严格 Arthur 重数式及其条件
+- [N141](N141-principal-coadjoint-integral.md) · 主余伴随协向量的整系数判据与两个坏素数系列
+- [N142](N142-specialization-compactness.md) · 不预设幂零支撑的专化保紧性
+- [N143](N143-Beilinson-specialized-image.md) · 用精细对角核得到全特征的谱投影像
+- [N144](N144-trace-on-specialized-image.md) · 专化像上的几何谱作用与算术 Shtuka 迹
+- [N145](N145-unramified-upper-all-primes.md) · 任意底特征的分裂全未歧球上界
+- [N146](N146-oversized-coadjoint-cones.md) · 两个全局余伴随幂零锥不半维的反例及主点的障碍
+- [N147](N147-G2-meromorphic-Whittaker.md) · $G_2$ 带零点 Whittaker 字的整个临界集
+- [N148](N148-projective-specialization-error.md) · 把齐次 Whittaker 积分的专化误差放到主部射影空间
+- [N149](N149-G2-opposite-flags.md) · 两类主部的反向旗及特征二的平方根
+- [N150](N150-G2-relative-Hessian.md) · 临界对相同而相对 Hessian 降秩
+
+## N151 – N200
+
+- [N151](N151-G2-singular-curve-correction.md) · 胡 II 粘合曲线上的不可分修正项
+- [N152](N152-G2-triality-parameter-table.md) · $G_2$ 算术椭圆参数在试旋比较中的全部来源
+- [N153](N153-finite-twisted-diagonal.md) · 扭对角的有限迹与孤立不动点
+- [N154](N154-triality-Eisenstein-diagonal.md) · 分裂 $D_4$ 的 $A_2$ 尖底、试旋及真实波包
+- [N155](N155-triality-spherical-filter.md) · 试旋比较的一份球乘子同时清分母及分离两端
+- [N156](N156-diagram-Cartan-bound.md) · 纯图扭下的楼截断和固定旗横向体积
+- [N157](N157-diagram-Whittaker-leading-term.md) · 试旋及 $E_6$ 对合的扭迹主项
+- [N158](N158-diagram-regular-generic-test.md) · 纯图扭的分裂正则泛测试
+- [N159](N159-triality-translation.md) · 试旋对角上的单处变长、椭圆性与共同球值
+- [N160](N160-finite-tate-pairing-wild-close-fields.md) · 有限对偶类的双环面配对、全域乘积及任意野分歧的定精度比较
+- [N161](N161-triality-rational-orbits-and-volume.md) · 试旋的有理代表、实际轨及两个环面的体积
+- [N162](N162-comparison-orbital-integrals-diagram.md) · 固定强正则图扭轨的近域比较
+- [N163](N163-triality-transfer-and-product.md) · 分裂试旋的球转移及全域权，剩余特征二
+- [N164](N164-G2-generic-via-triality-char-two.md) · 特征二的 $G_2$ 逐严格逐处泛重数，由试旋求出
+- [N165](N165-equivariant-leading-cotangent.md) · 带中心交换差的主项是带字余切积分
+- [N166](N166-regular-nilpotent-Fourier-normalization.md) · 零特征的带字余切积分与 Whittaker 归一
+- [N167](N167-torus-tube-absolute-generic-value.md) · 准裂端的正规小片给出每个有序方向的泛读数
+- [N168](N168-regular-embedding-one-direction.md) · 一次诱导环面补全使任何普通方向都能使用正则小片
+- [N169](N169-unitary-sign-isolation.md) · 外 $A$ 从准裂酉群的基变换求泛总数，第一步为符号分离
+- [N170](N170-unitary-wild-norm-Whittaker.md) · 酉群幺邻域与域扭矩阵群的同一泛读数
+- [N171](N171-unitary-base-change-geometry.md) · 酉群域扭的几何公式及未平均的全符号权
+- [N172](N172-unitary-twisted-return.md) · 扭矩阵谱的实际离散项、连续项排除与正号
+- [N173](N173-unitary-arithmetic-generic-all-p.md) · 外 $A$ 正规补全的逐严格逐处泛重数，任意底特征
+- [N174](N174-nonneutral-generic-Fourier-all-p.md) · 普通高群上的非中性频率与真实泛空间
+- [N175](N175-quadratic-D-arithmetic-generic-all-p.md) · 二次外 $D$ 任意特征的逐严格逐处泛重数
+- [N176](N176-cyclic-deep-axis-separation.md) · 三次试旋及二次外 $E_6$ 的深标记分离
+- [N177](N177-cyclic-D4-E6-arithmetic-all-p.md) · 循环试旋和二次外 $E_6$ 的泛计数只余相应的分裂输入
+- [N178](N178-full-triality-arithmetic-all-p.md) · 任意底特征的全 $S_3$ 试旋与三次迹
+- [N179](N179-outer-ordinary-all-p-inputs.md) · 外型算术椭圆普通式的完整接入范围
+- [N180](N180-E8-determinants-arbitrary-wild.md) · 分裂例外型的非零 Deligne 轴，去掉 $E_8$ 行列式筛中的二生成元限制
+- [N181](N181-pure-Weil-family-positivity.md) · 纯 Weil 头的整矩阵非负性，含非分裂中心和实际内荷
+- [N182](N182-centralizer-character-test-all-p.md) · 一个反荷地方给椭圆方向的幺值上界
+- [N183](N183-split-exceptional-neutral-all-p.md) · 分裂例外槽在正规补全上的全部实际温标号
+- [N184](N184-split-E6-E7-cyclic-frequencies.md) · 分裂根图 $E_6,E_7$ 的非幺循环频率，无底特征条件
+- [N185](N185-open-cusp-integral-trace.md) · 算术椭圆开集上的整迹，直接在尖点函数上取像
+- [N186](N186-finite-Weil-reduction-for-tempered-tables.md) · 任意幺正温表还原到有限 Weil 部，保留整份实际列
+- [N187](N187-uncalibrated-regular-disk.md) · 未知稳定系数在单个正则盘标定中的相消
+- [N188](N188-local-interfaces-before-enhancements.md) · 实际温表、整矩阵与有序旧端在真标号以前的闭合
+- [N189](N189-strict-return-all-p.md) · 按根型闭合逐严格返回和椭圆重数式
+- [N190](N190-tempered-characters-without-outer-global-count.md) · 外图全部地方温标号不需外图的全域泛计数
+- [N191](N191-elliptic-dimension-all-p.md) · 两轴真模与逐严格椭圆维数式
+- [N192](N192-tempered-approximation-fixed-similitude-all-p.md) · 固定相似字的同时温逼近，保留非分裂处的球层
+- [N193](N193-fixed-curve-single-flip-phase-all-p.md) · 经典真旋量荷的单反转相位，固定同一条曲线
+- [N194](N194-unitarity-input-and-complete-graph.md) · 幺化只在真母需要，旋量图可作同一完整比较
+- [N195](N195-classical-and-G2-all-p.md) · 全部经典非试旋槽及 $G_2$ 的非椭圆消失和全谱公式
+- [N196](N196-direct-singular-parahoric-descent.md) · 奇异 Frobenius 处的直接降球证明
+- [N197](N197-cubic-twisted-coefficient-audit.md) · 三次试旋拆域迹式的系数、返回与取向
+- [N198](N198-cubic-triality-discrete-all-p.md) · 三次试旋的逐严格离散公式，不加底特征界
+- [N199](N199-quadratic-E6-norm-fibres.md) · 二次外 $E_6$ 的拆域延拓及第二核的范数计数
+- [N200](N200-quadratic-E6-split-domain-sum.md) · 二次外 $E_6$ 在正维拆域中央化群上的无误差等式
+
+## N201 – N250
+
+- [N201](N201-quadratic-E6-positive-sign-on-marked-classes.md) · 由拆域总数钉住 $E_7$ 二次自扭的正号
+- [N202](N202-outer-E6-neutral-terminal.md) · 二次外 $E_6$ 的中性终端，各轴分离
+- [N203](N203-outer-E6-from-split-mass.md) · 只由分裂泛质量进入二次外 $E_6$ 及六次试旋
+- [N204](N204-framed-whittaker-criterion.md) · 有框迹的充分条件及其在坏素数的 Fourier 推论
+- [N205](N205-liu-positive-vertices.md) · 从 Jihao Liu 的特殊纤维迹取出分裂例外群的全域泛下界
+- [N206](N206-split-AW-every-root.md) · 分裂群逐严格全域泛实现、唯一性与野塔
+- [N207](N207-elliptic-Liu-all-types.md) · 任意外型和底特征的椭圆重数式与一般返回
+- [N208](N208-one-place-p-power-and-dihedral.md) · 单点野字、有限不动群与 $E_7:E_6$ 二面体数据
+- [N209](N209-char-two-deep-GL2.md) · 特征二深主系列的单坐标测试与指定中心字全域化
+- [N210](N210-char-two-ternary-replacement.md) · 特征二三维正交替换与 $E_8,E_7$ 的新增点
+- [N211](N211-global-probes-and-absolute-intertwiners.md) · 消失证明所用的精确地方测试、幺化与换旗常数
+- [N212](N212-wild-selftwist-matrix-probe.md) · 任意特征的循环矩阵探针及 $E_8:E_7$ 的第二陪集
+- [N213](N213-E8-D5A2-char-two.md) · 特征二 $E_8:D_5+A_2$ 的三维槽
+- [N214](N214-global-calibration-X-and-G.md) · 两组秩一校准在任意底特征的用法
+- [N215](N215-inner-E7-wild-folding.md) · $E_7$ 的实际内型与 $D_5+A_1$ 的特征二折叠
+- [N216](N216-linear-blocks-and-low-support.md) · 矩阵内型的唯一普通件和超尖底
+- [N217](N217-exceptional-return-lattice-check.md) · 用正交补的整等距复核例外母表
+- [N218](N218-split-exceptional-nonelliptic.md) · 分裂例外型和相干内型的非椭圆项
+- [N219](N219-rank-three-character-and-triality.md) · 相对秩三的实字判别与全部试旋
+- [N220](N220-quadratic-E6-all-p.md) · 二次外 $E_6$ 全部十五个真母
+- [N221](N221-cuspidal-socle-and-residual-rank.md) · 一个球特征空间分出尖点，连接同态的秩给剩余重数
+- [N222](N222-general-strict-Arthur-formula.md) · 任意图作用及任意底特征的严格 Arthur 重数公式
+- [N223](N223-universal-spectral-projector.md) · 用通用谱范畴作专化转置
+- [N224](N224-diagonal-for-toral-center.md) · 球上界所需的普通对角专化，逐点核验
+- [N225](N225-balanced-trace-arithmetic-action.md) · 从迹的平衡关系直接构造算术作用
+- [N226](N226-spherical-rotation-before-lattice.md) · 从平衡迹到真实球作用，先不商中心格
+- [N227](N227-koszul-spherical-bound.md) · 用球方程的 Koszul 复形只保留椭圆算术分支
+- [N228](N228-orthogonal-cuspidal-gap.md) · 外 $E_6$ 比较群上没有遗漏的外根
+- [N229](N229-relative-spin-sign.md) · 外 $E_6$ 两轴比较的相对符号
+- [N230](N230-tempered-scalar-reflection.md) · 由全域连通反射直接定出温底的标量
+- [N231](N231-geometric-lift-by-mother.md) · 按低表示逐件转移，不用事先证明全部局部可幺化
+- [N232](N232-compatible-deep-models.md) · 野分歧点处的相容深层群模型
+- [N233](N233-finite-central-shtukas.md) · 诱导中心核或诱导环面商下的定界 shtuka 有限映射
+- [N234](N234-proper-excursion-pullback.md) · 全紧支撑 excursion 的直接拉回与剩余离散谱
+- [N235](N235-odd-wild-page-stabilizer.md) · 任意奇特征的非实稳定子迹，外酉群与野分歧剩余项
+- [N236](N236-whittaker-check-of-odd-page.md) · 由地方温泛件和零轨重算奇阶稳定子迹
+- [N237](N237-central-descent-in-order.md) · 从有符号单槽式到一般中心的逐严格公式
+- [N238](N238-torus-with-prescribed-cocycle.md) · 同时实现给定交换差与全域内型的辅助环面
+- [N239](N239-rigid-pairing-by-ordinary-tori.md) · 用普通环面配对计算刚性修正的全域乘积
+- [N240](N240-Shapiro-for-ordered-rows.md) · 限制标量、正规行和行列式字
+- [N241](N241-tests-of-auxiliary-torus.md) · 辅助环面的两个检验
+- [N242](N242-triality-return-without-variable-level.md) · 试旋与二次外 $E_6$ 普通式的使用次序
+- [N243](N243-twisted-fixed-stack-and-retraction.md) · 常数域外型的扭曲固定叠与模收缩
+- [N244](N244-twisted-excursion-before-center.md) · 扭曲旋转给全部严格 excursion 算子
+- [N245](N245-strict-unramified-upper-twisted.md) · 常数域外型空级的逐严格上界
+- [N246](N246-diagonal-for-all-centers.md) · 不假定中心光滑的对角专化
+- [N247](N247-weak-spherical-all-centers.md) · 常数域群的完整球弱类，双重上界
+- [N248](N248-strict-unramified-equality.md) · 全部常数域形式处处未歧的精确重数
+- [N249](N249-elliptic-geometric-neighborhood.md) · 从算术球线恢复一整个几何无穷小邻域
+- [N250](N250-retract-rigidity-over-closed-orbit.md) · 带连续右伴随的模收缩在唯一闭轨道上可检验
+
+## N251 – N256
+
+- [N251](N251-pointwise-compact-specialization.md) · 用特殊纤维单点的相反抛物收缩证明专化保紧
+- [N252](N252-whole-arithmetic-elliptic-component.md) · 算术椭圆、几何可约时整个分支的专化等价
+- [N253](N253-explicit-excursion-moving-pages.md) · 一枚确实把普通页搬走的整 excursion 算子
+- [N254](N254-saturated-Eisenstein-family.md) · 奇点处一份自守子空间同时实现全部层的诱导迹
+- [N255](N255-full-central-character.md) · 一般中心上的相容条件及其独立性
+- [N256](N256-tempered-visible-rotation.md) · 外 $E_6$ 的三阶返回所需的地方温交织

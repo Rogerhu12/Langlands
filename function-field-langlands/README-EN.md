@@ -18,7 +18,7 @@ m_{J,b_\psi,\ell}(\pi)=
 $$
 
 
-The local multiplicity spaces can have dimension greater than one. The ordinary multiplicity is the sum over the global parameter classes. General outer forms in sufficiently large characteristic are treated in [N140](outer-and-small-characteristic/N140.pdf), separately from the four volumes. Neither statement covers all base characteristics.
+The local multiplicity spaces can have dimension greater than one. The ordinary multiplicity is the sum over the global parameter classes. General outer forms in sufficiently large characteristic are treated in [N140](outer-and-small-characteristic/N140.pdf), separately from the four volumes. For arbitrary positive characteristic see the [separate proof](outer-and-small-characteristic/N222.pdf), its hypotheses in [N222](outer-and-small-characteristic/N222-general-strict-Arthur-formula.md) §3 and the [guide to the extension](outer-and-small-characteristic/).
 
 ### Reading order
 

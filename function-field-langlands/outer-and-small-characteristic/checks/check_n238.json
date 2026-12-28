@@ -1,0 +1,43 @@
+[
+  {
+    "name": "wild A1",
+    "group_order": 16,
+    "subgroups": [
+      2,
+      2,
+      4
+    ],
+    "generators": 48,
+    "relation_rank": 35,
+    "quotient_rank": 13,
+    "torsion": [],
+    "coboundary_checks": 768
+  },
+  {
+    "name": "wild A1 with a quadratic constant field extension",
+    "group_order": 8,
+    "subgroups": [
+      4,
+      4
+    ],
+    "generators": 16,
+    "relation_rank": 11,
+    "quotient_rank": 5,
+    "torsion": [],
+    "coboundary_checks": 128
+  },
+  {
+    "name": "affine S4",
+    "group_order": 24,
+    "subgroups": [
+      4,
+      4,
+      4
+    ],
+    "generators": 72,
+    "relation_rank": 41,
+    "quotient_rank": 31,
+    "torsion": [],
+    "coboundary_checks": 1728
+  }
+]
