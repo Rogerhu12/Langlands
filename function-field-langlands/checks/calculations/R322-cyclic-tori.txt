@@ -1,6 +1,0 @@
-6 centralizer 108
-exceptional (order,dim fixed,size) [(3, 0, 4)]
-classes Counter({(1, False): 18, (1, True): 6, (3, False): 2, (3, True): 1}) elements Counter({(1, False): 72, (1, True): 24, (3, False): 8, (3, True): 4})
-7 centralizer 9216
-exceptional (order,dim fixed,size) [(2, 0, 3), (2, 1, 36), (4, 0, 36), (4, 0, 72), (4, 1, 144), (6, 0, 96), (8, 0, 288)]
-classes Counter({(1, False): 43, (1, True): 27, (2, False): 13, (2, True): 7}) elements Counter({(1, False): 4392, (1, True): 2970, (2, False): 1179, (2, True): 675})

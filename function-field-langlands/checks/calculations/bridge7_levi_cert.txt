@@ -1,6 +1,0 @@
-[2, 5, 7] delta = (0, 1, 0, -1, 1, -1, 1) lift = (0, 0, 0, 0, 0, 0, 2) (0, 0, 0, 0, 1, 2, 3) roots = 31 13
-common root basis rank 3 positive 3
-difference root values [0, 0, 0, -1, 0, 2, 0] delta = 0
-[2, 3, 4, 5, 6, 7] delta = (0, 1, 0, -1, 1, -1, 1) lift = (2, 1, 0, 0, 1, 0, 1) (0, 3, 1, 0, 2, 2, 0) roots = 28 13
-common root basis rank 6 positive 12
-difference root values [-5, 4, 4, -4, 0, 4, -4] delta = 0
